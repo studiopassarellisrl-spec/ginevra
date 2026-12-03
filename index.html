@@ -1290,7 +1290,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.13.0';
+const VERSIONE_APP = '1.13.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4563,7 +4563,7 @@ function apriRisultato(i){
    ===================================================================== */
 const MQ_TEL = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
 const telefono = () => !!(MQ_TEL && MQ_TEL.matches);
-const SCHEDE_TEL = [['oggi', 'Oggi'], ['calendario', 'Calendario'], ['richieste', 'Richieste'], ['avvisi', 'Avvisi']];
+const SCHEDE_TEL = [['oggi', 'Oggi'], ['richieste', 'Richieste'], ['calendario', 'Calendario'], ['avvisi', 'Avvisi']];
 
 function renderTelefono(voci){
   const el = $('#schedeTel');
@@ -5419,6 +5419,7 @@ function htmlCompitoScadenza(sc){
 
 /* ---------- Oggi ---------- */
 function renderOggi(pag){
+  if (telefono()) return renderRassegna(pag);   // sul telefono la prima schermata è solo la rassegna stampa
   const T = oggi(), D = addDaysYmd(T, 1), ora = new Date().getHours(), adesso = adessoMin();
   const saluto = ora < 13 ? 'Buongiorno' : ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
   const dati = raccogli(T, D, { filtri: true });
@@ -10862,6 +10863,7 @@ function render(){
   const pag = $('#pagina');
   const chiave = ui.pagina + ':' + ui.vista;
   const scrollPrima = (chiave === ultimaChiaveVista && $('#gScroll')) ? $('#gScroll').scrollTop : null;
+  const rsPrima = (chiave === ultimaChiaveVista && $('.rs-corpo', pag)) ? $('.pag-corpo', pag).scrollTop : null;   // rassegna: si resta al punto di lettura
   ultimaChiaveVista = chiave;
   switch (ui.pagina) {
     case 'calendario': renderCalendario(pag, scrollPrima); break;
@@ -10877,6 +10879,7 @@ function render(){
     case 'rassegna': renderRassegna(pag); break;
     default: ui.pagina = 'oggi'; renderOggi(pag);
   }
+  if (rsPrima && $('.rs-corpo', pag)) $('.pag-corpo', pag).scrollTop = rsPrima;
   salvaVista();
 }
 function vaiPagina(p){ ui.pagina = p; ui.mini = null; menuTel(false); render(); }
@@ -11076,7 +11079,7 @@ setInterval(() => {
   const top = (adessoMin() / 60 * ORA_PX) + 'px';
   $$('.g-adesso').forEach(l => { l.style.top = top; });
   const attivo = document.activeElement;
-  if (ui.pagina === 'oggi' && !finestraAperta() && !(attivo && attivo.closest && attivo.closest('input,textarea'))) render();
+  if (ui.pagina === 'oggi' && !telefono() && !finestraAperta() && !(attivo && attivo.closest && attivo.closest('input,textarea'))) render();
 }, 60000);
 
 async function avvio(){
