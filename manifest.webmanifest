@@ -1,0 +1,16 @@
+{
+  "name": "GINEVRA",
+  "short_name": "GINEVRA",
+  "description": "Il gestionale dello studio, sul telefono",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F0EA",
+  "theme_color": "#F6F0EA",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icona-maschera-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,1 @@
+PDF.js 6.2.108 (Mozilla, licenza Apache 2.0): serve a mostrare i PDF degli avvisi dentro GINEVRA sul telefono.
