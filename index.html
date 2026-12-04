@@ -1243,6 +1243,18 @@ nav.menu .conta.nuovo{color:#fff;background:var(--blu);border-radius:10px;paddin
 .pdf-msg{color:#F3E9E3;font-size:14.5px;line-height:1.5;text-align:center;padding:40px 18px;max-width:520px}
 body.pdf-aperto{overflow:hidden}
 
+
+/* aliquote IMU scaricate dai prospetti del MEF */
+.imu-mef{display:inline-block;font:700 10.5px/1 var(--font);letter-spacing:.04em;color:#fff;background:var(--blu);border-radius:4px;padding:3px 5px;vertical-align:1px}
+.imu-al-elenco li span .imu-mef{font-size:9.5px;padding:2px 4px}
+.imu-mef-box{border:1px solid var(--riga);border-radius:10px;padding:16px 18px;background:#fff;max-width:760px}
+.imu-mef-box > p:first-child{margin:0 0 12px;line-height:1.5}
+.imu-mef-tab{border-collapse:collapse;width:100%;margin:6px 0 10px}
+.imu-mef-tab th{font-weight:400;text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--riga-mezza);color:var(--testo-2)}
+.imu-mef-tab td{text-align:right;padding:6px 0;border-bottom:1px solid var(--riga-mezza);font-weight:600;white-space:nowrap;vertical-align:top}
+.imu-mef-box h3{font-size:14px;margin:14px 0 2px}
+.imu-mef-note{font-size:13px;color:var(--testo-2);line-height:1.5;background:var(--fondo);border-radius:8px;padding:10px 12px}
+.imu-mef-anche{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -1290,7 +1302,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.13.1';
+const VERSIONE_APP = '1.14.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2662,6 +2674,7 @@ async function controllaStudio(){
     const novita = applicaInSospeso();
     if (novita.length) { cambiato = true; salva(); avvisaNovita(novita); }
     if (await leggiRassegna()) cambiato = true;
+    if (await leggiAliquoteScaricate()) cambiato = true;
     if (cambiato && momentoBuono()) render();
     await controllaVersione();
     await copiaDelGiorno();
@@ -3178,6 +3191,7 @@ async function entraCome(id, opz = {}){
     if (diAltri(x) && x.agg && x.agg !== vistiPrima[x.id] && x.aggDa !== id) novita.push({ cosa: vistiPrima[x.id] ? 'modificato' : 'nuovo', tipo, titolo: titoloVoce(x), da: x.aggDa });
   rassegna.mod = -1; rassegna.dati = null;
   try { await leggiRassegna(true); } catch (e) {}
+  try { await leggiAliquoteScaricate(true); } catch (e) {}
   const el = $('#accesso');
   el.hidden = true; el.innerHTML = '';
   $('#app').hidden = false;
@@ -10166,17 +10180,88 @@ function imuCompleta(sim){
 }
 const imuCorrente = () => imuStato().corrente;
 
+/* ---------- aliquote scaricate da Claude dai prospetti del MEF ----------
+   File comune dello studio «aliquote-imu.json», uguale per tutti e tre:
+   { versione: 1, aggiornata, fonte, comuni: { CODICE: { ANNO: { ap, det, rur, d, terr, aree, altri, terrEsenti, minimo,
+     pers: [ { id, nome, aliq } ], note, nessunProspetto, prospetto: { id, delibera, organo, pubblicato, url } } } } }
+   Non si copiano nel profilo: il calcolo le usa quando sono più recenti delle aliquote scritte a mano
+   (a parità di anno vincono quelle scritte a mano). Arrivano da fuori: si controllano e si mostrano solo come testo. */
+const FILE_ALIQUOTE_IMU = 'aliquote-imu.json';
+const imuScaricate = { dati: null, aggiornata: '', mod: -1, errore: '' };
+function pulisciAliquoteScaricate(o){
+  if (!o || typeof o !== 'object' || !o.comuni || typeof o.comuni !== 'object') return null;
+  const txt = (v, max) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+  const perc = (v, k) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= ((IMU_LIMITI[k] || [0, 0.0114])[1] + 1e-9) ? v : null;
+  const out = {};
+  for (const [cod, anni] of Object.entries(o.comuni)) {
+    if (!/^[A-Z]\d{3}$/.test(cod) || !imuComune(cod) || !anni || typeof anni !== 'object') continue;
+    for (const [anno, a] of Object.entries(anni)) {
+      if (!/^20\d\d$/.test(anno) || !a || typeof a !== 'object') continue;
+      const v = { pers: [], scaricata: true };
+      for (const k of ['ap', 'rur', 'd', 'terr', 'aree', 'altri']) { const x = perc(a[k], k); if (x != null) v[k] = x; }
+      if (typeof a.det === 'number' && a.det >= 0 && a.det <= 10000) v.det = a.det;
+      if (typeof a.minimo === 'number' && a.minimo >= 0 && a.minimo <= 1000) v.minimo = a.minimo;
+      v.terrEsenti = a.terrEsenti === 'Sì' ? 'Sì' : 'No';
+      v.note = txt(a.note, 2000);
+      v.nessunProspetto = a.nessunProspetto === true;
+      v.pers = (Array.isArray(a.pers) ? a.pers : []).slice(0, 60).filter(p => p && typeof p === 'object' && perc(p.aliq, 'altri') != null)
+        .map(p => ({ id: txt(p.id, 60).replace(/[^\w-]/g, '') || 'mef-' + hash32(String(p.nome)), nome: txt(p.nome, 300), aliq: p.aliq }));
+      const pr = a.prospetto && typeof a.prospetto === 'object' ? a.prospetto : {};
+      const url = txt(pr.url, 400);
+      v.prospetto = { id: txt(String(pr.id == null ? '' : pr.id), 20), delibera: txt(pr.delibera, 120), organo: txt(pr.organo, 120), pubblicato: txt(pr.pubblicato, 20),
+        url: /^https:\/\/www1?\.finanze\.gov\.it\/[^\s"'<>]+$/i.test(url) ? url : '' };
+      (out[cod] = out[cod] || {})[anno] = v;
+    }
+  }
+  return out;
+}
+/* rilegge il file solo se è cambiato; true se è cambiato qualcosa */
+async function leggiAliquoteScaricate(forza){
+  if (!studio.utente) return false;
+  try {
+    if (PROVA) {
+      if (imuScaricate.dati || !window.ALIQUOTE_IMU_ESEMPIO) return false;
+      imuScaricate.dati = pulisciAliquoteScaricate(window.ALIQUOTE_IMU_ESEMPIO); imuScaricate.aggiornata = String(window.ALIQUOTE_IMU_ESEMPIO.aggiornata || '');
+      return true;
+    }
+    if (!(await permessoCartella(false))) return false;
+    const m = await archivio.mod(FILE_ALIQUOTE_IMU);
+    if (!forza && m === imuScaricate.mod) return false;
+    imuScaricate.mod = m;
+    if (!m) { const c = !!imuScaricate.dati; imuScaricate.dati = null; imuScaricate.errore = ''; return c; }
+    const f = await archivio.leggi(FILE_ALIQUOTE_IMU);
+    let o = null;
+    try { o = JSON.parse(f.testo); } catch (e) { imuScaricate.errore = 'Il file delle aliquote scaricate c\'è ma non si riesce a leggere.'; return true; }
+    imuScaricate.dati = pulisciAliquoteScaricate(o);
+    imuScaricate.aggiornata = o && typeof o.aggiornata === 'string' ? o.aggiornata.slice(0, 40) : '';
+    imuScaricate.errore = imuScaricate.dati ? '' : 'Il file delle aliquote scaricate non ha il formato atteso.';
+    return true;
+  } catch (e) { return false; }
+}
+function imuVoceScaricata(cod, anno){ return ((imuScaricate.dati || {})[cod] || {})[anno] || null; }
+function imuAnnoScaricato(cod, anno){
+  const anni = Object.keys((imuScaricate.dati || {})[cod] || {}).map(Number).filter(a => a <= anno);
+  return anni.length ? Math.max(...anni) : null;
+}
+
 /* aliquote di un comune per un anno. Se il comune non ne approva di nuove restano valide quelle dell'anno prima
-   (comma 767): si usa l'ultimo anno inserito nell'archivio fino a quello richiesto, altrimenti la base di legge */
+   (comma 767): si usa l'ultimo anno disponibile fino a quello richiesto, tra quelle scritte a mano e quelle scaricate
+   (a parità di anno vincono quelle scritte a mano), altrimenti la base di legge */
 function imuVoceArchivio(cod, anno){ const a = (imuStato().aliquote[cod] || {})[anno]; return a || null; }
 function imuAnnoArchivio(cod, anno){
   const anni = Object.keys(imuStato().aliquote[cod] || {}).map(Number).filter(a => a <= anno);
   return anni.length ? Math.max(...anni) : null;
 }
+/* da dove arrivano le aliquote di un anno: { anno, voce, scaricate } oppure null */
+function imuOrigine(cod, anno){
+  const dp = imuAnnoArchivio(cod, anno), ds = imuAnnoScaricato(cod, anno);
+  if (ds != null && (dp == null || ds > dp)) return { anno: ds, voce: imuVoceScaricata(cod, ds), scaricate: true };
+  return dp != null ? { anno: dp, voce: imuVoceArchivio(cod, dp), scaricate: false } : null;
+}
 function imuAliquote(cod, anno){
-  const da = imuAnnoArchivio(cod, anno), a = da != null ? imuVoceArchivio(cod, da) : null, v = Object.assign({}, IMU_BASE, { pers: [] });
+  const o = imuOrigine(cod, anno), a = o && o.voce, v = Object.assign({}, IMU_BASE, { pers: [] });
   if (a) for (const k of Object.keys(a)) if (a[k] != null && a[k] !== '') v[k] = a[k];
-  v.fonte = a ? 'comune' : 'base'; v.anno = a ? da : anno;
+  v.fonte = a ? 'comune' : 'base'; v.anno = a ? o.anno : anno; v.scaricate = !!(a && o.scaricate);
   if (!Array.isArray(v.pers)) v.pers = [];
   return v;
 }
@@ -10188,7 +10273,7 @@ function imuAliquoteAcconto(cod, anno){
   if (a.fonte === 'comune') return Object.assign(a, { nota: 'non ci sono aliquote del ' + (anno - 1) + ' o di anni prima: per l\'acconto uso quelle del ' + a.anno });
   return Object.assign(p, { nota: '' });
 }
-function imuFonte(A){ return A.fonte === 'comune' ? 'comune ' + A.anno : 'base di legge'; }
+function imuFonte(A){ return A.fonte === 'comune' ? (A.scaricate ? 'prospetto MEF ' : 'comune ') + A.anno : 'base di legge'; }
 
 /* ---------- immobile ---------- */
 const IMU_CATEGORIE = [].concat(
@@ -10438,7 +10523,7 @@ function imuHtmlImmobile(im, i, r){
   if (A && !['esente', 'apEsente'].includes(fatt)) {
     const std = IMU_FATT[fatt] ? IMU_FATT[fatt].breve + ' ' + imuPerc(A[fatt]) : '';
     aliq = imuCampo('Aliquota del comune', imuSelect('aliqScelta', [['', 'Ordinaria: ' + std]].concat(A.pers.filter(p => p.aliq != null).map(p => [p.id, (p.nome || 'Aliquota particolare') + ' ' + imuPerc(+p.aliq)])), im.aliqScelta),
-      (A.fonte === 'comune' ? 'dalle aliquote ' + A.anno + ' del comune' : 'aliquote del comune non inserite: base di legge'), true) +
+      (A.fonte === 'comune' ? (A.scaricate ? 'dal prospetto ' + A.anno + ' del comune (MEF)' : 'dalle aliquote ' + A.anno + ' del comune') : 'aliquote del comune non inserite: base di legge'), true) +
       imuCampo('Aliquota a mano', imuNumero('aliqMano', im.aliqMano, 'percAuto', r && !r.manca && !r.tot.esente ? imuPerc(r.tot.aliq).replace('%', '') : '', '%'), 'se diversa');
   }
   if (im.tipo === 'fabbricato') {
@@ -10540,13 +10625,17 @@ function imuHtmlAliquote(){
   const st = imuStato();
   if (!ui.imuAlAnno) ui.imuAlAnno = +imuCorrente().anno || +oggi().slice(0, 4);
   const cod = ui.imuAlComune, a = ui.imuAlAnno;
-  const elenco = Object.keys(st.aliquote).filter(c => Object.keys(st.aliquote[c] || {}).length && imuComune(c)).sort((x, y) => imuComune(x).n.localeCompare(imuComune(y).n, 'it'));
-  let h = '<p class="pf-intro">Qui tieni le aliquote IMU dei comuni, anno per anno. Le trovi nel prospetto ufficiale di ogni comune sul sito del Ministero delle Finanze. Se mancano le aliquote di un anno il calcolo usa le ultime che hai inserito (restano valide finché il comune non le cambia); se un comune non ne ha nessuna, usa quelle di base di legge.</p>' +
+  const sc = imuScaricate.dati || {};
+  const elenco = [...new Set(Object.keys(st.aliquote).filter(c => Object.keys(st.aliquote[c] || {}).length).concat(Object.keys(sc)))].filter(c => imuComune(c)).sort((x, y) => imuComune(x).n.localeCompare(imuComune(y).n, 'it'));
+  const anniDi = c => { const mie = Object.keys(st.aliquote[c] || {}).sort(), scar = Object.keys(sc[c] || {}).sort();
+    return (mie.length ? mie.join(', ') : '') + (scar.length ? (mie.length ? ' · ' : '') + '<b class="imu-mef" title="Scaricate dai prospetti del MEF">MEF</b> ' + scar.join(', ') : ''); };
+  let h = '<p class="pf-intro">Qui tieni le aliquote IMU dei comuni, anno per anno. Le trovi nel prospetto ufficiale di ogni comune sul sito del Ministero delle Finanze; quelle segnate <b class="imu-mef">MEF</b> le ha già scaricate Claude dai prospetti ufficiali e valgono per tutti nello studio. Se mancano le aliquote di un anno il calcolo usa le ultime disponibili (restano valide finché il comune non le cambia); se un comune non ne ha nessuna, usa quelle di base di legge.</p>' +
+    (imuScaricate.errore ? '<p class="imu-nota avviso">' + esc(imuScaricate.errore) + '</p>' : '') +
     '<div class="imu-al"><div class="imu-al-sx"><label class="imu-campo largo"><span>Comune</span><span class="imu-comune"><input id="imuAlCerca" data-imu-al="comune" value="' + esc(cod ? imuNomeComune(cod) : '') + '" placeholder="Scrivi il nome o il codice catastale" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><span class="imu-sugg" role="listbox" hidden></span></span></label>' +
       '<div class="dic-anno imu-al-anno"><button class="btn" data-az="imu-al-anno" data-v="-1" aria-label="Anno precedente">‹</button><span><b class="num">' + a + '</b></span><button class="btn" data-az="imu-al-anno" data-v="1" aria-label="Anno successivo">›</button></div>' +
       imuHtmlComuniDelCalcolo(cod) +
       '<h3>Comuni con aliquote inserite</h3>' +
-      (elenco.length ? '<ul class="imu-al-elenco">' + elenco.map(c => '<li><button class="btn-testo' + (c === cod ? ' on' : '') + '" data-az="imu-al-apri" data-c="' + c + '">' + esc(imuNomeComune(c)) + '</button><span>' + Object.keys(st.aliquote[c]).sort().join(', ') + '</span></li>').join('') + '</ul>' : '<p class="vuoto">Ancora nessuno.</p>') +
+      (elenco.length ? '<ul class="imu-al-elenco">' + elenco.map(c => '<li><button class="btn-testo' + (c === cod ? ' on' : '') + '" data-az="imu-al-apri" data-c="' + c + '">' + esc(imuNomeComune(c)) + '</button><span>' + anniDi(c) + '</span></li>').join('') + '</ul>' : '<p class="vuoto">Ancora nessuno.</p>') +
     '</div><div class="imu-al-dx" id="imuAlForm">' + imuHtmlFormAliquote(cod, a) + '</div></div>';
   return h;
 }
@@ -10554,15 +10643,34 @@ function imuHtmlComuniDelCalcolo(cod){
   const usati = [...new Set(imuCorrente().immobili.map(x => x.comune).filter(c => c && imuComune(c)))];
   return usati.length ? '<h3>Comuni del calcolo sullo schermo</h3><div class="imu-al-usati">' + usati.map(c => '<button class="btn piccolo' + (c === cod ? ' on' : '') + '" data-az="imu-al-apri" data-c="' + c + '">' + esc(imuComune(c).n) + '</button>').join('') + '</div>' : '';
 }
+/* riquadro con le aliquote scaricate dal prospetto del MEF (solo da leggere) */
+function imuHtmlScaricate(cod, a, s){
+  const p = s.prospetto || {}, perc = k => s[k] != null ? imuPerc(s[k]) : imuPerc(IMU_BASE[k]) + ' (base)';
+  const righe = IMU_CAMPI_ALIQ.map(([k, l]) => '<tr><th>' + esc(l) + '</th><td class="num">' + (k === 'det' ? pfEuro(s.det != null ? s.det : IMU_BASE.det) : k === 'terr' && s.terrEsenti === 'Sì' ? 'esenti' : perc(k)) + '</td></tr>').join('') +
+    '<tr><th>Importo minimo annuo</th><td class="num">' + pfEuro(s.minimo != null ? s.minimo : 12) + '</td></tr>';
+  const pers = (s.pers || []).length ? '<h3>Aliquote particolari del comune</h3><table class="imu-mef-tab">' + s.pers.map(x => '<tr><th>' + esc(x.nome) + '</th><td class="num">' + imuPerc(x.aliq) + '</td></tr>').join('') + '</table>' : '<p class="imu-nota">Il comune non ha aliquote particolari.</p>';
+  const fonte = s.nessunProspetto
+    ? 'Il comune non ha pubblicato un prospetto ' + a + ' sul sito del MEF entro il 28 ottobre: per il ' + a + ' valgono le aliquote del prospetto precedente' + (p.id ? ' (n. ' + esc(p.id) + ', delibera ' + esc(p.delibera) + ')' : '') + '.'
+    : 'Prospetto ufficiale del MEF' + (p.id ? ' n. ' + esc(p.id) : '') + (p.delibera ? ', delibera ' + esc(p.delibera) : '') + (p.organo ? ' (' + esc(p.organo) + ')' : '') + (p.pubblicato ? ', pubblicato il ' + esc(p.pubblicato) : '') + '.';
+  return '<div class="imu-mef-box"><p><b class="imu-mef">MEF</b> Aliquote ' + a + ' scaricate da Claude' + (imuScaricate.aggiornata && !isNaN(new Date(imuScaricate.aggiornata)) ? ' il ' + esc(fmtDataOraIso(imuScaricate.aggiornata)) : '') + '. ' + fonte +
+      (p.url ? ' <a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Apri il prospetto</a>' : '') + '</p>' +
+    '<table class="imu-mef-tab">' + righe + '</table>' + pers + (s.note ? '<p class="imu-mef-note">' + esc(s.note) + '</p>' : '') +
+    '<p class="imu-nota">Valgono per tutti nello studio e si aggiornano da sole. Se ti serve cambiarne una, «Modificale» ne fa una copia tua, che poi vale solo per te.</p>' +
+    '<button class="btn" data-az="imu-al-crea" data-da="scaricate">Modificale</button></div>';
+}
+/* l'anno più recente prima di «a» da cui ripartire (scritte a mano o scaricate) */
+function imuPrecedenti(cod, a){ const o = imuOrigine(cod, a - 1); return o ? o : { anno: null, voce: null, scaricate: false }; }
 function imuHtmlFormAliquote(cod, a){
   if (!cod) return '<div class="vuoto">Scegli un comune a sinistra.</div>';
-  const voce = imuVoceArchivio(cod, a), annoPrec = imuAnnoArchivio(cod, a - 1), prec = annoPrec != null ? imuVoceArchivio(cod, annoPrec) : null, x = imuComune(cod);
+  const P = imuPrecedenti(cod, a), voce = imuVoceArchivio(cod, a), annoPrec = P.anno, prec = P.voce, x = imuComune(cod), scar = imuVoceScaricata(cod, a);
   let h = '<h2>' + esc(x.n) + ' <small>' + esc(x.p) + ', codice catastale ' + cod + '</small></h2><p class="imu-link"><a href="' + IMU_URL_MINISTERO + '" target="_blank" rel="noopener">Apri la ricerca dei prospetti sul sito del Ministero</a> (scegli la regione, il comune e l\'anno ' + a + ').</p>';
+  if (!voce && scar) return h + imuHtmlScaricate(cod, a, scar);
   if (!voce) {
-    return h + '<div class="imu-al-vuoto"><p>Non hai ancora inserito le aliquote ' + a + ' di questo comune: ' + (prec ? 'il calcolo usa quelle del ' + annoPrec + ', che restano valide se il comune non le ha cambiate.' : 'il calcolo usa quelle di base di legge.') + '</p>' +
+    return h + '<div class="imu-al-vuoto"><p>Non hai ancora inserito le aliquote ' + a + ' di questo comune: ' + (prec ? 'il calcolo usa quelle del ' + annoPrec + (P.scaricate ? ' scaricate dal prospetto del MEF' : '') + ', che restano valide se il comune non le ha cambiate.' : 'il calcolo usa quelle di base di legge.') + '</p>' +
       (prec ? '<button class="btn primario" data-az="imu-al-crea" data-da="prec">Parti da quelle del ' + annoPrec + '</button>' : '') +
       '<button class="btn' + (prec ? '' : ' primario') + '" data-az="imu-al-crea" data-da="base">Parti da quelle di base di legge</button></div>';
   }
+  if (scar) h += '<p class="imu-nota avviso imu-mef-anche"><b class="imu-mef">MEF</b> Per il ' + a + ' ci sono anche le aliquote scaricate dal prospetto ufficiale: il calcolo usa queste tue. <button class="btn-testo" data-az="imu-al-usa-scaricate">Usa quelle scaricate</button></p>';
   const v = (k, tipo) => voce[k] == null ? '' : pfMostraNumero(voce[k], tipo === 'perc' ? 'percAuto' : 'euroAuto');
   h += '<div class="pf-campi imu-al-campi">' + IMU_CAMPI_ALIQ.map(([k, l, nota]) => {
     const tipo = k === 'det' ? 'euro' : 'perc', fuori = k !== 'det' && IMU_LIMITI[k] && voce[k] != null && (voce[k] < IMU_LIMITI[k][0] - 1e-9 || voce[k] > IMU_LIMITI[k][1] + 1e-9);
@@ -10630,6 +10738,7 @@ function attivaEventiImu(root){
     else if (az === 'imu-al-apri') { ui.imuAlComune = b.dataset.c; imuRenderScheda(); }
     else if (az === 'imu-al-crea') imuCreaAliquote(b.dataset.da, !!b.dataset.sovrascrivi);
     else if (az === 'imu-al-elimina') imuEliminaAliquote();
+    else if (az === 'imu-al-usa-scaricate') imuEliminaAliquote(true);
     else if (az === 'imu-al-pers-agg') { const v = imuVoceArchivio(ui.imuAlComune, ui.imuAlAnno); if (!v) return; (v.pers = v.pers || []).push({ id: uid(), nome: '', aliq: null }); imuTocca(v); imuRenderScheda('.imu-pers-riga:last-child [data-imu-pers="nome"]'); }
     else if (az === 'imu-al-pers-del') { const v = imuVoceArchivio(ui.imuAlComune, ui.imuAlAnno); if (!v) return; const annulla = istantanea(); v.pers = (v.pers || []).filter(p => p.id !== b.dataset.id); imuTocca(v); imuRenderScheda(''); annulla('Aliquota particolare eliminata'); }
   });
@@ -10730,24 +10839,34 @@ function imuTocca(voce){ voce.modificato = adessoIso(); salva(); }
 async function imuCreaAliquote(da, sovrascrivi){
   const st = imuStato(), c = ui.imuAlComune, a = ui.imuAlAnno;
   if (!c) return;
-  const annoPrec = imuAnnoArchivio(c, a - 1), prec = annoPrec != null ? imuVoceArchivio(c, annoPrec) : null;
+  const P = imuPrecedenti(c, a), annoPrec = P.anno, prec = P.voce, scar = imuVoceScaricata(c, a);
+  if (da === 'scaricate' && !scar) return;
   if (sovrascrivi && !await conferma('Ricopiare le aliquote del ' + annoPrec + '?', 'Le aliquote ' + a + ' che hai scritto per ' + imuNomeComune(c) + ' vengono sostituite da quelle del ' + annoPrec + '.', 'Ricopia', true)) return;
-  const nuova = da === 'prec' && prec ? JSON.parse(JSON.stringify(prec)) : { ap: IMU_BASE.ap, det: IMU_BASE.det, rur: IMU_BASE.rur, d: IMU_BASE.d, terr: IMU_BASE.terr, aree: IMU_BASE.aree, altri: IMU_BASE.altri, terrEsenti: 'No', minimo: 12, pers: [], note: '' };
+  const copia = v => { const n = JSON.parse(JSON.stringify(v)); delete n.scaricata; delete n.prospetto; delete n.nessunProspetto; return n; };
+  const nuova = da === 'scaricate' ? copia(scar) : da === 'prec' && prec ? copia(prec) : { ap: IMU_BASE.ap, det: IMU_BASE.det, rur: IMU_BASE.rur, d: IMU_BASE.d, terr: IMU_BASE.terr, aree: IMU_BASE.aree, altri: IMU_BASE.altri, terrEsenti: 'No', minimo: 12, pers: [], note: '' };
   const annulla = istantanea();
   nuova.modificato = adessoIso();
-  if (da === 'prec' && prec) nuova.note = 'Ricopiate dal ' + annoPrec + '.';
+  const pr = (da === 'scaricate' ? scar : prec || {}).prospetto;
+  if (da === 'scaricate') nuova.note = 'Copia delle aliquote scaricate dal prospetto MEF' + (pr && pr.id ? ' n. ' + pr.id + (pr.delibera ? ', delibera ' + pr.delibera : '') : '') + '. ' + (scar.note || '');
+  else if (da === 'prec' && prec) nuova.note = 'Ricopiate dal ' + annoPrec + (P.scaricate ? ' (prospetto MEF' + (pr && pr.id ? ' n. ' + pr.id : '') + ')' : '') + '.';
   (st.aliquote[c] = st.aliquote[c] || {})[a] = nuova;
   salva(); imuRenderScheda('#imu-al-ap'); imuAggiorna(false);
-  annulla(sovrascrivi ? 'Aliquote ' + a + ' ricopiate dal ' + annoPrec : 'Aliquote ' + a + ' di ' + imuNomeComune(c) + ' create');
+  annulla(sovrascrivi ? 'Aliquote ' + a + ' ricopiate dal ' + annoPrec : da === 'scaricate' ? 'Aliquote ' + a + ' di ' + imuNomeComune(c) + ' copiate: ora sono tue' : 'Aliquote ' + a + ' di ' + imuNomeComune(c) + ' create');
 }
-async function imuEliminaAliquote(){
-  const st = imuStato(), c = ui.imuAlComune, a = ui.imuAlAnno;
-  if (!imuVoceArchivio(c, a) || !await conferma('Eliminare le aliquote ' + a + '?', 'Le aliquote ' + a + ' di ' + imuNomeComune(c) + ' vengono cancellate: il calcolo userà quelle di base di legge.', 'Elimina', true)) return;
+async function imuEliminaAliquote(usaScaricate){
+  const st = imuStato(), c = ui.imuAlComune, a = ui.imuAlAnno, voce = imuVoceArchivio(c, a);
+  if (!voce) return;
+  delete st.aliquote[c][a];
+  const dopo = imuAliquote(c, a);   // che cosa userebbe il calcolo senza queste
+  st.aliquote[c][a] = voce;
+  const poi = dopo.fonte === 'base' ? 'quelle di base di legge.' : 'quelle del ' + dopo.anno + (dopo.scaricate ? ' scaricate dal prospetto del MEF.' : '.');
+  if (!await conferma(usaScaricate ? 'Usare le aliquote scaricate?' : 'Eliminare le aliquote ' + a + '?',
+    'Le aliquote ' + a + ' di ' + imuNomeComune(c) + ' che hai scritto vengono cancellate: il calcolo userà ' + poi, usaScaricate ? 'Usa quelle scaricate' : 'Elimina', true)) return;
   const annulla = istantanea();
   delete st.aliquote[c][a];
   if (!Object.keys(st.aliquote[c]).length) delete st.aliquote[c];
   salva(); imuRenderScheda(''); imuAggiorna(false);
-  annulla('Aliquote eliminate');
+  annulla(usaScaricate ? 'Il calcolo usa le aliquote scaricate' : 'Aliquote eliminate');
 }
 
 /* ---------- azzera, salva, apri ---------- */
