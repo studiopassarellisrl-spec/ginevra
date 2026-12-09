@@ -1351,6 +1351,78 @@ body.pdf-aperto{overflow:hidden}
 .cont-scelta input,.cont-barra input,.cont-barra select,.cont-scegli select{height:34px;border:1px solid var(--riga-forte);border-radius:var(--r);padding:0 10px;background:var(--carta);font-size:14px;color:var(--inchiostro);font-family:inherit}
 .cont-scelta input:focus,.cont-barra input:focus,.cont-scegli select:focus{outline:none;border-color:var(--blu);box-shadow:0 0 0 3px var(--blu-chiaro)}
 .cont-apri-frm .btn{height:34px}
+/* contabilità: pagina iniziale, cespiti, libro giornale, chiusura */
+.cont-tipo{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--fondo-2);color:var(--testo-2);vertical-align:1px;white-space:nowrap}
+.cont-tipo-chiusura{background:var(--ambra-chiaro);color:var(--ambra)}
+.cont-tipo-apertura{background:var(--verde-chiaro);color:var(--verde)}
+.cont-tipo-amm,.cont-tipo-dism{background:var(--blu-chiaro);color:var(--blu-scuro)}
+.cont-chi td{font-style:italic;color:var(--testo-2)}
+.frm-nota.avviso{color:var(--ambra);font-weight:500}
+.cont-inizio{max-width:1100px}
+.cont-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cont-card{border:1px solid var(--riga);border-radius:10px;background:var(--carta);padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.cont-card.avviso{border-color:#E8C98F;background:var(--ambra-chiaro)}
+.cont-card-testa{display:flex;align-items:center;gap:9px;color:var(--blu)}
+.cont-card-testa svg{width:20px;height:20px;flex:none}
+.cont-card-testa h3{margin:0;font-size:15.5px;color:var(--inchiostro)}
+.cont-card-testo{flex:1;font-size:13.5px;color:var(--testo-2)}
+.cont-card-testo p{margin:0 0 4px}
+.cont-card-azioni{display:flex;flex-wrap:wrap;gap:6px}
+.cont-card-azioni .btn{height:32px}
+.cont-riquadro{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:1px solid var(--riga);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--carta)}
+.cont-riquadro > div{flex:1;min-width:240px}
+.cont-riquadro p{margin:3px 0 0;font-size:13.5px;color:var(--testo-2)}
+.cont-riquadro.ok{border-color:#BFE0D4;background:var(--verde-chiaro)}
+.cont-riquadro.avviso{border-color:#E8C98F;background:var(--ambra-chiaro)}
+.cont-riap-stato:empty{display:none}
+.cont-riap-stato.avviso{color:var(--ambra);font-weight:600}
+.cont-riap-stato.ok{color:var(--verde)}
+.cont-controlli{list-style:none;margin:6px 0 12px;padding:0;font-size:13.5px}
+.cont-controlli li{padding:4px 0 4px 24px;position:relative}
+.cont-controlli li::before{position:absolute;left:2px;top:3px;font-weight:700}
+.cont-controlli li.ok::before{content:"✓";color:var(--verde)}
+.cont-controlli li.ko::before{content:"!";color:var(--ambra);left:7px}
+.cont-dettagli{margin:8px 0 18px}
+.cont-dettagli summary{cursor:pointer;font-weight:600;color:var(--blu);padding:4px 0}
+.cont-ante{margin:10px 0 14px;max-width:720px}
+.cont-ante > b{display:block;font-size:13px;margin-bottom:4px}
+.cont-ante .cont-tab td.cont-avere{padding-left:34px}
+.cont-cesp td{vertical-align:top}
+.cont-venduto td{color:var(--testo-3)}
+.cont-dism{border:1px solid var(--riga);border-radius:var(--r);padding:8px 12px;margin:4px 0}
+.cont-dism summary{cursor:pointer;font-weight:600;color:var(--testo-2)}
+.cont-dism[open] summary{margin-bottom:8px}
+.cont-lg-opz{border:1px solid var(--riga);border-radius:10px;padding:12px 16px;margin-bottom:16px;background:var(--carta)}
+.cont-lg-stato{font-size:13.5px;color:var(--testo-2);margin-bottom:10px}
+.cont-lg-campi{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.cont-lg-campi label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--testo-2);font-weight:500}
+.cont-lg-campi label.chk{flex-direction:row;align-items:center;gap:7px;height:34px;font-size:13.5px;color:var(--inchiostro);font-weight:400}
+.cont-lg-campi input[type=date],.cont-lg-pag input{height:34px;border:1px solid var(--riga-forte);border-radius:var(--r);padding:0 8px;background:#fff;font:inherit;font-size:14px;color:var(--inchiostro)}
+.cont-lg-pag{display:flex;align-items:center;gap:3px;font-size:14px;color:var(--inchiostro)}
+.cont-lg-pag input{width:80px}
+.cont-lg-azioni{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13.5px}
+.cont-lg-pagine{display:flex;flex-direction:column;gap:18px;align-items:center}
+.cont-lg-pagina{background:#fff;color:#111;width:100%;max-width:800px;box-shadow:0 2px 10px rgba(52,30,24,.12);border:1px solid var(--riga);padding:22px 26px;font-size:11.5px;line-height:1.35}
+.cont-lg-testa{display:flex;justify-content:space-between;gap:16px;border-bottom:1.5px solid #111;padding-bottom:6px;margin-bottom:6px}
+.cont-lg-num{text-align:right}
+.cont-lg-tab{width:100%;border-collapse:collapse;table-layout:fixed}
+.cont-lg-tab col.c-n{width:44px}.cont-lg-tab col.c-d{width:78px}.cont-lg-tab col.c-i{width:96px}
+.cont-lg-tab th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:3px 4px}
+.cont-lg-tab td{padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.cont-lg-tab .num{text-align:right;font-variant-numeric:tabular-nums}
+.cont-lg-descr td{padding-top:5px;font-weight:600;white-space:normal}
+.cont-lg-avere{padding-left:22px!important}
+.cont-lg-rip td{font-style:italic;border-bottom:1px solid #999}
+.cont-lg-tab tfoot td{font-weight:700;border-top:1.5px solid #111;padding-top:4px}
+@page giornale{size:A4 portrait;margin:10mm 11mm 12mm}
+@media print{
+  body.stampa-pf .cont-lg-opz{display:none!important}
+  body.stampa-pf .cont-lg-pagine{display:block;gap:0}
+  body.stampa-pf .cont-lg-pagina{page:giornale;max-width:none;width:auto;box-shadow:none;border:0;padding:0;font-size:10.5px;break-after:page}
+  body.stampa-pf .cont-lg-pagina:last-child{break-after:auto}
+  body.stampa-pf .cont-riquadro .btn,body.stampa-pf .cont-barra .btn,body.stampa-pf .cont-card-azioni{display:none!important}
+}
+@media (max-width:760px){.cont-lg-pagina{padding:12px;font-size:10px}.cont-lg-tab col.c-i{width:74px}.cont-lg-tab col.c-d{width:66px}}
 </style>
 </head>
 <body>
@@ -1398,7 +1470,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.15.0';
+const VERSIONE_APP = '1.16.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -11194,10 +11266,11 @@ const CONT_VOCI = [
   ['E-C17b', 'ce', 'C) Proventi e oneri finanziari', '17-bis) Utili e perdite su cambi', 'A'],
   ['E-D18', 'ce', 'D) Rettifiche di valore di attività e passività finanziarie', '18) Rivalutazioni', 'A'],
   ['E-D19', 'ce', 'D) Rettifiche di valore di attività e passività finanziarie', '19) Svalutazioni', 'D'],
-  ['E-20', 'ce', '20) Imposte sul reddito dell\'esercizio', '20) Imposte sul reddito dell\'esercizio, correnti, differite e anticipate', 'D']
+  ['E-20', 'ce', '20) Imposte sul reddito dell\'esercizio', '20) Imposte sul reddito dell\'esercizio, correnti, differite e anticipate', 'D'],
+  ['TEC', 'tec', 'Conti tecnici', 'Conti tecnici di chiusura e riapertura (non vanno nel bilancio)', 'D']
 ].map(([c, s, g, n, nat]) => ({ c, s, g, n, nat }));
 const CONT_VOCE = Object.fromEntries(CONT_VOCI.map(v => [v.c, v]));
-const contNomeVoce = c => { const v = CONT_VOCE[c]; return v ? (v.s === 'ce' ? 'CE ' : v.s === 'att' ? 'Attivo ' : 'Passivo ') + v.g.split(')')[0] + ') ' + v.n : '—'; };
+const contNomeVoce = c => { const v = CONT_VOCE[c]; return !v ? '—' : v.s === 'tec' ? 'Conto tecnico' : (v.s === 'ce' ? 'CE ' : v.s === 'att' ? 'Attivo ' : 'Passivo ') + v.g.split(')')[0] + ') ' + v.n; };
 /* conti di uso comune, per partire più in fretta */
 const CONT_COMUNI = [
   ['Cassa', 'A-CIV'], ['Banca c/c', 'A-CIV'], ['Crediti verso clienti', 'A-CII'], ['IVA a credito', 'A-CII'], ['Erario c/acconti', 'A-CII'],
@@ -11244,7 +11317,10 @@ const cont = { aperta: null, mod: -1, timer: null, inScrittura: false, errore: '
 const fmtDataCont = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
 /* aperta = { file, clienteId, anno, dati } */
 const contNomeFile = (clienteId, anno) => String(clienteId).replace(/[^\w-]/g, '_') + '-' + anno + '.json';
-const contVuota = (clienteId, anno, nome) => ({ versione: 1, clienteId, cliente: nome || '', anno: +anno, creata: adessoIso(), agg: adessoIso(), conti: [], scritture: [], eliminati: {} });
+const contVuota = (clienteId, anno, nome) => ({ versione: 1, clienteId, cliente: nome || '', anno: +anno, creata: adessoIso(), agg: adessoIso(), conti: [], scritture: [], cespiti: [], eliminati: {},
+  giornale: { stampatoFino: '', ultimaPagina: 0, stampe: [], agg: '' }, riapertura: null });
+/* tipi di scrittura: '' normale; le altre le prepara GINEVRA (ammortamenti, vendita di un cespite, chiusura e riapertura dei conti) */
+const CONT_TIPI = { amm: 'ammortamenti', dism: 'cespite venduto', chiusura: 'chiusura', apertura: 'riapertura' };
 
 /* dati che arrivano da un file: si controllano prima di usarli */
 function contPulisci(o, clienteId, anno){
@@ -11266,13 +11342,29 @@ function contPulisci(o, clienteId, anno){
     viste.add(s.id);
     const righe = (Array.isArray(s.righe) ? s.righe : []).filter(r => r && typeof r.conto === 'string').slice(0, 200)
       .map(r => ({ conto: txt(r.conto, 60), dare: cent(r.dare), avere: cent(r.avere), nota: txt(r.nota, 200) }));
-    d.scritture.push({ id: txt(s.id, 60), data: s.data, descr: txt(s.descr, 300), causale: txt(s.causale, 20) || 'generica', righe, creata: t(s.creata), agg: t(s.agg), aggDa: txt(s.aggDa, 40) });
+    d.scritture.push({ id: txt(s.id, 60), data: s.data, descr: txt(s.descr, 300), causale: txt(s.causale, 20) || 'generica', tipo: CONT_TIPI[s.tipo] ? s.tipo : '', righe, creata: t(s.creata), agg: t(s.agg), aggDa: txt(s.aggDa, 40) });
   }
+  const data = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
+  const vc = new Set();
+  for (const c of Array.isArray(o.cespiti) ? o.cespiti : []) {
+    if (!c || typeof c.id !== 'string' || !c.id || vc.has(c.id) || !data(c.dataAcq)) continue;
+    const aliq = typeof c.aliq === 'number' && isFinite(c.aliq) && c.aliq > 0 && c.aliq <= 100 ? Math.round(c.aliq * 100) / 100 : 0;
+    if (!aliq) continue;
+    vc.add(c.id);
+    const ds = c.dism && typeof c.dism === 'object' && data(c.dism.data) ? { data: c.dism.data, prezzo: cent(c.dism.prezzo), contoIncasso: txt(c.dism.contoIncasso, 60), aliqIva: [0, 4, 5, 10, 22].includes(c.dism.aliqIva) ? c.dism.aliqIva : 0 } : null;
+    d.cespiti.push({ id: txt(c.id, 60), descr: txt(c.descr, 200) || 'Cespite', tipoBene: txt(c.tipoBene, 30), conto: txt(c.conto, 60), contoFondo: txt(c.contoFondo, 60), contoAmm: txt(c.contoAmm, 60),
+      dataAcq: c.dataAcq, costo: cent(c.costo), aliq, meta: c.meta !== false, fondoIniziale: cent(c.fondoIniziale), dism: ds, agg: t(c.agg), aggDa: txt(c.aggDa, 40) });
+  }
+  const g = o.giornale && typeof o.giornale === 'object' ? o.giornale : {};
+  d.giornale = { stampatoFino: data(g.stampatoFino), ultimaPagina: Number.isInteger(g.ultimaPagina) && g.ultimaPagina >= 0 && g.ultimaPagina < 1e6 ? g.ultimaPagina : 0,
+    stampe: (Array.isArray(g.stampe) ? g.stampe : []).filter(x => x && data(x.dal) && data(x.al)).slice(-200).map(x => ({ dal: x.dal, al: x.al, pagDa: Number.isInteger(x.pagDa) ? x.pagDa : 0, pagA: Number.isInteger(x.pagA) ? x.pagA : 0, quando: t(x.quando), da: txt(x.da, 40) })),
+    agg: t(g.agg) };
+  d.riapertura = o.riapertura && typeof o.riapertura === 'object' && t(o.riapertura.quando) ? { quando: o.riapertura.quando, da: txt(o.riapertura.da, 40), agg: t(o.riapertura.agg) } : null;
   if (o.eliminati && typeof o.eliminati === 'object') for (const [k, v] of Object.entries(o.eliminati)) if (typeof k === 'string' && t(v)) d.eliminati[k.slice(0, 60)] = v;
   return d;
 }
 /* unisce «b» dentro «a» senza cambiare l'oggetto «a» (le finestre aperte continuano a lavorare sugli stessi dati) */
-function contFondiIn(a, b){ const m = contFondi(a, b); a.conti = m.conti; a.scritture = m.scritture; a.eliminati = m.eliminati; a.agg = m.agg; a.cliente = m.cliente; return a; }
+function contFondiIn(a, b){ const m = contFondi(a, b); for (const k of ['conti', 'scritture', 'cespiti', 'eliminati', 'agg', 'cliente', 'giornale', 'riapertura']) a[k] = m[k]; return a; }
 /* unione di due versioni della stessa contabilità: per ogni conto e scrittura vince la più recente,
    le eliminazioni valgono se più recenti della modifica */
 function contFondi(a, b){
@@ -11283,7 +11375,9 @@ function contFondi(a, b){
     for (const it of x.concat(y)) { const p = m.get(it.id); if (!p || (it.agg || '') > (p.agg || '')) m.set(it.id, it); }
     return [...m.values()].filter(it => !(el[it.id] && el[it.id] >= (it.agg || '')));
   };
-  return Object.assign({}, a, { cliente: a.cliente || b.cliente, agg: (a.agg || '') > (b.agg || '') ? a.agg : b.agg, conti: unisci(a.conti, b.conti), scritture: unisci(a.scritture, b.scritture), eliminati: el });
+  const blocco = (x, y) => !x ? y || null : !y ? x : ((y.agg || '') > (x.agg || '') ? y : x);
+  return Object.assign({}, a, { cliente: a.cliente || b.cliente, agg: (a.agg || '') > (b.agg || '') ? a.agg : b.agg, conti: unisci(a.conti, b.conti), scritture: unisci(a.scritture, b.scritture),
+    cespiti: unisci(a.cespiti || [], b.cespiti || []), eliminati: el, giornale: blocco(a.giornale, b.giornale) || contVuota('', 0).giornale, riapertura: blocco(a.riapertura, b.riapertura) });
 }
 
 /* ---------- file ---------- */
@@ -11348,11 +11442,11 @@ async function contApri(clienteId, anno, riapri){
       dati = contVuota(clienteId, anno, nome); creata = true;
       const prec = await contLeggiFile(contNomeFile(clienteId, anno - 1)).catch(() => null);   // il piano dei conti continua dall'anno prima
       const dp = prec ? contPulisci((() => { try { return JSON.parse(prec.testo); } catch (e) { return null; } })(), clienteId, anno - 1) : null;
-      if (dp) dati.conti = dp.conti.map(x => Object.assign({}, x, { agg: adessoIso(), aggDa: studio.utente || '' }));
+      if (dp) { dati.conti = dp.conti.map(x => Object.assign({}, x, { agg: adessoIso(), aggDa: studio.utente || '' })); dati.cespiti = contRiportaCespiti(dp, anno - 1); }
     }
     if (nome) dati.cliente = nome;
     cont.aperta = { file, clienteId, anno: +anno, dati }; cont.mod = mod; cont.errore = ''; cont.ver = cont.verScritta = 0;
-    ui.contFile = file; ui.contCliente = clienteId; ui.contAnno = +anno;
+    ui.contFile = file; ui.contCliente = clienteId; ui.contAnno = +anno; ui.contScheda = 'inizio';
     if (creata || (c && !c.salvato)) contModificata(true);
     if (creata) toast('Contabilità ' + anno + ' di ' + (nome || 'cliente') + ' creata' + (dati.conti.length ? ': ho ripreso il piano dei conti del ' + (anno - 1) + '.' : '.'));
   } catch (e) {
@@ -11420,11 +11514,12 @@ function contStato(){
 
 /* ---------- calcoli ---------- */
 const contConto = id => cont.aperta && cont.aperta.dati.conti.find(c => c.id === id);
-const contOrdinate = d => d.scritture.slice().sort((x, y) => x.data.localeCompare(y.data) || (x.creata || '').localeCompare(y.creata || '') || x.id.localeCompare(y.id));
+const CONT_RANGO = { apertura: 0, '': 1, dism: 1, amm: 2, chiusura: 9 };
+const contOrdinate = d => d.scritture.slice().sort((x, y) => x.data.localeCompare(y.data) || (CONT_RANGO[x.tipo || ''] - CONT_RANGO[y.tipo || '']) || x.id.startsWith('chi-') && y.id.startsWith('chi-') && x.id.localeCompare(y.id) || (x.creata || '').localeCompare(y.creata || '') || x.id.localeCompare(y.id));
 /* saldi per conto: { id: { dare, avere, n } } (solo scritture dell'anno) */
-function contSaldi(d){
+function contSaldi(d, conChiusura){   // il bilancio si guarda sempre prima delle scritture di chiusura
   const s = {};
-  for (const sc of d.scritture) for (const r of sc.righe) {
+  for (const sc of d.scritture) if (conChiusura || sc.tipo !== 'chiusura') for (const r of sc.righe) {
     const x = s[r.conto] || (s[r.conto] = { dare: 0, avere: 0, n: 0 });
     x.dare += r.dare; x.avere += r.avere; x.n++;
   }
@@ -11447,12 +11542,12 @@ function contBilancio(d){
   const primaImposte = A - B + C + D, utile = primaImposte - vce('E-20');
   const attivo = somma(v => v.s === 'att'), passivo = somma(v => v.s === 'pas') + utile;
   let dare = 0, avere = 0, senzaConto = 0;
-  for (const sc of d.scritture) for (const r of sc.righe) { dare += r.dare; avere += r.avere; if (!d.conti.some(c => c.id === r.conto)) senzaConto += r.dare + r.avere; }
+  for (const sc of d.scritture) if (sc.tipo !== 'chiusura') for (const r of sc.righe) { dare += r.dare; avere += r.avere; if (!d.conti.some(c => c.id === r.conto)) senzaConto += r.dare + r.avere; }
   return { per, A, B, C, D, primaImposte, imposte: vce('E-20'), utile, attivo, passivo, dare, avere, senzaConto, S };
 }
 
 /* ---------- pagina ---------- */
-const CONT_SCHEDE = [['giornale', 'Prima nota'], ['conti', 'Piano dei conti'], ['mastrini', 'Mastrini'], ['verifica', 'Bilancio di verifica'], ['sp', 'Stato patrimoniale'], ['ce', 'Conto economico']];
+const CONT_SCHEDE = [['inizio', 'Inizio'], ['giornale', 'Prima nota'], ['conti', 'Piano dei conti'], ['mastrini', 'Mastrini'], ['verifica', 'Bilancio di verifica'], ['sp', 'Stato patrimoniale'], ['ce', 'Conto economico'], ['cespiti', 'Cespiti'], ['libro', 'Libro giornale'], ['chiusura', 'Chiusura e riapertura']];
 const fmtC = cent => fmtImportoCampo(cent);
 const fmtCSegno = cent => cent < 0 ? '(' + fmtImportoCampo(-cent) + ')' : fmtImportoCampo(cent);
 function contNomeCliente(id, d){ return nomeCliente(id) || (d && d.cliente) || 'Cliente non più in elenco'; }
@@ -11461,7 +11556,7 @@ function renderContabilita(pag){
   const a = cont.aperta;
   if (!a && ui.contFile && ui.contCliente && ui.contAnno && !cont.caricamento && !cont.errore) { contApri(ui.contCliente, ui.contAnno, true); return; }
   if (!a || cont.caricamento) return renderContScelta(pag);
-  if (!CONT_SCHEDE.some(s => s[0] === ui.contScheda)) ui.contScheda = 'giornale';
+  if (!CONT_SCHEDE.some(s => s[0] === ui.contScheda)) ui.contScheda = 'inizio';
   const d = a.dati, B = contBilancio(d);
   pag.innerHTML = '<div class="pf cont" id="contRoot">' +
     '<div class="pag-testa pf-testa"><div class="pf-titolo"><h1>Contabilità <small>' + esc(contNomeCliente(a.clienteId, d)) + ' · ' + a.anno + '</small></h1><span class="pf-stato" id="contStato"></span></div>' +
@@ -11492,7 +11587,11 @@ function contHtmlScheda(a, B){
     case 'verifica': return contHtmlVerifica(a, B);
     case 'sp': return contHtmlSP(a, B);
     case 'ce': return contHtmlCE(a, B);
-    default: return contHtmlGiornale(a, B);
+    case 'giornale': return contHtmlGiornale(a, B);
+    case 'cespiti': return contHtmlCespiti(a, B);
+    case 'libro': return contHtmlLibro(a, B);
+    case 'chiusura': return contHtmlChiusura(a, B);
+    default: return contHtmlInizio(a, B);
   }
 }
 
@@ -11542,7 +11641,7 @@ function contHtmlGiornale(a, B){
     s.righe.forEach((r, i) => {
       const c = contConto(r.conto);
       h += '<tr class="cont-sc' + (i === 0 ? ' prima' : '') + '" data-az="cont-apri-sc" data-id="' + esc(s.id) + '">' +
-        (i === 0 ? '<td class="num" rowspan="' + s.righe.length + '">' + numero.get(s.id) + '</td><td rowspan="' + s.righe.length + '">' + fmtDataCont(s.data) + '</td><td rowspan="' + s.righe.length + '">' + esc(s.descr || '—') + '</td>' : '') +
+        (i === 0 ? '<td class="num" rowspan="' + s.righe.length + '">' + numero.get(s.id) + '</td><td rowspan="' + s.righe.length + '">' + fmtDataCont(s.data) + '</td><td rowspan="' + s.righe.length + '">' + esc(s.descr || '—') + (s.tipo ? ' <span class="cont-tipo cont-tipo-' + s.tipo + '">' + CONT_TIPI[s.tipo] + '</span>' : '') + '</td>' : '') +
         '<td class="' + (r.avere ? 'cont-avere' : '') + '">' + esc(c ? c.nome : 'conto eliminato') + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td></tr>';
     });
   }
@@ -11556,13 +11655,14 @@ function contHtmlConti(a, B){
   const d = a.dati;
   let h = '<div class="cont-barra"><p class="pf-intro">Ogni conto sta in una voce del bilancio: è la voce che decide dove finisce il suo saldo nello stato patrimoniale o nel conto economico. I conti nuovi li puoi creare anche mentre scrivi una scrittura.</p>' +
     '<button class="btn" data-az="cont-comuni">Aggiungi i conti più usati</button></div>';
-  for (const [s, tit] of [['att', 'Stato patrimoniale — Attivo'], ['pas', 'Stato patrimoniale — Passivo e netto'], ['ce', 'Conto economico']]) {
+  for (const [s, tit] of [['att', 'Stato patrimoniale — Attivo'], ['pas', 'Stato patrimoniale — Passivo e netto'], ['ce', 'Conto economico'], ['tec', 'Conti tecnici di chiusura e riapertura']]) {
+    if (s === 'tec' && !d.conti.some(c => c.voce === 'TEC')) continue;
     h += '<h2 class="cont-sez">' + tit + '</h2>';
     let g = '';
     for (const v of CONT_VOCI.filter(x => x.s === s)) {
       if (v.g !== g) { g = v.g; h += '<h3 class="cont-gruppo">' + esc(g) + '</h3>'; }
       const conti = d.conti.filter(c => c.voce === v.c).sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
-      h += '<div class="cont-voce"><div class="cont-voce-testa"><span>' + esc(v.n) + '</span><button class="btn-testo" data-az="cont-nuovo-conto" data-v="' + v.c + '">+ conto</button></div>' +
+      h += '<div class="cont-voce"><div class="cont-voce-testa"><span>' + esc(v.n) + '</span>' + (s === 'tec' ? '' : '<button class="btn-testo" data-az="cont-nuovo-conto" data-v="' + v.c + '">+ conto</button>') + '</div>' +
         (conti.length ? '<ul class="cont-conti">' + conti.map(c => { const x = B.S[c.id]; return '<li><button class="btn-testo" data-az="cont-modifica-conto" data-id="' + esc(c.id) + '">' + esc(c.nome) + '</button>' +
           '<span class="num">' + (x ? fmtCSegno(contImportoConto(c, x)) : '—') + '</span></li>'; }).join('') + '</ul>' : '') + '</div>';
     }
@@ -11583,7 +11683,7 @@ function contHtmlMastrini(a, B){
   for (const s of tutte) for (const r of s.righe) {
     if (r.conto !== c.id) continue;
     td += r.dare; ta += r.avere; saldo += r.dare - r.avere;
-    h += '<tr data-az="cont-apri-sc" data-id="' + esc(s.id) + '" class="cont-sc"><td>' + fmtDataCont(s.data) + '</td><td class="num">' + numero.get(s.id) + '</td><td>' + esc(s.descr || '—') + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td>' +
+    h += '<tr data-az="cont-apri-sc" data-id="' + esc(s.id) + '" class="cont-sc' + (s.tipo === 'chiusura' ? ' cont-chi' : '') + '"><td>' + fmtDataCont(s.data) + '</td><td class="num">' + numero.get(s.id) + '</td><td>' + esc(s.descr || '—') + (s.tipo ? ' <span class="cont-tipo cont-tipo-' + s.tipo + '">' + CONT_TIPI[s.tipo] + '</span>' : '') + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td>' +
       '<td class="num">' + fmtC(Math.abs(saldo)) + ' ' + (saldo > 0 ? 'D' : saldo < 0 ? 'A' : '') + '</td></tr>';
   }
   h += '</tbody><tfoot><tr><td colspan="3">Totali e saldo</td><td class="num">' + fmtC(td) + '</td><td class="num">' + fmtC(ta) + '</td><td class="num">' + fmtC(Math.abs(saldo)) + ' ' + (saldo > 0 ? 'D' : saldo < 0 ? 'A' : '') + '</td></tr></tfoot></table>';
@@ -11603,6 +11703,7 @@ function contHtmlVerifica(a, B){
     h += '<tr><td>' + esc(c.nome) + '</td><td class="cont-voce-di">' + esc(contNomeVoce(c.voce)) + '</td><td class="num">' + fmtC(x.dare) + '</td><td class="num">' + fmtC(x.avere) + '</td><td class="num">' + (s > 0 ? fmtC(s) : '') + '</td><td class="num">' + (s < 0 ? fmtC(-s) : '') + '</td></tr>';
   }
   h += '</tbody><tfoot><tr><td colspan="2">Totali</td><td class="num">' + fmtC(B.dare) + '</td><td class="num">' + fmtC(B.avere) + '</td><td class="num">' + fmtC(sd) + '</td><td class="num">' + fmtC(sa) + '</td></tr></tfoot></table>' +
+    (contScrittureChiusura(d).length ? '<p class="pf-nota">È il bilancio prima delle scritture di chiusura del 31/12.</p>' : '') +
     (B.dare === B.avere && sd === sa ? '<p class="cont-ok">Il totale dare è uguale al totale avere: la partita doppia quadra.</p>' : '<p class="cont-ko">Dare e avere non quadrano: controlla le scritture.</p>');
   return h;
 }
@@ -11617,7 +11718,8 @@ function contRigheVoce(B, v, segno = 1){
 }
 function contIntestazioneBil(a, titolo){
   return '<div class="cont-bil-testa"><h2>' + titolo + ' al 31/12/' + a.anno + '</h2><p>' + esc(contNomeCliente(a.clienteId, a.dati)) + '</p>' +
-    '<label class="chk cont-dett"><input type="checkbox" id="contDettaglio"' + (ui.contDettaglio === false ? '' : ' checked') + '> Mostra i conti sotto ogni voce</label></div>';
+    '<label class="chk cont-dett"><input type="checkbox" id="contDettaglio"' + (ui.contDettaglio === false ? '' : ' checked') + '> Mostra i conti sotto ogni voce</label></div>' +
+    (contScrittureChiusura(a.dati).length ? '<p class="pf-nota">Prima delle scritture di chiusura del 31/12.</p>' : '');
 }
 function contHtmlSP(a, B){
   const sezione = (s, titolo) => {
@@ -11657,7 +11759,7 @@ function contHtmlCE(a, B){
 /* ---------- conti: nuovo, modifica, conti più usati ---------- */
 function contOpzioniVoci(sel){
   let h = '', g = '';
-  for (const [s, tit] of [['att', 'Attivo'], ['pas', 'Passivo e netto'], ['ce', 'Conto economico']]) {
+  for (const [s, tit] of [['att', 'Attivo'], ['pas', 'Passivo e netto'], ['ce', 'Conto economico']].concat(sel === 'TEC' ? [['tec', 'Conti tecnici']] : [])) {
     h += '<optgroup label="' + tit + '">';
     for (const v of CONT_VOCI.filter(x => x.s === s)) h += '<option value="' + v.c + '"' + (v.c === sel ? ' selected' : '') + '>' + esc(v.g.split(')')[0] + ') ' + v.n) + '</option>';
     h += '</optgroup>';
@@ -11672,13 +11774,16 @@ function contNuovoConto(nome, voce){
 }
 const contContoPerNome = nome => { const n = norm(nome); return n ? cont.aperta.dati.conti.find(c => norm(c.nome) === n) : null; };
 function contApriConto(id, voce){
-  const d = cont.aperta.dati, c = id ? d.conti.find(x => x.id === id) : null, B = contBilancio(d), x = c && B.S[c.id];
+  const d = cont.aperta.dati, c = id ? d.conti.find(x => x.id === id) : null, B = contBilancio(d), x = c && (contSaldi(d, true)[c.id] || null);
+  const tec = c && c.voce === 'TEC', diCespiti = c && d.cespiti.some(k => [k.conto, k.contoFondo, k.contoAmm].includes(c.id));
   const box = apriFinestra('<form class="frm" id="frmConto" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (c ? 'Conto' : 'Nuovo conto') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
     '<label>Nome del conto<input name="nome" value="' + esc(c ? c.nome : '') + '" placeholder="Per esempio: Banca Popolare c/c" autofocus></label>' +
-    '<label>Voce del bilancio<select name="voce">' + contOpzioniVoci(c ? c.voce : voce || '') + '</select></label>' +
+    '<label>Voce del bilancio<select name="voce"' + (tec ? ' disabled' : '') + '>' + contOpzioniVoci(c ? c.voce : voce || '') + '</select></label>' +
+    (tec ? '<p class="frm-nota">È un conto tecnico della chiusura e della riapertura dei conti: non va nel bilancio.</p>' : '') +
+    (diCespiti ? '<p class="frm-nota">È usato da un cespite: per toglierlo, cambia prima il cespite.</p>' : '') +
     (x ? '<p class="frm-nota">Ha ' + x.n + ' moviment' + (x.n === 1 ? 'o' : 'i') + ' quest\'anno: se cambi voce, cambia il posto del suo saldo nel bilancio.</p>' : '') +
     '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede">' +
-    (c && !x ? '<button type="button" class="btn-testo pericolo" data-az="cont-elimina-conto">Elimina il conto</button>' : '') +
+    (c && !x && !tec && !diCespiti ? '<button type="button" class="btn-testo pericolo" data-az="cont-elimina-conto">Elimina il conto</button>' : '') +
     '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (c ? 'Salva' : 'Crea il conto') + '</button></div></form>');
   const f = $('#frmConto', box);
   f.nome.addEventListener('input', () => { if (!c && !f.voce.dataset.toccata) { const s = contSuggerisciVoce(f.nome.value); if (s) f.voce.value = s; } });
@@ -11723,8 +11828,10 @@ function contApriComuni(){
 const CONT_CAUSALI = [['generica', 'Generica (scrivi tu le righe)'], ['fatt-acq', 'Fattura di acquisto (con IVA)'], ['fatt-ven', 'Fattura di vendita (con IVA)'], ['pag', 'Pagamento di un debito'], ['inc', 'Incasso di un credito']];
 function contApriScrittura(id){
   const a = cont.aperta, d = a.dati, s = id ? d.scritture.find(x => x.id === id) : null;
+  if (s && s.tipo) return contApriScritturaPreparata(s);
   const numero = s ? contOrdinate(d).findIndex(x => x.id === s.id) + 1 : 0;
-  const dataDef = s ? s.data : (oggi().slice(0, 4) === String(a.anno) ? oggi() : a.anno + '-12-31');
+  let dataDef = s ? s.data : (oggi().slice(0, 4) === String(a.anno) ? oggi() : a.anno + '-12-31');
+  if (!s && contBloccata(dataDef) && d.giornale.stampatoFino < a.anno + '-12-31') dataDef = giornoDopo(d.giornale.stampatoFino);
   const righe = s ? s.righe.map(r => ({ nome: (contConto(r.conto) || {}).nome || '', dare: r.dare, avere: r.avere })) : [{ nome: '', dare: null, avere: null }, { nome: '', dare: null, avere: null }];
   const rigaHtml = r => '<tr class="cont-riga"><td><input class="cont-in-conto" list="contElencoConti" value="' + esc(r.nome) + '" placeholder="Conto" aria-label="Conto"><select class="cont-in-voce" hidden aria-label="Voce del nuovo conto"><option value="">Conto nuovo: in quale voce va?</option>' + contOpzioniVoci('') + '</select></td>' +
     '<td><input class="cont-in-dare num" inputmode="decimal" value="' + (r.dare ? fmtImportoCampo(r.dare) : '') + '" aria-label="Dare"></td><td><input class="cont-in-avere num" inputmode="decimal" value="' + (r.avere ? fmtImportoCampo(r.avere) : '') + '" aria-label="Avere"></td>' +
@@ -11733,6 +11840,8 @@ function contApriScrittura(id){
     '<div class="riga"><label>Data<input type="date" name="data" value="' + esc(dataDef) + '" min="' + a.anno + '-01-01" max="' + a.anno + '-12-31"></label>' +
     '<label>Causale<select name="causale">' + CONT_CAUSALI.map(([k, n]) => '<option value="' + k + '"' + ((s ? s.causale : 'generica') === k ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>' +
     '<label>Descrizione<input name="descr" value="' + esc(s ? s.descr : '') + '" placeholder="Per esempio: Fattura n. 12 di Rossi srl" autofocus></label>' +
+    (contScrittureChiusura(d).length ? '<p class="frm-nota avviso">I conti del ' + a.anno + ' sono già chiusi: dopo questa scrittura rifai la chiusura (scheda «Chiusura e riapertura»).</p>' : '') +
+    (d.giornale.stampatoFino ? '<p class="frm-nota">Libro giornale stampato in definitivo fino al ' + fmtDataCont(d.giornale.stampatoFino) + ': le scritture fino a quel giorno non si cambiano.</p>' : '') +
     '<div class="cont-aiuto" id="contAiuto" hidden></div>' +
     '<table class="cont-righe"><thead><tr><th>Conto</th><th class="num">Dare</th><th class="num">Avere</th><th></th></tr></thead><tbody>' + righe.map(rigaHtml).join('') + '</tbody>' +
     '<tfoot><tr><td><button type="button" class="btn-testo" data-az="cont-aggiungi-riga">+ Aggiungi una riga</button></td><td class="num" id="contTotDare"></td><td class="num" id="contTotAvere"></td><td></td></tr>' +
@@ -11808,6 +11917,7 @@ function contApriScrittura(id){
     } else if (az === 'cont-togli-riga') { b.closest('tr').remove(); aggiorna(); box.dataset.modificata = '1'; }
     else if (az === 'cont-prepara') prepara();
     else if (az === 'cont-elimina-sc') {
+      if (contBloccata(s.data)) { const err = $('#errore', box); err.textContent = contTestoBloccata(); err.hidden = false; return; }
       if (!await conferma('Eliminare la scrittura n. ' + numero + '?', s.descr || '', 'Elimina', true)) return;
       d.scritture = d.scritture.filter(x => x.id !== s.id); d.eliminati[s.id] = adessoIso();
       contModificata(); chiudiFinestra(true); render(); toast('Scrittura eliminata');
@@ -11827,6 +11937,7 @@ function contApriScrittura(id){
     const err = $('#errore', box), no = t => { err.textContent = t; err.hidden = false; };
     const data = f.data.value;
     if (!/^\d{4}-\d\d-\d\d$/.test(data) || data.slice(0, 4) !== String(a.anno)) return no('La data deve essere del ' + a.anno + '.');
+    if (contBloccata(data) || (s && contBloccata(s.data))) return no(contTestoBloccata());
     const rr = leggiRighe().filter(r => r.nome || r.dare || r.avere);
     for (const r of rr) {
       if (!r.nome) return no('Manca il conto in una riga.');
@@ -11843,7 +11954,7 @@ function contApriScrittura(id){
     if (cur) Object.assign(cur, { data, descr: f.descr.value.trim(), causale: f.causale.value, righe, agg: ora, aggDa: studio.utente || '' });
     else d.scritture.push({ id: 's' + uid(), data, descr: f.descr.value.trim(), causale: f.causale.value, righe, creata: ora, agg: ora, aggDa: studio.utente || '' });
     contModificata(); chiudiFinestra(true); render();
-    toast(s ? 'Scrittura salvata' : 'Scrittura registrata');
+    toast((s ? 'Scrittura salvata' : 'Scrittura registrata') + (contScrittureChiusura(d).length ? '. I conti sono già chiusi: rifai la chiusura (scheda «Chiusura e riapertura»).' : ''));
   });
 }
 
@@ -11868,8 +11979,10 @@ function attivaEventiCont(root){
     else if (az === 'cont-modifica-conto') contApriConto(b.dataset.id);
     else if (az === 'cont-comuni') contApriComuni();
     else if (az === 'cont-stampa') contStampa();
+    else contAzioneAltra(az, b);
   });
   root.addEventListener('change', e => {
+    if (contCambioLibro(e.target)) return;
     if (e.target.id === 'contMastrinoConto') { ui.contConto = e.target.value; render(); }
     if (e.target.id === 'contDettaglio') { ui.contDettaglio = e.target.checked; render(); }
   });
@@ -11890,6 +12003,573 @@ function attivaEventiCont(root){
     ui.contAnnoScelta = anno;
     contApri(c.id, anno);
   });
+}
+/* =====================================================================
+   CONTABILITÀ (seguito): pagina iniziale, cespiti e ammortamenti, stampa del libro giornale,
+   chiusura e riapertura dei conti.
+   Le scritture che prepara GINEVRA hanno un tipo (amm, dism, chiusura, apertura) e un codice fisso:
+   rifacendole si sostituiscono, non si duplicano. Il bilancio si guarda sempre prima della chiusura.
+   ===================================================================== */
+
+/* ---------- aiuti ---------- */
+const contBloccata = data => { const f = cont.aperta && cont.aperta.dati.giornale.stampatoFino; return !!f && !!data && data <= f; };
+const contTestoBloccata = () => 'Il libro giornale è già stampato in definitivo fino al ' + fmtDataCont(cont.aperta.dati.giornale.stampatoFino) +
+  ': le scritture fino a quel giorno non si possono più cambiare. Usa una data successiva, oppure annulla l\'ultima stampa definitiva nella scheda «Libro giornale».';
+const contScrittureChiusura = d => d.scritture.filter(s => s.tipo === 'chiusura');
+const giornoDopo = ymd => { const t = new Date(ymd + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); };
+const contChiaveRighe = rr => rr.map(r => r.conto + ':' + r.dare + ':' + r.avere).sort().join('|');
+const contUtente = () => studio.utente || '';
+/* righe con lo stesso conto e lo stesso lato si sommano */
+function contRaggruppa(righe){
+  const m = new Map();
+  for (const r of righe) {
+    if (!r.dare && !r.avere) continue;
+    const k = r.conto + (r.dare ? ':D' : ':A'), p = m.get(k);
+    if (p) { p.dare += r.dare; p.avere += r.avere; } else m.set(k, { conto: r.conto, dare: r.dare, avere: r.avere, nota: '' });
+  }
+  return [...m.values()];
+}
+/* mette (o toglie, se non ha righe) una scrittura preparata da GINEVRA */
+function contMettiScrittura(d, s){
+  const ora = adessoIso(), i = d.scritture.findIndex(x => x.id === s.id);
+  if (!s.righe.length) { if (i >= 0) { d.scritture.splice(i, 1); d.eliminati[s.id] = ora; } return; }
+  const nuova = Object.assign({ causale: 'generica' }, s, { creata: i >= 0 ? d.scritture[i].creata : ora, agg: ora, aggDa: contUtente() });
+  if (i >= 0) d.scritture[i] = nuova; else d.scritture.push(nuova);
+}
+function contTogliScrittura(d, id){ const i = d.scritture.findIndex(x => x.id === id); if (i >= 0) { d.scritture.splice(i, 1); d.eliminati[id] = adessoIso(); } }
+/* conto per nome (lo crea se manca) e conti tecnici (solo per codice) */
+function contContoDi(nome, voce){ return contContoPerNome(nome) || contNuovoConto(nome, voce); }
+function contContoFisso(d, id, nome, voce){
+  let c = d.conti.find(x => x.id === id);
+  if (!c) { c = { id, nome, voce, codice: '', agg: adessoIso(), aggDa: contUtente() }; d.conti.push(c); }
+  return c;
+}
+const contNomeContoIn = (d, id) => (d.conti.find(c => c.id === id) || {}).nome || contNomeTecnico(id) || 'conto eliminato';
+/* nomi dei conti di chiusura e riapertura anche prima che esistano */
+function contNomeTecnico(id){
+  for (const [k, n] of Object.values(CONT_TEC)) if (k === id) return n;
+  const m = /^ris-(\d{4})$/.exec(id || '');
+  return m ? contNomeRisultato(m[1]) : '';
+}
+
+/* ===================== CESPITI ===================== */
+/* tipi di bene con aliquote indicative (D.M. 31/12/1988: il coefficiente esatto dipende dal settore) */
+const CONT_BENI = [
+  ['attrezzature', 'Attrezzature', 15, false, 'Attrezzature'],
+  ['macchinari', 'Impianti e macchinari', 15, false, 'Impianti e macchinari'],
+  ['impianti', 'Impianti generici', 10, false, 'Impianti e macchinari'],
+  ['mobili', 'Mobili e arredi d\'ufficio', 12, false, 'Mobili e arredi'],
+  ['elettroniche', 'Macchine d\'ufficio elettroniche e computer', 20, false, 'Macchine d\'ufficio elettroniche'],
+  ['telefoni', 'Telefoni cellulari', 20, false, 'Macchine d\'ufficio elettroniche'],
+  ['autovetture', 'Autovetture', 25, false, 'Automezzi'],
+  ['autocarri', 'Autocarri e mezzi di trasporto', 20, false, 'Automezzi'],
+  ['fabbricati', 'Fabbricati strumentali', 3, false, 'Fabbricati'],
+  ['piccoli', 'Beni fino a 516,46 € (tutto nell\'anno)', 100, false, 'Attrezzature'],
+  ['software', 'Software', 20, true, 'Software'],
+  ['avviamento', 'Avviamento', 5.56, true, 'Avviamento'],
+  ['pluriennali', 'Altre spese pluriennali', 20, true, 'Spese pluriennali'],
+  ['altro', 'Altro bene (scrivi tu conto e aliquota)', 0, false, '']
+];
+const CONT_BENE = Object.fromEntries(CONT_BENI.map(x => [x[0], x]));
+const contAnnoAcq = c => +c.dataAcq.slice(0, 4);
+const contVenduto = (c, anno) => !!(c.dism && +c.dism.data.slice(0, 4) <= anno);
+/* quota di ammortamento dell'anno: costo × aliquota (la metà il primo anno, se scelto), mai oltre il residuo.
+   Nell'anno della vendita non si ammortizza. */
+function contQuotaCespite(c, anno){
+  if (contAnnoAcq(c) > anno || contVenduto(c, anno)) return 0;
+  const residuo = Math.max(0, c.costo - c.fondoIniziale);
+  const q = contAnnoAcq(c) === anno && c.meta && c.aliq < 100 ? Math.round(c.costo * c.aliq / 200) : Math.round(c.costo * c.aliq / 100);
+  return Math.min(q, residuo);
+}
+/* cespiti che passano all'anno dopo, con il fondo aggiornato (la quota conta solo se gli ammortamenti sono stati registrati) */
+function contRiportaCespiti(dp, anno){
+  const amm = dp.scritture.some(s => s.tipo === 'amm');
+  return (dp.cespiti || []).filter(c => contAnnoAcq(c) <= anno && !contVenduto(c, anno))
+    .map(c => Object.assign({}, c, { fondoIniziale: Math.min(c.costo, c.fondoIniziale + (amm ? contQuotaCespite(c, anno) : 0)), agg: adessoIso(), aggDa: contUtente() }));
+}
+const contCespitiAnno = (d, anno) => d.cespiti.filter(c => contAnnoAcq(c) <= anno).sort((x, y) => x.dataAcq.localeCompare(y.dataAcq) || x.descr.localeCompare(y.descr, 'it'));
+/* righe della scrittura degli ammortamenti: per ogni conto di costo in dare, per ogni fondo in avere */
+function contRigheAmm(d, anno){
+  const r = [];
+  for (const c of d.cespiti) { const q = contQuotaCespite(c, anno); if (q) r.push({ conto: c.contoAmm, dare: q, avere: 0 }, { conto: c.contoFondo, dare: 0, avere: q }); }
+  return contRaggruppa(r);
+}
+function contStatoAmm(d, anno){
+  const righe = contRigheAmm(d, anno), s = d.scritture.find(x => x.id === 'amm-' + anno);
+  if (!s) return righe.length ? 'daregistrare' : 'niente';
+  return contChiaveRighe(s.righe) === contChiaveRighe(righe) ? 'registrati' : 'daaggiornare';
+}
+function contRegistraAmm(){
+  const a = cont.aperta, d = a.dati, data = a.anno + '-12-31';
+  if (contBloccata(data)) return toast(contTestoBloccata());
+  const righe = contRigheAmm(d, a.anno);
+  contMettiScrittura(d, { id: 'amm-' + a.anno, data, descr: 'Ammortamenti dell\'esercizio ' + a.anno, tipo: 'amm', righe });
+  contModificata(); render();
+  toast(righe.length ? 'Ammortamenti del ' + a.anno + ' registrati al 31/12' : 'Non ci sono quote da registrare');
+}
+function contTogliAmm(){
+  const a = cont.aperta, d = a.dati;
+  if (contBloccata(a.anno + '-12-31')) return toast(contTestoBloccata());
+  contTogliScrittura(d, 'amm-' + a.anno); contModificata(); render(); toast('Scrittura degli ammortamenti tolta');
+}
+/* scrittura di vendita o eliminazione: il fondo e il prezzo chiudono il costo, la differenza è plus o minusvalenza */
+function contRigheDism(d, c){
+  const x = c.dism, iva = Math.round(x.prezzo * x.aliqIva / 100), fondo = Math.min(c.fondoIniziale, c.costo), diff = c.costo - fondo - x.prezzo;
+  const r = [];
+  if (fondo) r.push({ conto: c.contoFondo, dare: fondo, avere: 0 });
+  if (x.prezzo) r.push({ conto: x.contoIncasso, dare: x.prezzo + iva, avere: 0 });
+  r.push({ conto: c.conto, dare: 0, avere: c.costo });
+  if (iva) r.push({ conto: contContoDi('IVA a debito', 'P-D').id, dare: 0, avere: iva });
+  if (diff > 0) r.push({ conto: contContoDi('Minusvalenze patrimoniali', 'E-B14').id, dare: diff, avere: 0 });
+  if (diff < 0) r.push({ conto: contContoDi('Plusvalenze patrimoniali', 'E-A5').id, dare: 0, avere: -diff });
+  return contRaggruppa(r);
+}
+
+function contHtmlCespiti(a, B){
+  const d = a.dati, anno = a.anno, l = contCespitiAnno(d, anno), st = contStatoAmm(d, anno), amm = d.scritture.find(x => x.id === 'amm-' + anno);
+  const tot = { costo: 0, f1: 0, q: 0, f2: 0, res: 0 };
+  let h = '<div class="cont-barra"><p class="pf-intro">Il registro dei beni ammortizzabili del cliente. Ogni anno la quota è costo × aliquota (la metà il primo anno, se lo scegli), fino a esaurire il costo; ' +
+    'nell\'anno della vendita non si ammortizza. Le aliquote proposte sono indicative: controlla il coefficiente del settore.</p><button class="btn primario" data-az="cont-cesp-nuovo">+ Nuovo cespite</button></div>';
+  if (!l.length) return h + '<div class="vuoto cont-vuoto"><p>Ancora nessun cespite per il ' + anno + '.</p><p>Con «Nuovo cespite» scegli il tipo di bene: conto, fondo ammortamento e conto di costo li preparo io. I beni degli anni passati li inserisci con il fondo ammortamento al 1° gennaio.</p></div>';
+  h += '<table class="cont-tab cont-cesp"><thead><tr><th>Bene</th><th>Acquisto</th><th class="num">Costo</th><th class="num">Aliquota</th><th class="num">Fondo al 1/1</th><th class="num">Quota ' + anno + '</th><th class="num">Fondo al 31/12</th><th class="num">Residuo</th></tr></thead><tbody>';
+  for (const c of l) {
+    const q = contQuotaCespite(c, anno), venduto = contVenduto(c, anno), f2 = venduto ? 0 : c.fondoIniziale + q, res = venduto ? 0 : c.costo - f2;
+    if (!venduto) { tot.costo += c.costo; tot.f1 += c.fondoIniziale; tot.q += q; tot.f2 += f2; tot.res += res; }
+    h += '<tr class="cont-sc' + (venduto ? ' cont-venduto' : '') + '" data-az="cont-cesp-apri" data-id="' + esc(c.id) + '"><td><b>' + esc(c.descr) + '</b><div class="cont-voce-di">' + esc(contNomeContoIn(d, c.conto)) +
+      (venduto ? ' · venduto il ' + fmtDataCont(c.dism.data) : '') + '</div></td><td>' + fmtDataCont(c.dataAcq) + '</td><td class="num">' + fmtC(c.costo) + '</td><td class="num">' + String(c.aliq).replace('.', ',') + '%' +
+      (contAnnoAcq(c) === anno && c.meta && c.aliq < 100 ? '<div class="cont-voce-di">metà il 1° anno</div>' : '') + '</td><td class="num">' + fmtC(c.fondoIniziale) + '</td><td class="num"><b>' + fmtC(q) + '</b></td>' +
+      '<td class="num">' + (venduto ? '—' : fmtC(f2)) + '</td><td class="num">' + (venduto ? '—' : fmtC(res)) + '</td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td colspan="2">Totali dei beni in uso</td><td class="num">' + fmtC(tot.costo) + '</td><td></td><td class="num">' + fmtC(tot.f1) + '</td><td class="num">' + fmtC(tot.q) + '</td><td class="num">' + fmtC(tot.f2) + '</td><td class="num">' + fmtC(tot.res) + '</td></tr></tfoot></table>';
+  const n = amm ? contOrdinate(d).findIndex(x => x.id === amm.id) + 1 : 0;
+  h += '<div class="cont-riquadro ' + (st === 'registrati' ? 'ok' : st === 'niente' ? '' : 'avviso') + '"><div><b>Ammortamenti del ' + anno + '</b><p>' +
+    ({ niente: 'Nessuna quota da registrare quest\'anno.', daregistrare: 'Da registrare: ' + fmtC(tot.q) + ' €. La scrittura va al 31/12 (ammortamenti in dare, fondi in avere).',
+       registrati: 'Registrati al 31/12 con la scrittura n. ' + n + ' (' + fmtC(tot.q) + ' €).', daaggiornare: 'Dopo la registrazione sono cambiati i cespiti: la scrittura n. ' + n + ' va aggiornata (ora ' + fmtC(tot.q) + ' €).' })[st] + '</p></div>' +
+    (st === 'daregistrare' ? '<button class="btn primario" data-az="cont-amm-registra">Registra gli ammortamenti</button>' : st === 'daaggiornare' ? '<button class="btn primario" data-az="cont-amm-registra">Aggiorna la scrittura</button>' : '') +
+    (amm ? '<button class="btn-testo pericolo" data-az="cont-amm-togli">Togli la scrittura</button>' : '') + '</div>';
+  return h;
+}
+
+function contApriCespite(id){
+  const a = cont.aperta, d = a.dati, anno = a.anno, c = id ? d.cespiti.find(x => x.id === id) : null;
+  const tipo = c ? c.tipoBene || 'altro' : 'attrezzature', T = CONT_BENE[tipo] || CONT_BENE.altro;
+  const contiBeni = d.conti.filter(x => ['A-BI', 'A-BII'].includes(x.voce) && !/^fondo\s+amm/i.test(x.nome)).sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
+  const passato = c ? contAnnoAcq(c) < anno : false;
+  const box = apriFinestra('<form class="frm" id="frmCesp" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (c ? 'Cespite' : 'Nuovo cespite') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Descrizione<input name="descr" value="' + esc(c ? c.descr : '') + '" placeholder="Per esempio: Ponte sollevatore" autofocus></label>' +
+    '<div class="riga"><label>Tipo di bene<select name="tipo">' + CONT_BENI.map(x => '<option value="' + x[0] + '"' + (x[0] === tipo ? ' selected' : '') + '>' + esc(x[1]) + (x[2] ? ' — ' + String(x[2]).replace('.', ',') + '%' : '') + '</option>').join('') + '</select></label>' +
+    '<label>Conto del bene<input name="conto" list="contContiBeni" value="' + esc(c ? contNomeContoIn(d, c.conto) : T[4]) + '"></label></div>' +
+    '<datalist id="contContiBeni">' + contiBeni.map(x => '<option value="' + esc(x.nome) + '">').join('') + '</datalist>' +
+    '<div class="riga tre"><label>Data di acquisto<input type="date" name="dataAcq" value="' + esc(c ? c.dataAcq : (oggi().slice(0, 4) === String(anno) ? oggi() : anno + '-01-01')) + '" max="' + anno + '-12-31"></label>' +
+    '<label>Costo (€)<input name="costo" inputmode="decimal" class="num" value="' + (c ? fmtImportoCampo(c.costo) : '') + '"></label>' +
+    '<label>Aliquota (%)<input name="aliq" inputmode="decimal" class="num" value="' + (c ? String(c.aliq).replace('.', ',') : T[2] ? String(T[2]).replace('.', ',') : '') + '"></label></div>' +
+    '<label class="chk"><input type="checkbox" name="meta"' + (!c || c.meta ? ' checked' : '') + '> Il primo anno la metà della quota (come per le imposte)</label>' +
+    '<div class="riga" id="cespFondo"' + (passato ? '' : ' hidden') + '><label>Fondo ammortamento al 1/1/' + anno + ' (€)<input name="fondo" inputmode="decimal" class="num" value="' + (c ? fmtImportoCampo(c.fondoIniziale) : '') + '"></label>' +
+      '<p class="frm-nota">Per i beni comprati negli anni passati: quanto è già stato ammortizzato fino al 31/12/' + (anno - 1) + '.</p></div>' +
+    '<p class="frm-nota" id="cespConti"></p>' +
+    (c ? '<details class="cont-dism"' + (c.dism ? ' open' : '') + '><summary>Venduto o eliminato nel ' + anno + '</summary>' +
+      '<div class="riga tre"><label>Data<input type="date" name="dData" value="' + esc(c.dism ? c.dism.data : '') + '" min="' + anno + '-01-01" max="' + anno + '-12-31"></label>' +
+      '<label>Prezzo di vendita (€, senza IVA)<input name="dPrezzo" inputmode="decimal" class="num" value="' + (c.dism ? fmtImportoCampo(c.dism.prezzo) : '') + '" placeholder="0 se eliminato"></label>' +
+      '<label>IVA<select name="dIva">' + [22, 10, 5, 4, 0].map(v => '<option value="' + v + '"' + ((c.dism ? c.dism.aliqIva : 22) === v ? ' selected' : '') + '>' + v + '%</option>').join('') + '</select></label></div>' +
+      '<label>Conto dell\'incasso<input name="dConto" list="contElencoConti" value="' + esc(c.dism && c.dism.contoIncasso ? contNomeContoIn(d, c.dism.contoIncasso) : 'Crediti verso clienti') + '"></label>' +
+      '<p class="frm-nota">Preparo la scrittura alla data della vendita: il fondo e il prezzo chiudono il costo del bene, la differenza va in plusvalenza o minusvalenza. Quell\'anno il bene non si ammortizza.' +
+      (c.dism ? ' <button type="button" class="btn-testo pericolo" data-az="cesp-togli-dism">Non è più venduto</button>' : '') + '</p></details>' : '') +
+    '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede">' +
+    (c ? '<button type="button" class="btn-testo pericolo" data-az="cesp-elimina">Elimina il cespite</button>' : '') +
+    '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (c ? 'Salva' : 'Aggiungi') + '</button></div></form>', { classe: 'larga' });
+  const f = $('#frmCesp', box), err = $('#errore', box), no = t => { err.textContent = t; err.hidden = false; };
+  const contiTesto = () => {
+    const nome = f.conto.value.trim(), imm = (CONT_BENE[f.tipo.value] || [])[3] || (contContoPerNome(nome) || {}).voce === 'A-BI';
+    $('#cespConti', box).textContent = nome ? 'Conti: «' + nome + '» per il costo, «' + contNomeFondo(nome) + '» per il fondo, «' + (imm ? 'Ammortamento immobilizzazioni immateriali' : 'Ammortamento immobilizzazioni materiali') + '» per la quota dell\'anno (quelli che mancano li creo io).' : '';
+  };
+  f.tipo.addEventListener('change', () => {
+    const t = CONT_BENE[f.tipo.value]; if (!t) return;
+    if (t[2]) f.aliq.value = String(t[2]).replace('.', ',');
+    if (t[4]) f.conto.value = t[4];
+    f.meta.checked = t[2] < 100;
+    contiTesto();
+  });
+  f.conto.addEventListener('input', contiTesto);
+  f.dataAcq.addEventListener('change', () => { $('#cespFondo', box).hidden = !(f.dataAcq.value && +f.dataAcq.value.slice(0, 4) < anno); });
+  contiTesto();
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]'); if (!b) return;
+    if (b.dataset.az === 'cesp-togli-dism') {
+      if (contBloccata(c.dism.data)) return no(contTestoBloccata());
+      const cur = d.cespiti.find(x => x.id === c.id); if (cur) { cur.dism = null; cur.agg = adessoIso(); cur.aggDa = contUtente(); }
+      contTogliScrittura(d, 'dism-' + c.id); contModificata(); chiudiFinestra(true); render(); toast('Vendita tolta');
+    } else if (b.dataset.az === 'cesp-elimina') {
+      if (c.dism && contBloccata(c.dism.data)) return no(contTestoBloccata());
+      if (!await conferma('Eliminare il cespite «' + c.descr + '»?', 'Sparisce dal registro del ' + anno + (c.dism ? ', insieme alla scrittura della vendita' : '') + '. I conti restano.', 'Elimina', true)) return;
+      d.cespiti = d.cespiti.filter(x => x.id !== c.id); d.eliminati[c.id] = adessoIso();
+      contTogliScrittura(d, 'dism-' + c.id);
+      contModificata(); chiudiFinestra(true); render(); toast('Cespite eliminato');
+    }
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const descr = f.descr.value.trim(), nomeConto = f.conto.value.trim(), dataAcq = f.dataAcq.value, costo = parseEuro(f.costo.value);
+    const aliq = parseFloat(String(f.aliq.value).replace(',', '.')), fondo = f.fondo && !$('#cespFondo', box).hidden ? parseEuro(f.fondo.value) || 0 : 0;
+    if (!descr) return no('Scrivi la descrizione del bene.');
+    if (!nomeConto) return no('Scrivi il conto del bene (per esempio Attrezzature).');
+    const cc = contContoPerNome(nomeConto);
+    if (cc && !['A-BI', 'A-BII'].includes(cc.voce)) return no('Il conto «' + cc.nome + '» non è tra le immobilizzazioni: scegline uno delle immobilizzazioni materiali o immateriali.');
+    if (!/^\d{4}-\d\d-\d\d$/.test(dataAcq) || +dataAcq.slice(0, 4) > anno) return no('La data di acquisto deve essere del ' + anno + ' o di un anno prima.');
+    if (!(costo > 0)) return no('Scrivi il costo del bene.');
+    if (!(aliq > 0 && aliq <= 100)) return no('Scrivi l\'aliquota di ammortamento (tra 0 e 100).');
+    if (Number.isNaN(fondo) || fondo > costo) return no('Il fondo ammortamento non può superare il costo.');
+    let dism = null;
+    if (c && f.dData && f.dData.value) {
+      const p = parseEuro(f.dPrezzo.value) || 0, nc = f.dConto.value.trim();
+      if (f.dData.value.slice(0, 4) !== String(anno)) return no('La data della vendita deve essere del ' + anno + '.');
+      if (f.dData.value < dataAcq) return no('La vendita non può essere prima dell\'acquisto.');
+      if (Number.isNaN(p)) return no('Il prezzo di vendita è scritto male.');
+      if (p && !nc) return no('Scrivi il conto dell\'incasso (per esempio Crediti verso clienti o Banca c/c).');
+      if (contBloccata(f.dData.value) || (c.dism && contBloccata(c.dism.data))) return no(contTestoBloccata());
+      dism = { data: f.dData.value, prezzo: p, aliqIva: +f.dIva.value, contoIncasso: p ? contContoDi(nc, contSuggerisciVoce(nc) || 'A-CII').id : '' };
+    }
+    const imm = cc ? cc.voce === 'A-BI' : !!(CONT_BENE[f.tipo.value] || [])[3];
+    const kb = cc || contNuovoConto(nomeConto, imm ? 'A-BI' : 'A-BII');
+    const kf = contContoDi(contNomeFondo(kb.nome), kb.voce);
+    const ka = contContoDi(kb.voce === 'A-BI' ? 'Ammortamento immobilizzazioni immateriali' : 'Ammortamento immobilizzazioni materiali', 'E-B10');
+    const dati = { descr, tipoBene: f.tipo.value, conto: kb.id, contoFondo: kf.id, contoAmm: ka.id, dataAcq, costo, aliq: Math.round(aliq * 100) / 100, meta: f.meta.checked, fondoIniziale: +dataAcq.slice(0, 4) < anno ? fondo : 0, dism, agg: adessoIso(), aggDa: contUtente() };
+    let cur = c && d.cespiti.find(x => x.id === c.id);
+    if (cur) Object.assign(cur, dati); else { cur = Object.assign({ id: 'k' + uid() }, dati); d.cespiti.push(cur); }
+    if (cur.dism) contMettiScrittura(d, { id: 'dism-' + cur.id, data: cur.dism.data, tipo: 'dism', descr: (cur.dism.prezzo ? 'Vendita del bene «' : 'Eliminazione del bene «') + cur.descr + '»', righe: contRigheDism(d, cur) });
+    else contTogliScrittura(d, 'dism-' + cur.id);
+    contModificata(); chiudiFinestra(true); render();
+    toast(c ? 'Cespite salvato' : 'Cespite aggiunto' + (contStatoAmm(d, anno) !== 'niente' ? ': ricordati di registrare gli ammortamenti' : ''));
+  });
+}
+const contNomeFondo = nomeBene => 'Fondo ammortamento ' + nomeBene.charAt(0).toLowerCase() + nomeBene.slice(1);
+
+/* ===================== LIBRO GIORNALE ===================== */
+function contLgOpzioni(){
+  const a = cont.aperta, g = a.dati.giornale;
+  if (ui.contLgFile !== a.file + '|' + g.stampatoFino) {   // valori proposti: si riparte da dove è finita l'ultima stampa definitiva
+    ui.contLgFile = a.file + '|' + g.stampatoFino;
+    ui.contLgDal = g.stampatoFino ? giornoDopo(g.stampatoFino) : a.anno + '-01-01';
+    ui.contLgAl = a.anno + '-12-31';
+    ui.contLgPag = g.ultimaPagina + 1;
+    if (ui.contLgIntest == null) ui.contLgIntest = true;
+  }
+  return { dal: ui.contLgDal, al: ui.contLgAl, pagDa: Math.max(1, ui.contLgPag | 0), intest: ui.contLgIntest !== false };
+}
+const CONT_LG_RIGHE = 40;   // righe per pagina A4
+function contPagineGiornale(d, o){
+  const a = cont.aperta, anno = a.anno, tutte = contOrdinate(d), numero = new Map(tutte.map((s, i) => [s.id, i + 1]));
+  let rd = 0, ra = 0;
+  for (const s of tutte) if (s.data < o.dal) for (const r of s.righe) { rd += r.dare; ra += r.avere; }
+  const sel = tutte.filter(s => s.data >= o.dal && s.data <= o.al);
+  const pagine = []; let cur = [], usate = 0;
+  const righeDi = s => Math.ceil(Math.max(1, (s.descr || '—').length + (s.tipo ? 16 : 0)) / 90) + s.righe.length;
+  for (const s of sel) { const l = righeDi(s); if (cur.length && usate + l > CONT_LG_RIGHE) { pagine.push(cur); cur = []; usate = 0; } cur.push(s); usate += l; }
+  if (cur.length) pagine.push(cur);
+  const cli = (typeof cliente === 'function' && cliente(a.clienteId)) || {}, nome = contNomeCliente(a.clienteId, d);
+  const dati = [cli.cf ? 'C.F. ' + cli.cf : '', cli.piva ? 'P.IVA ' + cli.piva : ''].filter(Boolean).join(' – ');
+  let html = '';
+  pagine.forEach((p, k) => {
+    const num = o.pagDa + k, ultima = k === pagine.length - 1;
+    let h = '<section class="cont-lg-pagina"><header class="cont-lg-testa">' +
+      (o.intest ? '<div><b>' + esc(nome) + '</b>' + (dati ? '<br>' + esc(dati) : '') + (cli.indirizzo ? '<br>' + esc(cli.indirizzo) : '') + '</div>' : '<div></div>') +
+      '<div class="cont-lg-num">Libro giornale – esercizio ' + anno + '<br><b>Pagina ' + anno + '/' + num + '</b></div></header>' +
+      '<table class="cont-lg-tab"><colgroup><col class="c-n"><col class="c-d"><col><col class="c-i"><col class="c-i"></colgroup><thead><tr><th class="num">N.</th><th>Data</th><th>Conto e descrizione</th><th class="num">Dare</th><th class="num">Avere</th></tr></thead><tbody>';
+    if (k > 0 || rd || ra) h += '<tr class="cont-lg-rip"><td colspan="3">Riporto</td><td class="num">' + fmtC(rd) + '</td><td class="num">' + fmtC(ra) + '</td></tr>';
+    for (const s of p) {
+      h += '<tr class="cont-lg-descr"><td class="num">' + numero.get(s.id) + '</td><td>' + fmtDataCont(s.data) + '</td><td colspan="3">' + esc(s.descr || '—') + (s.tipo ? ' <i>(' + CONT_TIPI[s.tipo] + ')</i>' : '') + '</td></tr>';
+      for (const r of s.righe) {
+        rd += r.dare; ra += r.avere;
+        h += '<tr><td></td><td></td><td class="' + (r.avere ? 'cont-lg-avere' : '') + '">' + esc(contNomeContoIn(d, r.conto)) + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td></tr>';
+      }
+    }
+    h += '</tbody><tfoot><tr><td colspan="3">' + (ultima ? 'Totali progressivi al ' + fmtDataCont(p[p.length - 1].data) : 'A riportare') + '</td><td class="num">' + fmtC(rd) + '</td><td class="num">' + fmtC(ra) + '</td></tr></tfoot></table></section>';
+    html += h;
+  });
+  return { html, n: sel.length, pagine: pagine.length, ultimaPagina: o.pagDa + pagine.length - 1 };
+}
+function contHtmlLibro(a, B){
+  const d = a.dati, g = d.giornale, o = contLgOpzioni(), P = contPagineGiornale(d, o), ult = g.stampe[g.stampe.length - 1];
+  let h = '<div class="cont-lg-opz" id="contLgOpz"><div class="cont-lg-stato">' +
+    (g.stampatoFino ? 'Stampato in definitivo fino al <b>' + fmtDataCont(g.stampatoFino) + '</b>, ultima pagina <b>' + a.anno + '/' + g.ultimaPagina + '</b>. Le scritture fino a quel giorno non si possono più cambiare.' +
+      (ult ? ' <button class="btn-testo pericolo" data-az="cont-lg-annulla">Annulla l\'ultima stampa definitiva (' + fmtDataCont(ult.dal) + ' – ' + fmtDataCont(ult.al) + ')</button>' : '')
+      : 'Il libro giornale del ' + a.anno + ' non è ancora stato stampato in definitivo.') + '</div>' +
+    '<div class="cont-lg-campi"><label>Dal<input type="date" name="dal" value="' + esc(o.dal) + '" min="' + a.anno + '-01-01" max="' + a.anno + '-12-31"></label>' +
+    '<label>Al<input type="date" name="al" value="' + esc(o.al) + '" min="' + a.anno + '-01-01" max="' + a.anno + '-12-31"></label>' +
+    '<label>Prima pagina<span class="cont-lg-pag">' + a.anno + '/<input type="number" name="pag" min="1" max="99999" value="' + o.pagDa + '"></span></label>' +
+    '<label class="chk"><input type="checkbox" name="intest"' + (o.intest ? ' checked' : '') + '> Intestazione con i dati del cliente</label></div>' +
+    '<div class="cont-lg-azioni"><span>' + (P.n ? P.n + (P.n === 1 ? ' scrittura' : ' scritture') + ' in ' + P.pagine + (P.pagine === 1 ? ' pagina' : ' pagine') + ' (' + a.anno + '/' + o.pagDa + (P.pagine > 1 ? ' – ' + a.anno + '/' + P.ultimaPagina : '') + ')' : 'Nessuna scrittura in questo periodo') + '</span><span class="spazio"></span>' +
+    (PROVA ? '<span class="pf-nota">Nella versione di prova la stampa non c\'è: qui sotto vedi l\'anteprima.</span>' :
+      '<button class="btn" data-az="cont-lg-prova"' + (P.n ? '' : ' disabled') + '>Stampa di prova</button><button class="btn primario" data-az="cont-lg-definitiva"' + (P.n ? '' : ' disabled') + ' title="Stampa e, se va bene, blocca le scritture stampate">Stampa definitiva…</button>') + '</div>' +
+    '<p class="pf-nota">Il numero di ogni scrittura è progressivo nell\'anno, in ordine di data. Ogni pagina riporta i totali della precedente. Dalla finestra di stampa puoi anche salvarlo in PDF.</p></div>';
+  return h + '<div class="cont-lg-pagine">' + (P.html || '<div class="vuoto">Nessuna scrittura dal ' + fmtDataCont(o.dal) + ' al ' + fmtDataCont(o.al) + '.</div>') + '</div>';
+}
+function contStampaOra(){
+  return new Promise(res => {
+    document.body.classList.add('stampa-pf');
+    setTimeout(() => { try { window.print(); } catch (e) {} document.body.classList.remove('stampa-pf'); res(); }, 60);
+  });
+}
+async function contLgDefinitiva(){
+  const a = cont.aperta, d = a.dati, g = d.giornale, o = contLgOpzioni(), P = contPagineGiornale(d, o);
+  const atteso = g.stampatoFino ? giornoDopo(g.stampatoFino) : a.anno + '-01-01';
+  if (o.dal !== atteso) return toast('La stampa definitiva deve partire dal ' + fmtDataCont(atteso) + (g.stampatoFino ? ', il giorno dopo l\'ultima stampa definitiva.' : ', il primo giorno dell\'anno.'));
+  if (o.al < o.dal) return toast('La data finale è prima di quella iniziale.');
+  if (!P.n) return toast('Non ci sono scritture da stampare in questo periodo.');
+  if (o.pagDa !== g.ultimaPagina + 1 && !await conferma('La numerazione delle pagine non continua', (g.ultimaPagina ? 'L\'ultima pagina stampata in definitivo è la ' + a.anno + '/' + g.ultimaPagina : 'Non ci sono pagine stampate in definitivo') + ': vuoi davvero partire dalla pagina ' + a.anno + '/' + o.pagDa + '?', 'Sì, parti da lì')) return;
+  await contStampaOra();
+  if (!await conferma('La stampa è riuscita?', 'Se confermi, il libro giornale risulta stampato in definitivo dal ' + fmtDataCont(o.dal) + ' al ' + fmtDataCont(o.al) + ' (pagine ' + a.anno + '/' + o.pagDa + ' – ' + a.anno + '/' + P.ultimaPagina + '). ' +
+    'Le scritture fino al ' + fmtDataCont(o.al) + ' non si potranno più cambiare, a meno di annullare questa stampa.', 'Sì, è definitiva')) return;
+  g.stampe.push({ dal: o.dal, al: o.al, pagDa: o.pagDa, pagA: P.ultimaPagina, quando: adessoIso(), da: contUtente() });
+  g.stampatoFino = o.al; g.ultimaPagina = P.ultimaPagina; g.agg = adessoIso();
+  contModificata(); render();
+  toast('Libro giornale stampato in definitivo fino al ' + fmtDataCont(o.al));
+}
+async function contLgAnnulla(){
+  const d = cont.aperta.dati, g = d.giornale, ult = g.stampe[g.stampe.length - 1];
+  if (!ult) return;
+  if (!await conferma('Annullare l\'ultima stampa definitiva?', 'Quella dal ' + fmtDataCont(ult.dal) + ' al ' + fmtDataCont(ult.al) + ' (pagine ' + cont.aperta.anno + '/' + ult.pagDa + ' – ' + ult.pagA + '). Le scritture di quel periodo tornano modificabili: se le cambi, ristampa quelle pagine.', 'Annulla la stampa', true)) return;
+  g.stampe.pop();
+  const prima = g.stampe[g.stampe.length - 1];
+  g.stampatoFino = prima ? prima.al : ''; g.ultimaPagina = Math.max(0, ult.pagDa - 1); g.agg = adessoIso();
+  contModificata(); render(); toast('Ultima stampa definitiva annullata');
+}
+
+/* ===================== CHIUSURA E RIAPERTURA ===================== */
+const CONT_TEC = { ce: ['tec-ce', 'Conto economico (chiusura)'], spf: ['tec-spf', 'Stato patrimoniale finale'], spi: ['tec-spi', 'Stato patrimoniale iniziale'] };
+const contIdRisultato = anno => 'ris-' + anno;
+const contNomeRisultato = anno => 'Utile (perdita) dell\'esercizio ' + anno;
+/* le cinque scritture di chiusura al 31/12, calcolate dai saldi prima della chiusura */
+function contPreparaChiusura(d, anno){
+  const S = contSaldi(d, false), conto = id => d.conti.find(c => c.id === id), data = anno + '-12-31', avvisi = [];
+  const costi = [], ricavi = [], sp = {};
+  let tc = 0, tr = 0;
+  for (const [id, x] of Object.entries(S)) {
+    const c = conto(id), s = x.dare - x.avere;
+    if (!c) { if (s) avvisi.push('Ci sono righe su un conto che non c\'è più: controlla le scritture.'); continue; }
+    const v = CONT_VOCE[c.voce];
+    if (v.s === 'tec') { if (s) avvisi.push('Il conto tecnico «' + c.nome + '» non è a zero (' + fmtC(Math.abs(s)) + ' in ' + (s > 0 ? 'dare' : 'avere') + '): controlla la riapertura dei conti.'); continue; }
+    if (!s) continue;
+    if (v.s === 'ce') {
+      const r = { conto: id, dare: s < 0 ? -s : 0, avere: s > 0 ? s : 0 };
+      if (v.nat === 'D') { costi.push(r); tc += s; } else { ricavi.push(r); tr -= s; }
+    } else sp[id] = (sp[id] || 0) + s;
+  }
+  const utile = tr - tc, idR = contIdRisultato(anno), [idCE] = CONT_TEC.ce, [idSPF] = CONT_TEC.spf;
+  const lato = (conto, v) => ({ conto, dare: v > 0 ? v : 0, avere: v < 0 ? -v : 0 });
+  const out = [];
+  if (costi.length) out.push({ id: 'chi-' + anno + '-1', descr: 'Conto economico a diversi: epilogo dei costi', righe: [lato(idCE, tc)].concat(costi) });
+  if (ricavi.length) out.push({ id: 'chi-' + anno + '-2', descr: 'Diversi a Conto economico: epilogo dei ricavi', righe: ricavi.concat([lato(idCE, -tr)]) });
+  if (utile) {
+    out.push({ id: 'chi-' + anno + '-3', descr: utile > 0 ? 'Conto economico a Utile dell\'esercizio' : 'Perdita dell\'esercizio a Conto economico', righe: [lato(idCE, utile), lato(idR, -utile)] });
+    sp[idR] = (sp[idR] || 0) - utile;
+  }
+  const dareSP = Object.entries(sp).filter(([, v]) => v > 0), avereSP = Object.entries(sp).filter(([, v]) => v < 0);
+  const td = dareSP.reduce((t, [, v]) => t + v, 0), ta = avereSP.reduce((t, [, v]) => t - v, 0);
+  if (dareSP.length) out.push({ id: 'chi-' + anno + '-4', descr: 'Stato patrimoniale finale a diversi: chiusura dei conti con saldo in dare', righe: [{ conto: idSPF, dare: td, avere: 0 }].concat(dareSP.map(([id, v]) => ({ conto: id, dare: 0, avere: v }))) });
+  if (avereSP.length) out.push({ id: 'chi-' + anno + '-5', descr: 'Diversi a Stato patrimoniale finale: chiusura dei conti con saldo in avere', righe: avereSP.map(([id, v]) => ({ conto: id, dare: -v, avere: 0 })).concat([{ conto: idSPF, dare: 0, avere: ta }]) });
+  if (td !== ta) avvisi.push('Lo stato patrimoniale non quadra (differenza ' + fmtC(Math.abs(td - ta)) + '): controlla le scritture prima di chiudere.');
+  for (const s of out) Object.assign(s, { data, tipo: 'chiusura', righe: s.righe.map(r => Object.assign(r, { nota: '' })) });
+  return { scritture: out, utile, avvisi, td, ta };
+}
+function contStatoChiusura(d, anno){
+  const fatte = contScrittureChiusura(d);
+  if (!fatte.length) return 'aperta';
+  const P = contPreparaChiusura(d, anno);
+  const k = l => l.map(s => s.id + '=' + contChiaveRighe(s.righe)).sort().join('#');
+  return k(fatte) === k(P.scritture) ? 'chiusa' : 'darifare';
+}
+function contFaiChiusura(){
+  const a = cont.aperta, d = a.dati, anno = a.anno;
+  if (contBloccata(anno + '-12-31')) return toast(contTestoBloccata());
+  const P = contPreparaChiusura(d, anno);
+  if (!P.scritture.length) return toast('Non ci sono saldi da chiudere.');
+  if (P.td !== P.ta) return toast(P.avvisi[P.avvisi.length - 1]);
+  contContoFisso(d, CONT_TEC.ce[0], CONT_TEC.ce[1], 'TEC'); contContoFisso(d, CONT_TEC.spf[0], CONT_TEC.spf[1], 'TEC');
+  if (P.utile) contContoFisso(d, contIdRisultato(anno), contNomeRisultato(anno), 'P-AVIII');
+  const ids = new Set(P.scritture.map(s => s.id));
+  for (const s of contScrittureChiusura(d)) if (!ids.has(s.id)) contTogliScrittura(d, s.id);
+  for (const s of P.scritture) contMettiScrittura(d, s);
+  contModificata(); render();
+  toast('Conti chiusi al 31/12/' + anno + ': ' + P.scritture.length + ' scritture di chiusura');
+}
+async function contAnnullaChiusura(){
+  const a = cont.aperta, d = a.dati;
+  if (contBloccata(a.anno + '-12-31')) return toast(contTestoBloccata());
+  if (!await conferma('Annullare la chiusura dei conti?', 'Tolgo le scritture di chiusura del 31/12/' + a.anno + '. Se hai già riaperto i conti nel ' + (a.anno + 1) + ', la riapertura resta: rifalla dopo aver chiuso di nuovo.', 'Annulla la chiusura', true)) return;
+  for (const s of contScrittureChiusura(d)) contTogliScrittura(d, s.id);
+  contModificata(); render(); toast('Chiusura annullata');
+}
+/* la riapertura è lo specchio delle scritture 4 e 5 di chiusura, al 1° gennaio dell'anno dopo */
+function contPreparaRiapertura(d, anno){
+  const a1 = anno + 1, data = a1 + '-01-01', [idSPF] = CONT_TEC.spf, [idSPI] = CONT_TEC.spi, out = [];
+  const c4 = d.scritture.find(s => s.id === 'chi-' + anno + '-4'), c5 = d.scritture.find(s => s.id === 'chi-' + anno + '-5');
+  if (c4) { const rr = c4.righe.filter(r => r.conto !== idSPF).map(r => ({ conto: r.conto, dare: r.avere, avere: 0, nota: '' })); out.push({ id: 'ape-' + a1 + '-1', data, tipo: 'apertura', descr: 'Diversi a Stato patrimoniale iniziale: riapertura dei conti con saldo in dare', righe: rr.concat([{ conto: idSPI, dare: 0, avere: rr.reduce((t, r) => t + r.dare, 0), nota: '' }]) }); }
+  if (c5) { const rr = c5.righe.filter(r => r.conto !== idSPF).map(r => ({ conto: r.conto, dare: 0, avere: r.dare, nota: '' })); out.push({ id: 'ape-' + a1 + '-2', data, tipo: 'apertura', descr: 'Stato patrimoniale iniziale a diversi: riapertura dei conti con saldo in avere', righe: [{ conto: idSPI, dare: rr.reduce((t, r) => t + r.avere, 0), avere: 0, nota: '' }].concat(rr) }); }
+  return out;
+}
+/* legge, cambia e riscrive la contabilità di un altro anno dello stesso cliente (rifà tutto se nel frattempo il file cambia) */
+async function contAggiornaAltroAnno(clienteId, anno, cambia){
+  const file = contNomeFile(clienteId, anno), leggi = t => { try { return contPulisci(JSON.parse(t), clienteId, anno); } catch (e) { return null; } };
+  for (let giro = 0; giro < 3; giro++) {
+    const f = await contLeggiFile(file);
+    let dati = f ? leggi(f.testo) : null;
+    if (f && !dati) throw new Error('il file della contabilità ' + anno + ' non si riesce a leggere');
+    const c = contDaCache(file);
+    if (c && !c.salvato) { const dc = contPulisci(c.dati, clienteId, anno); if (dc) dati = dati ? contFondi(dati, dc) : dc; }
+    if (!dati) dati = contVuota(clienteId, anno, cont.aperta ? cont.aperta.dati.cliente : '');
+    const errore = cambia(dati);
+    if (errore) return errore;
+    dati.agg = adessoIso();
+    const m = await contModFile(file);
+    if (m && f && m !== f.mod) continue;
+    await contScriviFile(file, JSON.stringify(dati));
+    contCache(file, dati, true);
+    cont.elenco = null;
+    return '';
+  }
+  throw new Error('il file della contabilità ' + anno + ' continua a cambiare');
+}
+async function contFaiRiapertura(){
+  const a = cont.aperta, d = a.dati, anno = a.anno, a1 = anno + 1;
+  if (contStatoChiusura(d, anno) !== 'chiusa') return toast('Prima fai (o rifai) la chiusura dei conti del ' + anno + '.');
+  const R = contPreparaRiapertura(d, anno), cespiti = contRiportaCespiti(d, anno), idCespitiN = new Set(d.cespiti.map(c => c.id));
+  const servono = new Set(R.flatMap(s => s.righe.map(r => r.conto)).concat(cespiti.flatMap(c => [c.conto, c.contoFondo, c.contoAmm])));
+  const ora = adessoIso();
+  let errore = '';
+  try {
+    errore = await contAggiornaAltroAnno(a.clienteId, a1, d1 => {
+      if (d1.giornale.stampatoFino) return 'Il libro giornale del ' + a1 + ' è già stampato in definitivo: annulla prima quella stampa.';
+      const mappa = {};   // conti: stesso codice dell'anno prima; se nel nuovo anno c'è già un conto con lo stesso nome si usa quello
+      for (const id of servono) {
+        const c = d.conti.find(x => x.id === id) || (id === CONT_TEC.spi[0] ? { id, nome: CONT_TEC.spi[1], voce: 'TEC', codice: '' } : null);
+        if (!c) continue;
+        const gia = d1.conti.find(x => x.id === c.id) || d1.conti.find(x => norm(x.nome) === norm(c.nome));
+        if (gia) mappa[id] = gia.id; else { d1.conti.push(Object.assign({}, c, { agg: ora, aggDa: contUtente() })); mappa[id] = c.id; }
+      }
+      const nuove = R.map(s => Object.assign({}, s, { righe: contRaggruppa(s.righe.map(r => Object.assign({}, r, { conto: mappa[r.conto] || r.conto }))) }));
+      const ids = new Set(nuove.map(s => s.id));
+      for (const s of d1.scritture.filter(x => x.tipo === 'apertura' && !ids.has(x.id))) contTogliScrittura(d1, s.id);
+      for (const s of nuove) contMettiScrittura(d1, s);
+      d1.cespiti = cespiti.map(c => Object.assign({}, c, { conto: mappa[c.conto] || c.conto, contoFondo: mappa[c.contoFondo] || c.contoFondo, contoAmm: mappa[c.contoAmm] || c.contoAmm }))
+        .concat(d1.cespiti.filter(c => !idCespitiN.has(c.id)));
+      return '';
+    });
+  } catch (e) { errore = 'Non sono riuscito a scrivere la contabilità del ' + a1 + ': ' + (e && e.message ? e.message : 'errore') + '.'; }
+  if (errore) return toast(errore);
+  d.riapertura = { quando: ora, da: contUtente(), agg: ora };
+  contModificata(); render();
+  toast('Conti riaperti al 1/1/' + a1 + ' (con ' + cespiti.length + (cespiti.length === 1 ? ' cespite' : ' cespiti') + ')');
+}
+/* controlla se la riapertura nell'anno dopo corrisponde ancora alla chiusura di quest'anno */
+async function contControllaRiapertura(){
+  const a = cont.aperta, el = $('#contRiapStato'); if (!a || !el) return;
+  const atteso = contPreparaRiapertura(a.dati, a.anno), nomi = (d, rr) => rr.map(r => norm(contNomeContoIn(d, r.conto)) + ':' + r.dare + ':' + r.avere).sort().join('|');
+  let testo = '', cls = '';
+  if (contStatoChiusura(a.dati, a.anno) !== 'chiusa') { el.textContent = 'Dopo aver rifatto la chiusura, rifai anche la riapertura nel ' + (a.anno + 1) + '.'; el.className = 'cont-riap-stato avviso'; return; }
+  try {
+    const f = await contLeggiFile(contNomeFile(a.clienteId, a.anno + 1));
+    const d1 = f ? contPulisci(JSON.parse(f.testo), a.clienteId, a.anno + 1) : null;
+    const fatte = d1 ? d1.scritture.filter(s => s.tipo === 'apertura') : [];
+    if (!fatte.length) { testo = 'Nel ' + (a.anno + 1) + ' non c\'è ancora la riapertura.'; cls = 'avviso'; }
+    else if (fatte.map(s => nomi(d1, contRaggruppa(s.righe))).sort().join('#') === atteso.map(s => nomi(a.dati, contRaggruppa(s.righe))).sort().join('#')) { testo = 'La riapertura nel ' + (a.anno + 1) + ' corrisponde alla chiusura.'; cls = 'ok'; }
+    else { testo = 'La riapertura nel ' + (a.anno + 1) + ' non corrisponde più alla chiusura: rifalla.'; cls = 'avviso'; }
+  } catch (e) { testo = ''; }
+  if (cont.aperta === a && el.isConnected) { el.textContent = testo; el.className = 'cont-riap-stato ' + cls; }
+}
+function contHtmlScrittureAnteprima(d, l){
+  return l.map(s => '<div class="cont-ante"><b>' + esc(s.descr) + '</b><table class="cont-tab">' + s.righe.map(r => '<tr><td class="' + (r.avere ? 'cont-avere' : '') + '">' + esc(contNomeContoIn(d, r.conto)) +
+    '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td></tr>').join('') + '</table></div>').join('');
+}
+function contHtmlChiusura(a, B){
+  const d = a.dati, anno = a.anno, st = contStatoChiusura(d, anno), P = contPreparaChiusura(d, anno), fatte = contScrittureChiusura(d);
+  const amm = d.cespiti.length ? contStatoAmm(d, anno) : 'niente', apertura = d.scritture.filter(s => s.tipo === 'apertura');
+  const ctl = (okk, t) => '<li class="' + (okk ? 'ok' : 'ko') + '">' + t + '</li>';
+  let h = '';
+  if (apertura.length) h += '<div class="cont-riquadro ok"><div><b>Riapertura dal ' + (anno - 1) + '</b><p>I conti di quest\'anno partono dai saldi del 31/12/' + (anno - 1) + ' (' + apertura.length + (apertura.length === 1 ? ' scrittura' : ' scritture') + ' al 1° gennaio).</p></div><button class="btn" data-az="cont-apri-anno" data-a="' + (anno - 1) + '">Apri il ' + (anno - 1) + '</button></div>';
+  h += '<h2 class="cont-sez">Chiusura dei conti al 31/12/' + anno + '</h2>' +
+    '<p class="pf-intro">La chiusura porta costi e ricavi al conto economico, il risultato nel patrimonio netto e chiude tutti i conti patrimoniali nello stato patrimoniale finale: tutti i conti vanno a zero. ' +
+    'Il bilancio nelle altre schede resta quello prima della chiusura. Puoi rifarla quando vuoi: le scritture di chiusura si sostituiscono.</p>' +
+    '<div class="cont-riquadro ' + (st === 'chiusa' ? 'ok' : st === 'darifare' ? 'avviso' : '') + '"><div><b>' + ({ aperta: 'Conti aperti', chiusa: 'Conti chiusi', darifare: 'Chiusura da rifare' })[st] + '</b><p>' +
+    (st === 'aperta' ? 'I conti del ' + anno + ' non sono ancora chiusi.' : st === 'chiusa' ? 'Chiusi il ' + fmtDataOraIso(fatte[0].agg) + (fatte[0].aggDa ? ' da ' + esc(nomeUtente(fatte[0].aggDa)) : '') + '.' : 'Dopo la chiusura sono cambiate le scritture: la chiusura non corrisponde più ai saldi.') + '</p></div>' +
+    (st === 'aperta' ? '<button class="btn primario" data-az="cont-chiudi-conti">Chiudi i conti al 31/12/' + anno + '</button>' : (st === 'darifare' ? '<button class="btn primario" data-az="cont-chiudi-conti">Rifai la chiusura</button>' : '') + '<button class="btn-testo pericolo" data-az="cont-annulla-chiusura">Annulla la chiusura</button>') + '</div>' +
+    '<h3 class="cont-gruppo">Controlli</h3><ul class="cont-controlli">' +
+    ctl(B.dare === B.avere, B.dare === B.avere ? 'Dare e avere quadrano.' : 'Dare e avere non quadrano: differenza ' + fmtC(Math.abs(B.dare - B.avere)) + '.') +
+    (d.cespiti.length ? ctl(amm === 'registrati' || amm === 'niente', amm === 'registrati' ? 'Ammortamenti dei cespiti registrati.' : amm === 'niente' ? 'Nessuna quota di ammortamento quest\'anno.' : 'Ammortamenti dei cespiti ' + (amm === 'daregistrare' ? 'ancora da registrare' : 'da aggiornare') + ' (scheda «Cespiti»).') : '') +
+    P.avvisi.map(t => ctl(false, esc(t))).join('') +
+    ctl(true, (P.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio: <b>' + fmtC(Math.abs(P.utile)) + ' €</b>' + (P.utile ? ', nel conto «' + esc(contNomeRisultato(anno)) + '» (patrimonio netto, voce A.VIII).' : '.')) + '</ul>' +
+    '<details class="cont-dettagli"' + (st === 'aperta' ? '' : '') + '><summary>Le scritture di chiusura (' + P.scritture.length + ')</summary>' + contHtmlScrittureAnteprima(d, P.scritture) + '</details>' +
+    '<h2 class="cont-sez">Riapertura dei conti al 1/1/' + (anno + 1) + '</h2>' +
+    '<p class="pf-intro">Riapre nel ' + (anno + 1) + ' i conti patrimoniali con i saldi di chiusura (diversi a Stato patrimoniale iniziale e viceversa) e porta i cespiti con il fondo aggiornato. ' +
+    'L\'utile o la perdita del ' + anno + ' si ritrova nel conto «' + esc(contNomeRisultato(anno)) + '»: quando l\'assemblea decide, giralo con una scrittura a riserva legale, utili portati a nuovo o debiti verso soci.</p>' +
+    '<div class="cont-riquadro ' + (d.riapertura ? 'ok' : '') + '"><div><b>' + (d.riapertura ? 'Conti riaperti nel ' + (anno + 1) : 'Riapertura nel ' + (anno + 1)) + '</b><p>' +
+    (st !== 'chiusa' ? 'Si fa dopo la chiusura.' : d.riapertura ? 'Fatta il ' + fmtDataOraIso(d.riapertura.quando) + (d.riapertura.da ? ' da ' + esc(nomeUtente(d.riapertura.da)) : '') + '.' : 'Non ancora fatta.') +
+    '</p><p id="contRiapStato" class="cont-riap-stato"></p></div>' +
+    (st === 'chiusa' ? '<button class="btn primario" data-az="cont-riapri-conti">' + (d.riapertura ? 'Rifai la riapertura' : 'Riapri i conti nel ' + (anno + 1)) + '</button>' : '') +
+    (d.riapertura ? '<button class="btn" data-az="cont-apri-anno" data-a="' + (anno + 1) + '">Apri il ' + (anno + 1) + '</button>' : '') + '</div>';
+  if (d.riapertura) setTimeout(contControllaRiapertura, 0);
+  return h;
+}
+
+/* ===================== PAGINA INIZIALE ===================== */
+function contHtmlInizio(a, B){
+  const d = a.dati, anno = a.anno, normali = d.scritture.filter(s => !s.tipo), ord = contOrdinate(d), ultima = ord.filter(s => s.tipo !== 'chiusura').pop();
+  const amm = contStatoAmm(d, anno), cesp = contCespitiAnno(d, anno).filter(c => !contVenduto(c, anno)), g = d.giornale, st = contStatoChiusura(d, anno);
+  const card = (cls, ico, tit, testo, bottoni) => '<section class="cont-card ' + cls + '"><div class="cont-card-testa">' + (ICONE[ico] || '') + '<h3>' + tit + '</h3></div><div class="cont-card-testo">' + testo + '</div><div class="cont-card-azioni">' + bottoni + '</div></section>';
+  const vai = (v, t, pr) => '<button class="btn' + (pr ? ' primario' : '') + '" data-az="cont-scheda" data-v="' + v + '">' + t + '</button>';
+  return '<div class="cont-inizio"><p class="pf-intro">Da qui scegli cosa fare. Le schede in alto restano sempre a portata di mano.</p><div class="cont-cards">' +
+    card('', 'richieste', 'Prima nota', '<p><b class="num">' + normali.length + '</b> ' + (normali.length === 1 ? 'scrittura' : 'scritture') + (ultima ? ', l\'ultima del ' + fmtDataCont(ultima.data) : '') + '.</p>' +
+      (contBloccata(anno + '-12-31') ? '<p class="cont-ko">Libro giornale stampato in definitivo per tutto l\'anno.</p>' : ''), vai('giornale', 'Apri la prima nota', true) + '<button class="btn" data-az="cont-nuova">Nuova scrittura</button>') +
+    card('', 'clienti', 'Cespiti', '<p>' + (cesp.length ? '<b class="num">' + cesp.length + '</b> ' + (cesp.length === 1 ? 'bene' : 'beni') + ' nel registro.' : 'Nessun cespite.') + '</p>' +
+      (amm === 'registrati' ? '<p class="cont-ok">Ammortamenti ' + anno + ' registrati.</p>' : amm === 'daregistrare' ? '<p class="cont-ko">Ammortamenti ' + anno + ' da registrare.</p>' : amm === 'daaggiornare' ? '<p class="cont-ko">Ammortamenti ' + anno + ' da aggiornare.</p>' : ''),
+      vai('cespiti', 'Gestisci i cespiti', false)) +
+    card('', 'dichiarazioni', 'Libro giornale', '<p>' + (g.stampatoFino ? 'Stampato in definitivo fino al <b>' + fmtDataCont(g.stampatoFino) + '</b> (pagina ' + anno + '/' + g.ultimaPagina + ').' : 'Non ancora stampato in definitivo.') + '</p>',
+      vai('libro', PROVA ? 'Vedi il libro giornale' : 'Stampa il libro giornale', false)) +
+    card(st === 'darifare' ? 'avviso' : '', 'scadenze', 'Chiusura e riapertura', '<p>' + ({ aperta: 'Conti del ' + anno + ' aperti.', chiusa: 'Conti chiusi al 31/12/' + anno + '.', darifare: 'Chiusura da rifare: sono cambiate le scritture.' })[st] + '</p>' +
+      (d.riapertura ? '<p>Riaperti nel ' + (anno + 1) + '.</p>' : '') + (d.scritture.some(s => s.tipo === 'apertura') ? '<p>Saldi di apertura riportati dal ' + (anno - 1) + '.</p>' : ''), vai('chiusura', st === 'aperta' ? 'Chiudi e riapri i conti' : 'Vai alla chiusura', false)) +
+    card('', 'redditi', 'Bilancio', '<p>' + (B.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio <b class="num">' + fmtC(Math.abs(B.utile)) + ' €</b></p><p>Totale attivo <b class="num">' + fmtC(B.attivo) + ' €</b></p>' +
+      (B.attivo === B.passivo && B.dare === B.avere ? '<p class="cont-ok">Quadra.</p>' : '<p class="cont-ko">Non quadra: controlla le scritture.</p>'), vai('sp', 'Stato patrimoniale', false) + vai('ce', 'Conto economico', false) + vai('verifica', 'Verifica', false)) +
+    card('', 'impostazioni', 'Piano dei conti', '<p><b class="num">' + d.conti.filter(c => c.voce !== 'TEC').length + '</b> conti nelle voci del bilancio.</p>', vai('conti', 'Apri il piano dei conti', false) + vai('mastrini', 'Mastrini', false)) +
+    '</div></div>';
+}
+
+/* ===================== SCRITTURE PREPARATE (solo da guardare) ===================== */
+function contApriScritturaPreparata(s){
+  const d = cont.aperta.dati, numero = contOrdinate(d).findIndex(x => x.id === s.id) + 1;
+  const dove = s.tipo === 'amm' || s.tipo === 'dism' ? ['cespiti', 'Vai ai cespiti'] : ['chiusura', 'Vai alla chiusura e riapertura'];
+  apriFinestra('<div class="frm"><div class="frm-testa"><h2>Scrittura n. ' + numero + ' <small class="cont-tipo cont-tipo-' + s.tipo + '">' + CONT_TIPI[s.tipo] + '</small></h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p><b>' + fmtDataCont(s.data) + '</b> · ' + esc(s.descr) + '</p>' +
+    '<table class="cont-tab"><thead><tr><th>Conto</th><th class="num">Dare</th><th class="num">Avere</th></tr></thead><tbody>' +
+    s.righe.map(r => '<tr><td class="' + (r.avere ? 'cont-avere' : '') + '">' + esc(contNomeContoIn(d, r.conto)) + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td></tr>').join('') +
+    '</tbody><tfoot><tr><td>Totali</td><td class="num">' + fmtC(s.righe.reduce((t, r) => t + r.dare, 0)) + '</td><td class="num">' + fmtC(s.righe.reduce((t, r) => t + r.avere, 0)) + '</td></tr></tfoot></table>' +
+    '<p class="frm-nota">Questa scrittura la prepara GINEVRA: per cambiarla ' + (dove[0] === 'cespiti' ? 'modifica i cespiti e aggiorna la scrittura' : 'rifai la chiusura o la riapertura') + ' nella scheda «' + (dove[0] === 'cespiti' ? 'Cespiti' : 'Chiusura e riapertura') + '».</p>' +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="button" class="btn primario" data-az="cont-vai-da-sc" data-v="' + dove[0] + '">' + dove[1] + '</button></div></div>');
+  const box = $('#finestra .finestra');
+  box.addEventListener('click', e => { const b = e.target.closest('[data-az="cont-vai-da-sc"]'); if (!b) return; chiudiFinestra(true); ui.contScheda = b.dataset.v; render(); });
+}
+
+/* ===================== EVENTI ===================== */
+function contAzioneAltra(az, b){
+  if (az === 'cont-cesp-nuovo') contApriCespite(null);
+  else if (az === 'cont-cesp-apri') contApriCespite(b.dataset.id);
+  else if (az === 'cont-amm-registra') contRegistraAmm();
+  else if (az === 'cont-amm-togli') contTogliAmm();
+  else if (az === 'cont-lg-prova') contStampaOra();
+  else if (az === 'cont-lg-definitiva') contLgDefinitiva();
+  else if (az === 'cont-lg-annulla') contLgAnnulla();
+  else if (az === 'cont-chiudi-conti') contFaiChiusura();
+  else if (az === 'cont-annulla-chiusura') contAnnullaChiusura();
+  else if (az === 'cont-riapri-conti') contFaiRiapertura();
+  else if (az === 'cont-apri-anno') contApri(cont.aperta.clienteId, +b.dataset.a);
+}
+function contCambioLibro(t){
+  const box = t.closest('#contLgOpz'); if (!box) return false;
+  const v = n => box.querySelector('[name="' + n + '"]');
+  if (/^\d{4}-\d\d-\d\d$/.test(v('dal').value)) ui.contLgDal = v('dal').value;
+  if (/^\d{4}-\d\d-\d\d$/.test(v('al').value)) ui.contLgAl = v('al').value;
+  ui.contLgPag = Math.max(1, parseInt(v('pag').value, 10) || 1);
+  ui.contLgIntest = v('intest').checked;
+  render();
+  return true;
 }
 /* =====================================================================
    Avvio, disegno delle pagine e gestione degli eventi
