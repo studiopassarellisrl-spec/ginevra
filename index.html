@@ -1255,6 +1255,102 @@ body.pdf-aperto{overflow:hidden}
 .imu-mef-box h3{font-size:14px;margin:14px 0 2px}
 .imu-mef-note{font-size:13px;color:var(--testo-2);line-height:1.5;background:var(--fondo);border-radius:8px;padding:10px 12px}
 .imu-mef-anche{margin:0 0 12px}
+.imu-al-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.imu-al-guida{border:1px dashed var(--riga-forte);border-radius:10px;padding:14px 18px;background:var(--carta)}
+.imu-al-guida h3{margin:0 0 8px}
+.imu-al-guida ol{margin:0 0 10px;padding-left:20px;line-height:1.55}
+.imu-al-guida p{margin:0;color:var(--testo-2)}
+#imuAlCerca.evidenzia{outline:3px solid var(--blu);outline-offset:1px;transition:outline-color .3s}
+/* ---------- CONTABILITÀ ---------- */
+.cont h1 small{font-size:15px;font-weight:500;color:var(--testo-2);margin-left:6px}
+.frm-nota,.pf-nota{font-size:12.5px;color:var(--testo-3);margin:6px 0 0;line-height:1.45}
+.cont-scelta{max-width:860px;overflow-y:auto}
+.cont-scelta section{margin-bottom:26px}
+.cont-scelta h2{font-size:17px;margin:0 0 8px}
+.cont-apri-frm{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:6px 0}
+.cont-apri-frm label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--testo-2);font-weight:500}
+.cont-apri-frm input[name=cliente]{width:340px;max-width:70vw}
+.cont-apri-frm input[name=anno]{width:100px}
+.cont-elenco{list-style:none;margin:0;padding:0;max-width:520px}
+.cont-elenco li{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--riga-mezza)}
+.cont-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.cont-barra input[type=search]{flex:1;min-width:220px;max-width:420px}
+.cont-barra .pf-intro{margin:0;flex:1;min-width:260px}
+.cont-vuoto p{max-width:640px}
+.cont-tab{border-collapse:collapse;width:100%;font-size:13.5px}
+.cont-tab th{text-align:left;font-weight:600;color:var(--testo-2);font-size:12.5px;padding:7px 8px;border-bottom:1px solid var(--riga-forte);white-space:nowrap}
+.cont-tab td{padding:6px 8px;border-bottom:1px solid var(--riga-mezza);vertical-align:top}
+.cont-tab .num{text-align:right;white-space:nowrap}
+.cont-tab tfoot td{font-weight:700;border-top:2px solid var(--riga-forte);border-bottom:0}
+.cont-giornale tr.prima td{border-top:1px solid var(--riga)}
+.cont-giornale td.cont-avere{padding-left:34px}
+.cont-sc{cursor:pointer}
+.cont-sc:hover td{background:var(--blu-chiaro)}
+.cont-voce-di{font-size:12px;color:var(--testo-3)}
+.cont-scegli{display:flex;align-items:center;gap:8px;font-weight:500}
+.cont-scegli select{min-width:260px}
+.cont-sez{font-size:16px;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--riga-forte)}
+.cont-sez:first-of-type{margin-top:4px}
+.cont-gruppo{font-size:13.5px;margin:12px 0 4px;color:var(--blu-scuro)}
+.cont-voce{padding:4px 0 6px 12px;border-left:2px solid var(--riga)}
+.cont-voce-testa{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--testo-2)}
+.cont-conti{list-style:none;margin:2px 0 0;padding:0 0 0 12px}
+.cont-conti li{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-size:13.5px}
+.cont-lato h3{margin:0 0 10px;font-size:14px}
+.cont-lato dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0 0 12px;font-size:13.5px}
+.cont-lato dt{color:var(--testo-2)}
+.cont-lato dd{margin:0;text-align:right;font-weight:600}
+.cont-lato dd.verde,.cont-diff.verde{color:var(--verde)}
+.cont-lato dd.rosso,.cont-diff.rosso{color:var(--rosso)}
+.cont-ok{color:var(--verde);font-size:13px;font-weight:500;margin:10px 0}
+.cont-ko{color:var(--rosso);font-size:13px;font-weight:600;margin:10px 0}
+#contStato.rosso{color:var(--rosso)}
+.cont-bilancio{max-width:1000px}
+.cont-bil-testa{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+.cont-bil-testa h2{margin:0;font-size:18px}
+.cont-bil-testa p{margin:0;color:var(--testo-2)}
+.cont-bil-testa .cont-dett{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--testo-2)}
+.cont-sp{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cont-bil{border-collapse:collapse;width:100%;font-size:13.5px}
+.cont-bil th{text-align:left;font-size:15px;padding:6px 0;border-bottom:2px solid var(--riga-forte)}
+.cont-bil td{padding:4px 0;border-bottom:1px solid var(--riga-mezza);vertical-align:top}
+.cont-bil td.num{text-align:right;white-space:nowrap;padding-left:12px}
+.cont-bil-gruppo td{font-weight:700;padding-top:10px}
+.cont-bil-voce td:first-child{padding-left:12px}
+.cont-bil-conto td{color:var(--testo-3);font-size:12.5px}
+.cont-bil-conto td:first-child{padding-left:26px}
+.cont-bil-tot td{font-weight:600;border-top:1px solid var(--riga-forte)}
+.cont-bil-diff td{font-weight:700;background:var(--fondo);padding:7px 4px}
+.cont-bil-utile td{font-weight:800;font-size:14.5px;border-top:2px solid var(--inchiostro);border-bottom:2px solid var(--inchiostro);padding:8px 4px}
+.cont-bil tfoot td{font-weight:800;border-top:2px solid var(--inchiostro);padding-top:8px;border-bottom:0}
+.cont-frm .cont-righe{width:100%;border-collapse:collapse;margin-top:6px}
+.cont-righe th{font-size:12.5px;color:var(--testo-2);text-align:left;font-weight:500;padding:4px 4px}
+.cont-righe th.num,.cont-righe td.num{text-align:right}
+.cont-righe td{padding:3px 4px;vertical-align:top}
+.cont-righe td:first-child{width:52%}
+.cont-righe input{width:100%}
+.cont-righe input.num{text-align:right}
+.cont-righe .cont-in-voce{width:100%;margin-top:4px;font-size:12.5px}
+.cont-righe tfoot td{font-weight:600}
+.cont-diff{font-size:13px;padding-top:4px}
+.cont-aiuto{background:var(--fondo);border-radius:var(--r);padding:10px 12px;margin:4px 0 6px;display:flex;flex-direction:column;gap:8px}
+.cont-aiuto-piede{display:flex;align-items:center;gap:10px}
+.cont-comuni{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;max-height:52vh;overflow-y:auto;margin:8px 0}
+.cont-comuni label.chk{height:auto;min-height:30px}
+.cont-comuni small{color:var(--testo-3);font-size:11px;margin-left:4px}
+.cont-comuni label.fatto{color:var(--testo-3)}
+@media (max-width:900px){.cont-sp{grid-template-columns:1fr}}
+@media (max-width:760px){.cont-comuni{grid-template-columns:1fr}.cont-giornale td.cont-avere{padding-left:16px}}
+@media print{
+  body.stampa-pf .cont-barra,body.stampa-pf .cont-dett{display:none!important}
+  body.stampa-pf .cont-tab,body.stampa-pf .cont-bil{font-size:11.5px}
+  body.stampa-pf .cont-sp{grid-template-columns:1fr 1fr;gap:16px}
+  body.stampa-pf .cont-bil-diff td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.cont-lato h3{margin-top:4px}
+.cont-scelta input,.cont-barra input,.cont-barra select,.cont-scegli select{height:34px;border:1px solid var(--riga-forte);border-radius:var(--r);padding:0 10px;background:var(--carta);font-size:14px;color:var(--inchiostro);font-family:inherit}
+.cont-scelta input:focus,.cont-barra input:focus,.cont-scegli select:focus{outline:none;border-color:var(--blu);box-shadow:0 0 0 3px var(--blu-chiaro)}
+.cont-apri-frm .btn{height:34px}
 </style>
 </head>
 <body>
@@ -1302,7 +1398,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.14.0';
+const VERSIONE_APP = '1.15.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -1878,9 +1974,9 @@ function caricaVista(){
 }
 function salvaVista(){
   try {
-    const { pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto } = ui;
+    const { pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio } = ui;
     if (!studio.utente) return;
-    localStorage.setItem(chiaveVista(), JSON.stringify({ pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto }));
+    localStorage.setItem(chiaveVista(), JSON.stringify({ pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio }));
   } catch (e) {}
 }
 
@@ -2675,6 +2771,7 @@ async function controllaStudio(){
     if (novita.length) { cambiato = true; salva(); avvisaNovita(novita); }
     if (await leggiRassegna()) cambiato = true;
     if (await leggiAliquoteScaricate()) cambiato = true;
+    if (await contControlla()) cambiato = true;
     if (cambiato && momentoBuono()) render();
     await controllaVersione();
     await copiaDelGiorno();
@@ -3230,6 +3327,8 @@ async function esci(){
   fermaControlli();
   scriviCache();
   await scriviSubito();
+  try { await contScriviOra(); } catch (e) {}
+  cont.aperta = null; cont.elenco = null; cont.errore = '';
   const email = (utenteCorrente() || {}).email || '';
   if (ONLINE) ricordaProfilo(null);
   studio.utente = null; db = null;
@@ -3579,6 +3678,9 @@ const TESTO_LEGGIMI_COPIE = () => [
   '  dati-francesco.json, dati-damiano.json, dati-loretta.json   i dati di ognuno',
   '  condivisi-....json                                           le cose condivise',
   '  utenti.json                                                  i profili (le password sono cifrate)',
+  '  ' + CARTELLA_CONT + '\\...                                         la contabilità di ogni cliente e anno',
+  'Per tornare alla contabilità di un giorno: chiudi GINEVRA e copia il file da',
+  '«Copia aaaa-mm-gg\\' + CARTELLA_CONT + '» nella cartella «' + CARTELLA_CONT + '» dello studio.',
   'Le copie più vecchie si cancellano da sole (in GINEVRA scegli quante tenerne:',
   'Impostazioni, «Copia di sicurezza automatica»).',
   'I PDF allegati agli avvisi bonari sono nella cartella «' + CARTELLA_ALLEGATI + '» qui accanto:',
@@ -3624,6 +3726,18 @@ async function faiCopia(){
     }
     try { await scriviFileCopia(copie.cartella, FILE_LEGGIMI_COPIE, new Blob(['﻿' + TESTO_LEGGIMI_COPIE()], { type: 'text/plain' })); } catch (e) {}
     try { await copiaAllegati(copie.cartella); } catch (e) { console.warn('Copia dei PDF degli avvisi non riuscita', e); }
+    try {   // la contabilità sta in una sua cartella: si copia ogni giorno, come i dati
+      const sc = await studio.cartella.getDirectoryHandle(CARTELLA_CONT);
+      let dc = null;
+      for await (const [nome, h] of sc.entries()) {
+        if (h.kind !== 'file' || !/\.json$/i.test(nome)) continue;
+        const fl = await h.getFile();
+        dc = dc || await dir.getDirectoryHandle(CARTELLA_CONT, { create: true });
+        const fh = await scriviFileCopia(dc, nome, fl);
+        if ((await fh.getFile()).size !== fl.size) throw Object.assign(new Error('Il file ' + nome + ' della contabilità non è stato copiato per intero.'), { tipo: 'incompleta' });
+        byte += fl.size;
+      }
+    } catch (e) { if (e && e.tipo === 'incompleta') throw e; if (!(e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError'))) console.warn('Copia della contabilità non riuscita', e); }
     const tolte = await pulisciCopie();
     scriviStatoCopie({ ultima: giorno, quando: adessoIso(), file: sorgenti.length, byte, errore: '', tipoErrore: '', tentativo: '' });
     copie.serve = '';
@@ -4264,6 +4378,8 @@ const ICONE = {
   condiviso: '<svg class="ico-cond" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="5.3" r="2.3"/><path d="M1.5 13.2c.4-2.4 2-3.7 4-3.7s3.6 1.3 4 3.7"/><circle cx="11.4" cy="4.6" r="1.9"/><path d="M10.6 8.9c2.2-.4 3.6.9 4 3.3"/></svg>',
   dichiarazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5l1.7 1.7 3.3-3.4"/><path d="M8.5 16h7"/></svg>',
   imu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 17l5-5"/><circle cx="10" cy="12.6" r=".9"/><circle cx="14" cy="16.4" r=".9"/></svg>',
+  aliquote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+  contabilita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M7 8h2.5M7 11.5h2.5M14.5 8H17M14.5 11.5H17M14.5 15H17M7 15h2.5"/></svg>',
   buste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h9l4 4v14.4H6z"/><path d="M15 2.8v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/><path d="M9 7.2h3"/></svg>',
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
   impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
@@ -4460,9 +4576,12 @@ function renderBarra(){
     ['redditi', 'REDDITI PF', ''],
     ['buste', 'BUSTE PAGA', ''],
     ['imu', 'CALCOLO IMU', ''],
+    ['aliquote', 'ALIQUOTE IMU', ''],
+    ['contabilita', 'CONTABILITÀ', ''],
     ['impostazioni', 'Impostazioni', '']
   ];
-  $('#menu').innerHTML = voci.map(([k, nome, extra]) => '<button data-pagina="' + k + '" class="' + (ui.pagina === k ? 'on' : '') + '"' + (ui.pagina === k ? ' aria-current="page"' : '') + '>' + ICONE[k] + '<span>' + nome + '</span>' + extra + '</button>').join('');
+  const attiva = ui.pagina === 'imu' && ui.imuScheda === 'aliquote' ? 'aliquote' : ui.pagina;
+  $('#menu').innerHTML = voci.map(([k, nome, extra]) => '<button data-pagina="' + k + '" class="' + (attiva === k ? 'on' : '') + '"' + (attiva === k ? ' aria-current="page"' : '') + '>' + ICONE[k] + '<span>' + nome + '</span>' + extra + '</button>').join('');
   renderTelefono(voci);
   renderMini();
   renderFiltroPersone();
@@ -10630,6 +10749,8 @@ function imuHtmlAliquote(){
   const anniDi = c => { const mie = Object.keys(st.aliquote[c] || {}).sort(), scar = Object.keys(sc[c] || {}).sort();
     return (mie.length ? mie.join(', ') : '') + (scar.length ? (mie.length ? ' · ' : '') + '<b class="imu-mef" title="Scaricate dai prospetti del MEF">MEF</b> ' + scar.join(', ') : ''); };
   let h = '<p class="pf-intro">Qui tieni le aliquote IMU dei comuni, anno per anno. Le trovi nel prospetto ufficiale di ogni comune sul sito del Ministero delle Finanze; quelle segnate <b class="imu-mef">MEF</b> le ha già scaricate Claude dai prospetti ufficiali e valgono per tutti nello studio. Se mancano le aliquote di un anno il calcolo usa le ultime disponibili (restano valide finché il comune non le cambia); se un comune non ne ha nessuna, usa quelle di base di legge.</p>' +
+    '<div class="imu-al-azioni"><button class="btn primario" data-az="imu-al-nuovo">Inserisci le aliquote di un comune</button>' +
+      '<button class="btn" data-az="imu-al-importa" title="Per esempio il file aliquote-imu.json preparato da Claude">Carica un file di aliquote</button><input type="file" id="imuAlFile" accept=".json,application/json" hidden></div>' +
     (imuScaricate.errore ? '<p class="imu-nota avviso">' + esc(imuScaricate.errore) + '</p>' : '') +
     '<div class="imu-al"><div class="imu-al-sx"><label class="imu-campo largo"><span>Comune</span><span class="imu-comune"><input id="imuAlCerca" data-imu-al="comune" value="' + esc(cod ? imuNomeComune(cod) : '') + '" placeholder="Scrivi il nome o il codice catastale" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><span class="imu-sugg" role="listbox" hidden></span></span></label>' +
       '<div class="dic-anno imu-al-anno"><button class="btn" data-az="imu-al-anno" data-v="-1" aria-label="Anno precedente">‹</button><span><b class="num">' + a + '</b></span><button class="btn" data-az="imu-al-anno" data-v="1" aria-label="Anno successivo">›</button></div>' +
@@ -10661,7 +10782,11 @@ function imuHtmlScaricate(cod, a, s){
 /* l'anno più recente prima di «a» da cui ripartire (scritte a mano o scaricate) */
 function imuPrecedenti(cod, a){ const o = imuOrigine(cod, a - 1); return o ? o : { anno: null, voce: null, scaricate: false }; }
 function imuHtmlFormAliquote(cod, a){
-  if (!cod) return '<div class="vuoto">Scegli un comune a sinistra.</div>';
+  if (!cod) return '<div class="imu-al-guida"><h3>Come inserire le aliquote di un comune</h3><ol>' +
+    '<li>Scrivi il nome del comune nel campo «Comune» qui a sinistra e sceglilo dall\'elenco che compare.</li>' +
+    '<li>Scegli l\'anno con le frecce ‹ ›.</li>' +
+    '<li>Premi «Parti da quelle di base di legge» (o da quelle dell\'anno prima, se ci sono) e correggi le percentuali copiandole dal prospetto del comune. Si salvano da sole mentre scrivi.</li></ol>' +
+    '<p>Hai un file con le aliquote già pronte, per esempio <b>aliquote-imu.json</b> preparato da Claude? Usa «Carica un file di aliquote»: valgono per tutti nello studio.</p></div>';
   const P = imuPrecedenti(cod, a), voce = imuVoceArchivio(cod, a), annoPrec = P.anno, prec = P.voce, x = imuComune(cod), scar = imuVoceScaricata(cod, a);
   let h = '<h2>' + esc(x.n) + ' <small>' + esc(x.p) + ', codice catastale ' + cod + '</small></h2><p class="imu-link"><a href="' + IMU_URL_MINISTERO + '" target="_blank" rel="noopener">Apri la ricerca dei prospetti sul sito del Ministero</a> (scegli la regione, il comune e l\'anno ' + a + ').</p>';
   if (!voce && scar) return h + imuHtmlScaricate(cod, a, scar);
@@ -10739,6 +10864,8 @@ function attivaEventiImu(root){
     else if (az === 'imu-al-crea') imuCreaAliquote(b.dataset.da, !!b.dataset.sovrascrivi);
     else if (az === 'imu-al-elimina') imuEliminaAliquote();
     else if (az === 'imu-al-usa-scaricate') imuEliminaAliquote(true);
+    else if (az === 'imu-al-nuovo') { const i = $('#imuAlCerca'); if (i) { i.value = ''; i.focus(); i.scrollIntoView({ block: 'center' }); i.classList.add('evidenzia'); setTimeout(() => i.classList.remove('evidenzia'), 1800); } }
+    else if (az === 'imu-al-importa') { const i = $('#imuAlFile'); if (i) { i.value = ''; i.onchange = () => imuImportaAliquote(i.files && i.files[0]); i.click(); } }
     else if (az === 'imu-al-pers-agg') { const v = imuVoceArchivio(ui.imuAlComune, ui.imuAlAnno); if (!v) return; (v.pers = v.pers || []).push({ id: uid(), nome: '', aliq: null }); imuTocca(v); imuRenderScheda('.imu-pers-riga:last-child [data-imu-pers="nome"]'); }
     else if (az === 'imu-al-pers-del') { const v = imuVoceArchivio(ui.imuAlComune, ui.imuAlAnno); if (!v) return; const annulla = istantanea(); v.pers = (v.pers || []).filter(p => p.id !== b.dataset.id); imuTocca(v); imuRenderScheda(''); annulla('Aliquota particolare eliminata'); }
   });
@@ -10852,6 +10979,54 @@ async function imuCreaAliquote(da, sovrascrivi){
   (st.aliquote[c] = st.aliquote[c] || {})[a] = nuova;
   salva(); imuRenderScheda('#imu-al-ap'); imuAggiorna(false);
   annulla(sovrascrivi ? 'Aliquote ' + a + ' ricopiate dal ' + annoPrec : da === 'scaricate' ? 'Aliquote ' + a + ' di ' + imuNomeComune(c) + ' copiate: ora sono tue' : 'Aliquote ' + a + ' di ' + imuNomeComune(c) + ' create');
+}
+/* carica un file di aliquote (stesso formato di aliquote-imu.json): si aggiunge a quelle già scaricate,
+   per tutto lo studio. Per lo stesso comune e anno quelle del file sostituiscono quelle che c'erano. */
+async function imuImportaAliquote(file){
+  if (!file) return;
+  let o = null;
+  try { o = JSON.parse(await file.text()); } catch (e) { toast('Il file non si riesce a leggere: deve essere un file .json di aliquote IMU.'); return; }
+  const nuove = pulisciAliquoteScaricate(o);
+  const voci = nuove ? Object.entries(nuove).flatMap(([c, an]) => Object.keys(an).map(a => [c, a])) : [];
+  if (!voci.length) { toast('Nel file non ci sono aliquote di comuni da caricare.'); return; }
+  const nomi = [...new Set(voci.map(([c]) => imuComune(c).n))].sort((x, y) => x.localeCompare(y, 'it'));
+  const gia = voci.filter(([c, a]) => imuVoceScaricata(c, a)).length;
+  const testo = 'Nel file ci sono le aliquote di ' + (nomi.length === 1 ? nomi[0] : nomi.length + ' comuni (' + nomi.slice(0, 8).join(', ') + (nomi.length > 8 ? '…' : '') + ')') +
+    ', ' + voci.length + (voci.length === 1 ? ' anno' : ' anni') + ' in tutto. Valgono per tutti nello studio' +
+    (gia ? '; per ' + gia + (gia === 1 ? ' comune e anno sostituiscono quelle già caricate' : ' comuni e anni sostituiscono quelle già caricate') : '') +
+    '. Le aliquote che hai scritto a mano restano come sono e, per lo stesso anno, contano di più.';
+  if (!await conferma('Caricare le aliquote del file?', testo, 'Carica')) return;
+  const senza = v => { const x = Object.assign({}, v); delete x.scaricata; return x; };
+  const quando = typeof o.aggiornata === 'string' && !isNaN(Date.parse(o.aggiornata)) ? o.aggiornata.slice(0, 40) : adessoIso();
+  try {
+    let base = {}, vecchio = null;
+    if (PROVA) base = JSON.parse(JSON.stringify(imuScaricate.dati || {}));
+    else {
+      if (!(await permessoCartella(true))) { toast('Serve il permesso per la cartella dello studio.'); return; }
+      if (await archivio.mod(FILE_ALIQUOTE_IMU)) {
+        const f = await archivio.leggi(FILE_ALIQUOTE_IMU);
+        try { vecchio = JSON.parse(f.testo); } catch (e) { vecchio = null; }
+        base = pulisciAliquoteScaricate(vecchio) || {};
+      }
+    }
+    for (const [c, an] of Object.entries(nuove)) base[c] = Object.assign(base[c] || {}, an);
+    const ult = (vecchio && typeof vecchio.aggiornata === 'string') ? vecchio.aggiornata : '';
+    const agg = ult > quando ? ult : quando;
+    if (PROVA) { imuScaricate.dati = base; imuScaricate.aggiornata = agg; imuScaricate.errore = ''; }
+    else {
+      const comuni = {};
+      for (const [c, an] of Object.entries(base)) { comuni[c] = {}; for (const [a, v] of Object.entries(an)) comuni[c][a] = senza(v); }
+      const fonte = (typeof o.fonte === 'string' && o.fonte.slice(0, 300)) || (vecchio && typeof vecchio.fonte === 'string' && vecchio.fonte.slice(0, 300)) || 'Prospetti delle aliquote IMU pubblicati sul sito del Dipartimento delle Finanze';
+      await archivio.scrivi(FILE_ALIQUOTE_IMU, JSON.stringify({ versione: 1, aggiornata: agg, fonte, comuni }, null, 1));
+      await leggiAliquoteScaricate(true);
+    }
+    const [c0] = voci[0];
+    ui.imuAlComune = c0; ui.imuAlAnno = Math.max(...voci.filter(([c]) => c === c0).map(([, a]) => +a));
+    ui.pagina = 'imu'; ui.imuScheda = 'aliquote'; render();
+    toast(voci.length === 1 ? 'Aliquote caricate' : 'Caricate le aliquote di ' + nomi.length + (nomi.length === 1 ? ' comune' : ' comuni') + ' (' + voci.length + ' anni)');
+  } catch (e) {
+    toast('Non sono riuscito a salvare le aliquote nella cartella dello studio: riprova.');
+  }
 }
 async function imuEliminaAliquote(usaScaricate){
   const st = imuStato(), c = ui.imuAlComune, a = ui.imuAlAnno, voce = imuVoceArchivio(c, a);
@@ -10971,6 +11146,752 @@ async function imuSalvaPdf(sim){
 }
 
 /* =====================================================================
+   CONTABILITÀ in partita doppia. Per ogni cliente e anno un file nella cartella dello studio,
+   «Contabilità/<id cliente>-<anno>.json», comune a tutto lo studio (lo vedono e lo usano tutti e tre).
+   Dentro: piano dei conti (ogni conto agganciato a una voce del bilancio, artt. 2424 e 2425 c.c.),
+   scritture di prima nota (righe in dare e in avere, in centesimi), eliminazioni.
+   Stato patrimoniale, conto economico, mastrini e bilancio di verifica si calcolano dalle scritture.
+   Se due persone lavorano sulla stessa contabilità le modifiche si uniscono voce per voce
+   (vince la versione più recente di ogni conto o scrittura).
+   ===================================================================== */
+const CARTELLA_CONT = 'Contabilità';
+const CHIAVE_CONT_CACHE = 'ginevra:contabilita:';
+/* le voci del bilancio: sezione (att, pas, ce), gruppo, nome, natura del saldo (D dare, A avere) */
+const CONT_VOCI = [
+  ['A-A', 'att', 'A) Crediti verso soci per versamenti ancora dovuti', 'Crediti verso soci per versamenti ancora dovuti', 'D'],
+  ['A-BI', 'att', 'B) Immobilizzazioni', 'I - Immobilizzazioni immateriali', 'D'],
+  ['A-BII', 'att', 'B) Immobilizzazioni', 'II - Immobilizzazioni materiali', 'D'],
+  ['A-BIII', 'att', 'B) Immobilizzazioni', 'III - Immobilizzazioni finanziarie', 'D'],
+  ['A-CI', 'att', 'C) Attivo circolante', 'I - Rimanenze', 'D'],
+  ['A-CII', 'att', 'C) Attivo circolante', 'II - Crediti', 'D'],
+  ['A-CIII', 'att', 'C) Attivo circolante', 'III - Attività finanziarie che non costituiscono immobilizzazioni', 'D'],
+  ['A-CIV', 'att', 'C) Attivo circolante', 'IV - Disponibilità liquide', 'D'],
+  ['A-D', 'att', 'D) Ratei e risconti', 'Ratei e risconti attivi', 'D'],
+  ['P-AI', 'pas', 'A) Patrimonio netto', 'I - Capitale', 'A'],
+  ['P-AR', 'pas', 'A) Patrimonio netto', 'II-VII - Riserve', 'A'],
+  ['P-AVIII', 'pas', 'A) Patrimonio netto', 'VIII - Utili (perdite) portati a nuovo', 'A'],
+  ['P-B', 'pas', 'B) Fondi per rischi e oneri', 'Fondi per rischi e oneri', 'A'],
+  ['P-C', 'pas', 'C) Trattamento di fine rapporto di lavoro subordinato', 'Trattamento di fine rapporto di lavoro subordinato', 'A'],
+  ['P-D', 'pas', 'D) Debiti', 'Debiti', 'A'],
+  ['P-E', 'pas', 'E) Ratei e risconti', 'Ratei e risconti passivi', 'A'],
+  ['E-A1', 'ce', 'A) Valore della produzione', '1) Ricavi delle vendite e delle prestazioni', 'A'],
+  ['E-A2', 'ce', 'A) Valore della produzione', '2) Variazioni delle rimanenze di prodotti in corso di lavorazione, semilavorati e finiti', 'A'],
+  ['E-A3', 'ce', 'A) Valore della produzione', '3) Variazioni dei lavori in corso su ordinazione', 'A'],
+  ['E-A4', 'ce', 'A) Valore della produzione', '4) Incrementi di immobilizzazioni per lavori interni', 'A'],
+  ['E-A5', 'ce', 'A) Valore della produzione', '5) Altri ricavi e proventi', 'A'],
+  ['E-B6', 'ce', 'B) Costi della produzione', '6) Per materie prime, sussidiarie, di consumo e di merci', 'D'],
+  ['E-B7', 'ce', 'B) Costi della produzione', '7) Per servizi', 'D'],
+  ['E-B8', 'ce', 'B) Costi della produzione', '8) Per godimento di beni di terzi', 'D'],
+  ['E-B9', 'ce', 'B) Costi della produzione', '9) Per il personale', 'D'],
+  ['E-B10', 'ce', 'B) Costi della produzione', '10) Ammortamenti e svalutazioni', 'D'],
+  ['E-B11', 'ce', 'B) Costi della produzione', '11) Variazioni delle rimanenze di materie prime, sussidiarie, di consumo e merci', 'D'],
+  ['E-B12', 'ce', 'B) Costi della produzione', '12) Accantonamenti per rischi', 'D'],
+  ['E-B13', 'ce', 'B) Costi della produzione', '13) Altri accantonamenti', 'D'],
+  ['E-B14', 'ce', 'B) Costi della produzione', '14) Oneri diversi di gestione', 'D'],
+  ['E-C15', 'ce', 'C) Proventi e oneri finanziari', '15) Proventi da partecipazioni', 'A'],
+  ['E-C16', 'ce', 'C) Proventi e oneri finanziari', '16) Altri proventi finanziari', 'A'],
+  ['E-C17', 'ce', 'C) Proventi e oneri finanziari', '17) Interessi e altri oneri finanziari', 'D'],
+  ['E-C17b', 'ce', 'C) Proventi e oneri finanziari', '17-bis) Utili e perdite su cambi', 'A'],
+  ['E-D18', 'ce', 'D) Rettifiche di valore di attività e passività finanziarie', '18) Rivalutazioni', 'A'],
+  ['E-D19', 'ce', 'D) Rettifiche di valore di attività e passività finanziarie', '19) Svalutazioni', 'D'],
+  ['E-20', 'ce', '20) Imposte sul reddito dell\'esercizio', '20) Imposte sul reddito dell\'esercizio, correnti, differite e anticipate', 'D']
+].map(([c, s, g, n, nat]) => ({ c, s, g, n, nat }));
+const CONT_VOCE = Object.fromEntries(CONT_VOCI.map(v => [v.c, v]));
+const contNomeVoce = c => { const v = CONT_VOCE[c]; return v ? (v.s === 'ce' ? 'CE ' : v.s === 'att' ? 'Attivo ' : 'Passivo ') + v.g.split(')')[0] + ') ' + v.n : '—'; };
+/* conti di uso comune, per partire più in fretta */
+const CONT_COMUNI = [
+  ['Cassa', 'A-CIV'], ['Banca c/c', 'A-CIV'], ['Crediti verso clienti', 'A-CII'], ['IVA a credito', 'A-CII'], ['Erario c/acconti', 'A-CII'],
+  ['Merci (rimanenze)', 'A-CI'], ['Impianti e macchinari', 'A-BII'], ['Attrezzature', 'A-BII'], ['Automezzi', 'A-BII'], ['Mobili e arredi', 'A-BII'],
+  ['Fondo ammortamento impianti e macchinari', 'A-BII'], ['Fondo ammortamento attrezzature', 'A-BII'], ['Software', 'A-BI'],
+  ['Capitale sociale', 'P-AI'], ['Riserva legale', 'P-AR'], ['Utili (perdite) portati a nuovo', 'P-AVIII'], ['Fondo TFR', 'P-C'],
+  ['Debiti verso fornitori', 'P-D'], ['IVA a debito', 'P-D'], ['Erario c/ritenute', 'P-D'], ['INPS c/contributi', 'P-D'], ['Debiti verso dipendenti', 'P-D'], ['Mutui passivi', 'P-D'],
+  ['Ricavi delle vendite', 'E-A1'], ['Ricavi per prestazioni', 'E-A1'], ['Altri ricavi e proventi', 'E-A5'],
+  ['Acquisti di merci', 'E-B6'], ['Materiale di consumo', 'E-B6'], ['Spese telefoniche', 'E-B7'], ['Energia elettrica', 'E-B7'], ['Consulenze', 'E-B7'], ['Carburanti', 'E-B6'],
+  ['Fitti passivi', 'E-B8'], ['Canoni di leasing', 'E-B8'], ['Salari e stipendi', 'E-B9'], ['Oneri sociali', 'E-B9'], ['Accantonamento TFR', 'E-B9'],
+  ['Ammortamento immobilizzazioni materiali', 'E-B10'], ['Ammortamento immobilizzazioni immateriali', 'E-B10'], ['Oneri diversi di gestione', 'E-B14'],
+  ['Interessi attivi bancari', 'E-C16'], ['Interessi passivi bancari', 'E-C17'], ['Spese e commissioni bancarie', 'E-C17'], ['Imposte sul reddito', 'E-20']
+];
+/* voce suggerita dal nome di un conto nuovo (si può sempre cambiare). L'ordine conta: le regole più precise prima */
+const CONT_SUGG = [
+  [/(ratei|risconti|rateo|risconto)\s+passiv/, 'P-E'], [/rate[oi]\b|riscont/, 'A-D'],
+  [/\biva\b.*(credit|acquist)|credit.*\biva\b/, 'A-CII'], [/\biva\b.*(debit|vendit)|debit.*\biva\b|erario c\/iva/, 'P-D'],
+  [/client|credit|\bacconti\b|anticipi a fornitori/, 'A-CII'],
+  [/fornitor|debit|mutu|finanziament|erario|inps|inail|ritenut|dipendenti c\/|banche c\/anticipi/, 'P-D'],
+  [/interessi attivi|proventi finanziari/, 'E-C16'], [/interessi|commissioni|oneri finanziari|spese banc|spese e commissioni/, 'E-C17'],
+  [/imposte sul reddito|\bires\b|\birap\b|\birpef\b/, 'E-20'],
+  [/accantonament.*(tfr|trattamento)/, 'E-B9'], [/accantonament.*rischi/, 'E-B12'], [/accantonament/, 'E-B13'],
+  [/ammortament|svalutazion/, 'E-B10'],
+  [/\bcassa\b|\bbanc|c\/c\b|poste|carta prepagata|paypal/, 'A-CIV'],
+  [/capitale/, 'P-AI'], [/riserv/, 'P-AR'], [/portat[ie] a nuovo/, 'P-AVIII'], [/\btfr\b|fine rapporto/, 'P-C'], [/fondo rischi|fondo oneri|fondi rischi/, 'P-B'],
+  [/rimanenz/, 'A-CI'], [/software|brevett|avviamento|marchi|licenz/, 'A-BI'],
+  [/impiant|macchinar|attrezzatur|automezz|autovettur|mobili|arred|fabbricat|terren|computer|macchine d'ufficio/, 'A-BII'],
+  [/partecipazion/, 'A-BIII'], [/(fitti|affitti|canoni|noleggi) attiv/, 'E-A5'],
+  [/ricav|vendit|prestazion|corrispettiv/, 'E-A1'], [/proventi|sopravvenienze attive|plusvalenz|rimborsi|contributi in conto esercizio/, 'E-A5'],
+  [/acquist|merci|materi|consum|carburant|cancelleria/, 'E-B6'], [/fitt|affitt|locazion|noleggi|leasing|canon/, 'E-B8'],
+  [/salari|stipend|oneri social|contribut|personale|compensi.*dipendent/, 'E-B9'],
+  [/oneri diversi|imposte e tasse|imu\b|tari\b|valori bollati|multe|sanzioni|minusvalenz|sopravvenienze passive|diritti camerali/, 'E-B14'],
+  [/telefon|energia|luce|\bgas\b|acqua|consulenz|assicuraz|manutenzion|pubblicit|trasport|spese|servizi|compensi|commercialista|notai|pulizi/, 'E-B7']
+];
+function contSuggerisciVoce(nome){
+  const n = String(nome || '').toLowerCase();
+  if (/fondo\s+amm|f\.do\s*amm/.test(n)) return /software|brevett|immateriali|avviamento|marchi/.test(n) ? 'A-BI' : 'A-BII';
+  for (const [re, v] of CONT_SUGG) if (re.test(n)) return v;
+  return '';
+}
+
+/* ---------- stato ---------- */
+const cont = { aperta: null, mod: -1, timer: null, inScrittura: false, errore: '', elenco: null, caricamento: false, ver: 0, verScritta: 0 };
+const fmtDataCont = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+/* aperta = { file, clienteId, anno, dati } */
+const contNomeFile = (clienteId, anno) => String(clienteId).replace(/[^\w-]/g, '_') + '-' + anno + '.json';
+const contVuota = (clienteId, anno, nome) => ({ versione: 1, clienteId, cliente: nome || '', anno: +anno, creata: adessoIso(), agg: adessoIso(), conti: [], scritture: [], eliminati: {} });
+
+/* dati che arrivano da un file: si controllano prima di usarli */
+function contPulisci(o, clienteId, anno){
+  if (!o || typeof o !== 'object') return null;
+  const txt = (v, m) => typeof v === 'string' ? v.slice(0, m) : '';
+  const t = v => typeof v === 'string' && !isNaN(Date.parse(v)) ? v : '';
+  const cent = v => Number.isInteger(v) && v >= 0 && v < 1e14 ? v : 0;
+  const d = contVuota(clienteId, anno, txt(o.cliente, 300));
+  d.creata = t(o.creata) || d.creata; d.agg = t(o.agg) || d.agg;
+  const visti = new Set();
+  for (const c of Array.isArray(o.conti) ? o.conti : []) {
+    if (!c || typeof c.id !== 'string' || !c.id || visti.has(c.id) || !CONT_VOCE[c.voce]) continue;
+    visti.add(c.id);
+    d.conti.push({ id: txt(c.id, 60), nome: txt(c.nome, 200) || 'Conto', voce: c.voce, codice: txt(c.codice, 30), agg: t(c.agg), aggDa: txt(c.aggDa, 40) });
+  }
+  const viste = new Set();
+  for (const s of Array.isArray(o.scritture) ? o.scritture : []) {
+    if (!s || typeof s.id !== 'string' || !s.id || viste.has(s.id) || !/^\d{4}-\d\d-\d\d$/.test(s.data || '')) continue;
+    viste.add(s.id);
+    const righe = (Array.isArray(s.righe) ? s.righe : []).filter(r => r && typeof r.conto === 'string').slice(0, 200)
+      .map(r => ({ conto: txt(r.conto, 60), dare: cent(r.dare), avere: cent(r.avere), nota: txt(r.nota, 200) }));
+    d.scritture.push({ id: txt(s.id, 60), data: s.data, descr: txt(s.descr, 300), causale: txt(s.causale, 20) || 'generica', righe, creata: t(s.creata), agg: t(s.agg), aggDa: txt(s.aggDa, 40) });
+  }
+  if (o.eliminati && typeof o.eliminati === 'object') for (const [k, v] of Object.entries(o.eliminati)) if (typeof k === 'string' && t(v)) d.eliminati[k.slice(0, 60)] = v;
+  return d;
+}
+/* unisce «b» dentro «a» senza cambiare l'oggetto «a» (le finestre aperte continuano a lavorare sugli stessi dati) */
+function contFondiIn(a, b){ const m = contFondi(a, b); a.conti = m.conti; a.scritture = m.scritture; a.eliminati = m.eliminati; a.agg = m.agg; a.cliente = m.cliente; return a; }
+/* unione di due versioni della stessa contabilità: per ogni conto e scrittura vince la più recente,
+   le eliminazioni valgono se più recenti della modifica */
+function contFondi(a, b){
+  const el = Object.assign({}, a.eliminati);
+  for (const [k, v] of Object.entries(b.eliminati || {})) if (!el[k] || v > el[k]) el[k] = v;
+  const unisci = (x, y) => {
+    const m = new Map();
+    for (const it of x.concat(y)) { const p = m.get(it.id); if (!p || (it.agg || '') > (p.agg || '')) m.set(it.id, it); }
+    return [...m.values()].filter(it => !(el[it.id] && el[it.id] >= (it.agg || '')));
+  };
+  return Object.assign({}, a, { cliente: a.cliente || b.cliente, agg: (a.agg || '') > (b.agg || '') ? a.agg : b.agg, conti: unisci(a.conti, b.conti), scritture: unisci(a.scritture, b.scritture), eliminati: el });
+}
+
+/* ---------- file ---------- */
+const contChiaveProva = f => CARTELLA_CONT + '/' + f;
+async function contCartella(crea){
+  if (!(await permessoCartella(!!crea))) throw Object.assign(new Error('Manca il permesso per la cartella dello studio'), { name: 'NotAllowedError' });
+  return studio.cartella.getDirectoryHandle(CARTELLA_CONT, { create: !!crea });
+}
+async function contLeggiFile(file){
+  if (PROVA) { const o = provaLeggi(contChiaveProva(file)); return o ? { testo: o.testo, mod: o.mod } : null; }
+  let fh;
+  try { fh = await (await contCartella(false)).getFileHandle(file); }
+  catch (e) { if (e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError')) return null; throw e; }
+  const f = await fh.getFile();
+  return { testo: await f.text(), mod: f.lastModified };
+}
+async function contModFile(file){
+  if (PROVA) { const o = provaLeggi(contChiaveProva(file)); return o ? o.mod : 0; }
+  try { const fh = await (await contCartella(false)).getFileHandle(file); return fh.mod ? await fh.mod() : (await fh.getFile()).lastModified; }
+  catch (e) { if (e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError')) return 0; throw e; }
+}
+async function contScriviFile(file, testo){
+  if (PROVA) return provaScrivi(contChiaveProva(file), testo);
+  const fh = await (await contCartella(true)).getFileHandle(file, { create: true });
+  const w = await fh.createWritable();
+  try { await w.write(new Blob([testo], { type: 'application/json' })); await w.close(); }
+  catch (e) { try { await w.abort(); } catch (x) {} throw e; }
+  if (fh.ultimoMod != null) return fh.ultimoMod;
+  return (await fh.getFile()).lastModified;
+}
+/* elenco delle contabilità che ci sono nella cartella: [{ file, clienteId, anno }] */
+async function contElenco(){
+  const out = [];
+  const leggiNome = n => { const m = /^(.+)-(\d{4})\.json$/.exec(n); if (m) out.push({ file: n, clienteId: m[1], anno: +m[2] }); };
+  if (PROVA) {
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), p = 'gestionale-studio:prova:' + CARTELLA_CONT + '/'; if (k && k.startsWith(p)) leggiNome(k.slice(p.length)); } } catch (e) {}
+    for (const k of provaMemoria.keys()) if (k.startsWith(CARTELLA_CONT + '/') && !out.some(x => x.file === k.slice(CARTELLA_CONT.length + 1))) leggiNome(k.slice(CARTELLA_CONT.length + 1));
+    return out;
+  }
+  try { for await (const n of (await contCartella(false)).keys()) leggiNome(n); }
+  catch (e) { if (!(e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError'))) throw e; }
+  return out;
+}
+/* copia sul computer/telefono delle modifiche non ancora arrivate nella cartella */
+function contCache(file, dati, salvato){ try { localStorage.setItem(CHIAVE_CONT_CACHE + file, JSON.stringify({ salvato: !!salvato, dati })); } catch (e) {} }
+function contDaCache(file){ try { const o = JSON.parse(localStorage.getItem(CHIAVE_CONT_CACHE + file)); return o && o.dati ? o : null; } catch (e) { return null; } }
+
+async function contApri(clienteId, anno, riapri){
+  if (!clienteId || !(+anno >= 2000 && +anno <= 2100)) return;
+  const file = contNomeFile(clienteId, anno), nome = nomeCliente(clienteId);
+  cont.caricamento = true; render();
+  try {
+    if (cont.aperta && cont.aperta.file !== file) await contScriviOra();
+    if (cont.chiusura) { try { await cont.chiusura; } catch (e) {} cont.chiusura = null; }   // la contabilità appena chiusa finisce di salvarsi
+    let dati = null, mod = 0, creata = false;
+    const f = await contLeggiFile(file);
+    if (f) { let o = null; try { o = JSON.parse(f.testo); } catch (e) {} dati = contPulisci(o, clienteId, anno); mod = f.mod; if (!dati) throw new Error('Il file della contabilità non si riesce a leggere'); }
+    const c = contDaCache(file);
+    if (c && !c.salvato) { const dc = contPulisci(c.dati, clienteId, anno); if (dc) dati = dati ? contFondi(dati, dc) : dc; }
+    if (!dati && riapri) { ui.contFile = ''; return; }   // riaprendo il programma: se il file non c'è più non se ne crea uno vuoto
+    if (!dati) {
+      dati = contVuota(clienteId, anno, nome); creata = true;
+      const prec = await contLeggiFile(contNomeFile(clienteId, anno - 1)).catch(() => null);   // il piano dei conti continua dall'anno prima
+      const dp = prec ? contPulisci((() => { try { return JSON.parse(prec.testo); } catch (e) { return null; } })(), clienteId, anno - 1) : null;
+      if (dp) dati.conti = dp.conti.map(x => Object.assign({}, x, { agg: adessoIso(), aggDa: studio.utente || '' }));
+    }
+    if (nome) dati.cliente = nome;
+    cont.aperta = { file, clienteId, anno: +anno, dati }; cont.mod = mod; cont.errore = ''; cont.ver = cont.verScritta = 0;
+    ui.contFile = file; ui.contCliente = clienteId; ui.contAnno = +anno;
+    if (creata || (c && !c.salvato)) contModificata(true);
+    if (creata) toast('Contabilità ' + anno + ' di ' + (nome || 'cliente') + ' creata' + (dati.conti.length ? ': ho ripreso il piano dei conti del ' + (anno - 1) + '.' : '.'));
+  } catch (e) {
+    cont.errore = 'Non riesco ad aprire la contabilità: ' + (e && e.message ? e.message : 'errore') + '.';
+    toast(cont.errore);
+  } finally { cont.caricamento = false; render(); }
+}
+function contChiudi(){ cont.chiusura = contScriviOra(); cont.aperta = null; ui.contFile = ''; cont.elenco = null; render(); }
+
+/* ---------- salvataggio (unisce prima di scrivere se qualcun altro ha cambiato il file) ---------- */
+function contModificata(subito){
+  const a = cont.aperta; if (!a) return;
+  a.dati.agg = adessoIso(); cont.ver++;
+  contCache(a.file, a.dati, false);
+  clearTimeout(cont.timer);
+  cont.timer = setTimeout(() => contScriviOra(), subito ? 10 : 700);
+  contStato();
+}
+async function contScriviOra(ritenta){
+  clearTimeout(cont.timer); cont.timer = null;
+  const a = cont.aperta;
+  if (!a || cont.inScrittura || cont.ver === cont.verScritta) return;
+  cont.inScrittura = true;
+  let riprova = false;
+  try {
+    const m = await contModFile(a.file);
+    if (m && m !== cont.mod) {   // l'ha cambiato qualcun altro: prima si unisce
+      const f = await contLeggiFile(a.file);
+      const r = f ? contPulisci((() => { try { return JSON.parse(f.testo); } catch (e) { return null; } })(), a.clienteId, a.anno) : null;
+      if (r) contFondiIn(a.dati, r);
+    }
+    const v = cont.ver;
+    const mw = await contScriviFile(a.file, JSON.stringify(a.dati));
+    if (cont.aperta === a) { cont.mod = mw; cont.verScritta = v; }
+    contCache(a.file, a.dati, cont.aperta !== a || cont.ver === v);
+    cont.errore = '';
+  } catch (e) {
+    if (e && e.name === 'InvalidModificationError' && !ritenta) riprova = true;
+    else cont.errore = 'La contabilità non è arrivata nella cartella dello studio: è salvata qui e riprovo da solo.';
+  } finally { cont.inScrittura = false; }
+  if (riprova && cont.aperta === a) { cont.mod = -1; return contScriviOra(true); }
+  if (cont.aperta && cont.ver !== cont.verScritta && !cont.timer && !cont.errore) cont.timer = setTimeout(() => contScriviOra(), 300);   // modifiche arrivate durante la scrittura
+  contStato();
+}
+/* controllo periodico (insieme a quello della cartella): prende le modifiche degli altri */
+async function contControlla(){
+  const a = cont.aperta;
+  if (!a || cont.inScrittura || cont.timer) return false;
+  try {
+    if (cont.ver !== cont.verScritta) { await contScriviOra(); return true; }
+    const m = await contModFile(a.file);
+    if (!m || m === cont.mod) return false;
+    const f = await contLeggiFile(a.file);
+    const r = f ? contPulisci((() => { try { return JSON.parse(f.testo); } catch (e) { return null; } })(), a.clienteId, a.anno) : null;
+    if (!r || cont.aperta !== a) return false;
+    contFondiIn(a.dati, r); cont.mod = f.mod; contCache(a.file, a.dati, true);
+    return true;
+  } catch (e) { return false; }
+}
+function contStato(){
+  const el = $('#contStato'); if (!el) return;
+  el.textContent = cont.errore ? cont.errore : cont.timer || cont.inScrittura ? 'Salvo…' : 'Salvata nella cartella dello studio';
+  el.classList.toggle('rosso', !!cont.errore);
+}
+
+/* ---------- calcoli ---------- */
+const contConto = id => cont.aperta && cont.aperta.dati.conti.find(c => c.id === id);
+const contOrdinate = d => d.scritture.slice().sort((x, y) => x.data.localeCompare(y.data) || (x.creata || '').localeCompare(y.creata || '') || x.id.localeCompare(y.id));
+/* saldi per conto: { id: { dare, avere, n } } (solo scritture dell'anno) */
+function contSaldi(d){
+  const s = {};
+  for (const sc of d.scritture) for (const r of sc.righe) {
+    const x = s[r.conto] || (s[r.conto] = { dare: 0, avere: 0, n: 0 });
+    x.dare += r.dare; x.avere += r.avere; x.n++;
+  }
+  return s;
+}
+/* importo di un conto nel suo verso naturale (positivo = saldo «giusto» per la voce) */
+const contImportoConto = (c, x) => !x ? 0 : CONT_VOCE[c.voce].nat === 'D' ? x.dare - x.avere : x.avere - x.dare;
+function contBilancio(d){
+  const S = contSaldi(d), per = {};
+  for (const v of CONT_VOCI) per[v.c] = { tot: 0, conti: [] };
+  for (const c of d.conti) {
+    const x = S[c.id]; if (!x) continue;
+    const imp = contImportoConto(c, x);
+    per[c.voce].tot += imp; per[c.voce].conti.push({ c, imp, x });
+  }
+  const somma = pred => CONT_VOCI.filter(pred).reduce((t, v) => t + per[v.c].tot, 0);
+  const vce = c => per[c].tot;
+  const A = somma(v => v.s === 'ce' && v.g.startsWith('A)')), B = somma(v => v.s === 'ce' && v.g.startsWith('B)'));
+  const C = vce('E-C15') + vce('E-C16') - vce('E-C17') + vce('E-C17b'), D = vce('E-D18') - vce('E-D19');
+  const primaImposte = A - B + C + D, utile = primaImposte - vce('E-20');
+  const attivo = somma(v => v.s === 'att'), passivo = somma(v => v.s === 'pas') + utile;
+  let dare = 0, avere = 0, senzaConto = 0;
+  for (const sc of d.scritture) for (const r of sc.righe) { dare += r.dare; avere += r.avere; if (!d.conti.some(c => c.id === r.conto)) senzaConto += r.dare + r.avere; }
+  return { per, A, B, C, D, primaImposte, imposte: vce('E-20'), utile, attivo, passivo, dare, avere, senzaConto, S };
+}
+
+/* ---------- pagina ---------- */
+const CONT_SCHEDE = [['giornale', 'Prima nota'], ['conti', 'Piano dei conti'], ['mastrini', 'Mastrini'], ['verifica', 'Bilancio di verifica'], ['sp', 'Stato patrimoniale'], ['ce', 'Conto economico']];
+const fmtC = cent => fmtImportoCampo(cent);
+const fmtCSegno = cent => cent < 0 ? '(' + fmtImportoCampo(-cent) + ')' : fmtImportoCampo(cent);
+function contNomeCliente(id, d){ return nomeCliente(id) || (d && d.cliente) || 'Cliente non più in elenco'; }
+
+function renderContabilita(pag){
+  const a = cont.aperta;
+  if (!a && ui.contFile && ui.contCliente && ui.contAnno && !cont.caricamento && !cont.errore) { contApri(ui.contCliente, ui.contAnno, true); return; }
+  if (!a || cont.caricamento) return renderContScelta(pag);
+  if (!CONT_SCHEDE.some(s => s[0] === ui.contScheda)) ui.contScheda = 'giornale';
+  const d = a.dati, B = contBilancio(d);
+  pag.innerHTML = '<div class="pf cont" id="contRoot">' +
+    '<div class="pag-testa pf-testa"><div class="pf-titolo"><h1>Contabilità <small>' + esc(contNomeCliente(a.clienteId, d)) + ' · ' + a.anno + '</small></h1><span class="pf-stato" id="contStato"></span></div>' +
+      '<button class="btn" data-az="cont-cambia">Cambia cliente o anno</button>' +
+      (PROVA ? '' : '<button class="btn" data-az="cont-stampa" title="Stampa la scheda che hai davanti (o salvala in PDF dalla finestra di stampa)">Stampa</button>') +
+      '<button class="btn primario" data-az="cont-nuova">Nuova scrittura</button></div>' +
+    '<div class="pf-schede" role="tablist" aria-label="Schede della contabilità">' + CONT_SCHEDE.map(([k, n]) => '<button role="tab" data-az="cont-scheda" data-v="' + k + '" aria-selected="' + (ui.contScheda === k) + '" class="' + (ui.contScheda === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="pf-corpo"><div class="pf-main" id="contMain">' + contHtmlScheda(a, B) + '</div><aside class="pf-lato" id="contLato">' + contHtmlLato(a, B) + '</aside></div>' +
+    '<datalist id="contElencoConti">' + d.conti.slice().sort((x, y) => x.nome.localeCompare(y.nome, 'it')).map(c => '<option value="' + esc(c.nome) + '">' + esc(contNomeVoce(c.voce)) + '</option>').join('') + '</datalist></div>';
+  attivaEventiCont($('#contRoot', pag));
+  contStato();
+  const on = $('.pf-schede .on', pag); if (on && window.innerWidth <= 760) try { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+}
+function contHtmlLato(a, B){
+  const q = B.attivo - B.passivo;
+  return '<div class="pf-totale"><span>' + (B.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio ' + a.anno + '</span><b class="num">' + fmtC(Math.abs(B.utile)) + ' €</b></div>' +
+    '<div class="cont-lato"><h3>Situazione</h3>' +
+    '<dl><dt>Scritture</dt><dd class="num">' + a.dati.scritture.length + '</dd><dt>Conti</dt><dd class="num">' + a.dati.conti.length + '</dd>' +
+    '<dt>Totale attivo</dt><dd class="num">' + fmtC(B.attivo) + '</dd><dt>Totale passivo e netto</dt><dd class="num">' + fmtC(B.passivo) + '</dd>' +
+    '<dt>' + (B.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio</dt><dd class="num ' + (B.utile >= 0 ? 'verde' : 'rosso') + '">' + fmtC(Math.abs(B.utile)) + '</dd></dl>' +
+    (B.dare === B.avere && q === 0 ? '<p class="cont-ok">Dare e avere quadrano.</p>' : '<p class="cont-ko">Attenzione: ' + (B.dare !== B.avere ? 'dare e avere non quadrano (differenza ' + fmtC(B.dare - B.avere) + ')' : 'lo stato patrimoniale non quadra (differenza ' + fmtC(q) + ')') + '.</p>') +
+    '<p class="pf-nota">Il file è nella cartella dello studio, in «' + CARTELLA_CONT + '»: lo vedono e lo modificano tutti nello studio.</p></div>';
+}
+function contHtmlScheda(a, B){
+  switch (ui.contScheda) {
+    case 'conti': return contHtmlConti(a, B);
+    case 'mastrini': return contHtmlMastrini(a, B);
+    case 'verifica': return contHtmlVerifica(a, B);
+    case 'sp': return contHtmlSP(a, B);
+    case 'ce': return contHtmlCE(a, B);
+    default: return contHtmlGiornale(a, B);
+  }
+}
+
+/* --- scelta del cliente e dell'anno --- */
+function renderContScelta(pag){
+  const anno = ui.contAnnoScelta || +oggi().slice(0, 4);
+  const clienti = db.clienti.slice().sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
+  pag.innerHTML = '<div class="pf cont" id="contRoot"><div class="pag-testa pf-testa"><div class="pf-titolo"><h1>Contabilità</h1></div></div>' +
+    '<div class="pf-main cont-scelta">' +
+    (cont.caricamento ? '<div class="vuoto"><span class="acc-rotella" aria-hidden="true"></span> Apro la contabilità…</div>' :
+    '<section class="cont-apri"><h2>Apri o crea una contabilità</h2><p class="pf-intro">Scegli il cliente e l\'anno: si apre la prima nota in partita doppia. Ogni scrittura finisce da sola nello stato patrimoniale e nel conto economico.</p>' +
+      (cont.errore ? '<p class="imu-nota avviso">' + esc(cont.errore) + '</p>' : '') +
+      (clienti.length ? '<form class="cont-apri-frm" id="contApriFrm" autocomplete="off"><label>Cliente<input name="cliente" list="contClienti" placeholder="Scrivi il nome del cliente" value="' + esc(nomeCliente(ui.contCliente) || '') + '" autofocus></label>' +
+        '<label>Anno<input name="anno" type="number" min="2000" max="2100" value="' + anno + '"></label><button class="btn primario" type="submit">Apri</button></form>' +
+        '<datalist id="contClienti">' + clienti.map(c => '<option value="' + esc(c.nome) + '">').join('') + '</datalist><p class="frm-avviso rosso" id="contApriErr" hidden></p>'
+        : '<p class="vuoto">Non ci sono ancora clienti: aggiungili nella pagina Clienti e poi torna qui.</p>') + '</section>' +
+    '<section class="cont-esistenti"><h2>Contabilità già aperte</h2><div id="contEsistenti">' + contHtmlEsistenti() + '</div></section>') +
+    '</div></div>';
+  if (!cont.caricamento) {
+    attivaEventiCont($('#contRoot', pag));
+    if (!cont.elenco) contElenco().then(async l => {
+      for (const x of l) if (!nomeCliente(x.clienteId)) {   // cliente che non è nel proprio elenco: il nome si legge dal file
+        try { const f = await contLeggiFile(x.file); const o = f && JSON.parse(f.testo); if (o && typeof o.cliente === 'string') x.nome = o.cliente.slice(0, 300); } catch (e) {}
+      }
+      cont.elenco = l; const el = $('#contEsistenti'); if (el) el.innerHTML = contHtmlEsistenti();
+    }).catch(() => { cont.elenco = []; const el = $('#contEsistenti'); if (el) el.innerHTML = contHtmlEsistenti(); });
+  }
+}
+function contHtmlEsistenti(){
+  if (!cont.elenco) return '<p class="vuoto">Cerco nella cartella dello studio…</p>';
+  if (!cont.elenco.length) return '<p class="vuoto">Ancora nessuna: la prima la crei qui sopra.</p>';
+  const nome = x => nomeCliente(x.clienteId) || x.nome || 'Cliente non più in elenco';
+  const l = cont.elenco.slice().sort((x, y) => nome(x).localeCompare(nome(y), 'it') || y.anno - x.anno);
+  return '<ul class="cont-elenco">' + l.map(x => '<li><button class="btn-testo" data-az="cont-apri" data-c="' + esc(x.clienteId) + '" data-a="' + x.anno + '">' + esc(nome(x)) + '</button><span class="num">' + x.anno + '</span></li>').join('') + '</ul>';
+}
+
+/* --- prima nota (libro giornale) --- */
+function contHtmlGiornale(a, B){
+  const d = a.dati, q = norm(ui.contCerca || '');
+  const tutte = contOrdinate(d), numero = new Map(tutte.map((s, i) => [s.id, i + 1]));
+  const vis = q ? tutte.filter(s => norm(s.descr).includes(q) || s.righe.some(r => norm((contConto(r.conto) || {}).nome || '').includes(q))) : tutte;
+  let h = '<div class="cont-barra"><input type="search" id="contCerca" placeholder="Cerca nelle scritture (descrizione o conto)" value="' + esc(ui.contCerca || '') + '"><span class="spazio"></span>' +
+    '<button class="btn" data-az="cont-nuova">+ Nuova scrittura</button></div>';
+  if (!d.scritture.length) return h + '<div class="vuoto cont-vuoto"><p>Ancora nessuna scrittura.</p><p>Premi «Nuova scrittura»: scegli i conti (quelli che non esistono li crei mentre scrivi) e metti gli importi in dare e in avere. Per fatture, pagamenti e incassi c\'è la causale che prepara le righe, con l\'IVA già calcolata.</p></div>';
+  h += '<table class="cont-tab cont-giornale"><thead><tr><th class="num">N.</th><th>Data</th><th>Descrizione</th><th>Conto</th><th class="num">Dare</th><th class="num">Avere</th></tr></thead><tbody>';
+  for (const s of vis) {
+    s.righe.forEach((r, i) => {
+      const c = contConto(r.conto);
+      h += '<tr class="cont-sc' + (i === 0 ? ' prima' : '') + '" data-az="cont-apri-sc" data-id="' + esc(s.id) + '">' +
+        (i === 0 ? '<td class="num" rowspan="' + s.righe.length + '">' + numero.get(s.id) + '</td><td rowspan="' + s.righe.length + '">' + fmtDataCont(s.data) + '</td><td rowspan="' + s.righe.length + '">' + esc(s.descr || '—') + '</td>' : '') +
+        '<td class="' + (r.avere ? 'cont-avere' : '') + '">' + esc(c ? c.nome : 'conto eliminato') + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td></tr>';
+    });
+  }
+  const td = vis.reduce((t, s) => t + s.righe.reduce((x, r) => x + r.dare, 0), 0), ta = vis.reduce((t, s) => t + s.righe.reduce((x, r) => x + r.avere, 0), 0);
+  h += '</tbody><tfoot><tr><td colspan="4">Totali' + (q ? ' delle scritture trovate (' + vis.length + ')' : '') + '</td><td class="num">' + fmtC(td) + '</td><td class="num">' + fmtC(ta) + '</td></tr></tfoot></table>';
+  return h;
+}
+
+/* --- piano dei conti --- */
+function contHtmlConti(a, B){
+  const d = a.dati;
+  let h = '<div class="cont-barra"><p class="pf-intro">Ogni conto sta in una voce del bilancio: è la voce che decide dove finisce il suo saldo nello stato patrimoniale o nel conto economico. I conti nuovi li puoi creare anche mentre scrivi una scrittura.</p>' +
+    '<button class="btn" data-az="cont-comuni">Aggiungi i conti più usati</button></div>';
+  for (const [s, tit] of [['att', 'Stato patrimoniale — Attivo'], ['pas', 'Stato patrimoniale — Passivo e netto'], ['ce', 'Conto economico']]) {
+    h += '<h2 class="cont-sez">' + tit + '</h2>';
+    let g = '';
+    for (const v of CONT_VOCI.filter(x => x.s === s)) {
+      if (v.g !== g) { g = v.g; h += '<h3 class="cont-gruppo">' + esc(g) + '</h3>'; }
+      const conti = d.conti.filter(c => c.voce === v.c).sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
+      h += '<div class="cont-voce"><div class="cont-voce-testa"><span>' + esc(v.n) + '</span><button class="btn-testo" data-az="cont-nuovo-conto" data-v="' + v.c + '">+ conto</button></div>' +
+        (conti.length ? '<ul class="cont-conti">' + conti.map(c => { const x = B.S[c.id]; return '<li><button class="btn-testo" data-az="cont-modifica-conto" data-id="' + esc(c.id) + '">' + esc(c.nome) + '</button>' +
+          '<span class="num">' + (x ? fmtCSegno(contImportoConto(c, x)) : '—') + '</span></li>'; }).join('') + '</ul>' : '') + '</div>';
+    }
+  }
+  return h;
+}
+
+/* --- mastrini --- */
+function contHtmlMastrini(a, B){
+  const d = a.dati, usati = d.conti.filter(c => B.S[c.id]).sort((x, y) => x.nome.localeCompare(y.nome, 'it'));
+  if (!usati.length) return '<div class="vuoto">Il mastrino di un conto mostra i suoi movimenti: compare quando ci sono scritture.</div>';
+  if (!usati.some(c => c.id === ui.contConto)) ui.contConto = usati[0].id;
+  const c = contConto(ui.contConto), nat = CONT_VOCE[c.voce].nat, tutte = contOrdinate(d), numero = new Map(tutte.map((s, i) => [s.id, i + 1]));
+  let h = '<div class="cont-barra"><label class="cont-scegli">Conto <select id="contMastrinoConto">' + usati.map(x => '<option value="' + esc(x.id) + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select></label>' +
+    '<span class="cont-voce-di">' + esc(contNomeVoce(c.voce)) + '</span></div>' +
+    '<table class="cont-tab"><thead><tr><th>Data</th><th class="num">N.</th><th>Descrizione</th><th class="num">Dare</th><th class="num">Avere</th><th class="num">Saldo</th></tr></thead><tbody>';
+  let saldo = 0, td = 0, ta = 0;
+  for (const s of tutte) for (const r of s.righe) {
+    if (r.conto !== c.id) continue;
+    td += r.dare; ta += r.avere; saldo += r.dare - r.avere;
+    h += '<tr data-az="cont-apri-sc" data-id="' + esc(s.id) + '" class="cont-sc"><td>' + fmtDataCont(s.data) + '</td><td class="num">' + numero.get(s.id) + '</td><td>' + esc(s.descr || '—') + '</td><td class="num">' + (r.dare ? fmtC(r.dare) : '') + '</td><td class="num">' + (r.avere ? fmtC(r.avere) : '') + '</td>' +
+      '<td class="num">' + fmtC(Math.abs(saldo)) + ' ' + (saldo > 0 ? 'D' : saldo < 0 ? 'A' : '') + '</td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td colspan="3">Totali e saldo</td><td class="num">' + fmtC(td) + '</td><td class="num">' + fmtC(ta) + '</td><td class="num">' + fmtC(Math.abs(saldo)) + ' ' + (saldo > 0 ? 'D' : saldo < 0 ? 'A' : '') + '</td></tr></tfoot></table>';
+  if ((nat === 'D' && saldo < 0) || (nat === 'A' && saldo > 0)) h += '<p class="imu-nota avviso">Il saldo è ' + (saldo < 0 ? 'in avere' : 'in dare') + ', al contrario di quello che ci si aspetta per questa voce: nel bilancio compare in negativo. Se è un fondo di rettifica (per esempio un fondo ammortamento) va bene così.</p>';
+  return h;
+}
+
+/* --- bilancio di verifica --- */
+function contHtmlVerifica(a, B){
+  const d = a.dati, righe = d.conti.filter(c => B.S[c.id]).sort((x, y) => CONT_VOCI.findIndex(v => v.c === x.voce) - CONT_VOCI.findIndex(v => v.c === y.voce) || x.nome.localeCompare(y.nome, 'it'));
+  if (!righe.length) return '<div class="vuoto">Il bilancio di verifica compare quando ci sono scritture.</div>';
+  let sd = 0, sa = 0;
+  let h = '<table class="cont-tab"><thead><tr><th>Conto</th><th>Voce</th><th class="num">Dare</th><th class="num">Avere</th><th class="num">Saldo dare</th><th class="num">Saldo avere</th></tr></thead><tbody>';
+  for (const c of righe) {
+    const x = B.S[c.id], s = x.dare - x.avere;
+    if (s > 0) sd += s; else sa -= s;
+    h += '<tr><td>' + esc(c.nome) + '</td><td class="cont-voce-di">' + esc(contNomeVoce(c.voce)) + '</td><td class="num">' + fmtC(x.dare) + '</td><td class="num">' + fmtC(x.avere) + '</td><td class="num">' + (s > 0 ? fmtC(s) : '') + '</td><td class="num">' + (s < 0 ? fmtC(-s) : '') + '</td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td colspan="2">Totali</td><td class="num">' + fmtC(B.dare) + '</td><td class="num">' + fmtC(B.avere) + '</td><td class="num">' + fmtC(sd) + '</td><td class="num">' + fmtC(sa) + '</td></tr></tfoot></table>' +
+    (B.dare === B.avere && sd === sa ? '<p class="cont-ok">Il totale dare è uguale al totale avere: la partita doppia quadra.</p>' : '<p class="cont-ko">Dare e avere non quadrano: controlla le scritture.</p>');
+  return h;
+}
+
+/* --- stato patrimoniale e conto economico --- */
+function contRigheVoce(B, v, segno = 1){
+  const x = B.per[v.c];
+  if (!x.conti.length) return '';
+  const uguale = norm(v.g.replace(/^[A-Z0-9]+\)\s*/, '')) === norm(v.n);   // la voce è tutto il gruppo: basta la riga del gruppo
+  return (uguale ? '' : '<tr class="cont-bil-voce"><td>' + esc(v.n) + '</td><td class="num">' + fmtCSegno(segno * x.tot) + '</td></tr>') +
+    (ui.contDettaglio === false ? '' : x.conti.sort((p, q) => p.c.nome.localeCompare(q.c.nome, 'it')).map(y => '<tr class="cont-bil-conto"><td>' + esc(y.c.nome) + '</td><td class="num">' + fmtCSegno(segno * y.imp) + '</td></tr>').join(''));
+}
+function contIntestazioneBil(a, titolo){
+  return '<div class="cont-bil-testa"><h2>' + titolo + ' al 31/12/' + a.anno + '</h2><p>' + esc(contNomeCliente(a.clienteId, a.dati)) + '</p>' +
+    '<label class="chk cont-dett"><input type="checkbox" id="contDettaglio"' + (ui.contDettaglio === false ? '' : ' checked') + '> Mostra i conti sotto ogni voce</label></div>';
+}
+function contHtmlSP(a, B){
+  const sezione = (s, titolo) => {
+    let h = '<table class="cont-bil"><thead><tr><th colspan="2">' + titolo + '</th></tr></thead><tbody>', g = '', totG = 0;
+    const gruppi = [...new Set(CONT_VOCI.filter(v => v.s === s).map(v => v.g))];
+    for (g of gruppi) {
+      const voci = CONT_VOCI.filter(v => v.s === s && v.g === g);
+      let tot = voci.reduce((t, v) => t + B.per[v.c].tot, 0);
+      let righe = voci.map(v => contRigheVoce(B, v)).join('');
+      if (s === 'pas' && g.startsWith('A)')) { tot += B.utile; righe += '<tr class="cont-bil-voce"><td>IX - ' + (B.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio</td><td class="num">' + fmtCSegno(B.utile) + '</td></tr>'; }
+      if (!righe && !tot) continue;
+      h += '<tr class="cont-bil-gruppo"><td>' + esc(g) + '</td><td class="num">' + fmtCSegno(tot) + '</td></tr>' + righe;
+      totG += tot;
+    }
+    return h + '</tbody><tfoot><tr><td>Totale ' + titolo.toLowerCase() + '</td><td class="num">' + fmtCSegno(totG) + '</td></tr></tfoot></table>';
+  };
+  const q = B.attivo - B.passivo;
+  return '<div class="cont-bilancio">' + contIntestazioneBil(a, 'Stato patrimoniale') +
+    '<div class="cont-sp">' + sezione('att', 'Attivo') + sezione('pas', 'Passivo') + '</div>' +
+    (q === 0 ? '<p class="cont-ok">Il totale dell\'attivo è uguale al totale del passivo (con il risultato dell\'esercizio).</p>' : '<p class="cont-ko">Attivo e passivo non quadrano: differenza ' + fmtCSegno(q) + '.</p>') + '</div>';
+}
+function contHtmlCE(a, B){
+  const voci = g => CONT_VOCI.filter(v => v.s === 'ce' && v.g === g);
+  const riga = (cls, t, v) => '<tr class="' + cls + '"><td>' + t + '</td><td class="num">' + fmtCSegno(v) + '</td></tr>';
+  let h = '<div class="cont-bilancio">' + contIntestazioneBil(a, 'Conto economico') + '<table class="cont-bil cont-ce"><tbody>';
+  h += riga('cont-bil-gruppo', 'A) Valore della produzione', B.A) + voci('A) Valore della produzione').map(v => contRigheVoce(B, v)).join('') + riga('cont-bil-tot', 'Totale valore della produzione (A)', B.A);
+  h += riga('cont-bil-gruppo', 'B) Costi della produzione', B.B) + voci('B) Costi della produzione').map(v => contRigheVoce(B, v)).join('') + riga('cont-bil-tot', 'Totale costi della produzione (B)', B.B);
+  h += riga('cont-bil-diff', 'Differenza tra valore e costi della produzione (A − B)', B.A - B.B);
+  h += riga('cont-bil-gruppo', 'C) Proventi e oneri finanziari', B.C) + ['E-C15', 'E-C16'].map(c => contRigheVoce(B, CONT_VOCE[c])).join('') + contRigheVoce(B, CONT_VOCE['E-C17'], -1) + contRigheVoce(B, CONT_VOCE['E-C17b']) + riga('cont-bil-tot', 'Totale proventi e oneri finanziari (C)', B.C);
+  h += riga('cont-bil-gruppo', 'D) Rettifiche di valore di attività e passività finanziarie', B.D) + contRigheVoce(B, CONT_VOCE['E-D18']) + contRigheVoce(B, CONT_VOCE['E-D19'], -1) + riga('cont-bil-tot', 'Totale rettifiche (D)', B.D);
+  h += riga('cont-bil-diff', 'Risultato prima delle imposte (A − B + C + D)', B.primaImposte);
+  h += riga('cont-bil-voce', '20) Imposte sul reddito dell\'esercizio, correnti, differite e anticipate', -B.imposte) + (ui.contDettaglio === false ? '' : B.per['E-20'].conti.map(y => '<tr class="cont-bil-conto"><td>' + esc(y.c.nome) + '</td><td class="num">' + fmtCSegno(-y.imp) + '</td></tr>').join(''));
+  h += riga('cont-bil-utile', '21) ' + (B.utile >= 0 ? 'Utile' : 'Perdita') + ' dell\'esercizio', B.utile);
+  return h + '</tbody></table><p class="pf-nota">I costi sono scritti in positivo dentro i loro gruppi e si sottraggono nei totali; le voci 17, 19 e 20 compaiono tra parentesi perché riducono il risultato.</p></div>';
+}
+
+/* ---------- conti: nuovo, modifica, conti più usati ---------- */
+function contOpzioniVoci(sel){
+  let h = '', g = '';
+  for (const [s, tit] of [['att', 'Attivo'], ['pas', 'Passivo e netto'], ['ce', 'Conto economico']]) {
+    h += '<optgroup label="' + tit + '">';
+    for (const v of CONT_VOCI.filter(x => x.s === s)) h += '<option value="' + v.c + '"' + (v.c === sel ? ' selected' : '') + '>' + esc(v.g.split(')')[0] + ') ' + v.n) + '</option>';
+    h += '</optgroup>';
+  }
+  return h;
+}
+function contNuovoConto(nome, voce){
+  const d = cont.aperta.dati;
+  const c = { id: 'c' + uid(), nome: String(nome).trim().slice(0, 200), voce, codice: '', agg: adessoIso(), aggDa: studio.utente || '' };
+  d.conti.push(c);
+  return c;
+}
+const contContoPerNome = nome => { const n = norm(nome); return n ? cont.aperta.dati.conti.find(c => norm(c.nome) === n) : null; };
+function contApriConto(id, voce){
+  const d = cont.aperta.dati, c = id ? d.conti.find(x => x.id === id) : null, B = contBilancio(d), x = c && B.S[c.id];
+  const box = apriFinestra('<form class="frm" id="frmConto" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (c ? 'Conto' : 'Nuovo conto') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Nome del conto<input name="nome" value="' + esc(c ? c.nome : '') + '" placeholder="Per esempio: Banca Popolare c/c" autofocus></label>' +
+    '<label>Voce del bilancio<select name="voce">' + contOpzioniVoci(c ? c.voce : voce || '') + '</select></label>' +
+    (x ? '<p class="frm-nota">Ha ' + x.n + ' moviment' + (x.n === 1 ? 'o' : 'i') + ' quest\'anno: se cambi voce, cambia il posto del suo saldo nel bilancio.</p>' : '') +
+    '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede">' +
+    (c && !x ? '<button type="button" class="btn-testo pericolo" data-az="cont-elimina-conto">Elimina il conto</button>' : '') +
+    '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (c ? 'Salva' : 'Crea il conto') + '</button></div></form>');
+  const f = $('#frmConto', box);
+  f.nome.addEventListener('input', () => { if (!c && !f.voce.dataset.toccata) { const s = contSuggerisciVoce(f.nome.value); if (s) f.voce.value = s; } });
+  f.voce.addEventListener('change', () => { f.voce.dataset.toccata = '1'; });
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az="cont-elimina-conto"]'); if (!b) return;
+    if (!await conferma('Eliminare il conto «' + c.nome + '»?', 'Non ha movimenti quest\'anno.', 'Elimina', true)) return;
+    d.conti = d.conti.filter(y => y.id !== c.id); d.eliminati[c.id] = adessoIso();
+    contModificata(); chiudiFinestra(true); render(); toast('Conto eliminato');
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = f.nome.value.trim(), err = $('#errore', box), doppio = contContoPerNome(nome);
+    const no = t => { err.textContent = t; err.hidden = false; };
+    if (!nome) return no('Scrivi il nome del conto.');
+    if (doppio && doppio !== c) return no('C\'è già un conto con questo nome.');
+    if (!CONT_VOCE[f.voce.value]) return no('Scegli la voce del bilancio.');
+    const cur = c && (d.conti.find(x => x.id === c.id) || (d.conti.push(c), c));
+    if (cur) { cur.nome = nome; cur.voce = f.voce.value; cur.agg = adessoIso(); cur.aggDa = studio.utente || ''; }
+    else contNuovoConto(nome, f.voce.value);
+    contModificata(); chiudiFinestra(true); render();
+  });
+}
+function contApriComuni(){
+  const d = cont.aperta.dati, gia = new Set(d.conti.map(c => norm(c.nome)));
+  const box = apriFinestra('<form class="frm" id="frmComuni" novalidate><div class="frm-testa"><h2>Conti più usati</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Spunta quelli che servono a questo cliente: li puoi rinominare o spostare dopo.</p><div class="cont-comuni">' +
+    CONT_COMUNI.map(([n, v], i) => '<label class="chk' + (gia.has(norm(n)) ? ' fatto' : '') + '"><input type="checkbox" name="c' + i + '"' + (gia.has(norm(n)) ? ' disabled checked' : '') + '> ' + esc(n) + ' <small>' + esc(contNomeVoce(v)) + '</small></label>').join('') +
+    '</div><div class="frm-piede"><button type="button" class="btn-testo" data-az="cont-tutti">Spunta tutti</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Aggiungi</button></div></form>');
+  const f = $('#frmComuni', box);
+  box.addEventListener('click', e => { if (e.target.closest('[data-az="cont-tutti"]')) $$('input[type=checkbox]:not(:disabled)', f).forEach(x => { x.checked = true; }); });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let n = 0;
+    CONT_COMUNI.forEach(([nome, v], i) => { const x = f['c' + i]; if (x && x.checked && !x.disabled && !contContoPerNome(nome)) { contNuovoConto(nome, v); n++; } });
+    if (n) contModificata();
+    chiudiFinestra(true); render(); if (n) toast(n === 1 ? 'Aggiunto un conto' : 'Aggiunti ' + n + ' conti');
+  });
+}
+
+/* ---------- scrittura ---------- */
+const CONT_CAUSALI = [['generica', 'Generica (scrivi tu le righe)'], ['fatt-acq', 'Fattura di acquisto (con IVA)'], ['fatt-ven', 'Fattura di vendita (con IVA)'], ['pag', 'Pagamento di un debito'], ['inc', 'Incasso di un credito']];
+function contApriScrittura(id){
+  const a = cont.aperta, d = a.dati, s = id ? d.scritture.find(x => x.id === id) : null;
+  const numero = s ? contOrdinate(d).findIndex(x => x.id === s.id) + 1 : 0;
+  const dataDef = s ? s.data : (oggi().slice(0, 4) === String(a.anno) ? oggi() : a.anno + '-12-31');
+  const righe = s ? s.righe.map(r => ({ nome: (contConto(r.conto) || {}).nome || '', dare: r.dare, avere: r.avere })) : [{ nome: '', dare: null, avere: null }, { nome: '', dare: null, avere: null }];
+  const rigaHtml = r => '<tr class="cont-riga"><td><input class="cont-in-conto" list="contElencoConti" value="' + esc(r.nome) + '" placeholder="Conto" aria-label="Conto"><select class="cont-in-voce" hidden aria-label="Voce del nuovo conto"><option value="">Conto nuovo: in quale voce va?</option>' + contOpzioniVoci('') + '</select></td>' +
+    '<td><input class="cont-in-dare num" inputmode="decimal" value="' + (r.dare ? fmtImportoCampo(r.dare) : '') + '" aria-label="Dare"></td><td><input class="cont-in-avere num" inputmode="decimal" value="' + (r.avere ? fmtImportoCampo(r.avere) : '') + '" aria-label="Avere"></td>' +
+    '<td><button type="button" class="btn-ico" data-az="cont-togli-riga" aria-label="Togli la riga">×</button></td></tr>';
+  const box = apriFinestra('<form class="frm cont-frm" id="frmSc" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (s ? 'Scrittura n. ' + numero : 'Nuova scrittura') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<div class="riga"><label>Data<input type="date" name="data" value="' + esc(dataDef) + '" min="' + a.anno + '-01-01" max="' + a.anno + '-12-31"></label>' +
+    '<label>Causale<select name="causale">' + CONT_CAUSALI.map(([k, n]) => '<option value="' + k + '"' + ((s ? s.causale : 'generica') === k ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>' +
+    '<label>Descrizione<input name="descr" value="' + esc(s ? s.descr : '') + '" placeholder="Per esempio: Fattura n. 12 di Rossi srl" autofocus></label>' +
+    '<div class="cont-aiuto" id="contAiuto" hidden></div>' +
+    '<table class="cont-righe"><thead><tr><th>Conto</th><th class="num">Dare</th><th class="num">Avere</th><th></th></tr></thead><tbody>' + righe.map(rigaHtml).join('') + '</tbody>' +
+    '<tfoot><tr><td><button type="button" class="btn-testo" data-az="cont-aggiungi-riga">+ Aggiungi una riga</button></td><td class="num" id="contTotDare"></td><td class="num" id="contTotAvere"></td><td></td></tr>' +
+    '<tr><td colspan="4" class="cont-diff" id="contDiff"></td></tr></tfoot></table>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede">' +
+    (s ? '<button type="button" class="btn-testo pericolo" data-az="cont-elimina-sc">Elimina la scrittura</button><button type="button" class="btn-testo" data-az="cont-duplica-sc">Duplica</button>' : '') +
+    '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (s ? 'Salva le modifiche' : 'Registra') + '</button></div></form>', { classe: 'larga' });
+  const f = $('#frmSc', box), corpo = $('.cont-righe tbody', box);
+  const leggiRighe = () => $$('.cont-riga', corpo).map(tr => ({ tr, nome: $('.cont-in-conto', tr).value.trim(), voce: $('.cont-in-voce', tr).value, dare: parseEuro($('.cont-in-dare', tr).value), avere: parseEuro($('.cont-in-avere', tr).value) }));
+  const aggiorna = () => {
+    let td = 0, ta = 0;
+    for (const r of leggiRighe()) {
+      if (r.dare > 0) td += r.dare; if (r.avere > 0) ta += r.avere;
+      const sel = $('.cont-in-voce', r.tr), nuovo = r.nome && !contContoPerNome(r.nome);
+      if (nuovo && !sel.dataset.toccata) sel.value = contSuggerisciVoce(r.nome) || '';
+      sel.hidden = !nuovo;
+    }
+    $('#contTotDare', box).textContent = fmtC(td); $('#contTotAvere', box).textContent = fmtC(ta);
+    const diff = td - ta, el = $('#contDiff', box);
+    el.textContent = !td && !ta ? '' : diff === 0 ? 'Dare e avere quadrano.' : 'Differenza: ' + fmtC(Math.abs(diff)) + ' in ' + (diff > 0 ? 'dare' : 'avere') + ' (manca in ' + (diff > 0 ? 'avere' : 'dare') + ')';
+    el.className = 'cont-diff ' + (diff === 0 ? 'verde' : 'rosso');
+    return diff;
+  };
+  const nuovaRiga = (r = { nome: '', dare: null, avere: null }) => { corpo.insertAdjacentHTML('beforeend', rigaHtml(r)); return corpo.lastElementChild; };
+  const mettiRighe = l => { corpo.innerHTML = ''; l.forEach(r => nuovaRiga(r)); aggiorna(); box.dataset.modificata = '1'; };
+  /* aiuto per le causali: prepara le righe (IVA compresa) */
+  const aiuto = $('#contAiuto', box);
+  const mostraAiuto = () => {
+    const k = f.causale.value;
+    if (k === 'generica') { aiuto.hidden = true; aiuto.innerHTML = ''; return; }
+    const campo = (n, et, ph, val = '') => '<label>' + et + '<input name="' + n + '" list="contElencoConti" placeholder="' + ph + '" value="' + esc(val) + '"></label>';
+    const iva = '<label>Aliquota IVA<select name="aIva"><option value="22">22%</option><option value="10">10%</option><option value="5">5%</option><option value="4">4%</option><option value="0">0% (esente o non imponibile)</option></select></label>';
+    const trova = n => (contContoPerNome(n) || {}).nome || n;
+    let h = '';
+    if (k === 'fatt-acq') h = '<div class="riga">' + campo('aContro', 'Fornitore', 'Debiti verso fornitori', trova('Debiti verso fornitori')) + campo('aCosto', 'Costo', 'Acquisti di merci') + '</div><div class="riga tre"><label>Imponibile<input name="aImp" inputmode="decimal"></label>' + iva + campo('aIvaConto', 'Conto IVA', 'IVA a credito', trova('IVA a credito')) + '</div>';
+    if (k === 'fatt-ven') h = '<div class="riga">' + campo('aContro', 'Cliente', 'Crediti verso clienti', trova('Crediti verso clienti')) + campo('aCosto', 'Ricavo', 'Ricavi delle vendite', trova('Ricavi delle vendite')) + '</div><div class="riga tre"><label>Imponibile<input name="aImp" inputmode="decimal"></label>' + iva + campo('aIvaConto', 'Conto IVA', 'IVA a debito', trova('IVA a debito')) + '</div>';
+    if (k === 'pag') h = '<div class="riga">' + campo('aContro', 'Debito che paghi', 'Debiti verso fornitori', trova('Debiti verso fornitori')) + campo('aCosto', 'Pagato con', 'Banca c/c', trova('Banca c/c')) + '</div><div class="riga"><label>Importo<input name="aImp" inputmode="decimal"></label></div>';
+    if (k === 'inc') h = '<div class="riga">' + campo('aContro', 'Credito che incassi', 'Crediti verso clienti', trova('Crediti verso clienti')) + campo('aCosto', 'Incassato su', 'Banca c/c', trova('Banca c/c')) + '</div><div class="riga"><label>Importo<input name="aImp" inputmode="decimal"></label></div>';
+    aiuto.innerHTML = h + '<div class="cont-aiuto-piede"><button type="button" class="btn" data-az="cont-prepara">Prepara le righe</button><span class="frm-nota">Poi le puoi correggere.</span></div>';
+    aiuto.hidden = false;
+  };
+  const prepara = () => {
+    const k = f.causale.value, g = n => (aiuto.querySelector('[name="' + n + '"]') || {}).value || '';
+    const imp = parseEuro(g('aImp')), err = $('#errore', box);
+    if (!(imp > 0)) { err.textContent = 'Scrivi l\'importo' + (k.startsWith('fatt') ? ' imponibile' : '') + '.'; err.hidden = false; return; }
+    err.hidden = true;
+    const aliq = +g('aIva') || 0, iva = Math.round(imp * aliq / 100), tot = imp + iva;
+    let l = [];
+    if (k === 'fatt-acq') l = [{ nome: g('aCosto'), dare: imp }, iva ? { nome: g('aIvaConto'), dare: iva } : null, { nome: g('aContro'), avere: tot }];
+    if (k === 'fatt-ven') l = [{ nome: g('aContro'), dare: tot }, { nome: g('aCosto'), avere: imp }, iva ? { nome: g('aIvaConto'), avere: iva } : null];
+    if (k === 'pag') l = [{ nome: g('aContro'), dare: imp }, { nome: g('aCosto'), avere: imp }];
+    if (k === 'inc') l = [{ nome: g('aCosto'), dare: imp }, { nome: g('aContro'), avere: imp }];
+    mettiRighe(l.filter(Boolean).map(r => ({ nome: r.nome, dare: r.dare || null, avere: r.avere || null })));
+  };
+  f.causale.addEventListener('change', mostraAiuto);
+  if (!s) mostraAiuto();
+  box.addEventListener('input', e => {
+    const t = e.target;
+    if (t.classList.contains('cont-in-dare') && t.value.trim()) $('.cont-in-avere', t.closest('tr')).value = '';
+    if (t.classList.contains('cont-in-avere') && t.value.trim()) $('.cont-in-dare', t.closest('tr')).value = '';
+    if (t.classList.contains('cont-in-voce')) t.dataset.toccata = '1';
+    aggiorna();
+  });
+  box.addEventListener('change', e => { if (e.target.classList.contains('cont-in-voce')) e.target.dataset.toccata = '1'; });
+  box.addEventListener('focusout', e => { const t = e.target; if (t.classList && (t.classList.contains('cont-in-dare') || t.classList.contains('cont-in-avere'))) { const v = parseEuro(t.value); if (v > 0) t.value = fmtImportoCampo(v); } });
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]'); if (!b) return;
+    const az = b.dataset.az;
+    if (az === 'cont-aggiungi-riga') {
+      const diff = aggiorna(), tr = nuovaRiga();
+      if (diff) $(diff > 0 ? '.cont-in-avere' : '.cont-in-dare', tr).value = fmtImportoCampo(Math.abs(diff));   // propone la differenza
+      aggiorna(); $('.cont-in-conto', tr).focus();
+    } else if (az === 'cont-togli-riga') { b.closest('tr').remove(); aggiorna(); box.dataset.modificata = '1'; }
+    else if (az === 'cont-prepara') prepara();
+    else if (az === 'cont-elimina-sc') {
+      if (!await conferma('Eliminare la scrittura n. ' + numero + '?', s.descr || '', 'Elimina', true)) return;
+      d.scritture = d.scritture.filter(x => x.id !== s.id); d.eliminati[s.id] = adessoIso();
+      contModificata(); chiudiFinestra(true); render(); toast('Scrittura eliminata');
+    } else if (az === 'cont-duplica-sc') {
+      await chiudiFinestra(true);
+      contApriScrittura(null);
+      const nb = $('#frmSc'); if (!nb) return;
+      nb.descr.value = s.descr; nb.causale.value = 'generica'; $('#contAiuto').hidden = true;
+      const cb = $('.cont-righe tbody'); cb.innerHTML = '';
+      s.righe.forEach(r => cb.insertAdjacentHTML('beforeend', rigaHtml({ nome: (contConto(r.conto) || {}).nome || '', dare: r.dare, avere: r.avere })));
+      cb.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  aggiorna();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $('#errore', box), no = t => { err.textContent = t; err.hidden = false; };
+    const data = f.data.value;
+    if (!/^\d{4}-\d\d-\d\d$/.test(data) || data.slice(0, 4) !== String(a.anno)) return no('La data deve essere del ' + a.anno + '.');
+    const rr = leggiRighe().filter(r => r.nome || r.dare || r.avere);
+    for (const r of rr) {
+      if (!r.nome) return no('Manca il conto in una riga.');
+      if (Number.isNaN(r.dare) || Number.isNaN(r.avere)) return no('C\'è un importo scritto male nella riga di «' + r.nome + '».');
+      if (!(r.dare > 0) && !(r.avere > 0)) return no('Manca l\'importo nella riga di «' + r.nome + '».');
+      if (!contContoPerNome(r.nome) && !CONT_VOCE[r.voce]) return no('Il conto «' + r.nome + '» è nuovo: scegli sotto il nome in quale voce del bilancio va.');
+    }
+    if (rr.length < 2) return no('Servono almeno due righe: una in dare e una in avere.');
+    const td = rr.reduce((t, r) => t + (r.dare || 0), 0), ta = rr.reduce((t, r) => t + (r.avere || 0), 0);
+    if (td !== ta) return no('Dare e avere non quadrano: differenza di ' + fmtC(Math.abs(td - ta)) + '.');
+    const righe = rr.map(r => { const c = contContoPerNome(r.nome) || contNuovoConto(r.nome, r.voce); return { conto: c.id, dare: r.dare > 0 ? r.dare : 0, avere: r.avere > 0 ? r.avere : 0, nota: '' }; });
+    const ora = adessoIso();
+    const cur = s && (d.scritture.find(x => x.id === s.id) || (d.scritture.push(s), s));
+    if (cur) Object.assign(cur, { data, descr: f.descr.value.trim(), causale: f.causale.value, righe, agg: ora, aggDa: studio.utente || '' });
+    else d.scritture.push({ id: 's' + uid(), data, descr: f.descr.value.trim(), causale: f.causale.value, righe, creata: ora, agg: ora, aggDa: studio.utente || '' });
+    contModificata(); chiudiFinestra(true); render();
+    toast(s ? 'Scrittura salvata' : 'Scrittura registrata');
+  });
+}
+
+/* ---------- eventi della pagina ---------- */
+function contStampa(){
+  document.body.classList.add('stampa-pf');
+  const fine = () => document.body.classList.remove('stampa-pf');
+  window.addEventListener('afterprint', fine, { once: true });
+  setTimeout(() => { window.print(); setTimeout(fine, 500); }, 60);
+}
+function attivaEventiCont(root){
+  if (!root) return;
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-az]'); if (!b) return;
+    const az = b.dataset.az;
+    if (az === 'cont-scheda') { ui.contScheda = b.dataset.v; render(); }
+    else if (az === 'cont-nuova') contApriScrittura(null);
+    else if (az === 'cont-apri-sc') contApriScrittura(b.dataset.id);
+    else if (az === 'cont-cambia') contChiudi();
+    else if (az === 'cont-apri') contApri(b.dataset.c, +b.dataset.a);
+    else if (az === 'cont-nuovo-conto') contApriConto(null, b.dataset.v);
+    else if (az === 'cont-modifica-conto') contApriConto(b.dataset.id);
+    else if (az === 'cont-comuni') contApriComuni();
+    else if (az === 'cont-stampa') contStampa();
+  });
+  root.addEventListener('change', e => {
+    if (e.target.id === 'contMastrinoConto') { ui.contConto = e.target.value; render(); }
+    if (e.target.id === 'contDettaglio') { ui.contDettaglio = e.target.checked; render(); }
+  });
+  root.addEventListener('input', e => {
+    if (e.target.id === 'contCerca') {
+      ui.contCerca = e.target.value;
+      const main = $('#contMain'); if (!main || !cont.aperta) return;
+      main.innerHTML = contHtmlGiornale(cont.aperta, null);
+      const i = $('#contCerca'); i.focus(); i.setSelectionRange(i.value.length, i.value.length);
+    }
+  });
+  const frm = $('#contApriFrm', root);
+  if (frm) frm.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = norm(frm.cliente.value), c = n && db.clienti.find(x => norm(x.nome) === n), anno = +frm.anno.value, err = $('#contApriErr', root);
+    if (!c) { err.textContent = frm.cliente.value.trim() ? 'Non trovo il cliente «' + frm.cliente.value.trim() + '»: sceglilo dall\'elenco che compare mentre scrivi.' : 'Scegli il cliente.'; err.hidden = false; return; }
+    if (!(anno >= 2000 && anno <= 2100)) { err.textContent = 'Scrivi un anno valido.'; err.hidden = false; return; }
+    ui.contAnnoScelta = anno;
+    contApri(c.id, anno);
+  });
+}
+/* =====================================================================
    Avvio, disegno delle pagine e gestione degli eventi
    ===================================================================== */
 
@@ -10992,6 +11913,7 @@ function render(){
     case 'redditi': renderRedditiPF(pag); break;
     case 'buste': renderBustePaga(pag); break;
     case 'imu': renderImu(pag); break;
+    case 'contabilita': renderContabilita(pag); break;
     case 'scadenze': renderScadenze(pag); break;
     case 'dichiarazioni': renderDichiarazioni(pag); break;
     case 'impostazioni': renderImpostazioni(pag); break;
@@ -11001,7 +11923,11 @@ function render(){
   if (rsPrima && $('.rs-corpo', pag)) $('.pag-corpo', pag).scrollTop = rsPrima;
   salvaVista();
 }
-function vaiPagina(p){ ui.pagina = p; ui.mini = null; menuTel(false); render(); }
+function vaiPagina(p){
+  if (p === 'aliquote') { p = 'imu'; ui.imuScheda = 'aliquote'; }   // ALIQUOTE IMU è la scheda delle aliquote del calcolo IMU
+  else if (p === 'imu' && ui.imuScheda === 'aliquote') ui.imuScheda = 'immobili';
+  ui.pagina = p; ui.mini = null; menuTel(false); render();
+}
 
 function apriVoce(tipo, id, occ){
   if (tipo === 'evento') apriEvento(id, null, occ);
@@ -11180,7 +12106,7 @@ function attivaEventi(){
     if (document.visibilityState === 'hidden') scriviSubito();
     if (document.visibilityState === 'visible') controllaStudio();
   });
-  window.addEventListener('beforeunload', () => { if (studio.timerScrittura) scriviStudio(); });
+  window.addEventListener('beforeunload', () => { if (studio.timerScrittura) scriviStudio(); if (cont.ver !== cont.verScritta) contScriviOra(); });
   window.addEventListener('focus', controllaStudio);
 
   attivaTrascinaChip();
