@@ -1470,7 +1470,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.16.0';
+const VERSIONE_APP = '1.16.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -12378,7 +12378,7 @@ function contStatoChiusura(d, anno){
   const k = l => l.map(s => s.id + '=' + contChiaveRighe(s.righe)).sort().join('#');
   return k(fatte) === k(P.scritture) ? 'chiusa' : 'darifare';
 }
-function contFaiChiusura(){
+async function contFaiChiusura(){
   const a = cont.aperta, d = a.dati, anno = a.anno;
   if (contBloccata(anno + '-12-31')) return toast(contTestoBloccata());
   const P = contPreparaChiusura(d, anno);
@@ -12391,6 +12391,7 @@ function contFaiChiusura(){
   for (const s of P.scritture) contMettiScrittura(d, s);
   contModificata(); render();
   toast('Conti chiusi al 31/12/' + anno + ': ' + P.scritture.length + ' scritture di chiusura');
+  if (await conferma('Conti chiusi al 31/12/' + anno, 'Vuoi riaprirli subito nel ' + (anno + 1) + '? I saldi dei conti patrimoniali e i cespiti passano al 1° gennaio ' + (anno + 1) + '. Puoi farlo anche dopo, da questa scheda.', 'Riapri nel ' + (anno + 1))) await contFaiRiapertura();
 }
 async function contAnnullaChiusura(){
   const a = cont.aperta, d = a.dati;
@@ -12429,36 +12430,77 @@ async function contAggiornaAltroAnno(clienteId, anno, cambia){
   }
   throw new Error('il file della contabilità ' + anno + ' continua a cambiare');
 }
+/* mette in d1 (anno + 1) le scritture di riapertura e i cespiti presi da d (anno chiuso). Restituisce un errore o '' */
+function contApplicaRiapertura(d, anno, d1){
+  const a1 = anno + 1, ora = adessoIso();
+  if (d1.giornale.stampatoFino) return 'Il libro giornale del ' + a1 + ' è già stampato in definitivo: annulla prima quella stampa.';
+  const R = contPreparaRiapertura(d, anno), cespiti = contRiportaCespiti(d, anno), idCespitiN = new Set(d.cespiti.map(c => c.id));
+  const servono = new Set(R.flatMap(s => s.righe.map(r => r.conto)).concat(cespiti.flatMap(c => [c.conto, c.contoFondo, c.contoAmm])));
+  const mappa = {};   // conti: stesso codice dell'anno prima; se nel nuovo anno c'è già un conto con lo stesso nome si usa quello
+  for (const id of servono) {
+    const c = d.conti.find(x => x.id === id) || (id === CONT_TEC.spi[0] ? { id, nome: CONT_TEC.spi[1], voce: 'TEC', codice: '' } : null);
+    if (!c) continue;
+    const gia = d1.conti.find(x => x.id === c.id) || d1.conti.find(x => norm(x.nome) === norm(c.nome));
+    if (gia) mappa[id] = gia.id; else { d1.conti.push(Object.assign({}, c, { agg: ora, aggDa: contUtente() })); mappa[id] = c.id; }
+  }
+  const nuove = R.map(s => Object.assign({}, s, { righe: contRaggruppa(s.righe.map(r => Object.assign({}, r, { conto: mappa[r.conto] || r.conto }))) }));
+  const ids = new Set(nuove.map(s => s.id));
+  for (const s of d1.scritture.filter(x => x.tipo === 'apertura' && !ids.has(x.id))) contTogliScrittura(d1, s.id);
+  for (const s of nuove) contMettiScrittura(d1, s);
+  d1.cespiti = cespiti.map(c => Object.assign({}, c, { conto: mappa[c.conto] || c.conto, contoFondo: mappa[c.contoFondo] || c.contoFondo, contoAmm: mappa[c.contoAmm] || c.contoAmm }))
+    .concat(d1.cespiti.filter(c => !idCespitiN.has(c.id)));
+  return '';
+}
 async function contFaiRiapertura(){
   const a = cont.aperta, d = a.dati, anno = a.anno, a1 = anno + 1;
   if (contStatoChiusura(d, anno) !== 'chiusa') return toast('Prima fai (o rifai) la chiusura dei conti del ' + anno + '.');
-  const R = contPreparaRiapertura(d, anno), cespiti = contRiportaCespiti(d, anno), idCespitiN = new Set(d.cespiti.map(c => c.id));
-  const servono = new Set(R.flatMap(s => s.righe.map(r => r.conto)).concat(cespiti.flatMap(c => [c.conto, c.contoFondo, c.contoAmm])));
-  const ora = adessoIso();
+  const ora = adessoIso(), nCesp = contRiportaCespiti(d, anno).length;
   let errore = '';
-  try {
-    errore = await contAggiornaAltroAnno(a.clienteId, a1, d1 => {
-      if (d1.giornale.stampatoFino) return 'Il libro giornale del ' + a1 + ' è già stampato in definitivo: annulla prima quella stampa.';
-      const mappa = {};   // conti: stesso codice dell'anno prima; se nel nuovo anno c'è già un conto con lo stesso nome si usa quello
-      for (const id of servono) {
-        const c = d.conti.find(x => x.id === id) || (id === CONT_TEC.spi[0] ? { id, nome: CONT_TEC.spi[1], voce: 'TEC', codice: '' } : null);
-        if (!c) continue;
-        const gia = d1.conti.find(x => x.id === c.id) || d1.conti.find(x => norm(x.nome) === norm(c.nome));
-        if (gia) mappa[id] = gia.id; else { d1.conti.push(Object.assign({}, c, { agg: ora, aggDa: contUtente() })); mappa[id] = c.id; }
-      }
-      const nuove = R.map(s => Object.assign({}, s, { righe: contRaggruppa(s.righe.map(r => Object.assign({}, r, { conto: mappa[r.conto] || r.conto }))) }));
-      const ids = new Set(nuove.map(s => s.id));
-      for (const s of d1.scritture.filter(x => x.tipo === 'apertura' && !ids.has(x.id))) contTogliScrittura(d1, s.id);
-      for (const s of nuove) contMettiScrittura(d1, s);
-      d1.cespiti = cespiti.map(c => Object.assign({}, c, { conto: mappa[c.conto] || c.conto, contoFondo: mappa[c.contoFondo] || c.contoFondo, contoAmm: mappa[c.contoAmm] || c.contoAmm }))
-        .concat(d1.cespiti.filter(c => !idCespitiN.has(c.id)));
-      return '';
-    });
-  } catch (e) { errore = 'Non sono riuscito a scrivere la contabilità del ' + a1 + ': ' + (e && e.message ? e.message : 'errore') + '.'; }
+  try { errore = await contAggiornaAltroAnno(a.clienteId, a1, d1 => contApplicaRiapertura(d, anno, d1)); }
+  catch (e) { errore = 'Non sono riuscito a scrivere la contabilità del ' + a1 + ': ' + (e && e.message ? e.message : 'errore') + '.'; }
   if (errore) return toast(errore);
   d.riapertura = { quando: ora, da: contUtente(), agg: ora };
   contModificata(); render();
-  toast('Conti riaperti al 1/1/' + a1 + ' (con ' + cespiti.length + (cespiti.length === 1 ? ' cespite' : ' cespiti') + ')');
+  toast('Conti riaperti al 1/1/' + a1 + ' (con ' + nCesp + (nCesp === 1 ? ' cespite' : ' cespiti') + ')');
+}
+/* dall'anno nuovo: se l'anno prima è chiuso, i saldi di apertura si prendono da qui */
+async function contLeggiAnnoPrima(){
+  const a = cont.aperta, f = await contLeggiFile(contNomeFile(a.clienteId, a.anno - 1));
+  if (!f) return null;
+  const d0 = contPulisci(JSON.parse(f.testo), a.clienteId, a.anno - 1);
+  const c = contDaCache(contNomeFile(a.clienteId, a.anno - 1));
+  if (d0 && c && !c.salvato) { const dc = contPulisci(c.dati, a.clienteId, a.anno - 1); if (dc) return contFondi(d0, dc); }
+  return d0;
+}
+async function contControllaAnnoPrima(){
+  const a = cont.aperta, el = $('#contDaPrima'); if (!a || !el) return;
+  if (a.dati.scritture.some(s => s.tipo === 'apertura')) { el.hidden = true; return; }
+  let h = '';
+  try {
+    const d0 = await contLeggiAnnoPrima(), p = a.anno - 1;
+    if (d0) {
+      const st = contStatoChiusura(d0, p);
+      h = st === 'chiusa'
+        ? '<div><b>Saldi di apertura dal ' + p + '</b><p>I conti del ' + p + ' sono chiusi ma qui non sono ancora stati riaperti: prendo i saldi al 31/12/' + p + ' e li metto al 1° gennaio, con i cespiti.</p></div><button class="btn primario" data-az="cont-riprendi-saldi">Riapri qui i conti del ' + p + '</button>'
+        : '<div><b>Saldi di apertura dal ' + p + '</b><p>' + (st === 'darifare' ? 'La chiusura del ' + p + ' va rifatta (sono cambiate le scritture)' : 'I conti del ' + p + ' non sono ancora chiusi') + ': prima chiudili, poi qui potrai riprendere i saldi.</p></div><button class="btn" data-az="cont-apri-anno" data-a="' + p + '">Apri il ' + p + '</button>';
+    }
+  } catch (e) { h = ''; }
+  if (cont.aperta !== a || !el.isConnected) return;
+  el.innerHTML = h; el.hidden = !h;
+}
+async function contRiprendiSaldi(){
+  const a = cont.aperta, p = a.anno - 1;
+  let d0;
+  try { d0 = await contLeggiAnnoPrima(); } catch (e) { d0 = null; }
+  if (!d0) return toast('Non trovo la contabilità del ' + p + '.');
+  if (contStatoChiusura(d0, p) !== 'chiusa') return toast('Prima chiudi (o richiudi) i conti del ' + p + '.');
+  if (cont.aperta !== a) return;
+  const errore = contApplicaRiapertura(d0, p, a.dati);
+  if (errore) return toast(errore);
+  contModificata(); render();
+  const ora = adessoIso();
+  try { await contAggiornaAltroAnno(a.clienteId, p, x => { x.riapertura = { quando: ora, da: contUtente(), agg: ora }; return ''; }); } catch (e) {}
+  toast('Conti del ' + p + ' riaperti al 1/1/' + a.anno);
 }
 /* controlla se la riapertura nell'anno dopo corrisponde ancora alla chiusura di quest'anno */
 async function contControllaRiapertura(){
@@ -12484,7 +12526,8 @@ function contHtmlChiusura(a, B){
   const d = a.dati, anno = a.anno, st = contStatoChiusura(d, anno), P = contPreparaChiusura(d, anno), fatte = contScrittureChiusura(d);
   const amm = d.cespiti.length ? contStatoAmm(d, anno) : 'niente', apertura = d.scritture.filter(s => s.tipo === 'apertura');
   const ctl = (okk, t) => '<li class="' + (okk ? 'ok' : 'ko') + '">' + t + '</li>';
-  let h = '';
+  let h = '<div class="cont-riquadro avviso" id="contDaPrima" hidden></div>';
+  setTimeout(contControllaAnnoPrima, 0);
   if (apertura.length) h += '<div class="cont-riquadro ok"><div><b>Riapertura dal ' + (anno - 1) + '</b><p>I conti di quest\'anno partono dai saldi del 31/12/' + (anno - 1) + ' (' + apertura.length + (apertura.length === 1 ? ' scrittura' : ' scritture') + ' al 1° gennaio).</p></div><button class="btn" data-az="cont-apri-anno" data-a="' + (anno - 1) + '">Apri il ' + (anno - 1) + '</button></div>';
   h += '<h2 class="cont-sez">Chiusura dei conti al 31/12/' + anno + '</h2>' +
     '<p class="pf-intro">La chiusura porta costi e ricavi al conto economico, il risultato nel patrimonio netto e chiude tutti i conti patrimoniali nello stato patrimoniale finale: tutti i conti vanno a zero. ' +
@@ -12516,7 +12559,8 @@ function contHtmlInizio(a, B){
   const amm = contStatoAmm(d, anno), cesp = contCespitiAnno(d, anno).filter(c => !contVenduto(c, anno)), g = d.giornale, st = contStatoChiusura(d, anno);
   const card = (cls, ico, tit, testo, bottoni) => '<section class="cont-card ' + cls + '"><div class="cont-card-testa">' + (ICONE[ico] || '') + '<h3>' + tit + '</h3></div><div class="cont-card-testo">' + testo + '</div><div class="cont-card-azioni">' + bottoni + '</div></section>';
   const vai = (v, t, pr) => '<button class="btn' + (pr ? ' primario' : '') + '" data-az="cont-scheda" data-v="' + v + '">' + t + '</button>';
-  return '<div class="cont-inizio"><p class="pf-intro">Da qui scegli cosa fare. Le schede in alto restano sempre a portata di mano.</p><div class="cont-cards">' +
+  setTimeout(contControllaAnnoPrima, 0);
+  return '<div class="cont-inizio"><p class="pf-intro">Da qui scegli cosa fare. Le schede in alto restano sempre a portata di mano.</p><div class="cont-riquadro avviso" id="contDaPrima" hidden></div><div class="cont-cards">' +
     card('', 'richieste', 'Prima nota', '<p><b class="num">' + normali.length + '</b> ' + (normali.length === 1 ? 'scrittura' : 'scritture') + (ultima ? ', l\'ultima del ' + fmtDataCont(ultima.data) : '') + '.</p>' +
       (contBloccata(anno + '-12-31') ? '<p class="cont-ko">Libro giornale stampato in definitivo per tutto l\'anno.</p>' : ''), vai('giornale', 'Apri la prima nota', true) + '<button class="btn" data-az="cont-nuova">Nuova scrittura</button>') +
     card('', 'clienti', 'Cespiti', '<p>' + (cesp.length ? '<b class="num">' + cesp.length + '</b> ' + (cesp.length === 1 ? 'bene' : 'beni') + ' nel registro.' : 'Nessun cespite.') + '</p>' +
@@ -12559,6 +12603,7 @@ function contAzioneAltra(az, b){
   else if (az === 'cont-chiudi-conti') contFaiChiusura();
   else if (az === 'cont-annulla-chiusura') contAnnullaChiusura();
   else if (az === 'cont-riapri-conti') contFaiRiapertura();
+  else if (az === 'cont-riprendi-saldi') contRiprendiSaldi();
   else if (az === 'cont-apri-anno') contApri(cont.aperta.clienteId, +b.dataset.a);
 }
 function contCambioLibro(t){
