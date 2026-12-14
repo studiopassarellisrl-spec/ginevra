@@ -1423,6 +1423,23 @@ body.pdf-aperto{overflow:hidden}
   body.stampa-pf .cont-riquadro .btn,body.stampa-pf .cont-barra .btn,body.stampa-pf .cont-card-azioni{display:none!important}
 }
 @media (max-width:760px){.cont-lg-pagina{padding:12px;font-size:10px}.cont-lg-tab col.c-i{width:74px}.cont-lg-tab col.c-d{width:66px}}
+/* calendario: scadenze da Excel */
+.cal-azioni{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.cal-azioni .btn{justify-content:center}
+.cal-azioni .btn svg{width:16px;height:16px;margin-right:6px;flex:none}
+.xl-frm .xl-sopra{margin:0 0 4px;font-size:14px}
+.xl-tab-box{max-height:46vh;overflow:auto;border:1px solid var(--riga);border-radius:var(--r);margin-top:8px}
+.xl-tab{width:100%;border-collapse:collapse;font-size:13px}
+.xl-tab th{position:sticky;top:0;background:var(--fondo);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--riga-forte);z-index:1}
+.xl-tab td{padding:5px 8px;border-bottom:1px solid var(--riga-mezza);vertical-align:top}
+.xl-tab td:first-child,.xl-tab th:first-child{width:28px}
+.xl-tab .xl-giorno{white-space:nowrap}
+.xl-tab tr.xl-no td{color:var(--testo-3)}
+.xl-dup{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:8px;background:var(--ambra-chiaro);color:var(--ambra)}
+.xl-cl{color:var(--verde);font-weight:500}
+.xl-noCl{color:var(--testo-3)}
+.xl-conta{font-size:12.5px;color:var(--testo-3)}
+@media (max-width:760px){.cal-azioni{flex-direction:row;flex-wrap:wrap}.xl-tab td:nth-child(4),.xl-tab th:nth-child(4){display:none}}
 </style>
 </head>
 <body>
@@ -1470,7 +1487,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.16.1';
+const VERSIONE_APP = '1.17.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4456,6 +4473,7 @@ const ICONE = {
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
   impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
   cerca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
+  allegato: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9.5l-5.6 5.6a3.6 3.6 0 01-5.1-5.1l6.2-6.2a2.4 2.4 0 013.4 3.4l-6.1 6.1a1.2 1.2 0 01-1.7-1.7l5.5-5.5"/></svg>',
   penna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
   stampa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8M7 17H4.5V10a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7H17"/><path d="M7 14h10v6.5H7z"/></svg>'
 };
@@ -5258,7 +5276,8 @@ function renderCalendario(pag, scrollPrima){
       '<button class="btn-ico" data-az="succ" title="Periodo successivo (freccia destra)" aria-label="Periodo successivo">›</button></div>' +
       '<h1 class="cal-titolo">' + titoloPeriodo() + '</h1>' +
       '<div class="seg" role="tablist" aria-label="Vista">' + [['giorno', 'Giorno', 'G'], ['settimana', 'Settimana', 'S'], ['mese', 'Mese', 'M'], ['agenda', 'Elenco', 'E']].map(([k, n, t]) => '<button role="tab" data-vista="' + k + '" title="' + n + ' (' + t + ')" aria-selected="' + (ui.vista === k) + '" class="' + (ui.vista === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
-      '<button class="btn primario" data-az="nuovo-evento" title="Nuovo impegno (N)">Nuovo impegno</button>' +
+      '<div class="cal-azioni"><button class="btn primario" data-az="nuovo-evento" title="Nuovo impegno (N)">Nuovo impegno</button>' +
+      '<button class="btn" data-az="scadenze-excel" title="Allega il file Excel con le scadenze del mese: ogni riga diventa un impegno">' + ICONE.allegato + 'Scadenze da Excel</button></div>' +
     '</div>' +
     '<div class="cal-barra">' + htmlRapido() +
       '<div class="mostra">' +
@@ -5592,6 +5611,353 @@ function attivaTrascinaChip(){
   });
 }
 
+/* =====================================================================
+   Calendario: scadenze del mese da un file Excel.
+   Ogni riga del file diventa un impegno di tutto il giorno:
+     colonna K  -> «Che cosa c'è in agenda?» (titolo)
+     colonna N  -> giorno (data, oppure solo il numero del giorno: allora si sceglie il mese)
+     colonne B, F, G -> note: «DENOMINAZIONE – COGNOME NOME»
+   Il file si legge qui, senza programmi esterni: .xlsx/.xlsm (zip + xml), .xls (Excel 97-2003) e .csv.
+   Prima di aggiungere si vede l'anteprima; le righe già in agenda non si duplicano.
+   ===================================================================== */
+const XL_COL = { denom: 1, cognome: 5, nome: 6, agenda: 10, giorno: 13 };   // B, F, G, K, N (da 0)
+const colDaLettere = s => [...String(s).toUpperCase()].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+
+/* ---------- lettura del file: restituisce i fogli come righe di celle (testo o numero) ---------- */
+async function xlLeggiFile(file){
+  const buf = await file.arrayBuffer(), u8 = new Uint8Array(buf);
+  if (u8[0] === 0x50 && u8[1] === 0x4B) return xlLeggiXlsx(buf);
+  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) return xlLeggiXls(buf);
+  if (/\.(xlsx|xlsm|xls|ods)$/i.test(file.name)) throw new Error('il file non sembra un foglio Excel: aprilo con Excel e salvalo come «Cartella di lavoro di Excel (.xlsx)»');
+  return [{ nome: file.name, righe: xlLeggiCsv(u8) }];
+}
+/* .xlsx: archivio zip con dentro dei file xml */
+async function xlZip(buf){
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('il file .xlsx è rovinato o incompleto');
+  const n = dv.getUint16(eocd + 10, true), voci = new Map();
+  let p = dv.getUint32(eocd + 16, true);
+  for (let k = 0; k < n && p + 46 <= u8.length && dv.getUint32(p, true) === 0x02014b50; k++) {
+    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    const nome = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)).replace(/\\/g, '/');
+    voci.set(nome.toLowerCase(), { metodo: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) });
+    p += 46 + nl + el + cl;
+  }
+  return async nome => {
+    const v = voci.get(nome.toLowerCase());
+    if (!v) return null;
+    const ini = v.off + 30 + dv.getUint16(v.off + 26, true) + dv.getUint16(v.off + 28, true), dati = u8.subarray(ini, ini + v.csize);
+    if (v.metodo === 0) return new TextDecoder().decode(dati);
+    if (v.metodo !== 8) throw new Error('il file .xlsx usa una compressione che non conosco');
+    return new Response(new Blob([dati]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+}
+async function xlLeggiXlsx(buf){
+  const leggi = await xlZip(buf);
+  const xml = t => new DOMParser().parseFromString(t, 'application/xml');
+  const tutti = (n, tag) => Array.from(n.getElementsByTagNameNS('*', tag));
+  const wb = await leggi('xl/workbook.xml');
+  if (!wb) throw new Error('non trovo i fogli nel file .xlsx');
+  const rels = await leggi('xl/_rels/workbook.xml.rels'), dove = {};
+  if (rels) for (const r of tutti(xml(rels), 'Relationship')) dove[r.getAttribute('Id')] = r.getAttribute('Target');
+  const ss = await leggi('xl/sharedStrings.xml');
+  const testi = ss ? tutti(xml(ss), 'si').map(si => tutti(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const fogli = [];
+  tutti(xml(wb), 'sheet').forEach((s, i) => {
+    const rid = s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || s.getAttribute('r:id');
+    let t = dove[rid] || 'worksheets/sheet' + (i + 1) + '.xml';
+    t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+    fogli.push({ nome: s.getAttribute('name') || 'Foglio ' + (i + 1), percorso: t });
+  });
+  for (const f of fogli) {
+    const t = await leggi(f.percorso), righe = [];
+    if (t) for (const row of tutti(xml(t), 'row')) {
+      const r = (parseInt(row.getAttribute('r'), 10) || righe.length + 1) - 1, cel = righe[r] = [];
+      let col = 0;
+      for (const c of tutti(row, 'c')) {
+        const ref = c.getAttribute('r');
+        if (ref) col = colDaLettere(ref.replace(/\d+$/, ''));
+        const tipo = c.getAttribute('t') || 'n', ve = tutti(c, 'v')[0], v = ve ? ve.textContent : '';
+        cel[col++] = tipo === 's' ? (testi[+v] || '') : tipo === 'inlineStr' ? tutti(c, 't').map(x => x.textContent).join('') :
+          tipo === 'str' || tipo === 'e' || tipo === 'd' ? v : tipo === 'b' ? (v === '1' ? 'VERO' : 'FALSO') : v === '' ? '' : +v;
+      }
+    }
+    f.righe = Array.from(righe, x => x || []);
+  }
+  return fogli;
+}
+/* .xls (Excel 97-2003): file composto (CFB) con dentro il flusso «Workbook» in formato BIFF */
+function xlLeggiXls(buf){
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  const ss = 1 << dv.getUint16(30, true), mss = 1 << dv.getUint16(32, true);
+  const nFat = dv.getUint32(44, true), dir1 = dv.getInt32(48, true), soglia = dv.getUint32(56, true) || 4096;
+  const mfat1 = dv.getInt32(60, true), difat1 = dv.getInt32(68, true), nDifat = dv.getUint32(72, true);
+  const off = s => (s + 1) * ss, int = (o) => o + 4 <= u8.length ? dv.getInt32(o, true) : -2;
+  const difat = [];
+  for (let i = 0; i < 109; i++) difat.push(int(76 + i * 4));
+  for (let s = difat1, k = 0; k < nDifat && s >= 0; k++) { const o = off(s); for (let i = 0; i < ss / 4 - 1; i++) difat.push(int(o + i * 4)); s = int(o + ss - 4); }
+  const fat = [];
+  for (const s of difat.slice(0, nFat)) if (s >= 0) { const o = off(s); for (let i = 0; i < ss / 4; i++) fat.push(int(o + i * 4)); }
+  const catena = (s, tab) => { const l = [], visti = new Set(); while (s >= 0 && s < tab.length + 1 && !visti.has(s)) { visti.add(s); l.push(s); s = tab[s]; } return l; };
+  const flusso = (s, size) => { const out = new Uint8Array(size); let p = 0; for (const x of catena(s, fat)) { const n = Math.min(ss, size - p); if (n <= 0) break; out.set(u8.subarray(off(x), off(x) + n), p); p += n; } return out; };
+  const dirS = catena(dir1, fat), dir = new Uint8Array(dirS.length * ss);
+  dirS.forEach((x, i) => dir.set(u8.subarray(off(x), off(x) + ss), i * ss));
+  const ddv = new DataView(dir.buffer), voci = [];
+  for (let p = 0; p + 128 <= dir.length; p += 128) {
+    const nl = ddv.getUint16(p + 64, true), tipo = dir[p + 66];
+    if (!tipo) continue;
+    let nome = '';
+    for (let i = 0; i < Math.max(0, nl / 2 - 1); i++) nome += String.fromCharCode(ddv.getUint16(p + i * 2, true));
+    voci.push({ nome, tipo, start: ddv.getInt32(p + 116, true), size: ddv.getUint32(p + 120, true) });
+  }
+  const root = voci.find(v => v.tipo === 5), w = voci.find(v => v.tipo === 2 && /^(workbook|book)$/i.test(v.nome));
+  if (!w) throw new Error('nel file .xls non trovo il foglio di lavoro');
+  let b;
+  if (w.size < soglia && root) {
+    const mini = flusso(root.start, root.size), mfat = [];
+    for (const s of catena(mfat1, fat)) { const o = off(s); for (let i = 0; i < ss / 4; i++) mfat.push(int(o + i * 4)); }
+    b = new Uint8Array(w.size); let p = 0;
+    for (const x of catena(w.start, mfat)) { const n = Math.min(mss, w.size - p); if (n <= 0) break; b.set(mini.subarray(x * mss, x * mss + n), p); p += n; }
+  } else b = flusso(w.start, w.size);
+  return xlBiff(b);
+}
+function xlBiff(b){
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), rec = [];
+  for (let p = 0; p + 4 <= b.length;) { const t = dv.getUint16(p, true), l = dv.getUint16(p + 2, true); if (p + 4 + l > b.length) break; rec.push({ t, p: p + 4, l }); p += 4 + l; }
+  if (!rec.length || rec[0].t !== 0x0809) throw new Error('il file .xls non si riesce a leggere');
+  const biff8 = dv.getUint16(rec[0].p, true) === 0x0600, cp1252 = new TextDecoder('windows-1252');
+  const u16 = o => dv.getUint16(o, true);
+  const car8 = (o, n) => cp1252.decode(b.subarray(o, o + n));
+  const car16 = (o, n) => { let t = ''; for (let i = 0; i < n; i++) t += String.fromCharCode(u16(o + i * 2)); return t; };
+  const str16 = o => { const n = u16(o); if (!biff8) return car8(o + 2, n); const f = b[o + 2]; return f & 1 ? car16(o + 3, n) : car8(o + 3, n); };   // LABEL, STRING
+  const rk = v => { let n; if (v & 2) n = v >> 2; else { const t = new DataView(new ArrayBuffer(8)); t.setUint32(4, (v & 0xFFFFFFFC) >>> 0, true); n = t.getFloat64(0, true); } return v & 1 ? n / 100 : n; };
+  let sst = [];
+  const fogli = [];
+  for (let i = 0; i < rec.length; i++) {
+    const r = rec[i];
+    if (r.t === 0x0085) {
+      const n = b[r.p + 6];
+      fogli.push({ pos: dv.getUint32(r.p, true), tipo: b[r.p + 5], nome: biff8 ? (b[r.p + 7] & 1 ? car16(r.p + 8, n) : car8(r.p + 8, n)) : car8(r.p + 7, n) });
+    } else if (r.t === 0x00FC) {
+      const parti = [r]; for (let j = i + 1; j < rec.length && rec[j].t === 0x003C; j++) parti.push(rec[j]);
+      sst = xlSst(b, parti);
+    }
+  }
+  return fogli.filter(f => f.tipo === 0).map(f => {
+    const righe = [], metti = (r, c, v) => { (righe[r] = righe[r] || [])[c] = v; };
+    let i = rec.findIndex(r => r.p - 4 === f.pos);
+    if (i < 0) return { nome: f.nome, righe: [] };
+    for (i++; i < rec.length; i++) {
+      const r = rec[i], q = r.p;
+      if (r.t === 0x000A || r.t === 0x0809) break;
+      if (r.t === 0x00FD) metti(u16(q), u16(q + 2), sst[dv.getUint32(q + 6, true)] || '');
+      else if (r.t === 0x0203) metti(u16(q), u16(q + 2), dv.getFloat64(q + 6, true));
+      else if (r.t === 0x027E) metti(u16(q), u16(q + 2), rk(dv.getUint32(q + 6, true)));
+      else if (r.t === 0x00BD) { const row = u16(q), c1 = u16(q + r.l - 2); for (let c = u16(q + 2), o = q + 4; c <= c1; c++, o += 6) metti(row, c, rk(dv.getUint32(o + 2, true))); }
+      else if (r.t === 0x0204) metti(u16(q), u16(q + 2), str16(q + 6));
+      else if (r.t === 0x00D6) metti(u16(q), u16(q + 2), str16(q + 6));
+      else if (r.t === 0x0006) {
+        const row = u16(q), col = u16(q + 2);
+        if (b[q + 12] === 0xFF && b[q + 13] === 0xFF) {
+          if (b[q + 6] === 0) { const nx = rec[i + 1]; if (nx && nx.t === 0x0207) metti(row, col, str16(nx.p)); }
+          else if (b[q + 6] === 1) metti(row, col, b[q + 8] ? 'VERO' : 'FALSO');
+        } else metti(row, col, dv.getFloat64(q + 6, true));
+      }
+    }
+    return { nome: f.nome, righe: Array.from(righe, x => x || []) };
+  });
+}
+/* tabella delle stringhe condivise: le stringhe possono continuare nei record CONTINUE */
+function xlSst(b, parti){
+  const cp = new TextDecoder('windows-1252'), out = [];
+  let k = 0, p = parti[0].p + 8, fine = parti[0].p + parti[0].l;
+  const n = new DataView(b.buffer, b.byteOffset).getUint32(parti[0].p + 4, true);
+  const avanti = () => { if (++k >= parti.length) return false; p = parti[k].p; fine = p + parti[k].l; return true; };
+  const byte = () => { if (p >= fine && !avanti()) throw new Error('fine'); return b[p++]; };
+  const u16 = () => byte() | (byte() << 8);
+  const salta = m => { while (m > 0) { if (p >= fine && !avanti()) return; const x = Math.min(m, fine - p); p += x; m -= x; } };
+  try {
+    for (let s = 0; s < n; s++) {
+      const cch = u16(); let fl = byte();
+      const runs = fl & 8 ? u16() : 0, ext = fl & 4 ? (u16() | (u16() << 16)) >>> 0 : 0;
+      let t = '', i = 0;
+      while (i < cch) {
+        if (p >= fine) { if (!avanti()) break; fl = b[p++]; }   // la stringa continua: il nuovo record ricomincia con le opzioni
+        if (fl & 1) { while (i < cch && p + 1 < fine) { t += String.fromCharCode(b[p] | (b[p + 1] << 8)); p += 2; i++; } if (i < cch && p + 1 === fine) p = fine; }
+        else { const m = Math.min(cch - i, fine - p); t += cp.decode(b.subarray(p, p + m)); p += m; i += m; }
+      }
+      salta(runs * 4 + ext);
+      out.push(t);
+    }
+  } catch (e) {}
+  return out;
+}
+/* .csv: separatore ; , o tabulazione; testo UTF-8 o Windows */
+function xlLeggiCsv(u8){
+  let t;
+  try { t = new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { t = new TextDecoder('windows-1252').decode(u8); }
+  t = t.replace(/^﻿/, '');
+  const prima = t.split(/\r?\n/, 1)[0] || '';
+  const sep = [';', '\t', ','].reduce((m, s) => prima.split(s).length > prima.split(m).length ? s : m, ';');
+  const righe = []; let riga = [], cel = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { cel += '"'; i++; } else q = false; } else cel += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === sep) { riga.push(cel); cel = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; riga.push(cel); righe.push(riga); riga = []; cel = ''; }
+    else cel += ch;
+  }
+  if (cel || riga.length) { riga.push(cel); righe.push(riga); }
+  return righe;
+}
+
+/* ---------- dalle righe alle scadenze ---------- */
+const XL_MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const xlTesto = v => v == null ? '' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(v).replace('.', ',')) : String(v).replace(/\s+/g, ' ').trim();
+const xlDataValida = (a, m, g) => { const d = new Date(Date.UTC(a, m - 1, g)); return d.getUTCFullYear() === a && d.getUTCMonth() === m - 1 && d.getUTCDate() === g; };
+const xlYmd = (a, m, g) => a + '-' + String(m).padStart(2, '0') + '-' + String(g).padStart(2, '0');
+/* colonna N: una data completa { data }, oppure solo il giorno { giorno } (e magari il mese { giorno, mese }); null se non è un giorno */
+function xlGiorno(v){
+  if (typeof v === 'number') {
+    if (Number.isInteger(v) && v >= 1 && v <= 31) return { giorno: v };
+    if (v >= 367 && v < 2958466) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 864e5); return { data: d.toISOString().slice(0, 10) }; }   // numero di serie delle date di Excel
+    return null;
+  }
+  const s = xlTesto(v).toLowerCase();
+  let m;
+  if ((m = /^(\d{1,2})$/.exec(s))) return +m[1] >= 1 && +m[1] <= 31 ? { giorno: +m[1] } : null;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return xlDataValida(+m[1], +m[2], +m[3]) ? { data: xlYmd(+m[1], +m[2], +m[3]) } : null;
+  if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})\b/.exec(s))) { const a = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return xlDataValida(a, +m[2], +m[1]) ? { data: xlYmd(a, +m[2], +m[1]) } : null; }
+  if ((m = /^(\d{1,2})[\/.\-](\d{1,2})$/.exec(s))) return +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31 ? { giorno: +m[1], mese: +m[2] } : null;
+  if ((m = /^(?:[a-zì]+\s+)?(\d{1,2})\s+([a-z]+)\.?(?:\s+(\d{4}))?$/.exec(s))) {
+    const mm = XL_MESI.findIndex(x => x.startsWith(m[2].slice(0, 3))) + 1;
+    if (!mm) return null;
+    if (m[3]) return xlDataValida(+m[3], mm, +m[1]) ? { data: xlYmd(+m[3], mm, +m[1]) } : null;
+    return { giorno: +m[1], mese: mm };
+  }
+  return null;
+}
+function xlScadenze(righe){
+  const voci = [], saltate = { intestazione: 0, senzaAgenda: 0, senzaGiorno: 0 };
+  righe.forEach((r, i) => {
+    const t = k => xlTesto(r[XL_COL[k]]);
+    const agenda = t('agenda'), g = r[XL_COL.giorno], denom = t('denom'), cognome = t('cognome'), nome = t('nome');
+    if (!r.some(x => xlTesto(x))) return;
+    const giorno = g == null || g === '' ? null : xlGiorno(g);
+    if (!giorno) {   // prima delle scadenze sono intestazioni (titoli, nomi delle colonne); dopo, righe a cui manca il giorno
+      if (!voci.length && (/[a-z]/i.test(xlTesto(g)) || /denominaz|cognome|agenda|scadenz/i.test(r.map(xlTesto).join(' ')))) saltate.intestazione++;
+      else saltate.senzaGiorno++;
+      return;
+    }
+    if (!agenda) { saltate.senzaAgenda++; return; }
+    const chi = [cognome, nome].filter(Boolean).join(' ');
+    voci.push({ riga: i + 1, giorno, titolo: agenda.slice(0, 300), denom, dipendente: chi, note: [denom, chi].filter(Boolean).join(' – ') });
+  });
+  return { voci, saltate };
+}
+/* il foglio giusto è quello con più scadenze */
+function xlFoglioMigliore(fogli){
+  let best = null;
+  for (const f of fogli) { const s = xlScadenze(f.righe); if (!best || s.voci.length > best.s.voci.length) best = { f, s }; }
+  return best;
+}
+
+/* ---------- finestra di anteprima e inserimento ---------- */
+const xlChiaveNome = s => norm(s || '').replace(/[^a-z0-9]/g, '');
+function xlClientePer(denom){
+  const k = xlChiaveNome(denom);
+  return k ? db.clienti.find(c => xlChiaveNome(c.nome) === k) || null : null;
+}
+function caricaScadenzeExcel(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.xlsm,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv';
+  inp.addEventListener('change', async () => {
+    const file = inp.files && inp.files[0];
+    if (!file) return;
+    let fogli;
+    try { fogli = await xlLeggiFile(file); }
+    catch (e) { toast('Non riesco a leggere «' + file.name + '»: ' + (e && e.message ? e.message : 'file non valido') + '.'); return; }
+    const best = xlFoglioMigliore(fogli || []);
+    if (!best || !best.s.voci.length) { toast('Nel file «' + file.name + '» non trovo scadenze: servono il giorno in colonna N e cosa c\'è in agenda in colonna K.'); return; }
+    xlAnteprima(file.name, best.f.nome, fogli.length, best.s);
+  });
+  inp.click();
+}
+function xlAnteprima(nomeFile, nomeFoglio, nFogli, S){
+  const soloGiorno = S.voci.some(v => !v.giorno.data);
+  const base = ui.cursore || oggi();
+  const st = { mese: +base.slice(5, 7), anno: +base.slice(0, 4), abbina: true };
+  const persDef = (db.settings.persone.find(p => /lavoro/i.test(p.nome)) || db.settings.persone[0] || {}).id || '';
+  const tipoDef = (db.settings.tipi.find(t => /scadenz/i.test(t.nome)) || db.settings.tipi[0] || {}).id || '';
+  const dataDi = v => {
+    if (v.giorno.data) return v.giorno.data;
+    const m = v.giorno.mese || st.mese;
+    return xlDataValida(st.anno, m, v.giorno.giorno) ? xlYmd(st.anno, m, v.giorno.giorno) : '';
+  };
+  const giaIn = (data, v) => db.eventi.some(e => e.data === data && norm(e.titolo) === norm(v.titolo) && norm(e.note || '') === norm(v.note));
+  const sal = S.saltate, saltateTesto = [sal.intestazione ? (sal.intestazione === 1 ? 'la riga di intestazione' : sal.intestazione + ' righe di intestazione') : '',
+    sal.senzaAgenda ? sal.senzaAgenda + (sal.senzaAgenda === 1 ? ' riga senza' : ' righe senza') + ' AGENDA (colonna K)' : '',
+    sal.senzaGiorno ? sal.senzaGiorno + (sal.senzaGiorno === 1 ? ' riga senza' : ' righe senza') + ' giorno (colonna N)' : ''].filter(Boolean);
+  const box = apriFinestra('<form class="frm xl-frm" id="frmXl" novalidate><div class="frm-testa"><h2>Scadenze dal file</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="xl-sopra">«' + esc(nomeFile) + '»' + (nFogli > 1 ? ', foglio «' + esc(nomeFoglio) + '»' : '') + ': <b>' + S.voci.length + (S.voci.length === 1 ? ' scadenza' : ' scadenze') + '</b>' +
+      (saltateTesto.length ? '. Saltate: ' + saltateTesto.join(', ') : '') + '.</p>' +
+    '<p class="frm-nota">Ogni riga diventa un impegno di tutto il giorno: <b>K</b> in «Che cosa c\'è in agenda», <b>N</b> il giorno, nelle note <b>B</b> (denominazione) e <b>F G</b> (cognome e nome).</p>' +
+    (soloGiorno ? '<div class="riga xl-mese"><label>Il file indica solo il giorno: di quale mese?<select name="mese">' + XL_MESI.map((m, i) => '<option value="' + (i + 1) + '"' + (i + 1 === st.mese ? ' selected' : '') + '>' + capit(m) + '</option>').join('') + '</select></label>' +
+      '<label>Anno<input type="number" name="anno" min="2000" max="2100" value="' + st.anno + '"></label></div>' : '') +
+    '<div class="riga"><label>Di chi sono gli impegni<select name="personaId">' + opzioniPersone(persDef) + '</select></label><label>Tipo<select name="tipoId">' + opzioniTipi(tipoDef) + '</select></label></div>' +
+    '<label class="chk"><input type="checkbox" name="abbina" checked> Collega il cliente quando la denominazione è uguale a quella dell\'anagrafica</label>' +
+    '<div class="xl-tab-box"><table class="tab xl-tab"><thead><tr><th><input type="checkbox" id="xlTutte" checked aria-label="Tutte"></th><th>Giorno</th><th>Che cosa c\'è in agenda</th><th>Note</th><th>Cliente</th></tr></thead><tbody id="xlCorpo"></tbody></table></div>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede"><span id="xlConta" class="xl-conta"></span><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario" id="xlVai">Aggiungi</button></div></form>', { classe: 'larga' });
+  const f = $('#frmXl', box), corpo = $('#xlCorpo', box), scelte = new Map();
+  const disegna = () => {
+    let h = '';
+    S.voci.forEach((v, i) => {
+      const data = dataDi(v), dup = data && giaIn(data, v), cl = st.abbina ? xlClientePer(v.denom) : null;
+      if (!scelte.has(i) || !data) scelte.set(i, !!data && !dup && (scelte.has(i) ? scelte.get(i) : true));
+      if (dup) scelte.set(i, false);
+      h += '<tr class="' + (!data || dup ? 'xl-no' : '') + '"><td><input type="checkbox" data-i="' + i + '"' + (scelte.get(i) ? ' checked' : '') + (data && !dup ? '' : ' disabled') + ' aria-label="Riga ' + v.riga + '"></td>' +
+        '<td class="xl-giorno">' + (data ? fmtBreve(data) : '<span class="rosso">giorno ' + v.giorno.giorno + ' non esiste</span>') + '</td>' +
+        '<td>' + esc(v.titolo) + (dup ? ' <span class="xl-dup">già in agenda</span>' : '') + '</td><td>' + esc(v.note || '—') + '</td>' +
+        '<td>' + (cl ? '<span class="xl-cl">' + esc(cl.nome) + '</span>' : '<span class="xl-noCl">—</span>') + '</td></tr>';
+    });
+    corpo.innerHTML = h;
+    const n = [...scelte.values()].filter(Boolean).length, dup = S.voci.filter(v => { const d = dataDi(v); return d && giaIn(d, v); }).length;
+    $('#xlConta', box).textContent = (dup ? dup + (dup === 1 ? ' già in agenda (non la aggiungo)' : ' già in agenda (non le aggiungo)') : '');
+    $('#xlVai', box).textContent = n ? 'Aggiungi ' + n + (n === 1 ? ' impegno' : ' impegni') : 'Niente da aggiungere';
+    $('#xlVai', box).disabled = !n;
+    $('#xlTutte', box).checked = n > 0 && n === S.voci.filter(v => { const d = dataDi(v); return d && !giaIn(d, v); }).length;
+  };
+  box.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.i != null) { scelte.set(+t.dataset.i, t.checked); disegna(); }
+    else if (t.id === 'xlTutte') { S.voci.forEach((v, i) => { const d = dataDi(v); scelte.set(i, t.checked && !!d && !giaIn(d, v)); }); disegna(); }
+    else if (t.name === 'mese' || t.name === 'anno') { st.mese = +f.mese.value; st.anno = +f.anno.value || st.anno; scelte.clear(); disegna(); }
+    else if (t.name === 'abbina') { st.abbina = t.checked; disegna(); }
+  });
+  disegna();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const annulla = istantanea(), ora = adessoIso(), nuovi = [];
+    S.voci.forEach((v, i) => {
+      const data = dataDi(v);
+      if (!scelte.get(i) || !data || giaIn(data, v)) return;
+      const cl = st.abbina ? xlClientePer(v.denom) : null;
+      nuovi.push({ id: uid(), creato: ora, titolo: v.titolo, data, tuttoGiorno: true, inizio: '09:00', fine: '10:00', clienteId: cl ? cl.id : '',
+        personaId: f.personaId.value || '', tipoId: f.tipoId.value || '', luogo: '', note: v.note, ricorrenza: null });
+    });
+    if (!nuovi.length) return;
+    db.eventi.push(...nuovi);
+    const prima = nuovi.map(x => x.data).sort()[0];
+    ui.pagina = 'calendario'; ui.cursore = prima;
+    if (ui.vista === 'giorno') ui.vista = telefono() ? 'agenda' : 'mese';
+    salva(); chiudiFinestra(true); render();
+    annulla('Aggiunti ' + nuovi.length + (nuovi.length === 1 ? ' impegno' : ' impegni') + ' dal file «' + nomeFile + '»');
+  });
+}
 /* =====================================================================
    Pagine: Oggi, Richieste, Clienti, Scadenze, Impostazioni
    ===================================================================== */
@@ -12668,6 +13034,7 @@ const AZIONI = {
   'vai-oggi': () => { ui.cursore = oggi(); ui.mini = null; render(); },
   'vai-giorno': el => { ui.cursore = el.dataset.data; ui.vista = 'giorno'; ui.pagina = 'calendario'; ui.mini = null; render(); },
   'nuovo-evento': () => apriEvento(null, { data: ui.pagina === 'calendario' ? ui.cursore : oggi() }),
+  'scadenze-excel': () => caricaScadenzeExcel(),
   'nuova-rq': el => apriRichiesta(null, el.dataset.cliente ? { clienteId: el.dataset.cliente } : null),
   'nuovo-cl': () => apriCliente(null),
   'nuovo-avviso': el => apriAvviso(null, el && el.dataset && el.dataset.cliente ? { clienteId: el.dataset.cliente } : null),
