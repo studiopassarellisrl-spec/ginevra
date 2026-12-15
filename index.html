@@ -1440,6 +1440,12 @@ body.pdf-aperto{overflow:hidden}
 .xl-noCl{color:var(--testo-3)}
 .xl-conta{font-size:12.5px;color:var(--testo-3)}
 @media (max-width:760px){.cal-azioni{flex-direction:row;flex-wrap:wrap}.xl-tab td:nth-child(4),.xl-tab th:nth-child(4){display:none}}
+/* avvisi rateizzati */
+.seg .seg-n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--fondo-2);font-size:11px;font-weight:700;line-height:17px;text-align:center}
+.seg .on .seg-n{background:rgba(255,255,255,.25)}
+.tab-av .av-pdf-td{width:60px;white-space:nowrap}
+.tab-av .av-pdf-r small{color:var(--blu-scuro)}
+.av-blocco-rate .av-allegati{border-style:dashed}
 </style>
 </head>
 <body>
@@ -1487,7 +1493,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.17.0';
+const VERSIONE_APP = '1.18.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2058,7 +2064,7 @@ function caricaVista(){
   ui.cursore = oggi(); ui.mini = null; ui.rqCerca = ''; ui.clCerca = ''; ui.avCerca = ''; ui.dicCerca = ''; ui.dicAnno = null;
   // le viste salvate dalla versione precedente non conoscono gli avvisi: li mostriamo
   ui.mostra = Object.assign({ eventi: true, richieste: true, scadenze: true, avvisi: true }, ui.mostra || {});
-  if (!['corso', 'chiusi', 'tutti'].includes(ui.avFiltro)) ui.avFiltro = 'corso';
+  if (!['corso', 'rateizzati', 'chiusi', 'tutti'].includes(ui.avFiltro)) ui.avFiltro = 'corso';
   if (!['tutte', 'dafare', 'fatte'].includes(ui.dicFiltro)) ui.dicFiltro = 'tutte';
 }
 function salvaVista(){
@@ -6421,10 +6427,18 @@ function contaAvvisiMenu(){
   return '<span class="conta' + (rit ? ' rosso' : '') + '"' + (rit ? ' title="Ci sono pagamenti scaduti"' : '') + '>' + corso.length + '</span>';
 }
 
+/* rateizzato e non ancora tutto pagato */
+const avvisoRateizzatoInCorso = av => av.stato === 'rateizzato' && !statoAvviso(av).chiuso;
+/* quanto resta da versare (somma dei pagamenti non fatti con l'importo indicato) */
+const residuoAvviso = av => pagamentiAvviso(av).reduce((t, p) => t + (!p.fatta && p.importo != null ? p.importo : 0), 0);
+
 /* ---------- pagina Avvisi bonari ---------- */
 function renderPaginaAvvisi(pag){
   pag.innerHTML = '<div class="pag-testa"><h1>Avvisi bonari</h1>' +
-    '<div class="seg">' + [['corso', 'In corso'], ['chiusi', 'Chiusi'], ['tutti', 'Tutti']].map(([k, n]) => '<button data-az="av-filtro" data-v="' + k + '" class="' + (ui.avFiltro === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="seg">' + [['corso', 'In corso'], ['rateizzati', 'Rateizzati'], ['chiusi', 'Chiusi'], ['tutti', 'Tutti']].map(([k, n]) => {
+      const c = k === 'rateizzati' ? db.avvisi.filter(avvisoRateizzatoInCorso).length : 0;
+      return '<button data-az="av-filtro" data-v="' + k + '" class="' + (ui.avFiltro === k ? 'on' : '') + '"' + (k === 'rateizzati' ? ' title="Avvisi rateizzati che si stanno ancora pagando"' : '') + '>' + n + (c ? ' <span class="seg-n">' + c + '</span>' : '') + '</button>';
+    }).join('') + '</div>' +
     '<button class="btn primario" data-az="nuovo-avviso" title="Registra un avviso bonario (A)">Registra avviso</button></div>' +
     '<div class="filtri"><input type="search" id="avCerca" placeholder="Cerca per ditta o codice atto" value="' + esc(ui.avCerca) + '" aria-label="Cerca avvisi bonari"><span id="avRiepilogo" class="riepilogo"></span></div>' +
     '<div id="avCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
@@ -6438,14 +6452,19 @@ function renderAvCorpo(){
   let daVersare = 0;
   for (const x of corso) for (const p of pagamentiAvviso(x.av)) if (!p.fatta && p.importo != null) daVersare += p.importo;
   const scaduti = corso.filter(x => x.st.ritardo).length;
+  if (ui.avFiltro === 'rateizzati') {
+    const rat = corso.filter(x => x.av.stato === 'rateizzato'), res = rat.reduce((t, x) => t + residuoAvviso(x.av), 0), sr = rat.filter(x => x.st.ritardo).length;
+    $('#avRiepilogo').innerHTML = rat.length ? rat.length + (rat.length === 1 ? ' avviso rateizzato' : ' avvisi rateizzati') + ' in corso, restano da versare ' + fmtEuro(res) +
+      (sr ? ', <b>' + sr + (sr === 1 ? ' con una rata scaduta' : ' con rate scadute') + '</b>' : '') : '';
+  } else
   $('#avRiepilogo').innerHTML = db.avvisi.length ? corso.length + ' in corso' + (corso.length ? ', da versare ' + fmtEuro(daVersare) : '') + (scaduti ? ', <b>' + scaduti + (scaduti === 1 ? ' con un pagamento scaduto' : ' con pagamenti scaduti') + '</b>' : '') : '';
   if (!db.avvisi.length) {
     el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:580px">Quando arriva in studio un avviso bonario, registralo qui: la scadenza finisce nel calendario, con un promemoria qualche giorno prima. Se la ditta rateizza, inserisci le rate e anche quelle finiscono nel calendario.<br><br>Puoi allegare il PDF dell\'avviso, oppure trascinarlo direttamente su questa pagina per registrarlo.<br><br><button class="btn primario" data-az="nuovo-avviso">Registra il primo avviso</button></div></div>';
     return;
   }
   const q = norm(ui.avCerca.trim());
-  let lista = tutti.filter(x => ui.avFiltro === 'tutti' || (ui.avFiltro === 'chiusi' ? x.st.chiuso : !x.st.chiuso));
-  if (q) lista = lista.filter(x => norm([x.av.codiceAtto, dittaAvviso(x.av), x.av.note].concat((x.av.allegati || []).map(a => a.nome)).join(' ')).includes(q));
+  let lista = tutti.filter(x => ui.avFiltro === 'tutti' || (ui.avFiltro === 'chiusi' ? x.st.chiuso : ui.avFiltro === 'rateizzati' ? !x.st.chiuso && x.av.stato === 'rateizzato' : !x.st.chiuso));
+  if (q) lista = lista.filter(x => norm([x.av.codiceAtto, dittaAvviso(x.av), x.av.note].concat((x.av.allegati || []).concat(x.av.allegatiRate || []).map(a => a.nome)).join(' ')).includes(q));
   lista.sort((a, b) => (a.st.chiuso - b.st.chiuso) ||
     (a.st.chiuso ? (b.av.scadenza || '').localeCompare(a.av.scadenza || '') : (a.st.prossimo ? a.st.prossimo.data : '9999').localeCompare(b.st.prossimo ? b.st.prossimo.data : '9999')));
   const righe = lista.map(({ av, st }) => {
@@ -6459,10 +6478,10 @@ function renderAvCorpo(){
     }
     return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="avviso" data-id="' + esc(av.id) + '"><td class="c av-pdf-td">' + htmlPdfRiga(av) + '</td><td class="tt">' + esc(dittaAvviso(av)) + '</td><td class="num">' + esc(av.codiceAtto || '') + '</td>' +
       '<td class="num dx">' + fmtEuro(av.importo) + '</td><td class="num">' + (av.scadenza ? fmtBreve(av.scadenza) : '') + '<span class="sotto">' + (av.termine || 60) + ' giorni</span></td>' +
-      '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span></td><td>' + pross + '</td></tr>';
+      '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span>' + (av.stato === 'rateizzato' && !st.chiuso && residuoAvviso(av) ? '<span class="sotto">restano ' + fmtEuro(residuoAvviso(av)) + '</span>' : '') + '</td><td>' + pross + '</td></tr>';
   }).join('');
   el.innerHTML = '<div class="pag-corpo" style="padding-top:0;overflow:visible"><table class="tab tab-av"><thead><tr><th class="c av-pdf-td" aria-label="PDF"></th><th>Ditta</th><th>Codice atto</th><th class="dx">Importo</th><th>Scadenza</th><th>Situazione</th><th>Prossimo pagamento</th></tr></thead><tbody>' + righe + '</tbody></table>' +
-    (lista.length ? '' : '<div class="vuoto" style="padding:20px 10px">' + (q ? 'Nessun avviso corrisponde alla ricerca.' : ui.avFiltro === 'chiusi' ? 'Nessun avviso chiuso.' : 'Nessun avviso in corso.') + '</div>') + '</div>';
+    (lista.length ? '' : '<div class="vuoto" style="padding:20px 10px">' + (q ? 'Nessun avviso corrisponde alla ricerca.' : ui.avFiltro === 'chiusi' ? 'Nessun avviso chiuso.' : ui.avFiltro === 'rateizzati' ? 'Nessun avviso rateizzato in corso. Quando una ditta rateizza, apri l\'avviso, scegli «Rateizzato» e inserisci le rate: comparirà qui finché non sono tutte pagate.' : 'Nessun avviso in corso.') + '</div>') + '</div>';
 }
 
 /* ---------- segnare un pagamento con un clic ---------- */
@@ -6502,7 +6521,7 @@ function apriAvviso(id, preset, opz = {}){
       [60, 90].map(n => '<label><input type="radio" name="termine" value="' + n + '"' + ((+v.termine || 60) === n ? ' checked' : '') + '>' + n + ' giorni</label>').join('') + '</div></div>' +
     '<label>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
     '<div class="nota-calcolo" id="notaCalcolo"></div>' +
-    htmlBloccoAllegati() +
+    htmlBloccoAllegati() + htmlBloccoAllegati(true) +
     '<label>Note<textarea name="note" rows="2" placeholder="Anno d\'imposta, motivo della comunicazione, accordi con la ditta…">' + esc(v.note) + '</textarea></label>' +
     '<div class="campo-gruppo"><span class="campo-lbl">Situazione</span><div class="scelta" role="radiogroup" aria-label="Situazione">' +
       SITUAZIONI_AVVISO.map(([k, n]) => '<label><input type="radio" name="stato" value="' + k + '"' + (v.stato === k ? ' checked' : '') + '>' + n + '</label>').join('') + '</div></div>' +
@@ -6528,6 +6547,7 @@ function apriAvviso(id, preset, opz = {}){
   const errore = msg => { const x = $('#errore', box); x.textContent = msg; x.hidden = false; x.scrollIntoView({ block: 'nearest' }); };
   const segnaModificata = () => { box.dataset.modificata = '1'; };
   const pdf = gestoreAllegati(box, v.allegati, { errore, segnaModificata });
+  const pdfR = gestoreAllegati(box, v.allegatiRate, { errore, segnaModificata, rate: true });
   let calcolo = null;
 
   const aggiornaNota = () => {
@@ -6635,8 +6655,9 @@ function apriAvviso(id, preset, opz = {}){
       f.scadenza.value = calcolo.effettiva; aggiornaNota(); segnaModificata();
     } else if (az === 'elimina-av') {
       const colleghi = studio.utente && voceComune(av) ? elencoNomi(altriUtenti(studio.utente).map(nomeUtente)) : '';
+      const nPdfAv = (av.allegati || []).length + (av.allegatiRate || []).length;
       if (!await conferma('Eliminare l\'avviso?', 'L\'avviso ' + (av.codiceAtto || '') + ' di ' + dittaAvviso(av) + ' e le sue rate spariranno dal calendario' + (colleghi ? ', anche per ' + colleghi + ': gli avvisi bonari sono comuni a tutto lo studio.' : '.') +
-        ((av.allegati || []).length ? ' Il PDF allegato resta comunque nella cartella «' + CARTELLA_ALLEGATI + '».' : ''), 'Elimina', true)) return;
+        (nPdfAv === 1 ? ' Il PDF allegato resta comunque nella cartella «' + CARTELLA_ALLEGATI + '».' : nPdfAv > 1 ? ' I PDF allegati restano comunque nella cartella «' + CARTELLA_ALLEGATI + '».' : ''), 'Elimina', true)) return;
       const annulla = istantanea();
       db.avvisi = db.avvisi.filter(x => x.id !== av.id);
       salva(); chiudiFinestra(true); render(); annulla('Avviso eliminato');
@@ -6674,11 +6695,11 @@ function apriAvviso(id, preset, opz = {}){
     rateOut.sort((a, b) => a.data.localeCompare(b.data));
 
     // prima i PDF nella cartella dello studio: se non si riesce, l'avviso non si salva
-    const bt = f.querySelector('[type=submit]'), testoBt = bt.textContent, nPdf = pdf.nuovi();
-    let allegati;
+    const bt = f.querySelector('[type=submit]'), testoBt = bt.textContent, nPdf = pdf.nuovi() + pdfR.nuovi();
+    let allegati, allegatiRate;
     box.dataset.salvo = '1'; bt.disabled = true;
     if (nPdf) bt.textContent = nPdf === 1 ? 'Salvo il PDF…' : 'Salvo i PDF…';
-    try { allegati = await pdf.salva(codice); }
+    try { allegati = await pdf.salva(codice); allegatiRate = await pdfR.salva(codice + ' rateizzazione'); }
     catch (x) { delete box.dataset.salvo; bt.disabled = false; bt.textContent = testoBt; return errore(testoErroreAllegato(x, 'il PDF') + ' L\'avviso non è stato salvato: riprova.'); }
     delete box.dataset.salvo; bt.disabled = false; bt.textContent = testoBt;
 
@@ -6688,6 +6709,7 @@ function apriAvviso(id, preset, opz = {}){
       pagatoIl: stato === 'pagato' ? (fd.get('pagatoIl') || oggi()) : null, rate: rateOut, note: String(fd.get('note') || '').trim()
     };
     if (allegati.length || (av && av.allegati)) dati.allegati = allegati;
+    if (allegatiRate.length || (av && av.allegatiRate)) dati.allegatiRate = allegatiRate;
     if (av) Object.assign(av, dati, { modificato: adessoIso() });
     else db.avvisi.push(Object.assign({ id: uid(), creato: adessoIso() }, dati));
     salva(); chiudiFinestra(true); render();
@@ -6919,39 +6941,53 @@ async function apriPdf(fonte, nome){
     return false;
   }
 }
-function apriPdfAvviso(id, idAll){
+function apriPdfAvviso(id, idAll, rate){
   const av = avviso(id);
-  const lista = (av && av.allegati) || [];
+  const lista = (av && (rate ? av.allegatiRate : av.allegati)) || [];
   const a = lista.find(x => x.id === idAll) || lista[0];
   if (a) apriPdf(a.file, a.nome);
 }
 const ALLEGATI_AZIONI = {
-  'av-pdf': b => apriPdfAvviso(b.dataset.id, b.dataset.all)
+  'av-pdf': b => apriPdfAvviso(b.dataset.id, b.dataset.all),
+  'av-pdf-rate': b => apriPdfAvviso(b.dataset.id, b.dataset.all, true)
 };
 function htmlPdfRiga(av){
-  const lista = av.allegati || [];
-  if (!lista.length) return '';
-  const t = lista.length === 1 ? 'Apri il PDF dell\'avviso (' + lista[0].nome + ')' : 'Apri il PDF dell\'avviso (' + lista.length + ' PDF allegati: apre il primo)';
-  return '<button type="button" class="btn-ico piccolo av-pdf" data-az="av-pdf" data-id="' + esc(av.id) + '" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + ICONE.pdf + (lista.length > 1 ? '<small>' + lista.length + '</small>' : '') + '</button>';
+  const lista = av.allegati || [], lr = av.allegatiRate || [];
+  let h = '';
+  if (lista.length) {
+    const t = lista.length === 1 ? 'Apri il PDF dell\'avviso (' + lista[0].nome + ')' : 'Apri il PDF dell\'avviso (' + lista.length + ' PDF allegati: apre il primo)';
+    h += '<button type="button" class="btn-ico piccolo av-pdf" data-az="av-pdf" data-id="' + esc(av.id) + '" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + ICONE.pdf + (lista.length > 1 ? '<small>' + lista.length + '</small>' : '') + '</button>';
+  }
+  if (lr.length) {
+    const t = lr.length === 1 ? 'Apri il PDF della rateizzazione (' + lr[0].nome + ')' : 'Apri il PDF della rateizzazione (' + lr.length + ' PDF: apre il primo)';
+    h += '<button type="button" class="btn-ico piccolo av-pdf av-pdf-r" data-az="av-pdf-rate" data-id="' + esc(av.id) + '" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + ICONE.pdf + '<small>R</small></button>';
+  }
+  return h;
 }
 
 /* ---------- la parte della finestra dell'avviso ---------- */
-function htmlBloccoAllegati(){
-  return '<div class="campo-gruppo"><span class="campo-lbl">PDF dell\'avviso</span><div class="av-allegati" id="avAllegati"></div>' +
-    '<input type="file" id="avFile" accept="application/pdf,.pdf" multiple hidden></div>';
+function htmlBloccoAllegati(rate){
+  return '<div class="campo-gruppo' + (rate ? ' av-blocco-rate' : '') + '"><span class="campo-lbl">' + (rate ? 'PDF rateizzazione' : 'PDF dell\'avviso') + '</span>' +
+    '<div class="av-allegati" id="' + (rate ? 'avAllegatiRate' : 'avAllegati') + '"></div>' +
+    '<input type="file" id="' + (rate ? 'avFileRate' : 'avFile') + '" accept="application/pdf,.pdf" multiple hidden></div>';
 }
 /* collega elenco, pulsanti e trascinamento; restituisce le funzioni che servono al salvataggio */
-function gestoreAllegati(box, iniziali, { errore, segnaModificata }){
+/* due elenchi nella stessa finestra: il PDF dell'avviso e quello della rateizzazione (rate: true).
+   Ognuno risponde solo ai pulsanti e al trascinamento nel proprio riquadro. */
+function gestoreAllegati(box, iniziali, { errore, segnaModificata, rate }){
+  const idZona = rate ? 'avAllegatiRate' : 'avAllegati', idFile = rate ? 'avFileRate' : 'avFile';
+  const nelRate = el => !!(el && el.closest && el.closest('.av-blocco-rate'));
+  const mio = el => rate ? nelRate(el) : !nelRate(el);
   let allegati = (iniziali || []).map(a => Object.assign({}, a));
   const info = a => a.nuovo ? fmtByte(a.byte) + ' · si salva con l\'avviso'
     : [fmtByte(a.byte), 'allegato' + (a.da ? ' da ' + (nomeUtente(a.da) || a.da) : '') + (a.caricato ? ' il ' + fmtBreve(String(a.caricato).slice(0, 10)) : '')].filter(Boolean).join(' · ');
   const disegna = () => {
-    $('#avAllegati', box).innerHTML = allegati.map(a => '<div class="av-all' + (a.nuovo ? ' nuovo' : '') + '" data-all="' + esc(a.id) + '">' + ICONE.pdf +
+    $('#' + idZona, box).innerHTML = allegati.map(a => '<div class="av-all' + (a.nuovo ? ' nuovo' : '') + '" data-all="' + esc(a.id) + '">' + ICONE.pdf +
       '<button type="button" class="btn-testo av-all-nome" data-az="av-apri-all" title="Apri il PDF">' + esc(a.nome) + '</button>' +
       '<span class="sotto">' + esc(info(a)) + '</span>' +
       '<button type="button" class="btn-ico piccolo" data-az="av-togli-all" title="Togli il PDF da questo avviso" aria-label="Togli ' + esc(a.nome) + '">×</button></div>').join('') +
-      '<div class="av-all-agg"><button type="button" class="btn piccolo" data-az="av-allega">' + (allegati.length ? 'Allega un altro PDF' : 'Allega il PDF') + '</button>' +
-      '<span class="sotto">' + (allegati.length ? 'oppure trascinalo qui' : 'oppure trascina qui il file: resta nella cartella dello studio e lo aprono tutti') + '</span></div>';
+      '<div class="av-all-agg"><button type="button" class="btn piccolo" data-az="av-allega">' + (allegati.length ? 'Allega un altro PDF' : rate ? 'Allega il PDF della rateizzazione' : 'Allega il PDF') + '</button>' +
+      '<span class="sotto">' + (allegati.length ? 'oppure trascinalo qui' : rate ? 'il riepilogo del piano di rateazione scaricato dal sito dell\'Agenzia delle Entrate, oppure trascinalo qui' : 'oppure trascina qui il file: resta nella cartella dello studio e lo aprono tutti') + '</span></div>';
   };
   const aggiungi = async files => {
     const msg = [];
@@ -6967,18 +7003,22 @@ function gestoreAllegati(box, iniziali, { errore, segnaModificata }){
   };
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-az]');
-    if (!b) return;
+    if (!b || !b.closest('#' + idZona)) return;
     const az = b.dataset.az, riga = b.closest('[data-all]'), a = riga && allegati.find(x => x.id === riga.dataset.all);
-    if (az === 'av-allega') $('#avFile', box).click();
+    if (az === 'av-allega') $('#' + idFile, box).click();
     else if (az === 'av-apri-all' && a) apriPdf(a.nuovo ? a.blob : a.file, a.nome);
     else if (az === 'av-togli-all' && a) { allegati = allegati.filter(x => x !== a); segnaModificata(); disegna(); }
   });
-  box.addEventListener('change', e => { if (e.target.id === 'avFile') { aggiungi(e.target.files); e.target.value = ''; } });
-  const zona = () => $('#avAllegati', box);
-  box.addEventListener('dragover', e => { if (!conFile(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; zona().classList.add('sopra'); });
+  box.addEventListener('change', e => { if (e.target.id === idFile) { aggiungi(e.target.files); e.target.value = ''; } });
+  const zona = () => $('#' + idZona, box);
+  box.addEventListener('dragover', e => {
+    if (!conFile(e)) return;
+    if (!mio(e.target)) { zona().classList.remove('sopra'); return; }
+    e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; zona().classList.add('sopra');
+  });
   box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) zona().classList.remove('sopra'); });
   box.addEventListener('drop', e => {
-    if (!conFile(e)) return;
+    if (!conFile(e) || !mio(e.target)) return;
     e.preventDefault(); e.stopPropagation(); zona().classList.remove('sopra');
     aggiungi(e.dataTransfer.files);
   });
