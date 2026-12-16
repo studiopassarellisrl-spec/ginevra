@@ -1508,7 +1508,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.20.0';
+const VERSIONE_APP = '1.21.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2052,11 +2052,16 @@ function importaBackup(file){
 let numeroSalvataggio = 0;
 function istantanea(){
   const prima = JSON.stringify(db);
-  return (msg) => {
+  // riprendi: se c'è, dopo l'annullamento riapre la finestra con quello che si stava scrivendo
+  return (msg, riprendi) => {
     const dopo = numeroSalvataggio;
     toast(msg, { etichetta: 'Annulla', fn: () => {
       if (numeroSalvataggio !== dopo) { toast('Non si può più annullare: nel frattempo sono state fatte altre modifiche.'); return; }
-      db = completa(JSON.parse(prima)); salva(); render(); toast('Modifica annullata');
+      db = completa(JSON.parse(prima)); salva(); render();
+      if (typeof riprendi !== 'function') { toast('Modifica annullata'); return; }
+      // se nel frattempo è aperta un'altra finestra non la si copre: si riprende con un clic
+      if (finestraAperta()) toast('Salvataggio annullato', { etichetta: 'Riprendi', fn: riprendi });
+      else riprendi();
     } });
   };
 }
@@ -6521,8 +6526,11 @@ function apriAvviso(id, preset, opz = {}){
   const av = id ? avviso(id) : null;
   if (id && !av) return;
   const v = av ? JSON.parse(JSON.stringify(av)) : Object.assign({ clienteId: '', codiceAtto: '', importo: null, ricevuto: '', termine: 60, scadenza: '', stato: 'aperto', pagatoIl: '', rate: [], note: '' }, preset || {});
-  let rate = (v.rate || []).map(r => ({ id: r.id || uid(), data: r.data || '', imp: fmtImportoCampo(r.importo), pagata: r.pagata || null }));
-  const nDefault = rate.length >= 2 && rate.length <= 20 ? rate.length : 8;
+  // bozza: quello che si stava scrivendo prima di un salvataggio annullato (vedi più sotto, «riprendi»)
+  const bz = opz.bozza || null;
+  if (bz) Object.assign(v, bz.valori, { clienteId: cliente(bz.valori.clienteId) ? bz.valori.clienteId : '', allegati: bz.allegati, allegatiRate: bz.allegatiRate });
+  let rate = bz ? bz.righe.map(r => Object.assign({}, r)) : (v.rate || []).map(r => ({ id: r.id || uid(), data: r.data || '', imp: fmtImportoCampo(r.importo), pagata: r.pagata || null }));
+  const nDefault = bz && bz.nRate ? bz.nRate : rate.length >= 2 && rate.length <= 20 ? rate.length : 8;
   const box = apriFinestra(
     '<form class="frm" id="frmAv" autocomplete="off" novalidate>' +
     '<div class="frm-testa"><h2>' + (av ? 'Avviso bonario' : 'Registra avviso bonario') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
@@ -6718,6 +6726,19 @@ function apriAvviso(id, preset, opz = {}){
     catch (x) { delete box.dataset.salvo; bt.disabled = false; bt.textContent = testoBt; return errore(testoErroreAllegato(x, 'il PDF') + ' L\'avviso non è stato salvato: riprova.'); }
     delete box.dataset.salvo; bt.disabled = false; bt.textContent = testoBt;
 
+    // la finestra così com'è adesso: se poi si preme «Annulla» nel messaggio, si riapre uguale
+    const bozza = {
+      valori: { clienteId: String(fd.get('clienteId') || ''), codiceAtto: String(fd.get('codiceAtto') || ''), importo, ricevuto: ricevuto || '', termine: +fd.get('termine') || 60,
+        scadenza, stato, pagatoIl: String(fd.get('pagatoIl') || ''), note: String(fd.get('note') || '') },
+      clienteNome: String(fd.get('clienteNome') || ''), righe: righe.map(r => Object.assign({}, r)), nRate: +fd.get('nRate') || 0,
+      allegati: allegati.slice(), allegatiRate: allegatiRate.slice()
+    };
+    const idAv = av ? av.id : null;
+    const riprendi = () => {
+      if (idAv && !avviso(idAv)) return toast('L\'avviso non c\'è più: non si può riprendere.');
+      apriAvviso(idAv, null, { bozza });
+      toast('Salvataggio annullato: continua pure da dove eri rimasto.');
+    };
     const annulla = istantanea(), nuovi = [];
     const dati = {
       clienteId: risolviCliente(fd, nuovi), codiceAtto: codice, importo, ricevuto, termine: +fd.get('termine') || 60, scadenza, stato,
@@ -6740,12 +6761,17 @@ function apriAvviso(id, preset, opz = {}){
     } else msg = stato === 'pagato' ? 'Avviso segnato come pagato' : 'Avviso salvato come annullato';
     if (nPdf) msg += nPdf === 1 ? '. PDF allegato' : '. ' + nPdf + ' PDF allegati';
     if (nuovi.length) msg += '. Nuovo cliente in anagrafica: ' + nuovi.join(', ');
-    annulla(msg);
+    annulla(msg, riprendi);
   });
 
   disegnaRate();
   aggiornaSituazione();
   ricalcola(false);
+  if (bz) {
+    // la ditta com'era scritta (anche un nome nuovo, non ancora in anagrafica) e la finestra da salvare
+    f.clienteNome.value = bz.clienteNome;
+    box.dataset.modificata = '1';
+  }
   if (opz.file && opz.file.length) pdf.aggiungi(opz.file);
 }
 
