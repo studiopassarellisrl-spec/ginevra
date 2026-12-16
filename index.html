@@ -1476,6 +1476,22 @@ body.pdf-aperto{overflow:hidden}
 .ravv-tab tfoot td{font-weight:600;border-bottom:0;background:#FBF6EE}
 .ravv-note{margin-top:14px}
 @media (max-width:760px){.ravv-riga .imu-campi{grid-template-columns:1fr 1fr}.ravv-riga .imu-campo:first-child{grid-column:1/-1}.ravv-riga .imu-campo > span:first-child small{display:none}.ravv-tab{font-size:12px}.ravv-tab th,.ravv-tab td{padding:5px 6px}}
+/* messaggi pronti */
+.msg-frm textarea{font:inherit;font-size:13.5px;line-height:1.45}
+.msg-a{display:flex;gap:8px}
+.msg-a select{flex:0 0 auto;max-width:60%}
+.msg-a input{flex:1;min-width:0}
+.msg-come{margin:2px 0 0}
+.msg-piede{flex-wrap:wrap;row-gap:8px}
+.msg-invia{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.msg-piede .btn.copiato{border-color:var(--verde);color:var(--verde)}
+.msg-log{margin:-4px 0 4px;color:var(--testo-3)}
+.msg-firma textarea{width:420px;max-width:100%;font:inherit;font-size:13.5px;padding:6px 9px;border:1px solid var(--riga-forte);border-radius:var(--r);background:var(--carta)}
+.av-pross-in{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.av-msg{flex:none;color:var(--testo-3)}
+.av-msg:hover{color:var(--blu)}
+.av-msg svg{width:16px;height:16px}
+.msg-ultimo{color:var(--verde)!important}
 </style>
 </head>
 <body>
@@ -1523,7 +1539,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.22.0';
+const VERSIONE_APP = '1.23.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4515,6 +4531,7 @@ const ICONE = {
   dichiarazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5l1.7 1.7 3.3-3.4"/><path d="M8.5 16h7"/></svg>',
   imu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 17l5-5"/><circle cx="10" cy="12.6" r=".9"/><circle cx="14" cy="16.4" r=".9"/></svg>',
   aliquote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+  messaggio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 10.5 14.5"/><path d="M21 4l-6.5 16-4-5.5L5 10.5z"/></svg>',
   ravvedimento: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8"/><path d="M9.5 3h5M12 3v2.5"/><path d="M4.5 6.5l1.6 1.6"/></svg>',
   contabilita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M7 8h2.5M7 11.5h2.5M14.5 8H17M14.5 11.5H17M14.5 15H17M7 15h2.5"/></svg>',
   buste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h9l4 4v14.4H6z"/><path d="M15 2.8v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/><path d="M9 7.2h3"/></svg>',
@@ -5019,6 +5036,7 @@ function apriRichiesta(id, preset){
     '<div class="frm-piede">' +
     (r && puoEliminare(r) ? '<button type="button" class="btn-testo pericolo" data-az="elimina-rq">Elimina</button>' : '') +
     '<button type="button" class="btn-testo" data-az="fissa-app">Fissa un appuntamento</button>' +
+    (r && cliente(r.clienteId) ? '<button type="button" class="btn-testo" data-az="rq-messaggio">Scrivi al cliente</button>' : '') +
     '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button>' +
     '<button type="submit" class="btn primario">' + (r ? 'Salva modifiche' : 'Aggiungi richiesta') + '</button></div></form>',
     { classe: 'larga' }
@@ -5039,6 +5057,7 @@ function apriRichiesta(id, preset){
     if (!b) return;
     if (b.dataset.az === 'agg-storico') annota();
     else if (b.dataset.az === 'fissa-app') { dopo = 'appuntamento'; inviaForm(f); }
+    else if (b.dataset.az === 'rq-messaggio') { if (box.dataset.modificata) toast('Salva prima le modifiche della richiesta: il messaggio usa i dati salvati.'); else apriMessaggio('richiesta', r.id); }
     else if (b.dataset.az === 'elimina-rq') {
       if (!await conferma('Eliminare la richiesta?', '«' + r.titolo + '» verrà eliminata con tutti i suoi aggiornamenti.', 'Elimina', true)) return;
       const annulla = istantanea();
@@ -6223,6 +6242,7 @@ function renderClDett(){
   const busteCl = db.paghe ? db.paghe.salvate.filter(s => s.clienteId === c.id).sort((a, b) => (b.modificato || '').localeCompare(a.modificato || '')) : [];
   const imuCl = db.imu ? db.imu.salvate.filter(s => s.clienteId === c.id).sort((a, b) => (b.modificato || '').localeCompare(a.modificato || '')) : [];
   const dicCl = (db.dichiarazioni || []).filter(x => x.clienteId === c.id).sort((a, b) => b.anno - a.anno);
+  const ravvCl = db.ravv ? db.ravv.salvate.filter(s => s.clienteId === c.id).sort((a, b) => (b.modificato || '').localeCompare(a.modificato || '')) : [];
   const avCl = db.avvisi.filter(a => a.clienteId === c.id).sort((a, b) => statoAvviso(a).chiuso - statoAvviso(b).chiuso || (b.scadenza || '').localeCompare(a.scadenza || ''));
   const info = [
     ['Codice fiscale', esc(c.cf)], ['Partita IVA', esc(c.piva)],
@@ -6233,7 +6253,7 @@ function renderClDett(){
   el.innerHTML =
     '<button class="btn-testo solo-tel cl-indietro" data-az="cl-indietro">‹ Tutti i clienti</button>' +
     '<div class="cl-dett-testa"><div><h2>' + esc(c.nome) + '</h2><p>' + esc(c.tipo || 'Tipo non indicato') + '</p></div>' +
-    '<div class="azioni"><button class="btn" data-az="mod-cl" data-id="' + esc(c.id) + '">Modifica scheda</button><button class="btn" data-az="app-cl" data-id="' + esc(c.id) + '">Nuovo appuntamento</button><button class="btn primario" data-az="nuova-rq" data-cliente="' + esc(c.id) + '">Nuova richiesta</button></div></div>' +
+    '<div class="azioni"><button class="btn" data-az="mod-cl" data-id="' + esc(c.id) + '">Modifica scheda</button><button class="btn" data-az="msg-cliente" data-id="' + esc(c.id) + '">Scrivi un messaggio</button><button class="btn" data-az="app-cl" data-id="' + esc(c.id) + '">Nuovo appuntamento</button><button class="btn primario" data-az="nuova-rq" data-cliente="' + esc(c.id) + '">Nuova richiesta</button></div></div>' +
     (info.length ? '<dl class="cl-info">' + info.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>' : '<p class="vuoto" style="margin-bottom:22px">Mancano i dati anagrafici. <button class="btn-testo" data-az="mod-cl" data-id="' + esc(c.id) + '">Completa la scheda</button></p>') +
     '<div class="cl-sezioni">' +
       '<section><h3>Richieste aperte</h3>' + (aperte.length ? '<div class="compiti">' + aperte.map(r => htmlCompitoRichiesta(r, { conCliente: false })).join('') + '</div>' : '<div class="vuoto">Nessuna richiesta aperta.</div>') + '</section>' +
@@ -6244,6 +6264,7 @@ function renderClDett(){
       (simCl.length ? '<section><h3>Simulazioni Redditi PF</h3><div class="compiti">' + simCl.map(s => '<div class="compito" data-az="pf-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Anno d\'imposta ' + esc(s.anno) + ', salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data">' + fmtEuro(Math.round(s.totale * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (busteCl.length ? '<section><h3>Simulazioni buste paga</h3><div class="compiti">' + busteCl.map(s => '<div class="compito" data-az="pg-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Costo azienda ' + fmtEuro(Math.round(s.costo * 100)) + ' al mese, salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="Netto in busta">' + fmtEuro(Math.round(s.netto * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (imuCl.length ? '<section><h3>Calcoli IMU</h3><div class="compiti">' + imuCl.map(s => '<div class="compito" data-az="imu-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>IMU ' + esc(s.anno) + ', acconto ' + fmtEuro(s.acconto * 100) + ', saldo ' + fmtEuro(s.saldo * 100) + ', salvato il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="IMU dell\'anno">' + fmtEuro(Math.round(s.annuo * 100)) + '</span></div>').join('') + '</div></section>' : '') +
+      (ravvCl.length ? '<section><h3>Ravvedimenti</h3><div class="compiti">' + ravvCl.map(s => '<div class="compito" data-az="ravv-apri-cl" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Versamento del ' + (s.data ? ravvData(s.data) : '—') + ', totale ' + fmtEuro(s.tot || 0) + '</span></div></div>').join('') + '</div></section>' : '') +
       '<section><h3>Storico</h3>' + (storico.length ? '<div class="compiti">' + storico.map(x => x.html).join('') + '</div>' : '<div class="vuoto">Ancora niente in archivio.</div>') + '</section>' +
       (c.note ? '<section><h3>Note</h3><div class="cl-note">' + esc(c.note) + '</div></section>' : '') +
     '</div>';
@@ -6289,6 +6310,7 @@ function renderImpostazioni(pag){
       '<div class="riga-imp"><label class="campo">Promemoria degli avvisi bonari<select data-imp="promemoriaAvvisi">' +
         Array.from({ length: 16 }, (_, i) => '<option value="' + i + '"' + (+s.promemoriaAvvisi === i ? ' selected' : '') + '>' + (i === 0 ? 'Nessun promemoria' : i === 1 ? '1 giorno prima' : i + ' giorni prima') + '</option>').join('') +
       '</select></label></div></section>' +
+    htmlSezioneMessaggi() +
     htmlSezioneProgramma() +
     '<section><h2>Cartella dello studio e backup</h2><p class="sotto">' + (ONLINE ? 'Ognuno ha il suo file di dati nella cartella dello studio su OneDrive, più una copia di sicurezza su questo telefono. La copia di sicurezza di tutto lo studio la fa ogni giorno il computer dello studio; da qui puoi scaricare un backup dei soli dati tuoi.' : 'Ognuno ha il suo file di dati nella cartella dello studio, più una copia di sicurezza su questo computer. Per un backup di tutto lo studio c\'è la copia di sicurezza automatica qui sotto (oppure copia l\'intera cartella, per esempio su una chiavetta); da qui puoi scaricare un backup dei soli dati tuoi.') + '</p>' + fileBox +
       (PROVA ? '' : '<div class="azioni-dati"><button class="btn" data-az="esporta">Scarica un backup dei tuoi dati</button><button class="btn" data-az="importa">Ripristina da un backup</button><input type="file" id="inputImporta" accept=".json,application/json" hidden>' + (ONLINE ? '' : '<button class="btn-testo" data-az="cambia-cartella">Cambia cartella dello studio</button>') + '</div>') +
@@ -6524,7 +6546,8 @@ function renderAvCorpo(){
     }
     return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="avviso" data-id="' + esc(av.id) + '"><td class="c av-pdf-td">' + htmlPdfRiga(av) + '</td><td class="tt">' + esc(dittaAvviso(av)) + '</td><td class="num">' + esc(av.codiceAtto || '') + '</td>' +
       '<td class="num dx">' + fmtEuro(av.importo) + '</td><td class="num">' + (av.scadenza ? fmtBreve(av.scadenza) : '') + '<span class="sotto">' + (av.termine || 60) + ' giorni</span></td>' +
-      '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span>' + (av.stato === 'rateizzato' && !st.chiuso && residuoAvviso(av) ? '<span class="sotto">restano ' + fmtEuro(residuoAvviso(av)) + '</span>' : '') + '</td><td>' + pross + '</td></tr>';
+      '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span>' + (av.stato === 'rateizzato' && !st.chiuso && residuoAvviso(av) ? '<span class="sotto">restano ' + fmtEuro(residuoAvviso(av)) + '</span>' : '') + '</td><td class="av-pross"><div class="av-pross-in"><div>' + pross + ((av.messaggi || []).length ? '<span class="sotto msg-ultimo">' + htmlUltimoMessaggio(av) + '</span>' : '') + '</div>' +
+      (st.chiuso ? '' : '<button class="btn-ico piccolo av-msg" data-az="msg-avviso" data-id="' + esc(av.id) + '" title="Scrivi al cliente" aria-label="Scrivi al cliente">' + ICONE.messaggio + '</button>') + '</div></td></tr>';
   }).join('');
   el.innerHTML = '<div class="pag-corpo" style="padding-top:0;overflow:visible"><table class="tab tab-av"><thead><tr><th class="c av-pdf-td" aria-label="PDF"></th><th>Ditta</th><th>Codice atto</th><th class="dx">Importo</th><th>Scadenza</th><th>Situazione</th><th>Prossimo pagamento</th></tr></thead><tbody>' + righe + '</tbody></table>' +
     (lista.length ? '' : '<div class="vuoto" style="padding:20px 10px">' + (q ? 'Nessun avviso corrisponde alla ricerca.' : ui.avFiltro === 'chiusi' ? 'Nessun avviso chiuso.' : ui.avFiltro === 'rateizzati' ? 'Nessun avviso rateizzato in corso. Quando una ditta rateizza, apri l\'avviso, scegli «Rateizzato» e inserisci le rate: comparirà qui finché non sono tutte pagate.' : 'Nessun avviso in corso.') + '</div>') + '</div>';
@@ -6572,6 +6595,7 @@ function apriAvviso(id, preset, opz = {}){
     '<div class="nota-calcolo" id="notaCalcolo"></div>' +
     htmlBloccoAllegati() + htmlBloccoAllegati(true) +
     '<label>Note<textarea name="note" rows="2" placeholder="Anno d\'imposta, motivo della comunicazione, accordi con la ditta…">' + esc(v.note) + '</textarea></label>' +
+    (av && (av.messaggi || []).length ? '<p class="frm-nota msg-log">' + htmlUltimoMessaggio(av, true) + '</p>' : '') +
     '<div class="campo-gruppo"><span class="campo-lbl">Situazione</span><div class="scelta" role="radiogroup" aria-label="Situazione">' +
       SITUAZIONI_AVVISO.map(([k, n]) => '<label><input type="radio" name="stato" value="' + k + '"' + (v.stato === k ? ' checked' : '') + '>' + n + '</label>').join('') + '</div></div>' +
     '<div id="boxPagato" hidden><label style="max-width:220px">Pagato il<input type="date" name="pagatoIl" value="' + esc(v.pagatoIl || '') + '"></label></div>' +
@@ -6584,7 +6608,7 @@ function apriAvviso(id, preset, opz = {}){
       '<div class="rate-piede"><button type="button" class="btn-testo" data-az="agg-rata">Aggiungi una rata</button><span id="totRate"></span></div>' +
     '</div>' +
     '<div class="frm-avviso rosso" id="errore" hidden></div>' +
-    '<div class="frm-piede">' + (av ? '<button type="button" class="btn-testo pericolo" data-az="elimina-av">Elimina</button>' : '') +
+    '<div class="frm-piede">' + (av ? '<button type="button" class="btn-testo pericolo" data-az="elimina-av">Elimina</button><button type="button" class="btn-testo" data-az="av-messaggio">Scrivi al cliente</button>' : '') +
     '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button>' +
     '<button type="submit" class="btn primario">' + (av ? 'Salva modifiche' : 'Registra avviso') + '</button></div></form>',
     { classe: 'larga' }
@@ -6702,6 +6726,9 @@ function apriAvviso(id, preset, opz = {}){
       disegnaRate(); segnaModificata();
     } else if (az === 'usa-calcolo' && calcolo) {
       f.scadenza.value = calcolo.effettiva; aggiornaNota(); segnaModificata();
+    } else if (az === 'av-messaggio') {
+      if (box.dataset.modificata) toast('Salva prima le modifiche dell\'avviso: il messaggio usa i dati salvati.');
+      else apriMessaggio('avviso', av.id);
     } else if (az === 'elimina-av') {
       const colleghi = studio.utente && voceComune(av) ? elencoNomi(altriUtenti(studio.utente).map(nomeUtente)) : '';
       const nPdfAv = (av.allegati || []).length + (av.allegatiRate || []).length;
@@ -13435,6 +13462,7 @@ function renderRavvedimento(pag){
       '<button class="btn" data-az="ravv-salvate">Calcoli salvati' + (st.salvate.length ? ' <span class="pf-conta">' + st.salvate.length + '</span>' : '') + '</button>' +
       '<button class="btn pericolo" data-az="ravv-azzera" title="Cancella i tributi e ricomincia">Nuovo calcolo</button>' +
       (PROVA ? '' : '<button class="btn" data-az="ravv-pdf" title="Salva il prospetto del ravvedimento in un file PDF sul computer">Salva in PDF</button>') +
+      '<button class="btn" data-az="msg-ravv" title="Prepara il messaggio per il cliente con l\'importo da versare">Scrivi al cliente</button>' +
       '<button class="btn primario" data-az="ravv-salva">Salva calcolo</button></div>' +
     '<div class="pf-schede" role="tablist" aria-label="Schede del ravvedimento">' + RAVV_SCHEDE.map(([k, n]) => '<button role="tab" data-az="ravv-scheda" data-v="' + k + '" aria-selected="' + (ui.ravvScheda === k) + '" class="' + (ui.ravvScheda === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
     '<div class="pf-corpo"><div class="pf-main" id="ravvMain"></div><aside class="pf-lato" id="ravvLato" aria-live="polite"></aside></div>' +
@@ -14015,6 +14043,244 @@ async function avvio(){
 }
 avvio();
 
+/* =====================================================================
+   MESSAGGI PRONTI per i clienti: testo già scritto (avviso bonario, rata, piano delle rate, documenti,
+   pratica completata, ravvedimento, messaggio libero) con i dati presi da GINEVRA.
+   Lo studio scrive le email da Libero Mail in Chrome: da fuori non si può riempire la sua finestra,
+   quindi GINEVRA copia indirizzo, oggetto e testo con un clic e apre Libero Mail. Se il cliente ha il
+   telefono, lo stesso testo si può aprire anche in WhatsApp.
+   I testi si cambiano in Impostazioni > Messaggi ai clienti (valgono per il proprio profilo).
+   ===================================================================== */
+const MSG_POSTA_PREDEFINITA = 'https://mail.libero.it/';
+const MSG_MODELLI = [
+  { id: 'libero', nome: 'Messaggio libero', contesti: ['cliente', 'avviso', 'richiesta', 'ravvedimento'], oggetto: '', testo: 'Gentile {cliente},\n\n\n\n{firma}' },
+  { id: 'avviso-ricevuto', nome: 'Avviso bonario arrivato', contesti: ['avviso'], oggetto: 'Avviso bonario n. {codice}',
+    testo: 'Gentile {cliente},\n\nle comunichiamo che è arrivata la comunicazione dell\'Agenzia delle Entrate n. {codice} (avviso bonario) di {importo}, da pagare entro il {scadenza}.\n\nCi faccia sapere se preferisce pagare in un\'unica soluzione o chiedere la rateizzazione: ci occupiamo noi di tutto.\n\n{firma}' },
+  { id: 'rata-scadenza', nome: 'Rata in scadenza', contesti: ['avviso'], soloRate: true, oggetto: 'Rata {rata} dell\'avviso n. {codice}: scadenza {scadenzaRata}',
+    testo: 'Gentile {cliente},\n\nle ricordiamo che il {scadenzaRata} scade la rata {rata} della rateizzazione dell\'avviso n. {codice}, di {importoRata}.\n\nSe vuole, prepariamo noi il modello F24 per il pagamento.\n\n{firma}' },
+  { id: 'piano-rate', nome: 'Piano delle rate', contesti: ['avviso'], soloRate: true, oggetto: 'Piano di rateizzazione dell\'avviso n. {codice}',
+    testo: 'Gentile {cliente},\n\nle inviamo il piano della rateizzazione dell\'avviso n. {codice}. Le rate ancora da pagare sono:\n\n{elencoRate}\n\nTotale ancora da versare: {residuo}.\n\n{firma}' },
+  { id: 'documenti', nome: 'Richiesta di documenti', contesti: ['cliente', 'richiesta'], oggetto: 'Documenti per {pratica}',
+    testo: 'Gentile {cliente},\n\nper {pratica} ci servono i seguenti documenti:\n- \n- \n\nPuò inviarli rispondendo a questa email oppure portarli in studio.\n\n{firma}' },
+  { id: 'pratica-completata', nome: 'Pratica completata', contesti: ['richiesta'], oggetto: '{pratica}: completata',
+    testo: 'Gentile {cliente},\n\nla informiamo che abbiamo completato: {pratica}.\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
+  { id: 'ravvedimento', nome: 'Ravvedimento: importo da versare', contesti: ['ravvedimento'], oggetto: 'Ravvedimento operoso: {totale} da versare entro il {dataVersamento}',
+    testo: 'Gentile {cliente},\n\nper regolarizzare con il ravvedimento operoso i versamenti non fatti occorre versare entro il {dataVersamento} un totale di {totale}:\n\n{dettaglio}\n\nIl calcolo vale solo per un pagamento in quella data: se paga in un giorno diverso lo rifacciamo. Se vuole, prepariamo noi il modello F24.\n\n{firma}' }
+];
+const msgModello = id => MSG_MODELLI.find(m => m.id === id);
+function msgImpostazioni(){
+  const s = db.settings;
+  if (!s.msg || typeof s.msg !== 'object') s.msg = {};
+  if (!s.msg.modelli || typeof s.msg.modelli !== 'object') s.msg.modelli = {};
+  return s.msg;
+}
+const msgFirma = () => { const m = msgImpostazioni(); return typeof m.firma === 'string' && m.firma.trim() ? m.firma : 'Cordiali saluti\n' + (db.settings.studio || 'Lo studio'); };
+const msgPosta = () => { const u = (msgImpostazioni().posta || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : MSG_POSTA_PREDEFINITA; };
+function msgTestiModello(id){
+  const m = msgModello(id), mio = msgImpostazioni().modelli[id];
+  return { oggetto: mio && typeof mio.oggetto === 'string' ? mio.oggetto : m.oggetto, testo: mio && typeof mio.testo === 'string' ? mio.testo : m.testo, cambiato: !!mio };
+}
+const msgRiempi = (s, v) => String(s || '').replace(/\{(\w+)\}/g, (x, k) => v[k] != null && v[k] !== '' ? String(v[k]) : x);
+const msgEuro = c => fmtEuro(c).replace(/\u00a0/g, ' ');   // nelle email spazi normali
+const msgData = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+
+/* i dati di partenza di ogni messaggio */
+function msgContesto(tipo, id){
+  const c = { tipo, id, valori: { firma: msgFirma(), studio: db.settings.studio || '', oggi: msgData(oggi()) }, cliente: null };
+  if (tipo === 'cliente') c.cliente = cliente(id);
+  else if (tipo === 'avviso') {
+    const av = avviso(id); if (!av) return null;
+    c.av = av; c.cliente = cliente(av.clienteId);
+    const pag = pagamentiAvviso(av), aperti = pag.filter(p => !p.fatta);
+    c.rate = av.stato === 'rateizzato' ? aperti.filter(p => p.n) : [];
+    Object.assign(c.valori, { codice: av.codiceAtto || '', importo: msgEuro(av.importo), scadenza: msgData(av.scadenza), residuo: msgEuro(residuoAvviso(av)),
+      elencoRate: c.rate.map(p => '- rata ' + p.n + ' di ' + p.tot + ', entro il ' + msgData(p.data) + ': ' + (p.importo != null ? msgEuro(p.importo) : 'importo da definire')).join('\n') });
+  } else if (tipo === 'richiesta') {
+    const r = richiesta(id); if (!r) return null;
+    c.rq = r; c.cliente = cliente(r.clienteId);
+    Object.assign(c.valori, { pratica: r.titolo || 'la pratica', scadenza: msgData(r.scadenza) });
+  } else if (tipo === 'ravvedimento') {
+    const sim = ravvCorrente(), R = ravvCalcola(sim);
+    c.cliente = pfClientePerNome((sim.contribuente || '').trim());
+    if (!c.cliente) c.nomeLibero = (sim.contribuente || '').trim();
+    Object.assign(c.valori, { totale: msgEuro(R.tot), dataVersamento: msgData(sim.data),
+      dettaglio: R.valide.map(x => '- ' + x.T.nome + ' ' + (x.mese ? MESI[x.mese - 1] + ' ' : '') + x.anno + ' (codice ' + x.T.cod + '): imposta ' + msgEuro(x.r.importo) + (x.inTempo ? '' : ', sanzione ' + msgEuro(x.sanz) + ', interessi ' + msgEuro(x.int)) + ', totale ' + msgEuro(x.tot)).join('\n') });
+  }
+  c.valori.cliente = c.cliente ? c.cliente.nome : (c.nomeLibero || 'cliente');
+  if (!c.valori.pratica) c.valori.pratica = 'la pratica';
+  return c;
+}
+function msgModelliPer(c){ return MSG_MODELLI.filter(m => m.contesti.includes(c.tipo) && (!m.soloRate || (c.rate && c.rate.length))); }
+function msgModelloPredefinito(c){
+  if (c.tipo === 'avviso') return c.rate && c.rate.length ? 'rata-scadenza' : 'avviso-ricevuto';
+  if (c.tipo === 'richiesta') return c.rq && c.rq.stato === 'fatta' ? 'pratica-completata' : 'documenti';
+  if (c.tipo === 'ravvedimento') return 'ravvedimento';
+  return 'libero';
+}
+
+async function msgCopia(testo){
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(testo); return true; } } catch (e) {}
+  const t = document.createElement('textarea');
+  t.value = testo; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  t.remove();
+  return ok;
+}
+function msgNumeroWhatsApp(tel){
+  let n = String(tel || '').replace(/[^\d+]/g, '');
+  if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (/^3\d{8,9}$/.test(n) || /^0\d{5,10}$/.test(n)) n = '39' + n;
+  return /^\d{8,15}$/.test(n) ? n : '';
+}
+
+/* ---------- la finestra del messaggio ---------- */
+function apriMessaggio(tipo, id, opz = {}){
+  const c = msgContesto(tipo, id);
+  if (!c) { toast('Non trovo più la voce da cui scrivere il messaggio.'); return; }
+  const modelli = msgModelliPer(c), cl = c.cliente;
+  let modello = opz.modello && modelli.some(m => m.id === opz.modello) ? opz.modello : msgModelloPredefinito(c);
+  const indirizzi = [cl && cl.email ? ['email', 'Email: ' + cl.email, cl.email] : null, cl && cl.pec ? ['pec', 'PEC: ' + cl.pec, cl.pec] : null].filter(Boolean);
+  const wa = cl ? msgNumeroWhatsApp(cl.telefono) : '';
+  const puoAnnotare = tipo === 'avviso' || tipo === 'richiesta';
+  const box = apriFinestra('<form class="frm msg-frm" id="frmMsg" novalidate>' +
+    '<div class="frm-testa"><h2>' + (cl || c.nomeLibero ? 'Messaggio a ' + esc(c.valori.cliente) : 'Messaggio al cliente') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<div class="riga"><label>Messaggio<select name="modello">' + modelli.map(m => '<option value="' + m.id + '"' + (m.id === modello ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></label>' +
+      (c.rate && c.rate.length > 1 ? '<label class="msg-rata">Rata<select name="rata">' + c.rate.map((p, i) => '<option value="' + i + '"' + (i === (opz.rata || 0) ? ' selected' : '') + '>' + p.n + ' di ' + p.tot + ', ' + fmtBreve(p.data) + (p.importo != null ? ', ' + fmtEuro(p.importo) : '') + '</option>').join('') + '</select></label>' : '') + '</div>' +
+    '<label>A<span class="msg-a">' + (indirizzi.length ? '<select name="scelta">' + indirizzi.map(([k, l]) => '<option value="' + k + '">' + esc(l) + '</option>').join('') + '<option value="altro">Un altro indirizzo…</option></select>' : '') +
+      '<input name="a" type="email" value="' + esc(indirizzi.length ? indirizzi[0][2] : '') + '" placeholder="indirizzo@email.it"' + (indirizzi.length ? ' hidden' : '') + '></span></label>' +
+    (!indirizzi.length ? '<div class="frm-avviso">' + (cl ? 'Nella scheda di ' + esc(cl.nome) + ' non ci sono email né PEC: scrivi l\'indirizzo qui sopra' + (cl ? ' oppure <button type="button" class="btn-testo" data-az="msg-scheda">completa la scheda</button>' : '') + '.' : (tipo === 'avviso' ? 'L\'avviso non è collegato a un cliente in anagrafica' : 'Il contribuente non è tra i clienti in anagrafica') + ': scrivi l\'indirizzo qui sopra.') + '</div>' : '') +
+    '<label>Oggetto<input name="oggetto"></label>' +
+    '<label>Testo<textarea name="testo" rows="13" spellcheck="true"></textarea></label>' +
+    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
+    '<p class="frm-nota msg-come">«Copia e apri Libero Mail» copia il testo e apre la posta: lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
+    '<div class="frm-piede msg-piede"><button type="button" class="btn" data-az="msg-copia" data-v="a">Copia indirizzo</button><button type="button" class="btn" data-az="msg-copia" data-v="oggetto">Copia oggetto</button><button type="button" class="btn" data-az="msg-copia" data-v="testo">Copia testo</button>' +
+      '<span class="msg-invia">' + (wa ? '<button type="button" class="btn" data-az="msg-wa" title="Apre WhatsApp con il testo già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '') +
+      '<button type="submit" class="btn primario">Copia e apri Libero Mail</button></span></div></form>', { classe: 'larga' });
+  const usato = () => { delete box.dataset.modificata; };   // testo già copiato o inviato: si chiude senza chiedere
+  const f = $('#frmMsg', box);
+  const riempi = () => {
+    const v = Object.assign({}, c.valori);
+    const p = c.rate && c.rate[f.rata ? +f.rata.value : 0];
+    if (p) Object.assign(v, { rata: p.n + ' di ' + p.tot, scadenzaRata: msgData(p.data), importoRata: p.importo != null ? msgEuro(p.importo) : 'importo da definire' });
+    const t = msgTestiModello(f.modello.value);
+    f.oggetto.value = msgRiempi(t.oggetto, v);
+    f.testo.value = msgRiempi(t.testo, v);
+  };
+  riempi();
+  const annota = () => {
+    if (!puoAnnotare || !f.annota || !f.annota.checked || f.dataset.annotato) return;
+    f.dataset.annotato = '1';
+    const voce = { data: adessoIso(), oggetto: f.oggetto.value.trim(), a: f.a.value.trim() };
+    if (studio.utente) voce.da = studio.utente;
+    if (tipo === 'avviso' && c.av) { (c.av.messaggi = c.av.messaggi || []).push(voce); }
+    else if (tipo === 'richiesta' && c.rq) { (c.rq.storico = c.rq.storico || []).push(Object.assign({ data: voce.data, testo: 'Messaggio al cliente: «' + voce.oggetto + '»' + (voce.a ? ' a ' + voce.a : '') }, studio.utente ? { da: studio.utente } : {})); }
+    salva();
+  };
+  f.addEventListener('change', e => {
+    if (e.target.name === 'modello' || e.target.name === 'rata') riempi();
+    if (e.target.name === 'scelta') { const x = indirizzi.find(i => i[0] === e.target.value); f.a.hidden = !!x; f.a.value = x ? x[2] : ''; if (!x) f.a.focus(); }
+  });
+  f.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]');
+    if (!b) return;
+    if (b.dataset.az === 'msg-copia') {
+      e.preventDefault(); e.stopPropagation();
+      const k = b.dataset.v, val = f[k].value.trim();
+      if (!val) { toast(k === 'a' ? 'Manca l\'indirizzo.' : 'Non c\'è niente da copiare.'); return; }
+      if (await msgCopia(val)) { if (k === 'testo') usato(); const prima = b.textContent; b.textContent = 'Copiato ✓'; b.classList.add('copiato'); setTimeout(() => { b.textContent = prima; b.classList.remove('copiato'); }, 1600); }
+      else toast('Non riesco a copiare: seleziona il testo e premi Ctrl+C.');
+    } else if (b.dataset.az === 'msg-wa') {
+      e.preventDefault(); e.stopPropagation();
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(f.testo.value), '_blank', 'noopener');
+      annota(); usato();
+    } else if (b.dataset.az === 'msg-scheda') { e.preventDefault(); e.stopPropagation(); apriCliente(cl.id); }
+  });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const copiato = await msgCopia(f.testo.value);
+    window.open(msgPosta(), '_blank', 'noopener');
+    annota(); usato();
+    toast(copiato ? 'Testo copiato: in Libero Mail premi «Scrivi» e incolla con Ctrl+V.' : 'Libero Mail aperta. Non sono riuscito a copiare il testo: usa «Copia testo».');
+  });
+}
+
+/* ---------- Impostazioni: testi dei messaggi ---------- */
+function htmlSezioneMessaggi(){
+  const m = msgImpostazioni(), cambiati = Object.keys(m.modelli).filter(k => msgModello(k)).length;
+  return '<section id="impMessaggi"><h2>Messaggi ai clienti</h2><p class="sotto">I messaggi pronti si aprono dalla scheda del cliente, dagli avvisi bonari (anche per le rate), dalle richieste e dal ravvedimento. ' +
+      'GINEVRA copia il testo e apre la posta dello studio nel browser.</p>' +
+    '<div class="riga-imp"><label class="campo">Pagina della posta<input type="url" data-msg-imp="posta" value="' + esc(m.posta || '') + '" placeholder="' + MSG_POSTA_PREDEFINITA + '" style="width:340px"></label></div>' +
+    '<label class="campo msg-firma">Firma in fondo ai messaggi<textarea data-msg-imp="firma" rows="3" placeholder="' + esc('Cordiali saluti\n' + (db.settings.studio || '')) + '">' + esc(m.firma || '') + '</textarea></label>' +
+    '<div class="azioni-dati"><button class="btn" data-az="msg-modelli">Modifica i testi dei messaggi</button>' + (cambiati ? '<span class="sotto">' + cambiati + (cambiati === 1 ? ' testo cambiato' : ' testi cambiati') + '</span>' : '') + '</div></section>';
+}
+function aggiornaSezioneMessaggi(){ const x = document.getElementById('impMessaggi'); if (x) x.outerHTML = htmlSezioneMessaggi(); }
+function msgFinestraModelli(scelto){
+  const m = msgImpostazioni();
+  let id = scelto && msgModello(scelto) ? scelto : MSG_MODELLI[1].id;
+  const box = apriFinestra('<form class="frm msg-frm" id="frmMsgModelli" novalidate>' +
+    '<div class="frm-testa"><h2>Testi dei messaggi</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Messaggio<select name="mod">' + MSG_MODELLI.map(x => '<option value="' + x.id + '"' + (x.id === id ? ' selected' : '') + '>' + esc(x.nome) + (m.modelli[x.id] ? ' (cambiato)' : '') + '</option>').join('') + '</select></label>' +
+    '<label>Oggetto<input name="oggetto"></label><label>Testo<textarea name="testo" rows="12"></textarea></label>' +
+    '<p class="frm-nota" id="msgSegnaposto"></p>' +
+    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="msg-ripristina">Torna al testo originale</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="submit" class="btn primario">Salva questo testo</button></div></form>', { classe: 'larga' });
+  const f = $('#frmMsgModelli', box);
+  const SEGNA = { cliente: 'nome del cliente', firma: 'la firma', codice: 'codice atto', importo: 'importo dell\'avviso', scadenza: 'scadenza', residuo: 'quanto resta da versare', rata: 'numero della rata', scadenzaRata: 'scadenza della rata', importoRata: 'importo della rata', elencoRate: 'elenco delle rate da pagare', pratica: 'oggetto della richiesta', totale: 'totale del ravvedimento', dataVersamento: 'data del versamento', dettaglio: 'dettaglio dei tributi', oggi: 'data di oggi', studio: 'nome dello studio' };
+  const usa = { libero: ['cliente', 'firma'], 'avviso-ricevuto': ['cliente', 'codice', 'importo', 'scadenza', 'firma'], 'rata-scadenza': ['cliente', 'codice', 'rata', 'scadenzaRata', 'importoRata', 'firma'],
+    'piano-rate': ['cliente', 'codice', 'elencoRate', 'residuo', 'firma'], documenti: ['cliente', 'pratica', 'firma'], 'pratica-completata': ['cliente', 'pratica', 'firma'], ravvedimento: ['cliente', 'totale', 'dataVersamento', 'dettaglio', 'firma'] };
+  const carica = () => {
+    id = f.mod.value;
+    const t = msgTestiModello(id);
+    f.oggetto.value = t.oggetto; f.testo.value = t.testo;
+    $('#msgSegnaposto', box).innerHTML = 'Puoi usare: ' + (usa[id] || []).concat(['oggi', 'studio']).map(k => '<code>{' + k + '}</code> ' + esc(SEGNA[k])).join(', ') + '.';
+  };
+  carica();
+  box.addEventListener('change', e => { if (e.target.name === 'mod') carica(); });
+  box.addEventListener('click', e => {
+    if (!e.target.closest('[data-az="msg-ripristina"]')) return;
+    delete m.modelli[id]; salva(); aggiornaSezioneMessaggi();
+    const o = f.mod.querySelector('option[value="' + id + '"]'); if (o) o.textContent = msgModello(id).nome;
+    carica(); toast('Testo originale ripristinato');
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const orig = msgModello(id);
+    if (f.oggetto.value === orig.oggetto && f.testo.value === orig.testo) delete m.modelli[id];
+    else m.modelli[id] = { oggetto: f.oggetto.value, testo: f.testo.value };
+    salva();
+    const o = f.mod.querySelector('option[value="' + id + '"]'); if (o) o.textContent = orig.nome + (m.modelli[id] ? ' (cambiato)' : '');
+    delete box.dataset.modificata;
+    aggiornaSezioneMessaggi();
+    toast('Testo salvato: «' + orig.nome + '»');
+  });
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (!t.dataset || !t.dataset.msgImp) return;
+  const m = msgImpostazioni();
+  if (t.dataset.msgImp === 'posta') {
+    const v = t.value.trim();
+    if (v && !/^https:\/\/[^\s"'<>]+$/i.test(v)) { toast('Scrivi l\'indirizzo completo della pagina, che inizia con https://'); t.value = m.posta || ''; return; }
+    m.posta = v;
+  } else if (t.dataset.msgImp === 'firma') m.firma = t.value;
+  salva();
+});
+
+Object.assign(AZIONI, {
+  'msg-cliente': b => apriMessaggio('cliente', b.dataset.id),
+  'msg-avviso': b => apriMessaggio('avviso', b.dataset.id, { rata: 0 }),
+  'msg-ravv': () => apriMessaggio('ravvedimento', null),
+  'msg-modelli': () => msgFinestraModelli()
+});
+/* l'ultimo messaggio mandato al cliente per un avviso (elenco e scheda) */
+function htmlUltimoMessaggio(av, lungo){
+  const L = (av.messaggi || []).slice().sort((a, b) => (a.data || '').localeCompare(b.data || '')), u = L[L.length - 1];
+  if (!u) return '';
+  const quando = u.data ? fmtBreve(u.data.slice(0, 10)) : '';
+  if (!lungo) return 'scritto al cliente il ' + quando;
+  return 'Ultimo messaggio al cliente: ' + esc(quando) + (u.oggetto ? ', «' + esc(u.oggetto) + '»' : '') + (u.da && studio.utente && u.da !== studio.utente ? ', da ' + esc(nomeUtente(u.da)) : '') + (L.length > 1 ? ' (' + L.length + ' messaggi in tutto)' : '') + '.';
+}
+AZIONI['ravv-apri-cl'] = b => ravvApriSalvato(b.dataset.id);
 </script>
 </body>
 </html>
