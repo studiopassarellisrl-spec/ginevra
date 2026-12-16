@@ -1461,6 +1461,21 @@ body.pdf-aperto{overflow:hidden}
 .dicxl-agg{color:var(--ambra);font-weight:500}
 .dicxl-uguale{color:var(--testo-3)}
 @media (max-width:760px){.dic-excel{margin-left:0}.dicxl-tab td:nth-child(3),.dicxl-tab th:nth-child(3){display:none}.dicxl-tab td:nth-child(4),.dicxl-tab th:nth-child(4){display:table-cell}}
+/* ravvedimento operoso */
+.ravv-testa label:last-child input{width:150px}
+.ravv-riga .imu-campi{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ravv-nota{max-width:900px;margin-top:14px}
+.ravv-prospetto{max-width:980px}
+.ravv-prospetto h2{font-size:15px;margin:18px 0 6px}
+.ravv-prospetto h2:first-child{margin-top:0}
+.ravv-tab{width:100%;border-collapse:collapse;font-size:13px;background:var(--carta);border:1px solid var(--riga-forte);border-radius:6px}
+.ravv-tab th,.ravv-tab td{padding:6px 9px;border-bottom:1px solid var(--riga);text-align:left;vertical-align:top}
+.ravv-tab th{font-size:11.5px;color:var(--testo-3);font-weight:600;background:#F8F2E8}
+.ravv-tab .dx{text-align:right;white-space:nowrap}
+.ravv-tab td small{color:var(--testo-3);font-size:11px;margin-left:3px}
+.ravv-tab tfoot td{font-weight:600;border-bottom:0;background:#FBF6EE}
+.ravv-note{margin-top:14px}
+@media (max-width:760px){.ravv-riga .imu-campi{grid-template-columns:1fr 1fr}.ravv-riga .imu-campo:first-child{grid-column:1/-1}.ravv-riga .imu-campo > span:first-child small{display:none}.ravv-tab{font-size:12px}.ravv-tab th,.ravv-tab td{padding:5px 6px}}
 </style>
 </head>
 <body>
@@ -1508,7 +1523,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.21.0';
+const VERSIONE_APP = '1.22.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -1946,6 +1961,11 @@ function completa(o){ // aggiunge i campi mancanti a dati salvati con versioni p
     if (!Array.isArray(o.imu.salvate)) o.imu.salvate = [];
     for (const s of o.imu.salvate) s.sim = imuCompleta(s.sim || {});
     if (!o.imu.aliquote || typeof o.imu.aliquote !== 'object') o.imu.aliquote = {};
+  }
+  if (o.ravv) {
+    if (o.ravv.corrente) o.ravv.corrente = ravvCompleta(o.ravv.corrente);
+    if (!Array.isArray(o.ravv.salvate)) o.ravv.salvate = [];
+    for (const s of o.ravv.salvate) s.sim = ravvCompleta(s.sim || {});
   }
   if (!(o.settings.promemoriaAvvisi >= 0)) o.settings.promemoriaAvvisi = 5;
   if (!Array.isArray(o.scadenze)) o.scadenze = base.scadenze;
@@ -2939,12 +2959,13 @@ const senzaCondivisione = x => { const c = Object.assign({}, x); delete c.propri
 const tracce = { impronte: new Map(), pronto: false };
 const GIORNI_ELIMINATI = 120;
 const CARTELLA_CONFLITTI = 'Conflitti risolti';
-const BLOCCHI_PROFILO = ['settings', 'scadenzeFatte', 'note', 'pf.corrente', 'paghe.corrente', 'imu.corrente', 'imu.aliquote'];
-const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu'];
+const BLOCCHI_PROFILO = ['settings', 'scadenzeFatte', 'note', 'pf.corrente', 'paghe.corrente', 'imu.corrente', 'imu.aliquote', 'ravv.corrente'];
+const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu', 'ravv'];
+const CALCOLI_SALVATI = ['pf', 'paghe', 'imu', 'ravv'];   // raccolte che sono {corrente, salvate}: si uniscono le salvate
 
-const listaProfilo = (d, nome) => ['pf', 'paghe', 'imu'].includes(nome) ? (d[nome] && Array.isArray(d[nome].salvate) ? d[nome].salvate : null) : (Array.isArray(d[nome]) ? d[nome] : null);
+const listaProfilo = (d, nome) => CALCOLI_SALVATI.includes(nome) ? (d[nome] && Array.isArray(d[nome].salvate) ? d[nome].salvate : null) : (Array.isArray(d[nome]) ? d[nome] : null);
 function mettiListaProfilo(d, nome, lista){
-  if (['pf', 'paghe', 'imu'].includes(nome)) { if (!d[nome] || typeof d[nome] !== 'object') d[nome] = {}; d[nome].salvate = lista; }
+  if (CALCOLI_SALVATI.includes(nome)) { if (!d[nome] || typeof d[nome] !== 'object') d[nome] = {}; d[nome].salvate = lista; }
   else d[nome] = lista;
 }
 const leggiBlocco = (d, p) => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), d);
@@ -4494,6 +4515,7 @@ const ICONE = {
   dichiarazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5l1.7 1.7 3.3-3.4"/><path d="M8.5 16h7"/></svg>',
   imu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 17l5-5"/><circle cx="10" cy="12.6" r=".9"/><circle cx="14" cy="16.4" r=".9"/></svg>',
   aliquote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+  ravvedimento: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8"/><path d="M9.5 3h5M12 3v2.5"/><path d="M4.5 6.5l1.6 1.6"/></svg>',
   contabilita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M7 8h2.5M7 11.5h2.5M14.5 8H17M14.5 11.5H17M14.5 15H17M7 15h2.5"/></svg>',
   buste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h9l4 4v14.4H6z"/><path d="M15 2.8v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/><path d="M9 7.2h3"/></svg>',
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
@@ -4693,6 +4715,7 @@ function renderBarra(){
     ['buste', 'BUSTE PAGA', ''],
     ['imu', 'CALCOLO IMU', ''],
     ['aliquote', 'ALIQUOTE IMU', ''],
+    ['ravvedimento', 'RAVVEDIMENTO', ''],
     ['contabilita', 'CONTABILITÀ', ''],
     ['impostazioni', 'Impostazioni', '']
   ];
@@ -4779,6 +4802,8 @@ function cerca(q){
   if (buste.length) { h += '<div class="cerca-gruppo">Simulazioni buste paga</div>'; buste.forEach(s => { risultatiRicerca.push({ tipo: 'busta', id: s.id }); h += voceRicerca(s.nome, 'Netto in busta ' + fmtEuro(Math.round(s.netto * 100)) + ', costo azienda ' + fmtEuro(Math.round(s.costo * 100))); }); }
   const imus = db.imu ? db.imu.salvate.filter(s => norm(s.nome + ' ' + s.contribuente).includes(nq)).slice(0, 6) : [];
   if (imus.length) { h += '<div class="cerca-gruppo">Calcoli IMU</div>'; imus.forEach(s => { risultatiRicerca.push({ tipo: 'imu', id: s.id }); h += voceRicerca(s.nome, 'IMU ' + s.anno + ': ' + fmtEuro(Math.round(s.annuo * 100)) + ', acconto ' + fmtEuro(s.acconto * 100) + ', saldo ' + fmtEuro(s.saldo * 100)); }); }
+  const ravvs = db.ravv ? db.ravv.salvate.filter(s => norm(s.nome + ' ' + s.contribuente).includes(nq)).slice(0, 6) : [];
+  if (ravvs.length) { h += '<div class="cerca-gruppo">Ravvedimenti</div>'; ravvs.forEach(s => { risultatiRicerca.push({ tipo: 'ravv', id: s.id }); h += voceRicerca(s.nome, 'Versamento del ' + (s.data ? ravvData(s.data) : '—') + ': ' + fmtEuro(s.tot || 0)); }); }
   const dics = (db.dichiarazioni || []).filter(x => norm(x.nome).includes(nq)).sort((a, b) => b.anno - a.anno).slice(0, 6);
   const avs = db.avvisi.filter(a => norm([a.codiceAtto, dittaAvviso(a), a.note].join(' ')).includes(nq)).slice(0, 6);
   if (avs.length) { h += '<div class="cerca-gruppo">Avvisi bonari</div>'; avs.forEach(a => { risultatiRicerca.push({ tipo: 'avviso', id: a.id }); h += voceRicerca('Avviso ' + (a.codiceAtto || ''), dittaAvviso(a) + ', ' + statoAvviso(a).etichetta.toLowerCase()); }); }
@@ -4803,6 +4828,7 @@ function apriRisultato(i){
   else if (r.tipo === 'dichiarazione') { const x = db.dichiarazioni.find(d => d.id === r.id); if (x) { ui.pagina = 'dichiarazioni'; ui.dicAnno = x.anno; ui.dicCerca = x.nome; ui.dicFiltro = 'tutte'; render(); } }
   else if (r.tipo === 'busta') pgApriSalvata(r.id);
   else if (r.tipo === 'imu') imuApriSalvato(r.id);
+  else if (r.tipo === 'ravv') ravvApriSalvato(r.id);
   else if (r.tipo === 'evento') { ui.pagina = 'calendario'; ui.cursore = r.data; ui.mini = null; if (ui.vista === 'agenda') ui.vista = 'settimana'; render(); apriEvento(r.id, null, r.data); }
 }
 
@@ -13241,6 +13267,506 @@ function contCambioLibro(t){
   return true;
 }
 /* =====================================================================
+   RAVVEDIMENTO OPEROSO di omessi o tardivi versamenti (art. 13 D.Lgs. 471/1997, art. 13 D.Lgs. 472/1997)
+   Violazioni dal 1° settembre 2024 (D.Lgs. 87/2024): sanzione 25%, metà (12,5%) entro 90 giorni,
+     entro 15 giorni ancora ridotta a 1/15 per giorno di ritardo. Riduzioni del ravvedimento:
+     1/10 entro 30 giorni, 1/9 entro 90, 1/8 entro il termine della dichiarazione dell'anno della violazione
+     (o entro un anno se non c'è dichiarazione periodica), 1/7 oltre.
+   Violazioni fino al 31 agosto 2024: sanzione 30%, 15% entro 90 giorni (1/15 per giorno entro 15);
+     1/10, 1/9, 1/8 come sopra, 1/7 entro la dichiarazione dell'anno successivo (o due anni), 1/6 oltre.
+   Interessi al tasso legale, giorno per giorno, anno per anno, dal giorno dopo la scadenza al versamento.
+   Calcoli in centesimi interi, arrotondamento al centesimo (metà in su).
+   ===================================================================== */
+/* tasso legale in centesimi di punto (1,6% = 160) */
+const RAVV_TASSI = { 2015: 50, 2016: 20, 2017: 10, 2018: 30, 2019: 80, 2020: 5, 2021: 1, 2022: 125, 2023: 500, 2024: 250, 2025: 200, 2026: 160, 2027: 340 };
+const RAVV_TASSI_NOTA = 'Tasso legale: 2,5% nel 2024, 2% nel 2025, 1,6% nel 2026 (DM 10/12/2025), 3,40% dal 2027 (DM 14/12/2026, G.U. n. 291 del 15/12/2026).';
+const RAVV_RIFORMA = '2024-09-01';
+const RAVV_REGIONI = [['01', 'Abruzzo'], ['02', 'Basilicata'], ['03', 'Bolzano'], ['04', 'Calabria'], ['05', 'Campania'], ['06', 'Emilia-Romagna'], ['07', 'Friuli-Venezia Giulia'],
+  ['08', 'Lazio'], ['09', 'Liguria'], ['10', 'Lombardia'], ['11', 'Marche'], ['12', 'Molise'], ['13', 'Piemonte'], ['14', 'Puglia'], ['15', 'Sardegna'], ['16', 'Sicilia'],
+  ['17', 'Toscana'], ['18', 'Trento'], ['19', 'Umbria'], ['20', "Valle d'Aosta"], ['21', 'Veneto']];
+/* gruppi di tributi: sezione dell'F24, dichiarazione che fissa il termine dell'1/8, codici di sanzione e interessi
+   (interessi null = si sommano all'imposta sullo stesso codice; sanzione null = anche la sanzione si somma: IMU) */
+const RAVV_GRUPPI = [
+  { nome: 'IRPEF', sez: 'erario', dich: 'redditi', sanz: '8901', int: '1989', voci: [['4001', 'IRPEF saldo', 'prec'], ['4033', 'IRPEF primo acconto', 'stesso'], ['4034', 'IRPEF secondo acconto o acconto unico', 'stesso']] },
+  { nome: 'IRES', sez: 'erario', dich: 'redditi', sanz: '8918', int: '1990', voci: [['2003', 'IRES saldo', 'prec'], ['2001', 'IRES primo acconto', 'stesso'], ['2002', 'IRES secondo acconto o acconto unico', 'stesso']] },
+  { nome: 'IVA', sez: 'erario', dich: 'iva', sanz: '8904', int: '1991', voci: [
+    ['6001', 'IVA gennaio', 'stesso'], ['6002', 'IVA febbraio', 'stesso'], ['6003', 'IVA marzo', 'stesso'], ['6004', 'IVA aprile', 'stesso'], ['6005', 'IVA maggio', 'stesso'], ['6006', 'IVA giugno', 'stesso'],
+    ['6007', 'IVA luglio', 'stesso'], ['6008', 'IVA agosto', 'stesso'], ['6009', 'IVA settembre', 'stesso'], ['6010', 'IVA ottobre', 'stesso'], ['6011', 'IVA novembre', 'stesso'], ['6012', 'IVA dicembre', 'prec'],
+    ['6031', 'IVA primo trimestre', 'stesso'], ['6032', 'IVA secondo trimestre', 'stesso'], ['6033', 'IVA terzo trimestre', 'stesso'],
+    ['6013', 'IVA acconto (contribuenti mensili)', 'stesso'], ['6035', 'IVA acconto (contribuenti trimestrali)', 'stesso'], ['6099', 'IVA saldo della dichiarazione annuale', 'prec']] },
+  { nome: 'Ritenute', sez: 'erario', dich: 'redditi', sanz: '8906', int: null, mese: true, voci: [
+    ['1001', 'Ritenute su retribuzioni, pensioni e trasferte', 'mese'], ['1004', 'Ritenute su redditi assimilati al lavoro dipendente', 'mese'], ['1040', 'Ritenute su redditi di lavoro autonomo', 'mese']] },
+  { nome: 'Cedolare secca', sez: 'erario', dich: 'redditi', sanz: '8940', int: '1940', voci: [['1842', 'Cedolare secca saldo', 'prec'], ['1840', 'Cedolare secca primo acconto', 'stesso'], ['1841', 'Cedolare secca secondo acconto o acconto unico', 'stesso']] },
+  { nome: 'IRAP', sez: 'regioni', dich: 'redditi', sanz: '8907', int: '1993', voci: [['3800', 'IRAP saldo', 'prec'], ['3812', 'IRAP primo acconto', 'stesso'], ['3813', 'IRAP secondo acconto o acconto unico', 'stesso']] },
+  { nome: 'Addizionale regionale IRPEF', sez: 'regioni', dich: 'redditi', sanz: '8902', int: '1994', voci: [['3801', 'Addizionale regionale IRPEF', 'prec']] },
+  { nome: 'Addizionale comunale IRPEF', sez: 'locali', dich: 'redditi', sanz: '8926', int: '1998', voci: [['3844', 'Addizionale comunale IRPEF saldo', 'prec'], ['3843', 'Addizionale comunale IRPEF acconto', 'stesso']] },
+  { nome: 'IMU', sez: 'locali', dich: 'nessuna', sanz: null, int: null, voci: [
+    ['3912', 'IMU abitazione principale (A/1, A/8, A/9)', 'stesso'], ['3913', 'IMU fabbricati rurali strumentali', 'stesso'], ['3914', 'IMU terreni', 'stesso'], ['3916', 'IMU aree fabbricabili', 'stesso'],
+    ['3918', 'IMU altri fabbricati', 'stesso'], ['3925', 'IMU fabbricati gruppo D, quota Stato', 'stesso'], ['3930', 'IMU fabbricati gruppo D, quota comune', 'stesso']] }
+];
+const RAVV_TRIBUTI = {};
+for (const g of RAVV_GRUPPI) for (const [cod, nome, anno] of g.voci) RAVV_TRIBUTI[cod] = { cod, nome, anno, g };
+const RAVV_SEZIONI = { erario: 'sezione Erario', regioni: 'sezione Regioni', locali: 'sezione IMU e altri tributi locali' };
+
+/* arrotonda a/den (interi, anche grandi) al centesimo, metà in su */
+const ravvData = s => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
+function ravvArrotonda(a, den){ const A = BigInt(a), D = BigInt(den); return Number((2n * A + D) / (2n * D)); }
+function ravvPiuAnni(s, n){ const y = +s.slice(0, 4) + n, m = s.slice(5, 7), d = Math.min(+s.slice(8, 10), ultimoGiornoMese(y, +m - 1)); return y + '-' + m + '-' + pad(d); }
+function ravvPerc(num, den){ const v = num / den * 100; return (Math.round(v * 10000) / 10000).toString().replace('.', ',') + '%'; }
+/* il termine che chiude la riduzione a 1/8 (quale = 1) o a 1/7 nelle violazioni prima della riforma (quale = 2) */
+function ravvTermine(T, scad, quale){
+  const y = +scad.slice(0, 4);
+  if (T.g.dich === 'redditi') return { data: primoLavorativo((y + quale) + '-10-31'), desc: 'termine della dichiarazione dei redditi' + (T.g.nome === 'Ritenute' ? ' (770)' : T.g.nome === 'IRAP' ? ' e IRAP' : '') + ' relativa al ' + (y + quale - 1) };
+  if (T.g.dich === 'iva') return { data: primoLavorativo((y + quale) + '-04-30'), desc: 'termine della dichiarazione IVA relativa al ' + (y + quale - 1) };
+  return { data: ravvPiuAnni(scad, quale), desc: quale === 1 ? 'un anno dalla scadenza' : 'due anni dalla scadenza' };
+}
+/* anno (e mese) di riferimento proposti dalla scadenza */
+function ravvRiferimento(T, scad){
+  const y = +scad.slice(0, 4), m = +scad.slice(5, 7);
+  if (T.anno === 'mese') return m === 1 ? { anno: y - 1, mese: 12 } : { anno: y, mese: m - 1 };
+  return { anno: T.anno === 'prec' ? y - 1 : y, mese: null };
+}
+
+function ravvCalcolaRiga(r, versamento){
+  const T = RAVV_TRIBUTI[r.cod], out = { r, T, manca: '', avvisi: [] };
+  if (!T) { out.manca = 'Scegli il tributo.'; return out; }
+  if (!(r.importo > 0)) { out.manca = 'Scrivi l\'importo non versato.'; return out; }
+  if (!ymdValida(r.scadenza)) { out.manca = 'Scrivi la scadenza originaria.'; return out; }
+  if (!ymdValida(versamento)) { out.manca = 'Scrivi la data in cui si paga.'; return out; }
+  const scad = primoLavorativo(r.scadenza);
+  out.scad = scad; out.slittata = scad !== r.scadenza;
+  const rif = ravvRiferimento(T, scad);
+  out.anno = r.anno || rif.anno; out.mese = T.g.mese ? (r.mese || rif.mese) : null;
+  out.ente = T.g.sez === 'erario' ? '' : (r.ente || '');
+  if (T.g.sez === 'regioni' && !out.ente) out.avvisi.push('Scegli la regione: serve per la riga dell\'F24.');
+  if (T.g.sez === 'locali' && !out.ente) out.avvisi.push('Scrivi il comune: il codice catastale serve per la riga dell\'F24.');
+  const g = giorniTra(scad, versamento);
+  out.giorni = g;
+  const imp = r.importo;
+  if (g <= 0) { out.inTempo = true; out.sanz = 0; out.int = 0; out.intAnni = []; out.tot = imp; out.righeF24 = ravvRigheF24(out); return out; }
+  const nuovo = scad >= RAVV_RIFORMA;
+  out.nuovo = nuovo;
+  const base = nuovo ? 25 : 30;
+  let num = base, den = 100, rid;
+  const t1 = ymdValida(r.termine) ? { data: r.termine, desc: 'termine scritto a mano' } : ravvTermine(T, scad, 1), t2 = ravvTermine(T, scad, 2);
+  out.t1 = t1;
+  if (g <= 90) { den *= 2; if (g <= 15) { num *= g; den *= 15; } }
+  if (g <= 30) rid = [10, 'entro 30 giorni dalla scadenza'];
+  else if (g <= 90) rid = [9, 'entro 90 giorni dalla scadenza'];
+  else if (versamento <= t1.data) rid = [8, 'entro il ' + t1.desc + ' (' + ravvData(t1.data) + ')'];
+  else if (nuovo) rid = [7, 'oltre il ' + t1.desc + ' (' + ravvData(t1.data) + ')'];
+  else if (versamento <= t2.data) rid = [7, 'entro il ' + t2.desc + ' (' + ravvData(t2.data) + ')'];
+  else rid = [6, 'oltre il ' + t2.desc + ' (' + ravvData(t2.data) + ')'];
+  den *= rid[0];
+  out.rid = rid; out.num = num; out.den = den;
+  out.sanzBase = g <= 90 ? (g <= 15 ? 'sanzione del ' + (base / 2).toString().replace('.', ',') + '% ridotta a ' + g + '/15 per il ritardo di ' + g + (g === 1 ? ' giorno' : ' giorni') : 'sanzione ridotta alla metà (' + (base / 2).toString().replace('.', ',') + '%) per il ritardo entro 90 giorni') : 'sanzione del ' + base + '%';
+  out.aliq = ravvPerc(num, den);
+  out.sanz = ravvArrotonda(imp * num, den);
+  /* interessi: giorni di ciascun anno, dal giorno dopo la scadenza al giorno del versamento compreso */
+  const anni = [];
+  let somma = 0;
+  for (let y = +scad.slice(0, 4); y <= +versamento.slice(0, 4); y++) {
+    const da = addDaysYmd(scad, 1) > y + '-01-01' ? addDaysYmd(scad, 1) : y + '-01-01', a = versamento < y + '-12-31' ? versamento : y + '-12-31';
+    if (da > a) continue;
+    const gg = giorniTra(da, a) + 1;
+    let t = RAVV_TASSI[y];
+    if (t == null) {
+      const noti = Object.keys(RAVV_TASSI).map(Number), vicino = y > Math.max(...noti) ? Math.max(...noti) : Math.min(...noti);
+      t = RAVV_TASSI[vicino];
+      out.avvisi.push('Tasso legale del ' + y + ' non in tabella: uso quello del ' + vicino + ' (' + (t / 100).toString().replace('.', ',') + '%).');
+    }
+    anni.push({ anno: y, gg, tasso: t });
+    somma += t * gg;
+  }
+  out.intAnni = anni;
+  out.int = ravvArrotonda(imp * somma, 10000 * 365);
+  out.tot = imp + out.sanz + out.int;
+  if (!nuovo) out.avvisi.push('Violazione prima del 1° settembre 2024: valgono le sanzioni di allora (30%) e le riduzioni 1/7 e 1/6.');
+  out.righeF24 = ravvRigheF24(out);
+  return out;
+}
+/* righe del modello F24 di un tributo */
+function ravvRigheF24(x){
+  const T = x.T, g = T.g, imp = x.r.importo, righe = [];
+  const riga = (cod, descr, importo, ravv) => righe.push({ sez: g.sez, ente: x.ente, cod, descr, mese: x.mese, anno: x.anno, importo, ravv: !!ravv });
+  if (x.inTempo) { riga(T.cod, T.nome, imp); return righe; }
+  if (g.sanz == null) { riga(T.cod, T.nome + ' con sanzione e interessi', imp + x.sanz + x.int, true); return righe; }
+  riga(T.cod, T.nome + (g.int == null ? ' con gli interessi' : ''), imp + (g.int == null ? x.int : 0));
+  riga(g.sanz, 'Sanzione da ravvedimento ' + g.nome, x.sanz);
+  if (g.int != null && x.int > 0) riga(g.int, 'Interessi da ravvedimento ' + g.nome, x.int);
+  return righe;
+}
+function ravvCalcola(sim){
+  const righe = sim.righe.map(r => ravvCalcolaRiga(r, sim.data));
+  const valide = righe.filter(x => !x.manca);
+  const somma = k => valide.reduce((t, x) => t + (x[k] || 0), 0);
+  const imposte = valide.reduce((t, x) => t + x.r.importo, 0);
+  const f24 = { erario: [], regioni: [], locali: [] };
+  for (const x of valide) for (const r of x.righeF24) f24[r.sez].push(r);
+  return { righe, valide, imposte, sanz: somma('sanz'), int: somma('int'), tot: imposte + somma('sanz') + somma('int'), f24 };
+}
+
+/* ---------- stato ---------- */
+function ravvStato(){
+  if (!db.ravv || typeof db.ravv !== 'object') db.ravv = { corrente: ravvNuovo(), salvate: [] };
+  if (!Array.isArray(db.ravv.salvate)) db.ravv.salvate = [];
+  if (!db.ravv.corrente) db.ravv.corrente = ravvNuovo();
+  return db.ravv;
+}
+function ravvNuovo(){ return { contribuente: '', data: oggi(), righe: [ravvNuovaRiga()], note: '', salvataId: null, modificata: false }; }
+function ravvNuovaRiga(prec){ return { id: uid(), cod: prec ? prec.cod : '', importo: 0, scadenza: '', anno: null, mese: null, ente: prec ? prec.ente : '', termine: '' }; }
+function ravvCompleta(sim){
+  const s = Object.assign(ravvNuovo(), sim || {});
+  if (!Array.isArray(s.righe)) s.righe = [];
+  s.righe = s.righe.map(r => Object.assign(ravvNuovaRiga(), r));
+  if (!s.righe.length) s.righe.push(ravvNuovaRiga());
+  return s;
+}
+const ravvCorrente = () => ravvStato().corrente;
+const ravvHaDati = sim => !!(sim.contribuente || '').trim() || sim.righe.some(r => r.cod || r.importo || r.scadenza);
+const RAVV_SCHEDE = [['tributi', 'Tributi'], ['f24', 'Riepilogo e F24']];
+
+/* ---------- pagina ---------- */
+function renderRavvedimento(pag){
+  const st = ravvStato();
+  if (!RAVV_SCHEDE.some(s => s[0] === ui.ravvScheda)) ui.ravvScheda = 'tributi';
+  pag.innerHTML = '<div class="pf imu ravv" id="ravvRoot">' +
+    '<div class="pag-testa pf-testa"><div class="pf-titolo"><h1>Ravvedimento operoso</h1><span class="pf-stato" id="ravvStato"></span></div>' +
+      '<button class="btn" data-az="ravv-salvate">Calcoli salvati' + (st.salvate.length ? ' <span class="pf-conta">' + st.salvate.length + '</span>' : '') + '</button>' +
+      '<button class="btn pericolo" data-az="ravv-azzera" title="Cancella i tributi e ricomincia">Nuovo calcolo</button>' +
+      (PROVA ? '' : '<button class="btn" data-az="ravv-pdf" title="Salva il prospetto del ravvedimento in un file PDF sul computer">Salva in PDF</button>') +
+      '<button class="btn primario" data-az="ravv-salva">Salva calcolo</button></div>' +
+    '<div class="pf-schede" role="tablist" aria-label="Schede del ravvedimento">' + RAVV_SCHEDE.map(([k, n]) => '<button role="tab" data-az="ravv-scheda" data-v="' + k + '" aria-selected="' + (ui.ravvScheda === k) + '" class="' + (ui.ravvScheda === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="pf-corpo"><div class="pf-main" id="ravvMain"></div><aside class="pf-lato" id="ravvLato" aria-live="polite"></aside></div>' +
+    '<datalist id="ravvClienti">' + db.clienti.map(c => '<option value="' + esc(c.nome) + '">').join('') + '</datalist></div>';
+  attivaEventiRavv($('#ravvRoot', pag));
+  ravvRenderScheda();
+  ravvAggiorna(false);
+}
+function ravvRenderScheda(fuoco){
+  const main = $('#ravvMain');
+  if (!main) return;
+  const sim = ravvCorrente(), R = ravvCalcola(sim), scroll = main.scrollTop;
+  main.innerHTML = ui.ravvScheda === 'f24' ? ravvHtmlRiepilogo(sim, R) : ravvHtmlTributi(sim, R);
+  main.scrollTop = fuoco === undefined ? 0 : scroll;
+  if (fuoco) { const f = main.querySelector(fuoco); if (f) { f.focus(); if (f.select && f.tagName === 'INPUT' && f.type !== 'date') f.select(); } }
+}
+function ravvAggiorna(modificata = true){
+  const sim = ravvCorrente(), R = ravvCalcola(sim);
+  if (modificata) { sim.modificata = true; salva(); }
+  const lato = $('#ravvLato'); if (lato) lato.innerHTML = ravvHtmlLato(sim, R);
+  const stato = $('#ravvStato'); if (stato) stato.textContent = sim.salvataId ? (sim.modificata ? 'Modifiche non salvate' : 'Salvato') : (ravvHaDati(sim) ? 'Non ancora salvato' : '');
+  if (ui.ravvScheda === 'tributi') for (const x of R.righe) {
+    const box = $('#ravvRis-' + x.r.id); if (box) box.innerHTML = ravvHtmlRisultato(x);
+    const d = $('.ravv-riga[data-id="' + x.r.id + '"] .imu-imm-desc'); if (d) d.textContent = x.T ? x.T.cod + ' ' + x.T.nome : '';
+    const a = $('.ravv-riga[data-id="' + x.r.id + '"] [data-ravv="anno"]'); if (a && x.T && x.scad) a.placeholder = String(x.anno);
+    const t = $('.ravv-riga[data-id="' + x.r.id + '"] .ravv-termine small'); if (t && x.T && x.scad) t.textContent = 'proposto ' + ravvData(ravvTermine(x.T, x.scad, 1).data);
+  }
+}
+function ravvSelectTributo(cod){
+  return '<select data-ravv="cod"><option value="">Scegli il tributo…</option>' + RAVV_GRUPPI.map(g => '<optgroup label="' + esc(g.nome) + '">' +
+    g.voci.map(([c, n]) => '<option value="' + c + '"' + (c === cod ? ' selected' : '') + '>' + c + ' · ' + esc(n) + '</option>').join('') + '</optgroup>').join('') + '</select>';
+}
+function ravvHtmlTributi(sim, R){
+  let h = '<div class="imu-testa ravv-testa"><label>Contribuente<input id="ravv-contribuente" data-ravv-sim="contribuente" list="ravvClienti" value="' + esc(sim.contribuente) + '" placeholder="Nome del cliente (facoltativo)" autocomplete="off"></label>' +
+    '<label>Data del versamento<input type="date" id="ravv-data" data-ravv-sim="data" value="' + esc(sim.data) + '"></label></div>';
+  h += '<div class="imu-lista">' + sim.righe.map((r, i) => ravvHtmlRiga(r, i, R.righe[i])).join('') + '</div>';
+  h += '<button class="btn" data-az="ravv-aggiungi">+ Aggiungi un tributo</button>';
+  h += '<p class="imu-nota ravv-nota">Non si può più ravvedere una violazione già contestata con un atto di liquidazione o di accertamento, compresi gli avvisi bonari (controllo automatico delle dichiarazioni). ' +
+    'Il ravvedimento vale solo se nello stesso giorno si versano imposta, sanzione e interessi.</p>';
+  return h;
+}
+function ravvHtmlRiga(r, i, x){
+  const T = RAVV_TRIBUTI[r.cod];
+  let h = '<article class="imu-imm ravv-riga" data-id="' + esc(r.id) + '"><header><b>Tributo ' + (i + 1) + '</b><span class="imu-imm-desc">' + (T ? esc(T.cod + ' ' + T.nome) : '') + '</span>' +
+    '<button class="btn-testo" data-az="ravv-duplica" data-id="' + esc(r.id) + '">Duplica</button><button class="btn-testo pericolo" data-az="ravv-elimina" data-id="' + esc(r.id) + '">Elimina</button></header><div class="imu-campi">';
+  h += imuCampo('Tributo', ravvSelectTributo(r.cod), T ? RAVV_SEZIONI[T.g.sez] + ' dell\'F24' : '', true);
+  h += imuCampo('Importo non versato', '<span class="pf-num con-suff"><input data-ravv="importo" inputmode="decimal" value="' + esc(r.importo ? fmtImportoCampo(r.importo) : '') + '" placeholder="0,00"><span>€</span></span>');
+  h += imuCampo('Scadenza originaria', '<input type="date" data-ravv="scadenza" value="' + esc(r.scadenza) + '">', x && x.slittata ? 'slitta al ' + ravvData(x.scad) : '');
+  h += imuCampo('Anno di riferimento', '<input data-ravv="anno" inputmode="numeric" maxlength="4" value="' + esc(r.anno || '') + '" placeholder="' + esc(x && x.scad ? x.anno : '') + '">', 'nell\'F24');
+  if (T && T.g.mese) h += imuCampo('Mese di riferimento', '<select data-ravv="mese"><option value="">' + (x && x.scad ? 'proposto: ' + MESI[x.mese - 1] : '—') + '</option>' +
+    MESI.map((m, k) => '<option value="' + (k + 1) + '"' + (+r.mese === k + 1 ? ' selected' : '') + '>' + pad(k + 1) + ' ' + m + '</option>').join('') + '</select>', 'delle ritenute');
+  if (T && T.g.sez === 'regioni') h += imuCampo('Regione', '<select data-ravv="ente"><option value="">Scegli…</option>' + RAVV_REGIONI.map(([c, n]) => '<option value="' + c + '"' + (r.ente === c ? ' selected' : '') + '>' + c + ' ' + esc(n) + '</option>').join('') + '</select>', 'codice regione');
+  if (T && T.g.sez === 'locali') h += imuCampo('Comune', '<span class="imu-comune"><input data-ravv="ente" value="' + esc(r.ente ? imuNomeComune(r.ente) : '') + '" placeholder="Nome o codice catastale" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"><span class="imu-sugg" hidden></span></span>', r.ente ? 'codice ' + r.ente : '');
+  if (T) h += '<label class="imu-campo ravv-termine"><span>Termine dell\'1/8<small>' + (x && x.scad ? 'proposto ' + ravvData(ravvTermine(T, x.scad, 1).data) : '') + '</small></span><input type="date" data-ravv="termine" value="' + esc(r.termine) + '" title="Lascia vuoto per usare il termine proposto"></label>';
+  h += '</div><div class="imu-ris" id="ravvRis-' + esc(r.id) + '">' + (x ? ravvHtmlRisultato(x) : '') + '</div></article>';
+  return h;
+}
+function ravvHtmlRisultato(x){
+  if (x.manca) return '<span class="imu-manca">' + esc(x.manca) + '</span>';
+  const v = (l, s, cls) => '<div class="' + (cls || '') + '"><dt>' + esc(l) + '</dt><dd class="num">' + s + '</dd></div>';
+  const note = x.avvisi.map(a => '<span class="imu-nota avviso">' + esc(a) + '</span>').join('');
+  if (x.inTempo) return '<dl class="imu-ris-righe">' + v('Ritardo', 'nessuno') + v('Da versare', fmtEuro(x.tot), 'forte') + '</dl><span class="imu-nota">Il versamento entro la scadenza' + (x.slittata ? ' (slittata al ' + ravvData(x.scad) + ')' : '') + ' non è in ritardo: niente sanzione né interessi.</span>' + note;
+  return '<dl class="imu-ris-righe">' + v('Ritardo', x.giorni + (x.giorni === 1 ? ' giorno' : ' giorni')) + v('Sanzione', x.aliq) + v('Sanzione', fmtEuro(x.sanz)) + v('Interessi', fmtEuro(x.int)) + v('Totale', fmtEuro(x.tot), 'forte') + '</dl>' +
+    '<span class="imu-nota">Riduzione a 1/' + x.rid[0] + ' ' + esc(x.rid[1]) + ' della ' + esc(x.sanzBase) + (x.nuovo ? '' : ' (regole prima del 1° settembre 2024)') + '. ' +
+    'Interessi: ' + x.intAnni.map(a => a.gg + ' gg al ' + (a.tasso / 100).toString().replace('.', ',') + '% (' + a.anno + ')').join(', ') + '.</span>' + note;
+}
+function ravvHtmlLato(sim, R){
+  const r = (l, v, f) => '<div class="' + (f || '') + '"><dt>' + esc(l) + '</dt><dd class="num">' + v + '</dd></div>';
+  return '<div class="pf-lato-testa">' + esc((sim.contribuente || '').trim() || 'Contribuente') + ', versamento del ' + (ymdValida(sim.data) ? ravvData(sim.data) : '—') + '</div>' +
+    '<div class="pf-totale"><span>Totale da versare</span><b class="num">' + fmtEuro(R.tot) + '</b></div>' +
+    '<dl class="pf-voci">' + r('Imposte', fmtEuro(R.imposte)) + r('Sanzioni ridotte', fmtEuro(R.sanz)) + r('Interessi', fmtEuro(R.int)) + '</dl>' +
+    '<dl class="pf-voci piccole">' + r('Tributi', String(R.valide.length) + (R.righe.length > R.valide.length ? ' di ' + R.righe.length : '')) + '</dl>' +
+    '<p class="imu-nota imu-nota-lato">' + esc(RAVV_TASSI_NOTA) + '</p>' +
+    (R.valide.length && ui.ravvScheda !== 'f24' ? '<button class="btn-testo" data-az="ravv-scheda" data-v="f24">Vedi il riepilogo e l\'F24 ›</button>' : '');
+}
+function ravvEnteF24(r){
+  if (r.sez === 'regioni') { const x = RAVV_REGIONI.find(z => z[0] === r.ente); return r.ente ? r.ente + (x ? ' ' + x[1] : '') : '—'; }
+  if (r.sez === 'locali') return r.ente ? r.ente + ' ' + imuNomeComune(r.ente).replace(/ \([A-Z]{2}\)$/, '') : '—';
+  return '';
+}
+function ravvHtmlRiepilogo(sim, R){
+  if (!R.valide.length) return '<div class="vuoto pf-vuoto">Inserisci almeno un tributo con importo e scadenza nella scheda «Tributi».</div>';
+  let h = '<div class="pf-prospetto ravv-prospetto"><h2>Riepilogo</h2><table class="tab ravv-tab"><thead><tr><th>Tributo</th><th>Scadenza</th><th class="dx">Giorni</th><th class="dx">Imposta</th><th class="dx">Sanzione</th><th class="dx">Interessi</th><th class="dx">Totale</th></tr></thead><tbody>' +
+    R.valide.map(x => '<tr><td>' + esc(x.T.cod + ' ' + x.T.nome) + (x.anno ? ' ' + x.anno : '') + '</td><td>' + ravvData(x.scad) + '</td><td class="dx num">' + (x.inTempo ? '0' : x.giorni) + '</td><td class="dx num">' + fmtEuro(x.r.importo) + '</td>' +
+      '<td class="dx num">' + (x.inTempo ? '—' : fmtEuro(x.sanz) + ' <small>' + x.aliq + '</small>') + '</td><td class="dx num">' + fmtEuro(x.int || 0) + '</td><td class="dx num"><b>' + fmtEuro(x.tot) + '</b></td></tr>').join('') +
+    '</tbody><tfoot><tr><td colspan="3">Totale</td><td class="dx num">' + fmtEuro(R.imposte) + '</td><td class="dx num">' + fmtEuro(R.sanz) + '</td><td class="dx num">' + fmtEuro(R.int) + '</td><td class="dx num"><b>' + fmtEuro(R.tot) + '</b></td></tr></tfoot></table>';
+  for (const sez of ['erario', 'regioni', 'locali']) {
+    const L = R.f24[sez];
+    if (!L.length) continue;
+    const conEnte = sez !== 'erario', conMese = L.some(r => r.mese), conRavv = sez === 'locali';
+    h += '<h2>F24, ' + RAVV_SEZIONI[sez] + '</h2><table class="tab ravv-tab"><thead><tr>' + (conEnte ? '<th>' + (sez === 'regioni' ? 'Codice regione' : 'Codice comune') + '</th>' : '') + (conRavv ? '<th>Ravv.</th>' : '') +
+      '<th>Codice tributo</th><th>Descrizione</th>' + (conMese ? '<th>Mese rif.</th>' : '') + '<th>Anno rif.</th><th class="dx">Importo a debito</th></tr></thead><tbody>' +
+      L.map(r => '<tr>' + (conEnte ? '<td>' + esc(ravvEnteF24(r)) + '</td>' : '') + (conRavv ? '<td>' + (r.ravv ? '✓' : '') + '</td>' : '') + '<td class="num"><b>' + r.cod + '</b></td><td>' + esc(r.descr) + '</td>' +
+        (conMese ? '<td class="num">' + (r.mese ? pad(r.mese) : '') + '</td>' : '') + '<td class="num">' + r.anno + '</td><td class="dx num">' + fmtEuro(r.importo) + '</td></tr>').join('') +
+      '</tbody><tfoot><tr><td colspan="' + (3 + (conEnte ? 1 : 0) + (conRavv ? 1 : 0) + (conMese ? 1 : 0)) + '">Totale ' + RAVV_SEZIONI[sez] + '</td><td class="dx num"><b>' + fmtEuro(L.reduce((t, r) => t + r.importo, 0)) + '</b></td></tr></tfoot></table>';
+  }
+  h += '<ul class="pg-avvisi ravv-note">' + ravvNote(R).map(n => '<li>' + esc(n) + '</li>').join('') + '</ul></div>';
+  return h;
+}
+function ravvNote(R){
+  const n = [RAVV_TASSI_NOTA + ' Interessi dal giorno dopo la scadenza al giorno del versamento compreso, su 365 giorni.'];
+  if (R.valide.some(x => x.slittata)) n.push('Le scadenze cadute di sabato, domenica o in un giorno festivo slittano al primo giorno lavorativo successivo.');
+  if (R.f24.erario.some(r => r.cod === '8906' || ['1001', '1004', '1040'].includes(r.cod))) n.push('Ritenute: gli interessi si sommano all\'imposta sullo stesso codice tributo; la sanzione va sul codice 8906.');
+  if (R.valide.some(x => x.T.g.nome === 'IMU')) n.push('IMU: sanzione e interessi si sommano all\'imposta sullo stesso codice tributo, con la casella «Ravv.» barrata. Nell\'F24 l\'importo della riga si arrotonda all\'euro.');
+  if (R.valide.some(x => x.T.g.nome === 'IVA')) n.push('IVA: sanzione con il codice 8904 e interessi con il codice 1991, anno di riferimento quello dell\'imposta.');
+  if (R.valide.some(x => !x.inTempo && !x.nuovo)) n.push('Per le violazioni commesse fino al 31 agosto 2024 si applicano la sanzione del 30% e le riduzioni di allora (fino a 1/6).');
+  n.push('Il ravvedimento non è più possibile dopo la notifica di un atto di liquidazione o di accertamento, compresi gli avvisi bonari.');
+  return n;
+}
+
+/* ---------- eventi ---------- */
+function attivaEventiRavv(root){
+  const sim = () => ravvCorrente();
+  const riga = el => { const a = el.closest('.ravv-riga'); return a && sim().righe.find(x => x.id === a.dataset.id); };
+  const ridisegna = fuoco => ravvRenderScheda(fuoco || null);
+  const scegliComune = (inp, c) => {
+    imuNascondiSuggerimenti(inp);
+    const r = riga(inp); if (!r) return;
+    r.ente = c; ravvAggiorna(); ridisegna('.ravv-riga[data-id="' + r.id + '"] [data-ravv="termine"]');
+  };
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-az]');
+    if (!b || !root.contains(b)) return;
+    const az = b.dataset.az, S = sim();
+    if (az === 'ravv-scheda') { ui.ravvScheda = b.dataset.v; salvaVista(); render(); }
+    else if (az === 'ravv-aggiungi') { const n = ravvNuovaRiga(S.righe[S.righe.length - 1]); S.righe.push(n); ravvAggiorna(); ridisegna('.ravv-riga[data-id="' + n.id + '"] [data-ravv="cod"]'); }
+    else if (az === 'ravv-duplica') { const r = S.righe.find(x => x.id === b.dataset.id); if (!r) return; const n = Object.assign(JSON.parse(JSON.stringify(r)), { id: uid() }); S.righe.splice(S.righe.indexOf(r) + 1, 0, n); ravvAggiorna(); ridisegna('.ravv-riga[data-id="' + n.id + '"] [data-ravv="importo"]'); }
+    else if (az === 'ravv-elimina') {
+      const r = S.righe.find(x => x.id === b.dataset.id); if (!r) return;
+      const annulla = istantanea();
+      S.righe = S.righe.filter(x => x !== r); if (!S.righe.length) S.righe.push(ravvNuovaRiga());
+      ravvAggiorna(); ridisegna(''); annulla('Tributo eliminato');
+    }
+    else if (az === 'ravv-azzera') ravvAzzera();
+    else if (az === 'ravv-salva') ravvFinestraSalva();
+    else if (az === 'ravv-salvate') ravvFinestraSalvate();
+    else if (az === 'ravv-pdf' && !PROVA) ravvSalvaPdf(S);
+  });
+  root.addEventListener('mousedown', e => {
+    const o = e.target.closest('.imu-sugg [data-c]');
+    if (!o) return;
+    e.preventDefault();
+    scegliComune(o.closest('.imu-comune').querySelector('input'), o.dataset.c);
+  });
+  root.addEventListener('keydown', e => {
+    const t = e.target;
+    if (!t.matches || !t.matches('.imu-comune input')) return;
+    const box = t.parentNode.querySelector('.imu-sugg'), lista = t._sugg || [];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (box.hidden) { imuMostraSuggerimenti(t); return; }
+      e.preventDefault(); t._sel = Math.max(0, Math.min(lista.length - 1, (t._sel || 0) + (e.key === 'ArrowDown' ? 1 : -1)));
+      [...box.children].forEach((x, i) => x.classList.toggle('on', i === t._sel));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!box.hidden && lista[t._sel]) scegliComune(t, lista[t._sel].c); else t.blur();
+    } else if (e.key === 'Escape' && !box.hidden) { e.stopPropagation(); imuNascondiSuggerimenti(t); }
+  });
+  root.addEventListener('focusout', e => {
+    const t = e.target;
+    if (!t.matches || !t.matches('.imu-comune input')) return;
+    setTimeout(() => {
+      if (!document.body.contains(t)) return;
+      imuNascondiSuggerimenti(t);
+      const r = riga(t); if (!r) return;
+      if (norm(t.value) === norm(r.ente ? imuNomeComune(r.ente) : '')) return;
+      const c = imuComuneDaTesto(t.value);
+      if (c === '') { r.ente = ''; ravvAggiorna(); return; }
+      if (!c) { t.value = r.ente ? imuNomeComune(r.ente) : ''; toast('Comune non trovato: scegline uno dall\'elenco che compare mentre scrivi.'); return; }
+      r.ente = c; ravvAggiorna(); ridisegna('');
+    }, 120);
+  });
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.matches && t.matches('.imu-comune input')) { imuMostraSuggerimenti(t); return; }
+    if (t.dataset.ravvSim === 'contribuente') { sim().contribuente = t.value; ravvAggiorna(); return; }
+    if (t.dataset.ravvSim === 'data') { if (ymdValida(t.value)) { sim().data = t.value; ravvAggiorna(); } return; }
+    const k = t.dataset.ravv, r = k && riga(t);
+    if (!r) return;
+    if (k === 'importo') {
+      const v = t.value.trim() ? parseEuro(t.value) : 0;
+      t.classList.toggle('errore', v == null || Number.isNaN(v));
+      if (v == null || Number.isNaN(v)) return;
+      r.importo = v; ravvAggiorna(); return;
+    }
+    if (k === 'anno') {
+      const v = t.value.trim();
+      const ok = !v || (/^\d{4}$/.test(v) && +v >= 2000 && +v <= 2100);
+      t.classList.toggle('errore', !ok); if (!ok) return;
+      r.anno = v ? +v : null; ravvAggiorna(); return;
+    }
+    if (k === 'scadenza' || k === 'termine') { if (!t.value || ymdValida(t.value)) { r[k] = t.value; ravvAggiorna(); } }
+  });
+  root.addEventListener('change', e => {
+    const t = e.target, k = t.dataset.ravv, r = k && riga(t);
+    if (!r) return;
+    if (k === 'cod') {
+      const prima = RAVV_TRIBUTI[r.cod], dopo = RAVV_TRIBUTI[t.value];
+      r.cod = t.value;
+      if (!prima || !dopo || prima.g.sez !== dopo.g.sez) r.ente = '';
+      if (!dopo || !dopo.g.mese) r.mese = null;
+      r.anno = null;
+      ravvAggiorna(); ridisegna('.ravv-riga[data-id="' + r.id + '"] [data-ravv="importo"]'); return;
+    }
+    if (k === 'mese') { r.mese = t.value ? +t.value : null; ravvAggiorna(); return; }
+    if (k === 'ente' && t.tagName === 'SELECT') { r.ente = t.value; ravvAggiorna(); return; }
+    if (k === 'importo') { const v = t.value.trim() ? parseEuro(t.value) : 0; if (v != null && !Number.isNaN(v)) t.value = v ? fmtImportoCampo(v) : ''; return; }
+    if (k === 'scadenza') ridisegna('');
+  });
+}
+
+/* ---------- nuovo, salvataggio, calcoli salvati ---------- */
+async function ravvAzzera(){
+  const sim = ravvCorrente();
+  if (ravvHaDati(sim) && (sim.modificata || !sim.salvataId) && !await conferma('Iniziare un nuovo calcolo?', 'Contribuente e tributi sullo schermo vengono cancellati.' + (sim.modificata ? ' Le modifiche non salvate andranno perse.' : '') + ' I calcoli salvati restano.', 'Nuovo calcolo', true)) return;
+  const annulla = istantanea();
+  db.ravv.corrente = ravvNuovo();
+  salva(); ui.ravvScheda = 'tributi'; render();
+  annulla('Nuovo calcolo');
+  const c = $('#ravv-contribuente'); if (c) c.focus();
+}
+function ravvFinestraSalva(){
+  const sim = ravvCorrente(), st = ravvStato(), R = ravvCalcola(sim);
+  if (!R.valide.length) { toast('Inserisci almeno un tributo con importo e scadenza prima di salvare.'); return; }
+  const esistente = sim.salvataId && st.salvate.find(x => x.id === sim.salvataId);
+  const nomeContr = (sim.contribuente || '').trim();
+  const nomeDef = esistente ? esistente.nome : (nomeContr ? nomeContr + ', ravvedimento del ' + ravvData(sim.data) : 'Ravvedimento del ' + ravvData(sim.data));
+  const cl = pfClientePerNome(nomeContr);
+  const box = apriFinestra('<form class="frm" id="frmRavvSalva" novalidate>' +
+    '<div class="frm-testa"><h2>Salva il ravvedimento</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Nome del calcolo<input name="nome" value="' + esc(nomeDef) + '" autofocus></label>' +
+    (esistente ? '<div class="campo-gruppo"><span class="campo-lbl">Cosa vuoi fare</span><div class="scelta" role="radiogroup"><label><input type="radio" name="modo" value="aggiorna" checked>Aggiorna quello salvato</label><label><input type="radio" name="modo" value="nuova">Salva come nuovo</label></div></div>' : '') +
+    '<p class="pf-nota-salva">' + (cl ? 'Sarà collegato al cliente <b>' + esc(cl.nome) + '</b>.' : nomeContr ? 'Il contribuente non è tra i clienti: il calcolo resta comunque tra quelli salvati.' : 'Suggerimento: scrivi il nome del contribuente per ritrovarlo più facilmente.') + '</p>' +
+    '<p class="pf-nota-salva">Totale da versare il ' + ravvData(sim.data) + ': <b class="num">' + fmtEuro(R.tot) + '</b> (sanzioni ' + fmtEuro(R.sanz) + ', interessi ' + fmtEuro(R.int) + ')</p>' +
+    (PROVA ? '' : '<label class="chk pg-chk-salva"><input type="checkbox" name="pdf"' + (ui.ravvPdfAlSalva !== false ? ' checked' : '') + '>Salva anche il prospetto in PDF sul computer</label>') +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Salva calcolo</button></div></form>', { classe: 'stretta' });
+  $('#frmRavvSalva', box).addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), nome = String(fd.get('nome') || '').trim();
+    if (!nome) { const x = $('#errore', box); x.textContent = 'Dai un nome al calcolo.'; x.hidden = false; return; }
+    const annulla = istantanea();
+    const record = { nome, contribuente: nomeContr, clienteId: cl ? cl.id : '', data: sim.data,
+      sim: JSON.parse(JSON.stringify({ contribuente: sim.contribuente, data: sim.data, righe: sim.righe, note: sim.note })), tot: R.tot, modificato: adessoIso() };
+    if (esistente && fd.get('modo') !== 'nuova') Object.assign(esistente, record);
+    else { record.id = uid(); record.creato = adessoIso(); st.salvate.push(record); sim.salvataId = record.id; }
+    sim.modificata = false;
+    const conPdf = !PROVA && !!fd.get('pdf');
+    if (!PROVA) { ui.ravvPdfAlSalva = conPdf; salvaVista(); }
+    salva(); chiudiFinestra(true); render();
+    annulla('Calcolo salvato: ' + nome);
+    if (conPdf) ravvSalvaPdf(sim);
+  });
+}
+function ravvFinestraSalvate(){
+  const st = ravvStato();
+  const disegna = q => {
+    const nq = norm(q || '');
+    const lista = st.salvate.filter(x => !nq || norm(x.nome + ' ' + x.contribuente).includes(nq)).sort((a, b) => (b.modificato || '').localeCompare(a.modificato || ''));
+    return lista.length ? lista.map(x => '<div class="pf-salvata"><div class="t"><b>' + esc(x.nome) + '</b><span>Versamento del ' + (x.data ? ravvData(x.data) : '—') + ', salvato il ' + fmtDataOraIso(x.modificato) +
+      (x.clienteId && cliente(x.clienteId) ? ', cliente ' + esc(cliente(x.clienteId).nome) : '') + '</span></div>' +
+      '<span class="num tot" title="Totale da versare">' + fmtEuro(x.tot || 0) + '</span><button class="btn piccolo" data-az="ravv-apri" data-id="' + esc(x.id) + '">Apri</button>' +
+      (PROVA ? '' : '<button class="btn piccolo" data-az="ravv-pdf-salvato" data-id="' + esc(x.id) + '" title="Salva il prospetto in PDF">PDF</button>') +
+      '<button class="btn-testo pericolo" data-az="ravv-elimina-salvato" data-id="' + esc(x.id) + '">Elimina</button></div>').join('')
+      : '<div class="vuoto">' + (st.salvate.length ? 'Nessun calcolo trovato.' : 'Non hai ancora salvato calcoli. Usa «Salva calcolo» in alto quando hai finito.') + '</div>';
+  };
+  const box = apriFinestra('<div class="frm"><div class="frm-testa"><h2>Ravvedimenti salvati</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    (st.salvate.length > 5 ? '<input type="search" id="ravvCercaSalvati" placeholder="Cerca per nome o contribuente" aria-label="Cerca calcoli">' : '') +
+    '<div class="pf-elenco-salvate" id="ravvElencoSalvati">' + disegna('') + '</div></div>', { classe: 'larga' });
+  const c = $('#ravvCercaSalvati', box);
+  if (c) c.addEventListener('input', () => { $('#ravvElencoSalvati', box).innerHTML = disegna(c.value); });
+  box.addEventListener('click', async e => {
+    const a = e.target.closest('[data-az="ravv-apri"]');
+    if (a) { ravvApriSalvato(a.dataset.id); return; }
+    const p = e.target.closest('[data-az="ravv-pdf-salvato"]');
+    if (p) { const x = st.salvate.find(s => s.id === p.dataset.id); if (x) ravvSalvaPdf(ravvCompleta(JSON.parse(JSON.stringify(x.sim)))); return; }
+    const b = e.target.closest('[data-az="ravv-elimina-salvato"]');
+    if (!b) return;
+    const x = st.salvate.find(s => s.id === b.dataset.id);
+    if (!x || !await conferma('Eliminare il calcolo?', '«' + x.nome + '» verrà eliminato.', 'Elimina', true)) return;
+    const annulla = istantanea();
+    st.salvate = st.salvate.filter(s => s.id !== x.id);
+    if (db.ravv.corrente.salvataId === x.id) db.ravv.corrente.salvataId = null;
+    salva(); chiudiFinestra(true); render(); annulla('Calcolo eliminato');
+  });
+}
+async function ravvApriSalvato(id){
+  const st = ravvStato(), x = st.salvate.find(s => s.id === id);
+  if (!x) return;
+  const sim = ravvCorrente();
+  if (sim.modificata && ravvHaDati(sim) && sim.salvataId !== id) {
+    if (!await conferma('Aprire «' + x.nome + '»?', 'Il calcolo che hai sullo schermo ha modifiche non salvate e verrà sostituito.', 'Apri il calcolo', true)) return;
+  }
+  await chiudiFinestra(true);
+  db.ravv.corrente = Object.assign(ravvCompleta(JSON.parse(JSON.stringify(x.sim))), { salvataId: x.id, modificata: false });
+  ui.pagina = 'ravvedimento'; ui.ravvScheda = 'f24';
+  salva(); render();
+}
+
+/* ---------- PDF ---------- */
+function ravvPdf(sim){
+  const R = ravvCalcola(sim), I = new ProspettoPdf(v => fmtEuro(v));
+  const contr = (sim.contribuente || '').trim() || 'Contribuente', titolo = 'Ravvedimento operoso';
+  I.intestazione(db.settings.studio || '', titolo, contr + '. Versamento del ' + fmtGiornoMeseAnno(sim.data) + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.');
+  I.griglia([['Contribuente', contr], ['Data del versamento', ravvData(sim.data)], ['Tributi', String(R.valide.length)], ['Imposte', fmtEuro(R.imposte)], ['Sanzioni ridotte', fmtEuro(R.sanz)], ['Interessi', fmtEuro(R.int)]]);
+  I.evidenza('Totale da versare il ' + ravvData(sim.data), fmtEuro(R.tot));
+  for (const x of R.valide) {
+    const righe = [['Importo non versato', fmtEuro(x.r.importo)], ['Scadenza' + (x.slittata ? ' (slittata dal ' + ravvData(x.r.scadenza) + ')' : ''), ravvData(x.scad)]];
+    if (x.inTempo) righe.push(['Ritardo', 'nessuno'], ['Da versare', fmtEuro(x.tot), true]);
+    else righe.push(['Ritardo', x.giorni + (x.giorni === 1 ? ' giorno' : ' giorni')],
+      ['Sanzione ' + x.aliq + ': riduzione a 1/' + x.rid[0] + ' ' + x.rid[1] + ' della ' + x.sanzBase, fmtEuro(x.sanz)],
+      ['Interessi: ' + x.intAnni.map(a => a.gg + ' gg al ' + (a.tasso / 100).toString().replace('.', ',') + '% (' + a.anno + ')').join(', '), fmtEuro(x.int)],
+      ['Totale', fmtEuro(x.tot), true]);
+    I.sezione({ titolo: x.T.cod + ' ' + x.T.nome + ', anno ' + x.anno + (x.mese ? ', mese ' + pad(x.mese) : ''), righe });
+  }
+  for (const sez of ['erario', 'regioni', 'locali']) {
+    const L = R.f24[sez];
+    if (!L.length) continue;
+    I.sezione({ titolo: 'F24, ' + RAVV_SEZIONI[sez],
+      tabella: { colonne: ['Codice tributo e descrizione', sez === 'erario' ? 'Mese rif.' : (sez === 'regioni' ? 'Regione' : 'Comune'), 'Anno rif.', sez === 'locali' ? 'Ravv.' : '', 'Importo'],
+        righe: L.map(r => [r.cod + ' ' + r.descr, sez === 'erario' ? (r.mese ? pad(r.mese) : '') : (r.ente || '—'), String(r.anno), r.ravv ? 'sì' : '', fmtEuro(r.importo)]),
+        piede: ['Totale', '', '', '', fmtEuro(L.reduce((t, r) => t + r.importo, 0))] } });
+  }
+  I.note(ravvNote(R).map(n => '• ' + n));
+  return { byte: I.chiudi(titolo + ' - ' + contr), nome: 'Ravvedimento ' + sim.data + ' - ' + contr };
+}
+async function ravvSalvaPdf(sim){
+  const R = ravvCalcola(sim);
+  if (!R.valide.length) { toast('Non c\'è niente da mettere nel PDF: inserisci almeno un tributo.'); return; }
+  const { byte, nome } = ravvPdf(sim);
+  return pgEsitoPdf(await salvaPdf(nome, byte));
+}
+/* =====================================================================
    Avvio, disegno delle pagine e gestione degli eventi
    ===================================================================== */
 
@@ -13262,6 +13788,7 @@ function render(){
     case 'redditi': renderRedditiPF(pag); break;
     case 'buste': renderBustePaga(pag); break;
     case 'imu': renderImu(pag); break;
+    case 'ravvedimento': renderRavvedimento(pag); break;
     case 'contabilita': renderContabilita(pag); break;
     case 'scadenze': renderScadenze(pag); break;
     case 'dichiarazioni': renderDichiarazioni(pag); break;
@@ -13344,12 +13871,13 @@ const AZIONI = {
   },
   'carica-esempio': () => { const annulla = istantanea(); caricaEsempio(); salva(); render(); annulla('Dati di esempio caricati'); },
   'cancella-tutto': async () => {
-    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti e gli avvisi bonari (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
+    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU, ravvedimenti e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti e gli avvisi bonari (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
     const annulla = istantanea();
     db.eventi = []; db.richieste = []; db.clienti = db.clienti.filter(c => studio.utente && voceComune(c)); db.avvisi = db.avvisi.filter(a => studio.utente && voceComune(a)); db.dichiarazioni = []; db.note = {}; db.scadenzeFatte = {};
     if (db.pf) { db.pf.salvate = []; db.pf.corrente = pfNuova(); }
     if (db.paghe) { db.paghe.salvate = []; db.paghe.corrente = pgNuova(); }
     if (db.imu) { db.imu.salvate = []; db.imu.corrente = imuNuovo(); }
+    if (db.ravv) { db.ravv.salvate = []; db.ravv.corrente = ravvNuovo(); }
     salva(); render(); annulla('Tutti i dati sono stati cancellati');
   }
 };
