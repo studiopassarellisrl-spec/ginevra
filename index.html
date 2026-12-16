@@ -1462,7 +1462,26 @@ body.pdf-aperto{overflow:hidden}
 .dicxl-uguale{color:var(--testo-3)}
 @media (max-width:760px){.dic-excel{margin-left:0}.dicxl-tab td:nth-child(3),.dicxl-tab th:nth-child(3){display:none}.dicxl-tab td:nth-child(4),.dicxl-tab th:nth-child(4){display:table-cell}}
 /* ravvedimento operoso */
-.ravv-testa label:last-child input{width:150px}
+.ravv-testa label{flex:1;max-width:520px}
+.ravv-testa label input,.imu-testa.ravv-testa label:last-child input{width:100%;text-align:left;font-family:inherit}
+.ravv-pag{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 24px;border-bottom:1px solid var(--riga);background:#F7F1E6;flex:none}
+.ravv-pag label{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;color:var(--inchiostro);max-width:260px}
+.ravv-pag label small{font-weight:400;color:var(--testo-3);font-size:12px;line-height:1.3}
+.ravv-pag-campi{display:flex;gap:6px;align-items:center}
+.ravv-pag input{height:36px;border:1px solid var(--riga-forte);border-radius:var(--r);padding:0 10px;background:var(--carta);font-size:15px;font-weight:600;font-family:var(--font-num)}
+.ravv-pag-nota{font-size:13px;color:var(--testo-2);flex:1;min-width:220px}
+.ravv-pag-passata{color:var(--rosso)}
+.ravv-giorni{margin:4px 0 12px}
+.ravv-giorni-testa{font-size:12.5px;font-weight:600;color:var(--testo-2);margin-bottom:4px}
+.ravv-giorni table{width:100%;border-collapse:collapse;font-size:13px}
+.ravv-giorni tr{cursor:pointer}
+.ravv-giorni td{padding:4px 6px;border-bottom:1px solid var(--riga)}
+.ravv-giorni td.num{text-align:right;font-family:var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ravv-giorni tr:hover td{background:var(--carta-2,#F1EADF)}
+.ravv-giorni tr.on td{font-weight:700;background:var(--blu-chiaro)}
+.ravv-diff{color:var(--testo-3);font-size:12px}
+.ravv-giorni .imu-nota{margin-top:4px}
+@media (max-width:760px){.ravv-pag{padding:10px 14px}.ravv-pag label{max-width:none}}
 .ravv-riga .imu-campi{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ravv-nota{max-width:900px;margin-top:14px}
 .ravv-prospetto{max-width:980px}
@@ -1669,7 +1688,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.26.0';
+const VERSIONE_APP = '1.27.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -13665,6 +13684,10 @@ function renderRavvedimento(pag){
       (PROVA ? '' : '<button class="btn" data-az="ravv-pdf" title="Salva il prospetto del ravvedimento in un file PDF sul computer">Salva in PDF</button>') +
       '<button class="btn" data-az="msg-ravv" title="Prepara il messaggio per il cliente con l\'importo da versare">Scrivi al cliente</button>' +
       '<button class="btn primario" data-az="ravv-salva">Salva calcolo</button></div>' +
+    '<div class="ravv-pag"><label for="ravv-data">Data del pagamento<small>il giorno in cui si regolarizza: sanzione e interessi dipendono da quel giorno</small></label>' +
+      '<span class="ravv-pag-campi"><input type="date" id="ravv-data" data-ravv-sim="data" value="' + esc(ravvCorrente().data || '') + '">' +
+      '<button class="btn" data-az="ravv-giorno" data-v="oggi">Oggi</button><button class="btn" data-az="ravv-giorno" data-v="domani">Domani</button></span>' +
+      '<span id="ravvPagNota" class="ravv-pag-nota" aria-live="polite"></span></div>' +
     '<div class="pf-schede" role="tablist" aria-label="Schede del ravvedimento">' + RAVV_SCHEDE.map(([k, n]) => '<button role="tab" data-az="ravv-scheda" data-v="' + k + '" aria-selected="' + (ui.ravvScheda === k) + '" class="' + (ui.ravvScheda === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
     '<div class="pf-corpo"><div class="pf-main" id="ravvMain"></div><aside class="pf-lato" id="ravvLato" aria-live="polite"></aside></div>' +
     '<datalist id="ravvClienti">' + db.clienti.map(c => '<option value="' + esc(c.nome) + '">').join('') + '</datalist></div>';
@@ -13680,12 +13703,35 @@ function ravvRenderScheda(fuoco){
   main.scrollTop = fuoco === undefined ? 0 : scroll;
   if (fuoco) { const f = main.querySelector(fuoco); if (f) { f.focus(); if (f.select && f.tagName === 'INPUT' && f.type !== 'date') f.select(); } }
 }
+/* la data del pagamento: quando è, e se è già passata */
+function ravvGiornoSett(d){ return GIORNI[new Date(d + 'T12:00:00').getDay()]; }
+function ravvHtmlNotaData(sim){
+  if (!ravvDataCompleta(sim.data)) return '<span class="cp-rosso">Scrivi la data in cui si paga.</span>';
+  const n = giorniTra(oggi(), sim.data), quando = ravvGiornoSett(sim.data) + ' ' + ravvData(sim.data);
+  if (n < 0) return '<span class="ravv-pag-passata"><b>Attenzione:</b> il calcolo è per un pagamento di ' + quando + ', giorno già passato. Pagando oggi sanzione e interessi sono diversi. ' +
+    '<button class="btn-testo" data-az="ravv-giorno" data-v="oggi">Calcola per oggi</button></span>';
+  return 'Calcolo per un pagamento ' + (n === 0 ? 'di oggi, ' : n === 1 ? 'di domani, ' : 'tra ' + n + ' giorni, ') + quando + '.';
+}
+/* lo stesso calcolo pagando nei prossimi giorni: si vede subito quanto cambia */
+function ravvHtmlAltriGiorni(sim){
+  const righe = [], T = oggi();
+  let prima = null;
+  for (let i = 0; i < 8; i++) {
+    const d = addDaysYmd(T, i), R = ravvCalcola(Object.assign({}, sim, { data: d }));
+    if (!R.valide.length) return '';
+    const et = i === 0 ? 'oggi' : i === 1 ? 'domani' : ravvGiornoSett(d).slice(0, 3) + ' ' + d.slice(8, 10) + '/' + d.slice(5, 7);
+    righe.push('<tr class="' + (d === sim.data ? 'on' : '') + '" data-az="ravv-giorno" data-v="' + d + '" title="Calcola per un pagamento di ' + esc(ravvGiornoSett(d) + ' ' + ravvData(d)) + '"><td>' + esc(et) + '</td><td class="num">' + fmtEuro(R.tot) + '</td><td class="num ravv-diff">' + (prima == null ? '' : R.tot > prima ? '+' + fmtEuro(R.tot - prima) : '') + '</td></tr>');
+    prima = R.tot;
+  }
+  return '<div class="ravv-giorni"><div class="ravv-giorni-testa">Pagando in un altro giorno</div><table><tbody>' + righe.join('') + '</tbody></table><p class="imu-nota">Clic su un giorno per calcolare con quella data. Accanto, quanto costa in più rispetto al giorno prima.</p></div>';
+}
 /* il campo data dà valori come 0002-12-16 mentre si scrive l'anno: si usa solo quando l'anno è completo */
 const ravvDataCompleta = v => ymdValida(v) && +v.slice(0, 4) >= 1900;
 function ravvAggiorna(modificata = true){
   const sim = ravvCorrente(), R = ravvCalcola(sim);
   if (modificata) { sim.modificata = true; salva(); }
   const lato = $('#ravvLato'); if (lato) lato.innerHTML = ravvHtmlLato(sim, R);
+  const pn = $('#ravvPagNota'); if (pn) pn.innerHTML = ravvHtmlNotaData(sim);
   const stato = $('#ravvStato'); if (stato) stato.textContent = sim.salvataId ? (sim.modificata ? 'Modifiche non salvate' : 'Salvato') : (ravvHaDati(sim) ? 'Non ancora salvato' : '');
   if (ui.ravvScheda === 'tributi') for (const x of R.righe) {
     const box = $('#ravvRis-' + x.r.id); if (box) box.innerHTML = ravvHtmlRisultato(x);
@@ -13708,8 +13754,7 @@ function ravvSelectTributo(cod){
     g.voci.map(([c, n]) => '<option value="' + c + '"' + (c === cod ? ' selected' : '') + '>' + c + ' · ' + esc(n) + '</option>').join('') + '</optgroup>').join('') + '</select>';
 }
 function ravvHtmlTributi(sim, R){
-  let h = '<div class="imu-testa ravv-testa"><label>Contribuente<input id="ravv-contribuente" data-ravv-sim="contribuente" list="ravvClienti" value="' + esc(sim.contribuente) + '" placeholder="Nome del cliente (facoltativo)" autocomplete="off"></label>' +
-    '<label>Data del versamento<input type="date" id="ravv-data" data-ravv-sim="data" value="' + esc(sim.data) + '"></label></div>';
+  let h = '<div class="imu-testa ravv-testa"><label>Contribuente<input id="ravv-contribuente" data-ravv-sim="contribuente" list="ravvClienti" value="' + esc(sim.contribuente) + '" placeholder="Nome del cliente (facoltativo)" autocomplete="off"></label></div>';
   h += '<div class="imu-lista">' + sim.righe.map((r, i) => ravvHtmlRiga(r, i, R.righe[i])).join('') + '</div>';
   h += '<button class="btn" data-az="ravv-aggiungi">+ Aggiungi un tributo</button>';
   h += '<p class="imu-nota ravv-nota">Non si può più ravvedere una violazione già contestata con un atto di liquidazione o di accertamento, compresi gli avvisi bonari (controllo automatico delle dichiarazioni). ' +
@@ -13743,10 +13788,11 @@ function ravvHtmlRisultato(x){
 }
 function ravvHtmlLato(sim, R){
   const r = (l, v, f) => '<div class="' + (f || '') + '"><dt>' + esc(l) + '</dt><dd class="num">' + v + '</dd></div>';
-  return '<div class="pf-lato-testa">' + esc((sim.contribuente || '').trim() || 'Contribuente') + ', versamento del ' + (ymdValida(sim.data) ? ravvData(sim.data) : '—') + '</div>' +
+  return '<div class="pf-lato-testa">' + esc((sim.contribuente || '').trim() || 'Contribuente') + ', pagamento del ' + (ymdValida(sim.data) ? ravvData(sim.data) : '—') + '</div>' +
     '<div class="pf-totale"><span>Totale da versare</span><b class="num">' + fmtEuro(R.tot) + '</b></div>' +
     '<dl class="pf-voci">' + r('Imposte', fmtEuro(R.imposte)) + r('Sanzioni ridotte', fmtEuro(R.sanz)) + r('Interessi', fmtEuro(R.int)) + '</dl>' +
     '<dl class="pf-voci piccole">' + r('Tributi', String(R.valide.length) + (R.righe.length > R.valide.length ? ' di ' + R.righe.length : '')) + '</dl>' +
+    ravvHtmlAltriGiorni(sim) +
     '<p class="imu-nota imu-nota-lato">' + esc(RAVV_TASSI_NOTA) + '</p>' +
     (R.valide.length && ui.ravvScheda !== 'f24' ? '<button class="btn-testo" data-az="ravv-scheda" data-v="f24">Vedi il riepilogo e l\'F24 ›</button>' : '');
 }
@@ -13808,6 +13854,12 @@ function attivaEventiRavv(root){
       S.righe = S.righe.filter(x => x !== r); if (!S.righe.length) S.righe.push(ravvNuovaRiga());
       ravvAggiorna(); ridisegna(''); annulla('Tributo eliminato');
     }
+    else if (az === 'ravv-giorno') {
+      const d = b.dataset.v === 'oggi' ? oggi() : b.dataset.v === 'domani' ? addDaysYmd(oggi(), 1) : b.dataset.v;
+      if (!ravvDataCompleta(d)) return;
+      S.data = d; const inp = $('#ravv-data'); if (inp) inp.value = d;
+      ravvAggiorna(); if (ui.ravvScheda === 'f24') ravvRenderScheda('');
+    }
     else if (az === 'ravv-azzera') ravvAzzera();
     else if (az === 'ravv-salva') ravvFinestraSalva();
     else if (az === 'ravv-salvate') ravvFinestraSalvate();
@@ -13850,7 +13902,7 @@ function attivaEventiRavv(root){
     const t = e.target;
     if (t.matches && t.matches('.imu-comune input')) { imuMostraSuggerimenti(t); return; }
     if (t.dataset.ravvSim === 'contribuente') { sim().contribuente = t.value; ravvAggiorna(); return; }
-    if (t.dataset.ravvSim === 'data') { if (ravvDataCompleta(t.value)) { sim().data = t.value; ravvAggiorna(); } return; }
+    if (t.dataset.ravvSim === 'data') { if (ravvDataCompleta(t.value)) { sim().data = t.value; ravvAggiorna(); if (ui.ravvScheda === 'f24') ravvRenderScheda(''); } return; }
     const k = t.dataset.ravv, r = k && riga(t);
     if (!r) return;
     if (k === 'importo') {
@@ -14296,6 +14348,24 @@ function msgImpostazioni(){
   return s.msg;
 }
 const msgFirma = () => { const m = msgImpostazioni(); return typeof m.firma === 'string' && m.firma.trim() ? m.firma : 'Cordiali saluti\n' + (db.settings.studio || 'Lo studio'); };
+/* la scheda della posta aperta da GINEVRA: al clic successivo si torna a quella invece di aprirne un'altra.
+   Una scheda aperta a mano dall'utente il browser non la fa vedere alle pagine: quella non si può riusare. */
+const MSG_NOME_POSTA = 'ginevra-posta';
+let msgFinestraPosta = null;
+function msgPostaAperta(){ try { return !!(msgFinestraPosta && !msgFinestraPosta.closed); } catch (e) { return false; } }
+function msgApriPosta(url){
+  if (msgPostaAperta()) { try { msgFinestraPosta.focus(); } catch (e) {} return 'gia'; }
+  let w = null;
+  try { w = window.open('', MSG_NOME_POSTA); } catch (e) {}   // con '' una scheda che ha già quel nome non si ricarica
+  if (!w) { window.open(url, '_blank', 'noopener'); return 'nuova'; }
+  let vuota = false;
+  try { vuota = !w.location.href || w.location.href === 'about:blank'; } catch (e) { vuota = false; }   // se non si può leggere è già sul sito della posta
+  msgFinestraPosta = w;
+  if (!vuota) { try { w.focus(); } catch (e) {} return 'gia'; }
+  try { w.opener = null; } catch (e) {}
+  w.location.replace(url);
+  return 'nuova';
+}
 const msgPosta = () => { const u = (msgImpostazioni().posta || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : MSG_POSTA_PREDEFINITA; };
 function msgTestiModello(id){
   const m = msgModello(id), mio = msgImpostazioni().modelli[id];
@@ -14393,10 +14463,10 @@ function apriMessaggio(tipo, id, opz = {}){
     '<label>Oggetto<input name="oggetto"></label>' +
     '<label>Testo<textarea name="testo" rows="13" spellcheck="true"></textarea></label>' +
     (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'fattura' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
-    '<p class="frm-nota msg-come">«Copia e apri Libero Mail» copia il testo e apre la posta: lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
+    '<p class="frm-nota msg-come">Il pulsante copia il testo e porta alla posta (se l\'hai già aperta da qui, torna a quella scheda): lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
     '<div class="frm-piede msg-piede"><button type="button" class="btn" data-az="msg-copia" data-v="a">Copia indirizzo</button><button type="button" class="btn" data-az="msg-copia" data-v="oggetto">Copia oggetto</button><button type="button" class="btn" data-az="msg-copia" data-v="testo">Copia testo</button>' +
       '<span class="msg-invia">' + (wa ? '<button type="button" class="btn" data-az="msg-wa" title="Apre WhatsApp con il testo già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '') +
-      '<button type="submit" class="btn primario">Copia e apri Libero Mail</button></span></div></form>', { classe: 'larga' });
+      '<button type="submit" class="btn primario">' + (msgPostaAperta() ? 'Copia e vai a Libero Mail' : 'Copia e apri Libero Mail') + '</button></span></div></form>', { classe: 'larga' });
   const usato = () => { delete box.dataset.modificata; };   // testo già copiato o inviato: si chiude senza chiedere
   const f = $('#frmMsg', box);
   const riempi = () => {
@@ -14441,9 +14511,10 @@ function apriMessaggio(tipo, id, opz = {}){
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const copiato = await msgCopia(f.testo.value);
-    window.open(msgPosta(), '_blank', 'noopener');
+    const come = msgApriPosta(msgPosta());
     annota(); usato();
-    toast(copiato ? 'Testo copiato: in Libero Mail premi «Scrivi» e incolla con Ctrl+V.' : 'Libero Mail aperta. Non sono riuscito a copiare il testo: usa «Copia testo».');
+    toast(come === 'gia' ? (copiato ? 'Testo copiato. Libero Mail è già aperta: torna a quella scheda di Chrome, premi «Scrivi» e incolla con Ctrl+V.' : 'Libero Mail è già aperta nella sua scheda di Chrome. Non sono riuscito a copiare il testo: usa «Copia testo».')
+      : copiato ? 'Testo copiato: in Libero Mail premi «Scrivi» e incolla con Ctrl+V.' : 'Libero Mail aperta. Non sono riuscito a copiare il testo: usa «Copia testo».');
   });
 }
 
