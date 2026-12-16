@@ -1641,6 +1641,58 @@ body.pdf-aperto{overflow:hidden}
   .ar-ctr td:nth-child(4){grid-column:3;grid-row:1}
 }
 @media (max-width:760px){.ar-frm .riga:has(.ar-chk){grid-template-columns:1fr}.frm label.ar-chk{align-self:start}}
+/* calendario delle fatture del cliente */
+.cp-cal{border:1px solid var(--riga);border-radius:8px;padding:8px 10px 10px;background:var(--carta)}
+.cp-cal-nav{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:6px}
+.cp-cal-nav .btn-ico{width:26px;height:26px}
+.cp-cal-leg{margin-left:auto;font-weight:400;color:var(--testo-3);font-size:12px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cp-cal-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}
+.cp-cal-leg i.sel{background:#2E7D4F}
+.cp-cal-leg i.fatt{background:#CFE8D6;border:1px solid #9CCBAA}
+.cp-cal-anno{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin-top:6px}
+.cp-cal-a{align-self:center;font-family:var(--font-num);font-size:13px;color:var(--testo-2)}
+.cp-cal-q{border:1px solid var(--riga-forte);border-radius:7px;padding:3px;display:flex;flex-direction:column;gap:3px;background:#FBF8F2}
+.cp-cal-q.fatt{border-color:#9CCBAA}
+.cp-cal-q.sel{border-color:#2E7D4F;box-shadow:0 0 0 1px #2E7D4F inset}
+.cp-cal-qt{font-size:11.5px;font-weight:600;color:var(--testo-2);text-align:center;padding:2px 0;border:0;background:none;border-radius:5px}
+button.cp-cal-qt{cursor:pointer}
+button.cp-cal-qt:hover{background:var(--carta-2,#EFE7DA);color:var(--inchiostro)}
+.cp-cal-q.sel .cp-cal-qt{color:#1F5E3A}
+.cp-cal-mesi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.cp-cal-m{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:32px;border-radius:5px;font-size:12px;border:1px solid transparent;background:#F1EBE0;color:var(--testo-2);padding:1px 0;line-height:1.1}
+button.cp-cal-m{cursor:pointer;font:inherit;font-size:12px}
+button.cp-cal-m:hover{border-color:var(--inchiostro)}
+.cp-cal-m small{font-size:10px;font-family:var(--font-num);opacity:.85}
+.cp-cal-m.fatt{background:#CFE8D6;color:#1F5E3A;border-color:#9CCBAA}
+.cp-cal-m.sel{background:#2E7D4F;color:#fff;border-color:#2E7D4F;font-weight:600}
+.cp-cal-m.doppio{box-shadow:0 0 0 2px var(--rosso) inset}
+.cp-cal-scheda{margin:4px 0 10px}
+.cp-periodo{color:#2E7D4F!important}
+/* compensi pattuiti nella scheda del cliente */
+.frm .riga.cl-citta{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.cl-comp-lista{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.cl-comp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:6px 10px;border:1px solid var(--riga);border-radius:8px;padding:8px 40px 8px 10px;background:#F7F1E6}
+.cl-comp .cl-comp-x{position:absolute;top:6px;right:6px}
+.frm .cl-comp label{font-size:12px}
+.frm .cl-comp input,.frm .cl-comp select{width:100%}
+.cl-comp-nota{grid-column:1/-1;color:var(--testo-3);font-size:12px}
+.campo-lbl small{font-weight:400;color:var(--testo-3)}
+@media (max-width:760px){
+  .cp-cal-anno{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cp-cal-a{grid-column:1/-1}
+  .cp-cal-m{min-height:28px;font-size:11px}
+  .cl-comp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cl-comp .cl-comp-descr{grid-column:1/-1}
+}
+.cp-prep-voce.prima{color:var(--testo-2)}
+.cp-cal-ini{display:none}
+.cp-cal-vista .cp-cal-anno{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:4px}
+.cp-cal-vista .cp-cal-lung{display:none}
+.cp-cal-vista .cp-cal-ini{display:inline}
+.cp-cal-vista .cp-cal-qt{font-size:11px}
+@container (min-width:520px){.cp-cal-vista .cp-cal-lung{display:inline}.cp-cal-vista .cp-cal-ini{display:none}}
+.cp-cal-scheda{container-type:inline-size}
+@media (max-width:760px){.cp-cal-scegli .cp-cal-lung{display:none}.cp-cal-scegli .cp-cal-ini{display:inline}}
 </style>
 </head>
 <body>
@@ -1688,7 +1740,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.27.0';
+const VERSIONE_APP = '1.28.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4593,26 +4645,33 @@ function caricaEsempio(){
   c = calcolaScadenzaAvviso(t(-140), 60);
   av({ clienteId: C.rossi, codiceAtto: '05172839460', importo: 31200, ricevuto: t(-140), scadenza: c.effettiva, stato: 'pagato', pagatoIl: addDaysYmd(c.effettiva, -6) });
 
-  // COMPENSI: compensi pattuiti e qualche fattura dei mesi passati (una scaduta, una incassata in parte)
+  // COMPENSI: compensi pattuiti per trimestre (e uno al mese) e le fatture dei trimestri passati; il trimestre in corso è da preparare
   const m0 = T.slice(0, 7), mp = n => cpAddMesi(m0, -n);
+  const q0 = m0.slice(0, 5) + pad(Math.floor((+m0.slice(5, 7) - 1) / 3) * 3 + 1), qp = n => cpAddMesi(q0, -3 * n);
   const on = (o) => { const x = Object.assign({ id: uid(), descrizione: '', al: '', creato: ora, demo: true }, o); db.onorari.push(x); return x; };
-  const oB1 = on({ clienteId: C.bianchi, servizio: 'Contabilità', descrizione: 'Tenuta della contabilità', importo: 30000, periodo: 1, dal: mp(8) });
-  const oB2 = on({ clienteId: C.bianchi, servizio: 'Paghe', descrizione: 'Elaborazione cedolini', importo: 12000, periodo: 1, dal: mp(8) });
+  const oB1 = on({ clienteId: C.bianchi, servizio: 'Contabilità', descrizione: 'Tenuta della contabilità', importo: 90000, periodo: 3, dal: qp(4) });
+  const oB2 = on({ clienteId: C.bianchi, servizio: 'Paghe', descrizione: 'Elaborazione cedolini', importo: 36000, periodo: 3, dal: qp(4) });
+  const oBar = on({ clienteId: C.bar, servizio: 'Contabilità', descrizione: 'Contabilità semplificata', importo: 45000, periodo: 3, dal: qp(4) });
   const oC = on({ clienteId: C.colombo, servizio: 'Paghe', descrizione: 'Elaborazione cedolini', importo: 18000, periodo: 1, dal: mp(8) });
-  const oBar = on({ clienteId: C.bar, servizio: 'Contabilità', descrizione: 'Contabilità semplificata', importo: 45000, periodo: 3, dal: mp(9) });
   on({ clienteId: C.rossi, servizio: '730', descrizione: 'Dichiarazione 730', importo: 6000, periodo: 12, dal: m0.slice(0, 4) + '-05' });
   const voce = (o, m) => ({ id: uid(), descrizione: o.descrizione + ' – ' + cpEtichettaPeriodo(m, o.periodo), servizio: o.servizio, importo: o.importo, onorarioId: o.id, periodo: m });
   const pc = (o) => {
+    if (o.data > T) o.data = T;
     const anno = +o.data.slice(0, 4);
-    db.parcelle.push(Object.assign({ id: uid(), anno, numero: cpProssimoNumero(anno), scadenza: addDaysYmd(o.data, 30), iva: 22, incassi: [], annullata: false, note: '', creato: ora, demo: true }, o));
+    const x = Object.assign({ id: uid(), anno, numero: cpProssimoNumero(anno), scadenza: addDaysYmd(o.data, 30), iva: 22, incassi: [], annullata: false, note: '', creato: ora, demo: true }, o);
+    x.periodi = cpMesiDaVoci(x.voci);
+    db.parcelle.push(x);
   };
   const inc = (data, importo) => ({ id: uid(), data, importo, modo: 'Bonifico', note: '' });
-  const barM = cpAddMesi(oBar.dal, Math.floor(cpMesiTra(oBar.dal, mp(1)) / 3) * 3);   // l'ultimo trimestre già cominciato
-  pc({ clienteId: C.bar, data: barM + '-05', voci: [voce(oBar, barM)], incassi: [inc(addDaysYmd(barM + '-05', 12), 54900)] });
-  pc({ clienteId: C.bianchi, data: mp(2) + '-05', voci: [voce(oB1, mp(2)), voce(oB2, mp(2))], incassi: [inc(mp(2) + '-28', 51240)] });
-  pc({ clienteId: C.colombo, data: mp(2) + '-05', voci: [voce(oC, mp(2))] });
+  const giorno5 = m => m + '-05';
+  // trimestre di due trimestri fa: Bianchi e Bar fatturati e incassati; trimestre scorso: Bianchi incassato in parte, Bar ancora da fatturare
+  pc({ clienteId: C.bianchi, data: giorno5(qp(1)), voci: [voce(oB1, qp(2)), voce(oB2, qp(2))], incassi: [inc(addDaysYmd(giorno5(qp(1)), 20), 153720)] });
+  pc({ clienteId: C.bar, data: giorno5(qp(1)), voci: [voce(oBar, qp(2))], incassi: [inc(addDaysYmd(giorno5(qp(1)), 12), 54900)] });
+  pc({ clienteId: C.bianchi, data: giorno5(q0), voci: [voce(oB1, qp(1)), voce(oB2, qp(1))], incassi: [inc(addDaysYmd(giorno5(q0), 25), 80000)] });
+  pc({ clienteId: C.colombo, data: giorno5(mp(2)), voci: [voce(oC, mp(2))], scadenza: addDaysYmd(giorno5(mp(2)), 30) });
   pc({ clienteId: C.ferraro, data: mp(1) + '-03', voci: [{ id: uid(), descrizione: 'Consulenza sul regime fiscale e assistenza per l\'avviso bonario', servizio: 'Consulenza', importo: 50000 }], scadenza: addDaysYmd(mp(1) + '-03', 60) });
-  pc({ clienteId: C.bianchi, data: mp(1) + '-05', voci: [voce(oB1, mp(1)), voce(oB2, mp(1))], incassi: [inc(mp(1) + '-25', 30000)] });
+  db.parcelle.sort((a, b) => a.data.localeCompare(b.data));
+  { const prese = {}; for (const x of db.parcelle) if (x.demo) { prese[x.anno] = (prese[x.anno] || 0) + 1; x.numero = prese[x.anno] + db.parcelle.filter(y => !y.demo && y.anno === x.anno).reduce((m, y) => Math.max(m, y.numero), 0); } }
 
   // ANTIRICICLAGGIO: fascicoli in situazioni diverse (documento scaduto, controllo scaduto, controllo vicino, da completare, incarico chiuso)
   const fa = (o) => db.fascicoli.push(Object.assign({ id: uid(), continuativa: true, inizio: '', mesi: 0, pep: false, scopo: '', controlli: [], fine: '', note: '', creato: ora, demo: true }, o));
@@ -5315,9 +5374,9 @@ function cambiaStatoRichiesta(id, stato){
 }
 
 /* ---------- cliente ---------- */
-function apriCliente(id, dopoSalva){
+function apriCliente(id, dopoSalva, opz = {}){
   const c = id ? cliente(id) : null;
-  const v = c ? Object.assign({}, c) : { nome: '', tipo: '', cf: '', piva: '', telefono: '', email: '', pec: '', indirizzo: '', servizi: [], note: '' };
+  const v = c ? Object.assign({}, c) : { nome: '', tipo: '', cf: '', piva: '', telefono: '', email: '', pec: '', indirizzo: '', citta: '', cap: '', servizi: [], note: '' };
   const servizi = v.servizi || [];
   const campo = (nome, etichetta, extra = '') => '<label>' + etichetta + '<input name="' + nome + '" value="' + esc(v[nome] || '') + '" ' + extra + '></label>';
   const box = apriFinestra(
@@ -5330,8 +5389,10 @@ function apriCliente(id, dopoSalva){
     campo('telefono', 'Telefono', 'type="tel"') + '</div>' +
     '<div class="riga">' + campo('cf', 'Codice fiscale', 'style="text-transform:uppercase" maxlength="16"') + campo('piva', 'Partita IVA', 'inputmode="numeric" maxlength="11"') + '</div>' +
     '<div class="riga">' + campo('email', 'Email', 'type="email"') + campo('pec', 'PEC', 'type="email"') + '</div>' +
-    campo('indirizzo', 'Indirizzo') +
+    campo('indirizzo', 'Indirizzo', 'placeholder="Via Gaeta 40"') +
+    '<div class="riga cl-citta">' + campo('citta', 'Città e provincia', 'list="clComuni" placeholder="FROSINONE - FR" spellcheck="false"') + campo('cap', 'CAP', 'inputmode="numeric" maxlength="5" placeholder="03100"') + '</div><datalist id="clComuni"></datalist>' +
     '<label>Servizi che seguiamo<div class="mesi-scelta" style="grid-template-columns:repeat(4,1fr)">' + SERVIZI.map(s => '<label><input type="checkbox" name="servizi" value="' + esc(s) + '"' + (servizi.includes(s) ? ' checked' : '') + '> ' + esc(s) + '</label>').join('') + '</div></label>' +
+    clHtmlCompensi(c && c.id) +
     '<label>Note<textarea name="note" rows="3">' + esc(v.note) + '</textarea></label>' +
     '<div class="frm-avviso rosso" id="errore" hidden></div>' +
     '<div class="frm-piede">' + (c ? '<button type="button" class="btn-testo pericolo" data-az="elimina-cl">Elimina cliente</button>' : '') +
@@ -5339,6 +5400,19 @@ function apriCliente(id, dopoSalva){
     { classe: 'larga' }
   );
   const f = $('#frmCl', box);
+  f.citta.addEventListener('focus', clRiempiComuni);
+  f.citta.addEventListener('change', () => { f.citta.value = clFormattaCitta(f.citta.value); });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest && e.target.closest('.cl-comp')) e.preventDefault(); });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-az="cl-agg-comp"], [data-az="cl-togli-comp"]');
+    if (!b) return;
+    e.stopPropagation(); box.dataset.modificata = '1';
+    if (b.dataset.az === 'cl-togli-comp') { b.closest('.cl-comp').remove(); return; }
+    const L = $('.cl-comp-lista', box), prec = $$('.cl-comp', box).pop();
+    L.insertAdjacentHTML('beforeend', clHtmlCompenso({ servizio: '', descrizione: '', importo: null, periodo: prec ? +prec.querySelector('.k-per').value : 3, dal: oggi().slice(0, 7), al: '' }));
+    $$('.cl-comp .k-serv', box).pop().focus();
+  });
+  if (opz.compensi) setTimeout(() => { const g = $('#clCompensi', box); if (g) { g.scrollIntoView({ block: 'start' }); if (!$$('.cl-comp', box).length) $('[data-az="cl-agg-comp"]', box).click(); } }, 0);
   box.addEventListener('click', async e => {
     const b = e.target.closest('[data-az="elimina-cl"]');
     if (!b) return;
@@ -5367,11 +5441,17 @@ function apriCliente(id, dopoSalva){
     if (piva && !/^\d{11}$/.test(piva)) return err('La partita IVA deve avere 11 cifre.');
     const cf = String(fd.get('cf') || '').trim().toUpperCase();
     if (cf && !/^([A-Z0-9]{16}|\d{11})$/.test(cf)) return err('Il codice fiscale deve avere 16 caratteri (o 11 cifre per le società).');
+    const cap = String(fd.get('cap') || '').replace(/\s/g, '');
+    if (cap && !/^\d{5}$/.test(cap)) { f.cap.focus(); return err('Il CAP ha 5 cifre, per esempio 03100.'); }
+    const comp = clLeggiCompensi(box);
+    if (comp.errore) { if (comp.el) comp.el.scrollIntoView({ block: 'nearest' }); return err(comp.errore); }
     const annulla = istantanea();
-    const dati = { nome, tipo: fd.get('tipo') || '', cf, piva, telefono: String(fd.get('telefono') || '').trim(), email: String(fd.get('email') || '').trim(), pec: String(fd.get('pec') || '').trim(), indirizzo: String(fd.get('indirizzo') || '').trim(), servizi: fd.getAll('servizi'), note: String(fd.get('note') || '').trim() };
+    const dati = { nome, tipo: fd.get('tipo') || '', cf, piva, telefono: String(fd.get('telefono') || '').trim(), email: String(fd.get('email') || '').trim(), pec: String(fd.get('pec') || '').trim(), indirizzo: String(fd.get('indirizzo') || '').trim(),
+      citta: clFormattaCitta(fd.get('citta')), cap, servizi: fd.getAll('servizi'), note: String(fd.get('note') || '').trim() };
     let rec = c;
     if (c) Object.assign(c, dati, { modificato: adessoIso() });
     else { rec = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.clienti.push(rec); }
+    clSalvaCompensi(rec.id, comp.righe);
     ui.clSel = rec.id;
     salva(); chiudiFinestra(true); render();
     annulla(c ? 'Scheda cliente salvata' : 'Cliente aggiunto');
@@ -6457,7 +6537,7 @@ function renderClDett(){
     ['Codice fiscale', esc(c.cf)], ['Partita IVA', esc(c.piva)],
     ['Telefono', c.telefono ? '<a href="tel:' + esc(c.telefono.replace(/\s/g, '')) + '">' + esc(c.telefono) + '</a>' : ''],
     ['Email', c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : ''],
-    ['PEC', esc(c.pec)], ['Indirizzo', esc(c.indirizzo)], ['Servizi', esc((c.servizi || []).join(', '))]
+    ['PEC', esc(c.pec)], ['Indirizzo', esc(indirizzoCompleto(c))], ['Servizi', esc((c.servizi || []).join(', '))]
   ].filter(x => x[1]);
   el.innerHTML =
     '<button class="btn-testo solo-tel cl-indietro" data-az="cl-indietro">‹ Tutti i clienti</button>' +
@@ -13165,7 +13245,7 @@ function contPagineGiornale(d, o){
   pagine.forEach((p, k) => {
     const num = o.pagDa + k, ultima = k === pagine.length - 1;
     let h = '<section class="cont-lg-pagina"><header class="cont-lg-testa">' +
-      (o.intest ? '<div><b>' + esc(nome) + '</b>' + (dati ? '<br>' + esc(dati) : '') + (cli.indirizzo ? '<br>' + esc(cli.indirizzo) : '') + '</div>' : '<div></div>') +
+      (o.intest ? '<div><b>' + esc(nome) + '</b>' + (dati ? '<br>' + esc(dati) : '') + (indirizzoCompleto(cli) ? '<br>' + esc(indirizzoCompleto(cli)) : '') + '</div>' : '<div></div>') +
       '<div class="cont-lg-num">Libro giornale – esercizio ' + anno + '<br><b>Pagina ' + anno + '/' + num + '</b></div></header>' +
       '<table class="cont-lg-tab"><colgroup><col class="c-n"><col class="c-d"><col><col class="c-i"><col class="c-i"></colgroup><thead><tr><th class="num">N.</th><th>Data</th><th>Conto e descrizione</th><th class="num">Dare</th><th class="num">Avere</th></tr></thead><tbody>';
     if (k > 0 || rd || ra) h += '<tr class="cont-lg-rip"><td colspan="3">Riporto</td><td class="num">' + fmtC(rd) + '</td><td class="num">' + fmtC(ra) + '</td></tr>';
@@ -14332,9 +14412,9 @@ const MSG_MODELLI = [
   { id: 'pratica-completata', nome: 'Pratica completata', contesti: ['richiesta'], oggetto: '{pratica}: completata',
     testo: 'Gentile {cliente},\n\nla informiamo che abbiamo completato: {pratica}.\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
   { id: 'parcella-invio', nome: 'Invio della fattura', contesti: ['parcella'], oggetto: 'Fattura n. {numero} del {dataFattura}',
-    testo: 'Gentile {cliente},\n\nle inviamo la fattura n. {numero} del {dataFattura}, di {totale}, da pagare entro il {scadenza}{pagamento}.\n\n{voci}\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
+    testo: 'Gentile {cliente},\n\nle inviamo la fattura n. {numero} del {dataFattura}{relativa}, di {totale}, da pagare entro il {scadenza}{pagamento}.\n\n{voci}\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
   { id: 'sollecito', nome: 'Sollecito di pagamento', contesti: ['parcella'], oggetto: 'Promemoria: fattura n. {numero} da saldare',
-    testo: 'Gentile {cliente},\n\ndai nostri controlli la fattura n. {numero} del {dataFattura}, con scadenza il {scadenza}, risulta ancora da saldare per {residuo}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' },
+    testo: 'Gentile {cliente},\n\ndai nostri controlli la fattura n. {numero} del {dataFattura}{relativa}, con scadenza il {scadenza}, risulta ancora da saldare per {residuo}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' },
   { id: 'antiriciclaggio', nome: 'Antiriciclaggio: documenti da aggiornare', contesti: ['fascicolo'], oggetto: 'Aggiornamento dei dati per la normativa antiriciclaggio',
     testo: 'Gentile {cliente},\n\nper aggiornare il fascicolo previsto dalla normativa antiriciclaggio (d.lgs. 231/2007) ci serve:\n{cosa}\n\nPuò inviarci quanto richiesto rispondendo a questa email oppure portarlo in studio.\n\n{firma}' },
   { id: 'ravvedimento', nome: 'Ravvedimento: importo da versare', contesti: ['ravvedimento'], oggetto: 'Ravvedimento operoso: {totale} da versare entro il {dataVersamento}',
@@ -14403,7 +14483,7 @@ function msgContesto(tipo, id){
     const p = parcella(id); if (!p) return null;
     const C = cpCalcola(p), S = cpImpostazioni();
     c.pc = p; c.cliente = cliente(p.clienteId);
-    Object.assign(c.valori, { numero: cpNumero(p), dataFattura: msgData(p.data), dataParcella: msgData(p.data), scadenza: msgData(p.scadenza || p.data), totale: msgEuro(C.totale), residuo: msgEuro(C.residuo),
+    Object.assign(c.valori, { numero: cpNumero(p), periodo: cpEtichettaPeriodi(cpMesiCoperti(p)), relativa: cpPerIlPeriodo(cpEtichettaPeriodi(cpMesiCoperti(p))), dataFattura: msgData(p.data), dataParcella: msgData(p.data), scadenza: msgData(p.scadenza || p.data), totale: msgEuro(C.totale), residuo: msgEuro(C.residuo),
       pagamento: S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '', iban: S.iban,
       voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo)).join('\n') + '\nIVA' + (+p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
         '\nTotale: ' + msgEuro(C.totale) });
@@ -14539,10 +14619,10 @@ function msgFinestraModelli(scelto){
     '<div class="frm-piede"><button type="button" class="btn-testo" data-az="msg-ripristina">Torna al testo originale</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="submit" class="btn primario">Salva questo testo</button></div></form>', { classe: 'larga' });
   const f = $('#frmMsgModelli', box);
   const SEGNA = { cliente: 'nome del cliente', firma: 'la firma', codice: 'codice atto', importo: 'importo dell\'avviso', scadenza: 'scadenza', residuo: 'quanto resta da versare', rata: 'numero della rata', scadenzaRata: 'scadenza della rata', importoRata: 'importo della rata', elencoRate: 'elenco delle rate da pagare', pratica: 'oggetto della richiesta', totale: 'totale da pagare', dataVersamento: 'data del versamento', dettaglio: 'dettaglio dei tributi', oggi: 'data di oggi', studio: 'nome dello studio',
-    numero: 'numero della fattura', dataFattura: 'data della fattura', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della fattura', cosa: 'che cosa serve (documento, dichiarazione, titolare effettivo), secondo il fascicolo' };
+    numero: 'numero della fattura', dataFattura: 'data della fattura', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della fattura', periodo: 'periodo fatturato (per esempio 4° trimestre 2026)', relativa: '«relativa al» periodo fatturato, se c\'è', cosa: 'che cosa serve (documento, dichiarazione, titolare effettivo), secondo il fascicolo' };
   const usa = { libero: ['cliente', 'firma'], 'avviso-ricevuto': ['cliente', 'codice', 'importo', 'scadenza', 'firma'], 'rata-scadenza': ['cliente', 'codice', 'rata', 'scadenzaRata', 'importoRata', 'firma'],
     'piano-rate': ['cliente', 'codice', 'elencoRate', 'residuo', 'firma'], documenti: ['cliente', 'pratica', 'firma'], 'pratica-completata': ['cliente', 'pratica', 'firma'], ravvedimento: ['cliente', 'totale', 'dataVersamento', 'dettaglio', 'firma'],
-    'parcella-invio': ['cliente', 'numero', 'dataFattura', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataFattura', 'scadenza', 'residuo', 'pagamento', 'firma'], antiriciclaggio: ['cliente', 'cosa', 'firma'] };
+    'parcella-invio': ['cliente', 'numero', 'dataFattura', 'periodo', 'relativa', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataFattura', 'periodo', 'relativa', 'scadenza', 'residuo', 'pagamento', 'firma'], antiriciclaggio: ['cliente', 'cosa', 'firma'] };
   const carica = () => {
     id = f.mod.value;
     const t = msgTestiModello(id);
@@ -14692,6 +14772,32 @@ function cpDovuti(M, clienteId){
   }
   return out.sort((a, b) => nomeCliente(a.o.clienteId).localeCompare(nomeCliente(b.o.clienteId), 'it') || a.descrizione.localeCompare(b.descrizione));
 }
+/* i periodi dei compensi pattuiti ancora da fatturare, fino al mese M compreso (al massimo un anno indietro).
+   Un periodo è già fatturato se una fattura ha quel compenso per quel periodo, oppure se tutti i suoi mesi sono
+   segnati nel calendario del cliente da una fattura scritta a mano (senza voci prese dai compensi pattuiti).
+   Si parte dal periodo dopo l'ultima fattura di quel compenso. «ultimo» è il periodo più recente di ogni compenso. */
+function cpDaFatturare(M, clienteId){
+  const out = [], da = cpAddMesi(M, -11), fattCl = new Map();
+  for (const o of db.onorari) {
+    if (clienteId && o.clienteId !== clienteId) continue;
+    if (!cpMeseValido(o.dal) || !o.importo || !cliente(o.clienteId) || o.dal > M) continue;
+    if (!fattCl.has(o.clienteId)) {
+      const m = new Set();
+      for (const p of db.parcelle) if (p.clienteId === o.clienteId && !p.annullata && !(p.voci || []).some(v => v.onorarioId)) cpMesiCoperti(p).forEach(x => m.add(x));
+      fattCl.set(o.clienteId, m);
+    }
+    const fatt = fattCl.get(o.clienteId), n = +o.periodo || 0, miei = [], ultima = cpUltimaFatturata(o);
+    for (let s = o.dal; s <= M && (!o.al || s <= o.al); s = n ? cpAddMesi(s, n) : '9999-12') {
+      if (s < da || (ultima && s <= ultima)) continue;   // i periodi prima dell'ultima fattura di quel compenso non si ripropongono
+      const mesi = Array.from({ length: n || 1 }, (_, i) => cpAddMesi(s, i));
+      if (cpInParcella(o.id, s) || mesi.every(m => fatt.has(m))) continue;
+      miei.push({ o, periodo: s, mesi, chiave: o.id + '|' + s, descrizione: (o.descrizione || o.servizio || 'Compenso') + (n ? ' – ' + cpEtichettaPeriodo(s, n) : ''), servizio: o.servizio || '', importo: o.importo });
+    }
+    miei.forEach((x, i) => { x.ultimo = i === miei.length - 1; });
+    out.push(...miei);
+  }
+  return out.sort((a, b) => nomeCliente(a.o.clienteId).localeCompare(nomeCliente(b.o.clienteId), 'it') || a.periodo.localeCompare(b.periodo) || a.descrizione.localeCompare(b.descrizione));
+}
 function cpUltimaFatturata(o){
   let u = '';
   for (const p of db.parcelle) if (!p.annullata) for (const v of p.voci || []) if (v.onorarioId === o.id && v.periodo > u) u = v.periodo;
@@ -14721,8 +14827,7 @@ function renderCompensi(pag){
     '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
       (conAnno ? '<label class="cp-anno">Anno<select id="cpAnno"><option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti</option>' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></label>' : '') +
-      '<span id="cpRiepilogo" class="riepilogo"></span><span class="cp-filtri-az"><button class="btn" data-az="cp-onorari" title="Il compenso concordato con ogni cliente">Compensi pattuiti</button>' +
-      '<button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
+      '<span id="cpRiepilogo" class="riepilogo"></span><span class="cp-filtri-az"><button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
 }
@@ -14745,8 +14850,8 @@ function renderCpCorpo(){
   }
   if (!db.parcelle.length) {
     el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:620px">Qui tieni il conto dei compensi dello studio: le fatture, quanto è stato incassato e chi deve ancora pagare. ' +
-      'Fatture e compensi sono comuni a tutto lo studio.<br><br>Comincia dai <b>compensi pattuiti</b> con ogni cliente (per esempio la contabilità ogni mese o ogni 3 mesi): ' +
-      'poi «Prepara le fatture» crea quelle del mese in un colpo solo. Oppure registra una fattura con «Nuova fattura».<br><br>' +
+      'Le fatture sono comuni a tutto lo studio.<br><br>Registra una fattura con «Nuova fattura» e segna nel calendario del cliente il trimestre che fatturi: la volta dopo si vede subito che è già fatturato. ' +
+      'Se nella scheda del cliente scrivi i <b>compensi pattuiti</b> (per esempio la contabilità ogni 3 mesi), «Prepara le fatture» crea quelle del mese in un colpo solo.<br><br>' +
       'GINEVRA non manda la fattura elettronica: registra qui le fatture che emettete.</div></div>';
     return;
   }
@@ -14766,7 +14871,7 @@ function renderCpCorpo(){
       sc = '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(p.scadenza) + (quando ? ', ' + quando : '') + '</span>';
     }
     return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura con lo stesso numero">numero doppio</span>' : '') + '</td>' +
-      '<td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td><td class="tt">' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</td><td class="cp-descr">' + esc(cpDescrizione(p)) + '</td>' +
+      '<td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td><td class="tt">' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</td><td class="cp-descr">' + esc(cpDescrizione(p)) + (cpMesiCoperti(p).length ? '<span class="sotto cp-periodo">' + esc(cpEtichettaPeriodi(cpMesiCoperti(p))) + '</span>' : '') + '</td>' +
       '<td class="num dx">' + fmtEuro(st.C.totale) + '</td>' +
       '<td class="num dx">' + (st.chiuso ? '' : fmtEuro(st.C.residuo)) + '</td><td>' + sc + '</td>' +
       '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span>' + ((p.messaggi || []).length ? '<span class="sotto msg-ultimo">' + htmlUltimoMessaggio(p) + '</span>' : '') + '</td>' +
@@ -14840,6 +14945,8 @@ function apriParcella(id, preset, opz = {}){
   let voci = (v.voci || []).map(x => ({ id: x.id || uid(), descrizione: x.descrizione || '', servizio: x.servizio || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), onorarioId: x.onorarioId || '', periodo: x.periodo || '' }));
   let incassi = (v.incassi || []).map(x => ({ id: x.id || uid(), data: x.data || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), modo: x.modo || 'Bonifico', note: x.note || '' }));
   if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' });
+  const periodi = new Set(opz.bozza ? (v.periodi || []) : p ? cpMesiCoperti(p) : (v.periodi || []));
+  let calDa = (periodi.size ? +[...periodi].sort().pop().slice(0, 4) : +(v.data || oggi()).slice(0, 4)) - 1;
   const comune = studio.utente && (!p || voceComune(p));
   const box = apriFinestra('<form class="frm cp-frm" id="frmCp" autocomplete="off" novalidate>' +
     '<div class="frm-testa"><h2>' + (p ? 'Fattura n. ' + esc(cpNumero(p)) : 'Nuova fattura') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
@@ -14849,6 +14956,7 @@ function apriParcella(id, preset, opz = {}){
     '<div class="riga tre"><label>Numero<span class="cp-num"><input name="numero" inputmode="numeric" value="' + esc(String(v.numero)) + '"><span id="cpAnnoN">/' + esc(String(v.anno)) + '</span></span></label>' +
       '<label>Data<input type="date" name="data" value="' + esc(v.data || '') + '"></label><label>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
     '<div class="nota-calcolo" id="cpNota"></div>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Periodo fatturato <small>clic sul trimestre (o sul mese) per segnarlo in verde</small></span><div id="cpCal"></div><div class="nota-calcolo" id="cpCalNota"></div></div>' +
     '<div class="campo-gruppo"><span class="campo-lbl">Voci</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-voci"><colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Descrizione</th><th>Servizio</th><th>Importo</th><th></th></tr></thead><tbody id="cpVoci"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-voce">Aggiungi una voce</button><button type="button" class="btn-testo" data-az="cp-usa-onorari" id="cpUsaOn" hidden></button></span><span id="cpImponibile"></span></div></div></div>' +
@@ -14913,15 +15021,24 @@ function apriParcella(id, preset, opz = {}){
     }
     el.innerHTML = parti.join(' ');
   };
+  const disegnaCal = () => {
+    const cid = f.clienteId.value;
+    $('#cpCal', box).innerHTML = cpHtmlCalendario({ clienteId: cid, da: calDa, anni: 2, sel: periodi, tranneId: p && p.id, scelta: true });
+    const fatt = cid ? cpMesiFatturati(cid, p && p.id) : new Map(), doppi = [...periodi].filter(m => fatt.has(m)).sort();
+    const nums = [...new Set(doppi.flatMap(m => fatt.get(m).map(x => 'n. ' + cpNumero(x))))];
+    $('#cpCalNota', box).innerHTML = (periodi.size ? 'Questa fattura: <b>' + esc(cpEtichettaPeriodi([...periodi])) + '</b>.' : cid ? 'Segna il periodo che fatturi: così la prossima volta si vede subito che è già fatturato.' : 'Scegli il cliente: compaiono in verde i periodi già fatturati.') +
+      (doppi.length ? ' <span class="cp-rosso">Attenzione: ' + esc(cpEtichettaPeriodi(doppi)) + (doppi.length === 1 ? ' è' : ' sono') + ' già nella fattura ' + esc(nums.join(', ')) + '.</span>' : '');
+  };
   const aggiornaOnorari = () => {
     const b = $('#cpUsaOn', box), cid = f.clienteId.value, m = (f.data.value || oggi()).slice(0, 7);
-    const giaQui = new Set(leggiVoci().filter(x => x.onorarioId).map(x => x.onorarioId + ':' + x.periodo));
-    const dov = cid ? cpDovuti(m, cid).filter(x => !x.gia && !giaQui.has(x.o.id + ':' + x.periodo)) : [];
+    const giaQui = new Set(leggiVoci().filter(x => x.onorarioId).map(x => x.onorarioId + '|' + x.periodo));
+    const dov = cid ? cpDaFatturare(m, cid).filter(x => x.ultimo && !giaQui.has(x.chiave)) : [];
     b.hidden = !dov.length;
-    b.textContent = dov.length === 1 ? 'Aggiungi il compenso pattuito di ' + cpNomeMese(m) : 'Aggiungi i ' + dov.length + ' compensi pattuiti di ' + cpNomeMese(m);
+    const et = cpEtichettaPeriodi(dov.flatMap(x => x.mesi));
+    b.textContent = (dov.length === 1 ? 'Aggiungi il compenso pattuito' : 'Aggiungi i ' + dov.length + ' compensi pattuiti') + (et ? ' (' + et + ')' : '');
     return dov;
   };
-  box.addEventListener('cambiocliente', () => { aggiornaOnorari(); segnaModificata(); });
+  box.addEventListener('cambiocliente', () => { aggiornaOnorari(); disegnaCal(); segnaModificata(); });
   f.addEventListener('keydown', e => {   // Invio non registra la parcella per sbaglio: si salva solo con il pulsante
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.classList.contains('combo-in')) e.preventDefault();
   });
@@ -14942,13 +15059,21 @@ function apriParcella(id, preset, opz = {}){
     const b = e.target.closest('[data-az]');
     if (!b || !box.contains(b)) return;
     const az = b.dataset.az;
+    if (az === 'cp-cal-anni') { e.stopPropagation(); calDa += +b.dataset.v; disegnaCal(); return; }
+    if (az === 'cp-cal-m') { const m = b.dataset.v; if (periodi.has(m)) periodi.delete(m); else periodi.add(m); disegnaCal(); segnaModificata(); return; }
+    if (az === 'cp-cal-q') {
+      const [y, q] = b.dataset.v.split('-').map(Number), mesi = [1, 2, 3].map(k => y + '-' + pad((q - 1) * 3 + k));
+      if (mesi.every(m => periodi.has(m))) mesi.forEach(m => periodi.delete(m)); else mesi.forEach(m => periodi.add(m));
+      disegnaCal(); segnaModificata(); return;
+    }
     if (az === 'cp-agg-voce') { voci = leggiVoci(); voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' }); disegnaVoci(); segnaModificata(); $$('#cpVoci .v-descr', box).pop().focus(); }
     else if (az === 'cp-togli-voce') { voci = leggiVoci().filter(x => x.id !== b.closest('tr').dataset.id); if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' }); disegnaVoci(); aggiornaOnorari(); segnaModificata(); }
     else if (az === 'cp-usa-onorari') {
       const dov = aggiornaOnorari();
       voci = leggiVoci().filter(x => x.descrizione.trim() || x.imp);
       for (const d of dov) voci.push({ id: uid(), descrizione: d.descrizione, servizio: d.servizio, imp: fmtImportoCampo(d.importo), onorarioId: d.o.id, periodo: d.periodo });
-      disegnaVoci(); aggiornaOnorari(); segnaModificata();
+      for (const m of cpMesiDaVoci(dov.map(d => ({ onorarioId: d.o.id, periodo: d.periodo })))) periodi.add(m);
+      disegnaVoci(); aggiornaOnorari(); disegnaCal(); segnaModificata();
     }
     else if (az === 'cp-agg-inc') { incassi = leggiIncassi(); incassi.push({ id: uid(), data: oggi(), imp: '', modo: S.modo || 'Bonifico', note: '' }); disegnaIncassi(); segnaModificata(); $$('#cpIncassi .i-imp', box).pop().focus(); }
     else if (az === 'cp-togli-inc') { incassi = leggiIncassi().filter(x => x.id !== b.closest('tr').dataset.id); disegnaIncassi(); segnaModificata(); }
@@ -15005,7 +15130,7 @@ function apriParcella(id, preset, opz = {}){
     const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id);
     if (d && !await conferma('Numero già usato', 'C\'è già la fattura n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
     const bozza = { clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value,
-      voci: leggiVoci(), incassi: leggiIncassi(), annullata: f.annullata.checked, note: String(fd.get('note') || '') };
+      voci: leggiVoci(), incassi: leggiIncassi(), annullata: f.annullata.checked, note: String(fd.get('note') || ''), periodi: [...periodi].sort() };
     const nomeCl = String(fd.get('clienteNome') || ''), idP = p ? p.id : null;
     const riprendi = () => {
       if (idP && !parcella(idP)) return toast('La fattura non c\'è più: non si può riprendere.');
@@ -15016,7 +15141,7 @@ function apriParcella(id, preset, opz = {}){
     };
     const annulla = istantanea(), nuovi = [];
     const dati = { clienteId: risolviCliente(fd, nuovi), anno, numero, data, scadenza, voci: vociOut, iva: +f.iva.value,
-      incassi: incOut, annullata: f.annullata.checked, note: String(fd.get('note') || '').trim() };
+      incassi: incOut, annullata: f.annullata.checked, note: String(fd.get('note') || '').trim(), periodi: [...periodi].sort() };
     let x = p;
     if (p) Object.assign(p, dati, { modificato: adessoIso() });
     else { x = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.parcelle.push(x); }
@@ -15026,101 +15151,7 @@ function apriParcella(id, preset, opz = {}){
     if (nuovi.length) msg += '. Nuovo cliente in anagrafica: ' + nuovi.join(', ');
     annulla(msg, riprendi);
   });
-  disegnaVoci(); disegnaIncassi(); aggiornaOnorari();
-}
-
-/* ---------- onorari pattuiti ---------- */
-function apriOnorari(clienteId, idModifica){
-  const sel = clienteId || '';
-  const box = apriFinestra('<div class="frm cp-on">' +
-    '<div class="frm-testa"><h2>Compensi pattuiti</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
-    '<p class="frm-nota" style="margin-top:-4px">Il compenso concordato con ogni cliente. Da qui «Prepara le fatture» crea le fatture del mese. I compensi sono comuni a tutto lo studio.</p>' +
-    '<div class="riga"><label>Cliente<select id="onFiltro"></select></label><span></span></div>' +
-    '<div id="onLista"></div>' +
-    '<form id="frmOn" class="frm cp-on-frm" autocomplete="off" novalidate></form>' +
-    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-prepara">Prepara le fatture</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
-  let filtro = sel, inModifica = idModifica || null;
-  const disegnaFiltro = () => {
-    const ids = [...new Set(db.onorari.map(o => o.clienteId).filter(id => cliente(id)))];
-    if (filtro && !ids.includes(filtro) && cliente(filtro)) ids.push(filtro);
-    ids.sort((a, b) => nomeCliente(a).localeCompare(nomeCliente(b), 'it'));
-    $('#onFiltro', box).innerHTML = '<option value="">Tutti i clienti (' + db.onorari.length + ')</option>' + ids.map(id => '<option value="' + esc(id) + '"' + (id === filtro ? ' selected' : '') + '>' + esc(nomeCliente(id)) + '</option>').join('');
-  };
-  const disegnaLista = () => {
-    const L = db.onorari.filter(o => !filtro || o.clienteId === filtro).sort((a, b) => nomeCliente(a.clienteId).localeCompare(nomeCliente(b.clienteId), 'it') || (a.servizio || '').localeCompare(b.servizio || ''));
-    const T = oggi().slice(0, 7);
-    $('#onLista', box).innerHTML = L.length ? '<div class="rate-scroll cp-on-scroll"><table class="tab cp-tab-on"><thead><tr><th>Cliente</th><th>Servizio</th><th class="dx">Importo</th><th>Quando</th><th>Periodo</th><th>Ultima fattura</th><th></th></tr></thead><tbody>' +
-      L.map(o => {
-        const u = cpUltimaFatturata(o), finito = o.al && o.al < T;
-        return '<tr class="' + (finito ? 'chiuso' : '') + (o.id === inModifica ? ' sel' : '') + '" data-az="on-modifica" data-id="' + esc(o.id) + '"><td class="tt">' + esc(nomeCliente(o.clienteId) || 'Cliente eliminato') + '</td>' +
-          '<td>' + esc(o.servizio || '') + (o.descrizione ? '<span class="sotto">' + esc(o.descrizione) + '</span>' : '') + '</td><td class="num dx">' + fmtEuro(o.importo) + '<span class="sotto">più IVA</span></td>' +
-          '<td>' + esc(cpQuando(o)) + '</td><td>' + (o.dal ? 'dal ' + esc(cpNomeMese(o.dal)) : '') + (o.al ? '<span class="sotto">al ' + esc(cpNomeMese(o.al)) + '</span>' : '') + '</td>' +
-          '<td>' + (u ? esc(capit(cpEtichettaPeriodo(u, +o.periodo || 1))) : '<span class="sotto">ancora nessuna</span>') + '</td>' +
-          '<td class="c"><button type="button" class="btn-ico piccolo" data-az="on-elimina" data-id="' + esc(o.id) + '" title="Elimina questo compenso" aria-label="Elimina">×</button></td></tr>';
-      }).join('') + '</tbody></table></div>' : '<div class="vuoto" style="padding:6px 0 12px">' + (filtro ? 'Nessun compenso pattuito con ' + esc(nomeCliente(filtro)) + '.' : 'Nessun compenso pattuito. Aggiungi il primo qui sotto.') + '</div>';
-  };
-  const disegnaForm = () => {
-    const o = inModifica ? onorario(inModifica) : null;
-    const v = o || { clienteId: filtro, servizio: '', descrizione: '', importo: null, periodo: 1, dal: oggi().slice(0, 7), al: '' };
-    const fo = $('#frmOn', box);
-    fo.innerHTML = '<h3>' + (o ? 'Modifica il compenso' : 'Nuovo compenso') + '</h3>' +
-      '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
-      '<div class="riga tre"><label>Servizio<select name="servizio"><option value="">—</option>' + CP_SERVIZI.map(s => '<option' + (s === v.servizio ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
-        '<label>Importo (senza IVA)<span class="campo-euro"><input name="importo" inputmode="decimal" value="' + esc(fmtImportoCampo(v.importo)) + '" placeholder="0,00"><span>€</span></span></label>' +
-        '<label>Quando<select name="periodo">' + CP_PERIODI.map(([n, t]) => '<option value="' + n + '"' + ((+v.periodo || 0) === n ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label></div>' +
-      '<label>Descrizione in fattura<input name="descrizione" value="' + esc(v.descrizione || '') + '" placeholder="Tenuta della contabilità (se vuota si usa il servizio)"></label>' +
-      '<div class="riga tre"><label>Dal mese<input type="month" name="dal" value="' + esc(v.dal || '') + '"></label><label>Al mese (facoltativo)<input type="month" name="al" value="' + esc(v.al || '') + '"></label><span class="frm-nota" id="onNota"></span></div>' +
-      '<div class="frm-avviso rosso" id="onErrore" hidden></div>' +
-      '<div class="frm-piede">' + (o ? '<button type="button" class="btn-testo" data-az="on-nuovo">Annulla la modifica</button>' : '') + '<span class="spazio"></span><button type="submit" class="btn primario">' + (o ? 'Salva il compenso' : 'Aggiungi il compenso') + '</button></div>';
-    attivaCombo(fo);
-    notaOn();
-  };
-  const notaOn = () => {
-    const fo = $('#frmOn', box), n = +fo.periodo.value, dal = fo.dal.value;
-    $('#onNota', box).textContent = !cpMeseValido(dal) ? '' : n === 0 ? 'Una fattura sola, a ' + cpNomeMese(dal) + '.' :
-      'Fattura ' + (n === 1 ? 'ogni mese' : 'ogni ' + n + ' mesi') + ' a partire da ' + cpNomeMese(dal) + (n > 1 ? ' (la prima per ' + cpEtichettaPeriodo(dal, n) + ')' : '') + '.';
-  };
-  const ridisegna = () => { disegnaFiltro(); disegnaLista(); disegnaForm(); delete box.dataset.modificata; };
-  ridisegna();
-  $('#onFiltro', box).addEventListener('change', e => { filtro = e.target.value; inModifica = null; ridisegna(); });
-  box.addEventListener('change', e => { if (['periodo', 'dal'].includes(e.target.name)) notaOn(); });
-  box.addEventListener('input', e => { if (e.target.name === 'dal') notaOn(); });
-  box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.classList.contains('combo-in')) e.preventDefault(); });
-  box.addEventListener('click', async e => {
-    const b = e.target.closest('[data-az]');
-    if (!b || !box.contains(b)) return;
-    if (b.dataset.az === 'on-elimina') {
-      e.stopPropagation();
-      const o = onorario(b.dataset.id);
-      if (!o || !await conferma('Eliminare il compenso pattuito?', (o.servizio || o.descrizione || 'Compenso') + ' di ' + (nomeCliente(o.clienteId) || 'cliente') + ', ' + fmtEuro(o.importo) + '. Le fatture già fatte restano.', 'Elimina', true)) return;
-      const annulla = istantanea();
-      db.onorari = db.onorari.filter(x => x.id !== o.id);
-      if (inModifica === o.id) inModifica = null;
-      salva(); ridisegna(); render(); annulla('Compenso eliminato');
-    } else if (b.dataset.az === 'on-modifica') { inModifica = b.dataset.id; disegnaLista(); disegnaForm(); delete box.dataset.modificata; $('#frmOn', box).scrollIntoView({ block: 'nearest' }); }
-    else if (b.dataset.az === 'on-nuovo') { inModifica = null; disegnaLista(); disegnaForm(); delete box.dataset.modificata; }
-  });
-  $('#frmOn', box).addEventListener('submit', e => {
-    e.preventDefault();
-    const fo = e.target, fd = new FormData(fo), err = m => { const x = $('#onErrore', box); x.textContent = m; x.hidden = false; };
-    $('#onErrore', box).hidden = true;
-    if (!String(fd.get('clienteNome') || '').trim()) return err('Scegli il cliente.');
-    const imp = parseEuro(fd.get('importo'));
-    if (imp == null || isNaN(imp) || imp <= 0) return err('Scrivi l\'importo pattuito, senza IVA: per esempio 250,00.');
-    if (!fd.get('servizio') && !String(fd.get('descrizione') || '').trim()) return err('Scegli il servizio o scrivi la descrizione.');
-    const dal = String(fd.get('dal') || ''), al = String(fd.get('al') || '');
-    if (!cpMeseValido(dal)) return err('Scegli il mese da cui vale il compenso.');
-    if (al && (!cpMeseValido(al) || al < dal)) return err('Il mese finale deve venire dopo quello iniziale.');
-    const annulla = istantanea(), nuovi = [];
-    const dati = { clienteId: risolviCliente(fd, nuovi), servizio: String(fd.get('servizio') || ''), descrizione: String(fd.get('descrizione') || '').trim(), importo: imp, periodo: +fd.get('periodo') || 0, dal, al };
-    const o = inModifica ? onorario(inModifica) : null;
-    if (o) Object.assign(o, dati, { modificato: adessoIso() });
-    else db.onorari.push(Object.assign({ id: uid(), creato: adessoIso() }, dati));
-    if (filtro && dati.clienteId !== filtro) filtro = dati.clienteId;
-    inModifica = null;
-    salva(); ridisegna(); render();
-    annulla((o ? 'Compenso salvato: ' : 'Compenso aggiunto: ') + (dati.servizio || dati.descrizione) + ', ' + fmtEuro(imp) + ' ' + cpQuando(dati).toLowerCase() + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
-  });
+  disegnaVoci(); disegnaIncassi(); aggiornaOnorari(); disegnaCal();
 }
 
 /* ---------- prepara le parcelle del mese ---------- */
@@ -15128,32 +15159,29 @@ function cpFinestraPrepara(){
   const S = cpImpostazioni();
   const box = apriFinestra('<form class="frm cp-prep" id="frmPrep" autocomplete="off" novalidate>' +
     '<div class="frm-testa"><h2>Prepara le fatture</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
-    '<div class="riga tre"><label>Mese<input type="month" name="mese" value="' + oggi().slice(0, 7) + '"></label><label>Data delle fatture<input type="date" name="data" value="' + oggi() + '"></label>' +
+    '<div class="riga tre"><label>Da fatturare fino al mese<input type="month" name="mese" value="' + oggi().slice(0, 7) + '"></label><label>Data delle fatture<input type="date" name="data" value="' + oggi() + '"></label>' +
       '<label>Da pagare entro (giorni)<input name="giorni" inputmode="numeric" value="' + S.giorni + '"></label></div>' +
-    '<p class="frm-nota">Dai compensi pattuiti: una fattura per cliente con le voci del mese scelto. IVA ' + (S.iva ? S.iva + '%' : 'esclusa') +
-      ' (si cambia in Impostazioni). Quelle già fatte non si ripetono.</p>' +
+    '<p class="frm-nota">Dai compensi pattuiti dei clienti: i periodi dopo l\'ultima fattura di ogni compenso (al massimo un anno indietro), una fattura per cliente. Sono spuntati i periodi più recenti; quelli prima sono da spuntare se servono. IVA ' + (S.iva ? S.iva + '%' : 'esclusa') +
+      ' (si cambia in Impostazioni). I periodi già fatturati, anche con fatture scritte a mano, non si ripetono.</p>' +
     '<div id="prepLista" class="cp-prep-lista"></div>' +
     '<div class="frm-avviso rosso" id="prepErrore" hidden></div>' +
-    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-onorari">Compensi pattuiti</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario" id="prepCrea">Crea le fatture</button></div></form>', { classe: 'larga' });
+    '<div class="frm-piede"><span class="frm-nota">I compensi pattuiti si scrivono nella scheda di ogni cliente.</span><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario" id="prepCrea">Crea le fatture</button></div></form>', { classe: 'larga' });
   const f = $('#frmPrep', box);
   let dov = [];
   const disegna = () => {
     const M = f.mese.value, el = $('#prepLista', box);
-    dov = cpMeseValido(M) ? cpDovuti(M) : [];
+    dov = cpMeseValido(M) ? cpDaFatturare(M) : [];
     const perCl = new Map();
     for (const d of dov) { if (!perCl.has(d.o.clienteId)) perCl.set(d.o.clienteId, []); perCl.get(d.o.clienteId).push(d); }
-    el.innerHTML = !cpMeseValido(M) ? '<div class="vuoto">Scegli il mese.</div>' : !dov.length ? '<div class="vuoto">Nessun compenso pattuito da fatturare per ' + esc(cpNomeMese(M)) + '. ' + (db.onorari.length ? '' : 'Aggiungi prima i compensi pattuiti con i clienti.') + '</div>' :
-      [...perCl].map(([cid, L]) => {
-        const nuovi = L.filter(d => !d.gia), tot = nuovi.reduce((t, d) => t + d.importo, 0);
-        return '<div class="cp-prep-cl"><label class="chk cp-prep-testa"><input type="checkbox" data-cl="' + esc(cid) + '"' + (nuovi.length ? ' checked' : ' disabled') + '><b>' + esc(nomeCliente(cid)) + '</b>' +
-          (nuovi.length ? '<span>' + fmtEuro(tot) + ' più IVA</span>' : '<span>già fatta</span>') + '</label>' +
-          L.map(d => '<label class="chk cp-prep-voce' + (d.gia ? ' fatta' : '') + '"><input type="checkbox" data-voce="' + esc(d.o.id) + '" data-cl="' + esc(cid) + '"' + (d.gia ? ' disabled' : ' checked') + '><span>' + esc(d.descrizione) + '</span><span class="num">' + fmtEuro(d.importo) + '</span>' +
-            (d.gia ? '<small>nella fattura n. ' + esc(cpNumero(d.gia)) + '</small>' : '') + '</label>').join('') + '</div>';
-      }).join('');
+    el.innerHTML = !cpMeseValido(M) ? '<div class="vuoto">Scegli il mese.</div>' : !dov.length ? '<div class="vuoto">' + (db.onorari.length ? 'Niente da fatturare fino a ' + esc(cpNomeMese(M)) + ': i compensi pattuiti sono già tutti fatturati.' : 'Nessun compenso pattuito. I compensi pattuiti si scrivono nella scheda di ogni cliente: Clienti, Modifica scheda.') + '</div>' :
+      [...perCl].map(([cid, L]) => '<div class="cp-prep-cl"><label class="chk cp-prep-testa"><input type="checkbox" data-cl="' + esc(cid) + '"' + (L.some(d => d.ultimo) ? ' checked' : '') + '><b>' + esc(nomeCliente(cid)) + '</b><span data-tot="' + esc(cid) + '"></span></label>' +
+          L.map(d => '<label class="chk cp-prep-voce' + (d.ultimo ? '' : ' prima') + '"><input type="checkbox" data-voce="' + esc(d.chiave) + '" data-cl="' + esc(cid) + '" data-imp="' + d.importo + '"' + (d.ultimo ? ' checked' : '') + '><span>' + esc(d.descrizione) + '</span><span class="num">' + fmtEuro(d.importo) + '</span>' +
+            (d.ultimo ? '' : '<small>periodo precedente, non ancora fatturato</small>') + '</label>').join('') + '</div>').join('');
     conta();
   };
   const conta = () => {
     const cl = new Set($$('input[data-voce]:checked', box).map(x => x.dataset.cl));
+    $$('[data-tot]', box).forEach(s => { const t = $$('input[data-voce][data-cl="' + CSS.escape(s.dataset.tot) + '"]:checked', box).reduce((a, x) => a + +x.dataset.imp, 0); s.textContent = t ? fmtEuro(t) + ' più IVA' : ''; });
     const bt = $('#prepCrea', box);
     bt.disabled = !cl.size;
     bt.textContent = cl.size ? (cl.size === 1 ? 'Crea 1 fattura' : 'Crea ' + cl.size + ' fatture') : 'Crea le fatture';
@@ -15173,7 +15201,8 @@ function cpFinestraPrepara(){
     if (!(Number.isInteger(giorni) && giorni >= 0 && giorni <= 365)) return err('I giorni per pagare vanno da 0 a 365.');
     const scelti = new Set($$('input[data-voce]:checked', box).map(x => x.dataset.voce));
     const perCl = new Map();
-    for (const d of dov) if (scelti.has(d.o.id) && !d.gia && !cpInParcella(d.o.id, d.periodo)) { if (!perCl.has(d.o.clienteId)) perCl.set(d.o.clienteId, []); perCl.get(d.o.clienteId).push(d); }
+    const ancora = new Set(cpDaFatturare(M).map(d => d.chiave));
+    for (const d of dov) if (scelti.has(d.chiave) && ancora.has(d.chiave)) { if (!perCl.has(d.o.clienteId)) perCl.set(d.o.clienteId, []); perCl.get(d.o.clienteId).push(d); }
     if (!perCl.size) return err('Scegli almeno un compenso.');
     const annulla = istantanea(), anno = +data.slice(0, 4), prese = [], fatte = [];
     for (const [cid, L] of [...perCl].sort((a, b) => nomeCliente(a[0]).localeCompare(nomeCliente(b[0]), 'it'))) {
@@ -15181,12 +15210,13 @@ function cpFinestraPrepara(){
       prese.push(numero);
       const p = { id: uid(), creato: adessoIso(), clienteId: cid, anno, numero, data, scadenza: addDaysYmd(data, giorni), iva: S.iva, incassi: [], annullata: false, note: '',
         voci: L.map(d => ({ id: uid(), descrizione: d.descrizione, servizio: d.servizio, importo: d.importo, onorarioId: d.o.id, periodo: d.periodo })) };
+      p.periodi = cpMesiDaVoci(p.voci);
       db.parcelle.push(p); fatte.push(p);
     }
     ui.cpFiltro = 'aperte';
     salva(); chiudiFinestra(true);
     if (ui.pagina !== 'compensi') vaiPagina('compensi'); else render();
-    annulla(fatte.length === 1 ? 'Creata la fattura n. ' + cpNumero(fatte[0]) + ' per ' + nomeCliente(fatte[0].clienteId) : 'Create ' + fatte.length + ' fatture per ' + cpNomeMese(M) + ': dalla n. ' + cpNumero(fatte[0]) + ' alla n. ' + cpNumero(fatte[fatte.length - 1]));
+    annulla(fatte.length === 1 ? 'Creata la fattura n. ' + cpNumero(fatte[0]) + ' per ' + nomeCliente(fatte[0].clienteId) : 'Create ' + fatte.length + ' fatture: dalla n. ' + cpNumero(fatte[0]) + ' alla n. ' + cpNumero(fatte[fatte.length - 1]));
   });
   disegna();
 }
@@ -15198,11 +15228,11 @@ function cpHtmlSchedaCliente(c){
   const aperte = pc.filter(x => !x.st.chiuso).sort((a, b) => (a.p.scadenza || '').localeCompare(b.p.scadenza || '')), res = aperte.reduce((t, x) => t + x.st.C.residuo, 0);
   const anno = String(cpAnnoOggi()), fattAnno = pc.filter(x => String(x.p.anno) === anno && !x.p.annullata).reduce((t, x) => t + x.st.C.totale, 0);
   const vivi = on.filter(o => !o.al || o.al >= T);
-  return '<section><h3>Compensi</h3>' +
-    (vivi.length ? '<div class="compiti">' + vivi.map(o => '<div class="compito" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '" data-on="' + esc(o.id) + '"><div class="compito-testo"><b>' + esc(o.servizio || o.descrizione) + ', ' + fmtEuro(o.importo) + ' più IVA</b><span>' + esc(cpQuando(o)) + (o.dal ? ', dal ' + esc(cpNomeMese(o.dal)) : '') + '</span></div></div>').join('') + '</div>' : '<div class="vuoto">' + (pc.length ? 'Nessun compenso pattuito.' : 'Nessun compenso pattuito e nessuna fattura.') + '</div>') +
-    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="width:64px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + '</span></div></div>').join('') + '</div>' : '') +
+  return '<section><h3>Compensi</h3>' + cpCalendarioScheda(c) +
+    (vivi.length ? '<div class="compiti">' + vivi.map(o => '<div class="compito" data-az="cl-compensi" data-id="' + esc(c.id) + '" title="Modifica i compensi pattuiti"><div class="compito-testo"><b>' + esc(o.servizio || o.descrizione) + ', ' + fmtEuro(o.importo) + ' più IVA</b><span>' + esc(cpQuando(o)) + (o.dal ? ', dal ' + esc(cpNomeMese(o.dal)) : '') + (o.al ? ' al ' + esc(cpNomeMese(o.al)) : '') + '</span></div></div>').join('') + '</div>' : '') +
+    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="width:64px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + (cpMesiCoperti(x.p).length ? ', ' + esc(cpEtichettaPeriodi(cpMesiCoperti(x.p))) : '') + '</span></div></div>').join('') + '</div>' : '') +
     (pc.length ? '<p class="sotto cp-cl-tot">' + (res ? 'Da incassare ' + fmtEuro(res) + '. ' : '') + 'Fatturato nel ' + anno + ': ' + fmtEuro(fattAnno) + '.</p>' : '') +
-    '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '">Compensi pattuiti</button><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova fattura</button>' +
+    '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova fattura</button><button class="btn-testo" data-az="cl-compensi" data-id="' + esc(c.id) + '">' + (on.length ? 'Modifica i compensi pattuiti' : 'Aggiungi i compensi pattuiti') + '</button>' +
       (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue fatture</button>' : '') + '</div></section>';
 }
 
@@ -15212,8 +15242,9 @@ function cpPdf(p){
   I.intestazione(db.settings.studio || '', titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
   const g = [['Cliente', cl ? cl.nome : '—']];
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
-  if (cl && cl.indirizzo) g.push(['Indirizzo', cl.indirizzo]);
+  if (indirizzoCompleto(cl)) g.push(['Indirizzo', indirizzoCompleto(cl)]);
   g.push(['Numero', cpNumero(p)], ['Data', msgData(p.data)], ['Scadenza', p.scadenza ? msgData(p.scadenza) : '—']);
+  if (cpMesiCoperti(p).length) g.push(['Periodo', cpEtichettaPeriodi(cpMesiCoperti(p))]);
   I.griglia(g);
   I.sezione({ titolo: 'Voci', tabella: { colonne: ['Descrizione', '', '', '', 'Importo'], righe: (p.voci || []).map(v => [v.descrizione, '', '', '', fmtEuro(v.importo)]), piede: ['Imponibile', '', '', '', fmtEuro(C.imponibile)] } });
   const r = [['Imponibile', fmtEuro(C.imponibile)]];
@@ -15267,8 +15298,6 @@ function cpCercaParcelle(nq){
 Object.assign(AZIONI, {
   'cp-filtro': b => { ui.cpFiltro = b.dataset.v; salvaVista(); render(); },
   'cp-nuova': b => apriParcella(null, b && b.dataset.cliente ? { clienteId: b.dataset.cliente } : null),
-  'cp-onorari': () => apriOnorari(),
-  'cp-onorari-cl': b => apriOnorari(b.dataset.id, b.dataset.on),
   'cp-prepara': () => cpFinestraPrepara(),
   'cp-incassa': b => cpIncassaTutto(b.dataset.id),
   'msg-parcella': b => apriMessaggio('parcella', b.dataset.id),
@@ -15588,6 +15617,162 @@ Object.assign(AZIONI, {
   'msg-fascicolo': b => apriMessaggio('fascicolo', b.dataset.id)
 });
 document.addEventListener('input', e => { if (e.target.id === 'arCerca') { ui.arCerca = e.target.value; renderArCorpo(); } });
+/* =====================================================================
+   CALENDARIO DELLE FATTURE PER CLIENTE e COMPENSI PATTUITI NELL'ANAGRAFICA
+   - Ogni fattura ha il periodo fatturato (mesi; di solito un trimestre). Nella finestra della fattura un
+     mini calendario del cliente mostra in verde chiaro i mesi già fatturati (con il numero della fattura)
+     e in verde pieno quelli della fattura che si sta scrivendo: un clic sul trimestre lo segna tutto.
+   - Lo stesso calendario, solo da guardare, è nella scheda del cliente.
+   - I compensi pattuiti (servizio, importo, ogni quanto, dal / al) si scrivono nella scheda del cliente;
+     «Prepara le fatture» li usa e segna da solo il periodo.
+   - Anagrafica: dopo l'indirizzo, città e provincia (CECCANO - FR) e CAP.
+   ===================================================================== */
+
+/* ---------- periodo fatturato ---------- */
+function cpMesiDaVoci(voci){
+  const out = new Set();
+  for (const v of voci || []) if (v.onorarioId && cpMeseValido(v.periodo)) {
+    const o = onorario(v.onorarioId), n = o ? (+o.periodo || 1) : 1;
+    for (let i = 0; i < n; i++) out.add(cpAddMesi(v.periodo, i));
+  }
+  return [...out].sort();
+}
+/* le fatture registrate prima del calendario: il periodo si ricava dai compensi pattuiti delle voci */
+const cpMesiCoperti = p => Array.isArray(p.periodi) ? p.periodi.filter(cpMeseValido) : cpMesiDaVoci(p.voci);
+function cpEtichettaPeriodi(mesi){
+  const L = [...new Set(mesi || [])].filter(cpMeseValido).sort();
+  if (!L.length) return '';
+  const gruppi = [];
+  let g = [L[0]];
+  for (let i = 1; i < L.length; i++) {
+    if (cpAddMesi(L[i - 1], 1) === L[i] && L[i].slice(0, 4) === L[i - 1].slice(0, 4)) g.push(L[i]);
+    else { gruppi.push(g); g = [L[i]]; }
+  }
+  gruppi.push(g);
+  return gruppi.map(g => {
+    const a = g[0], z = g[g.length - 1], y = a.slice(0, 4), ma = +a.slice(5, 7);
+    if (g.length === 12) return 'anno ' + y;
+    if ((ma - 1) % 3 === 0 && g.length % 3 === 0) {
+      const q = Array.from({ length: g.length / 3 }, (_, i) => (ma - 1) / 3 + 1 + i);
+      return (q.length === 1 ? q[0] + '° trimestre ' : q.slice(0, -1).map(x => x + '°').join(', ') + ' e ' + q[q.length - 1] + '° trimestre ') + y;
+    }
+    if (g.length === 1) return cpNomeMese(a);
+    return MESI[ma - 1] + '–' + MESI[+z.slice(5, 7) - 1] + ' ' + y;
+  }).join(', ');
+}
+/* mesi del cliente già fatturati, con le fatture (annullate escluse) */
+function cpMesiFatturati(clienteId, tranneId){
+  const m = new Map();
+  for (const p of db.parcelle) {
+    if (p.clienteId !== clienteId || p.annullata || p.id === tranneId) continue;
+    for (const x of cpMesiCoperti(p)) { if (!m.has(x)) m.set(x, []); m.get(x).push(p); }
+  }
+  return m;
+}
+/* il mini calendario: o = { clienteId, da (primo anno), anni, sel (Set dei mesi della fattura) , tranneId, scelta (si clicca) } */
+function cpHtmlCalendario(o){
+  const fatt = o.clienteId ? cpMesiFatturati(o.clienteId, o.tranneId) : new Map(), anni = o.anni || 2, sel = o.sel || new Set();
+  let h = '<div class="cp-cal' + (o.scelta ? ' cp-cal-scegli' : ' cp-cal-vista') + '"><div class="cp-cal-nav"><button type="button" class="btn-ico piccolo" data-az="cp-cal-anni" data-v="-1"' + (o.clienteId && !o.scelta ? ' data-cliente="' + esc(o.clienteId) + '"' : '') + ' aria-label="Anno prima" title="Anno prima">‹</button>' +
+    '<span>' + o.da + (anni > 1 ? '–' + (o.da + anni - 1) : '') + '</span><button type="button" class="btn-ico piccolo" data-az="cp-cal-anni" data-v="1"' + (o.clienteId && !o.scelta ? ' data-cliente="' + esc(o.clienteId) + '"' : '') + ' aria-label="Anno dopo" title="Anno dopo">›</button>' +
+    '<span class="cp-cal-leg">' + (o.scelta ? '<i class="sel"></i>questa fattura ' : '') + '<i class="fatt"></i>già fatturato</span></div>';
+  for (let y = o.da; y < o.da + anni; y++) {
+    h += '<div class="cp-cal-anno"><b class="cp-cal-a">' + y + '</b>';
+    for (let q = 0; q < 4; q++) {
+      const mesi = [1, 2, 3].map(k => y + '-' + pad(q * 3 + k)), qSel = mesi.every(m => sel.has(m)), qFatt = mesi.every(m => fatt.has(m));
+      h += '<div class="cp-cal-q' + (qSel ? ' sel' : '') + (qFatt ? ' fatt' : '') + '">' +
+        (o.scelta ? '<button type="button" class="cp-cal-qt" data-az="cp-cal-q" data-v="' + y + '-' + (q + 1) + '" title="' + (qSel ? 'Togli' : 'Segna') + ' tutto il ' + (q + 1) + '° trimestre ' + y + '">' + (q + 1) + '° trim.</button>'
+          : '<span class="cp-cal-qt">' + (q + 1) + '° trim.</span>') +
+        '<div class="cp-cal-mesi">' + mesi.map(m => {
+          const F = fatt.get(m) || [], s = sel.has(m), nome = MESI[+m.slice(5, 7) - 1] + ' ' + y;
+          const tit = (s ? nome + ': in questa fattura' : nome) + (F.length ? (s ? '. Attenzione: già nella fattura ' : ': fatturato con la fattura ') + F.map(p => 'n. ' + cpNumero(p)).join(', ') : s ? '' : ': non fatturato');
+          const cls = 'cp-cal-m' + (s ? ' sel' : '') + (F.length ? ' fatt' : '') + (s && F.length ? ' doppio' : '');
+          const dentro = '<span class="cp-cal-lung">' + MESI_BREVI[+m.slice(5, 7) - 1] + '</span><span class="cp-cal-ini">' + MESI_BREVI[+m.slice(5, 7) - 1][0].toUpperCase() + '</span>' + (F.length ? '<small>' + esc(F.map(p => p.numero).join(',')) + '</small>' : '');
+          if (o.scelta) return '<button type="button" class="' + cls + '" data-az="cp-cal-m" data-v="' + m + '" title="' + esc(tit) + '" aria-pressed="' + s + '">' + dentro + '</button>';
+          if (F.length) return '<button type="button" class="' + cls + '" data-apri="parcella" data-id="' + esc(F[0].id) + '" title="' + esc(tit) + '">' + dentro + '</button>';
+          return '<span class="' + cls + '" title="' + esc(tit) + '">' + dentro + '</span>';
+        }).join('') + '</div></div>';
+    }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+/* nella scheda del cliente: anno scorso e anno in corso, con le frecce */
+function cpCalendarioScheda(c){
+  if (!ui.cpCalDa || typeof ui.cpCalDa !== 'object') ui.cpCalDa = {};
+  const da = ui.cpCalDa[c.id] || cpAnnoOggi() - 1;
+  return '<div class="cp-cal-scheda">' + cpHtmlCalendario({ clienteId: c.id, da, anni: 2 }) + '</div>';
+}
+
+/* ---------- compensi pattuiti nella finestra del cliente ---------- */
+function clHtmlCompenso(o){
+  const u = o.id && onorario(o.id) ? cpUltimaFatturata(o) : '';
+  return '<div class="cl-comp" data-id="' + esc(o.id || '') + '">' +
+    '<label>Servizio<select class="k-serv"><option value="">—</option>' + CP_SERVIZI.map(s => '<option' + (s === o.servizio ? ' selected' : '') + '>' + esc(s) + '</option>').join('') +
+      (o.servizio && !CP_SERVIZI.includes(o.servizio) ? '<option selected>' + esc(o.servizio) + '</option>' : '') + '</select></label>' +
+    '<label class="cl-comp-descr">Descrizione in fattura<input class="k-descr" value="' + esc(o.descrizione || '') + '" placeholder="Tenuta della contabilità (se vuota: il servizio)"></label>' +
+    '<label>Importo senza IVA<span class="campo-euro"><input class="k-imp" inputmode="decimal" value="' + esc(o.importo ? fmtImportoCampo(o.importo) : '') + '" placeholder="0,00"><span>€</span></span></label>' +
+    '<label>Ogni<select class="k-per">' + CP_PERIODI.map(([n, t]) => '<option value="' + n + '"' + ((o.periodo == null ? 3 : +o.periodo) === n ? ' selected' : '') + '>' + t.replace('Ogni ', '').replace('Una volta sola', 'una volta sola') + '</option>').join('') + '</select></label>' +
+    '<label>Dal mese<input type="month" class="k-dal" value="' + esc(o.dal || '') + '"></label>' +
+    '<label>Al mese<input type="month" class="k-al" value="' + esc(o.al || '') + '" title="Facoltativo: l\'ultimo mese del compenso"></label>' +
+    '<button type="button" class="btn-ico piccolo cl-comp-x" data-az="cl-togli-comp" title="Togli questo compenso" aria-label="Togli questo compenso">×</button>' +
+    (u ? '<small class="cl-comp-nota">Ultima fattura: ' + esc(cpEtichettaPeriodo(u, +o.periodo || 1)) + '</small>' : '') + '</div>';
+}
+function clHtmlCompensi(clienteId){
+  const L = clienteId ? db.onorari.filter(o => o.clienteId === clienteId).sort((a, b) => (a.servizio || '').localeCompare(b.servizio || '') || (a.dal || '').localeCompare(b.dal || '')) : [];
+  return '<div class="campo-gruppo" id="clCompensi"><span class="campo-lbl">Compensi pattuiti <small>(per «Prepara le fatture» in Compensi)</small></span>' +
+    '<div class="cl-comp-lista">' + L.map(clHtmlCompenso).join('') + '</div>' +
+    '<button type="button" class="btn-testo" data-az="cl-agg-comp">+ Aggiungi un compenso pattuito</button></div>';
+}
+/* legge e controlla i compensi della finestra: { righe } oppure { errore } */
+function clLeggiCompensi(box){
+  const righe = [];
+  for (const [i, el] of $$('.cl-comp', box).entries()) {
+    const q = s => el.querySelector(s), r = { id: el.dataset.id || '', servizio: q('.k-serv').value, descrizione: q('.k-descr').value.trim(), imp: q('.k-imp').value.trim(), periodo: +q('.k-per').value || 0, dal: q('.k-dal').value, al: q('.k-al').value };
+    if (!r.servizio && !r.descrizione && !r.imp && !r.dal && !r.al) continue;
+    const n = 'Compenso pattuito ' + (i + 1) + ': ';
+    const imp = parseEuro(r.imp);
+    if (imp == null || isNaN(imp) || imp <= 0) return { errore: n + 'scrivi l\'importo senza IVA, per esempio 250,00.', el };
+    if (!r.servizio && !r.descrizione) return { errore: n + 'scegli il servizio o scrivi la descrizione.', el };
+    if (!cpMeseValido(r.dal)) return { errore: n + 'scegli il mese da cui vale.', el };
+    if (r.al && (!cpMeseValido(r.al) || r.al < r.dal)) return { errore: n + 'il mese finale deve venire dopo quello iniziale.', el };
+    righe.push({ id: r.id, servizio: r.servizio, descrizione: r.descrizione, importo: imp, periodo: r.periodo, dal: r.dal, al: r.al || '' });
+  }
+  return { righe };
+}
+function clSalvaCompensi(clienteId, righe){
+  const tenuti = new Set(righe.map(r => r.id).filter(Boolean));
+  db.onorari = db.onorari.filter(o => o.clienteId !== clienteId || tenuti.has(o.id));
+  for (const r of righe) {
+    const { id, ...dati } = r, o = id ? onorario(id) : null;
+    if (o) { if (['servizio', 'descrizione', 'importo', 'periodo', 'dal', 'al'].some(k => (o[k] ?? '') !== (dati[k] ?? ''))) Object.assign(o, dati, { modificato: adessoIso() }); }
+    else db.onorari.push(Object.assign({ id: uid(), clienteId, creato: adessoIso() }, dati));
+  }
+}
+
+/* ---------- città e provincia, CAP ---------- */
+function clFormattaCitta(s){
+  const t = String(s || '').trim().replace(/\s+/g, ' ');
+  if (!t) return '';
+  const m = t.match(/^(.*?)\s*(?:[-–]\s*([A-Za-z]{2})|\(\s*([A-Za-z]{2})\s*\))?$/), nome = norm(m[1]), pr = (m[2] || m[3] || '').toUpperCase();
+  const L = imuComuni().filter(x => x.k === nome && (!pr || x.p === pr));
+  return L.length === 1 ? L[0].n.toUpperCase() + ' - ' + L[0].p : t;
+}
+function clRiempiComuni(){
+  const dl = document.getElementById('clComuni');
+  if (!dl || dl.options.length) return;
+  dl.innerHTML = imuComuni().map(x => '<option value="' + esc(x.n.toUpperCase() + ' - ' + x.p) + '">').join('');
+}
+const indirizzoCompleto = c => !c ? '' : [c.indirizzo, [c.cap, c.citta].filter(Boolean).join(' ')].filter(x => x && String(x).trim()).join(', ');
+
+Object.assign(AZIONI, {
+  'cp-cal-anni': b => { if (!b.dataset.cliente) return; if (!ui.cpCalDa || typeof ui.cpCalDa !== 'object') ui.cpCalDa = {}; ui.cpCalDa[b.dataset.cliente] = (ui.cpCalDa[b.dataset.cliente] || cpAnnoOggi() - 1) + (+b.dataset.v); render(); },
+  'cl-compensi': b => apriCliente(b.dataset.id, null, { compensi: true })
+});
+/* «relativa al 4° trimestre 2026», «relativa a ottobre 2026», «relativa all'anno 2026» */
+function cpPerIlPeriodo(et){
+  if (!et) return '';
+  return ' relativa ' + (/^\d/.test(et) ? 'al ' : /^anno/.test(et) ? 'all\'' : /^a/i.test(et) ? 'ad ' : 'a ') + et;
+}
 </script>
 </body>
 </html>
