@@ -1574,6 +1574,54 @@ body.pdf-aperto{overflow:hidden}
   .cp-filtri-az{margin-left:0;width:100%}
 }
 #cpCerca{width:300px;max-width:100%}
+/* antiriciclaggio */
+.tab-ar th,.tab-ar-senza th{cursor:default}
+.ar-rischio{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;white-space:nowrap;font-weight:500}
+.ar-rischio.r1{background:var(--verde-chiaro);color:var(--verde)}
+.ar-rischio.r2{background:#E6EEDC;color:#4E6A2B}
+.ar-rischio.r3{background:var(--ambra-chiaro);color:var(--ambra)}
+.ar-rischio.r4{background:var(--rosso-chiaro);color:var(--rosso);font-weight:600}
+.ar-ambra{color:var(--ambra)}
+.tab-ar .pill + .sotto{max-width:220px}
+.frm label.ar-chk{height:auto;min-height:34px;align-self:end}
+.ar-rischi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.frm label.ar-r{display:flex;flex-direction:column;gap:2px;border:1px solid var(--riga-forte);border-radius:8px;padding:8px 10px 9px;cursor:pointer;font-weight:400;color:var(--testo-2);position:relative;background:var(--carta)}
+.ar-r input{position:absolute;opacity:0;pointer-events:none}
+.ar-r b{font-size:13px;color:var(--inchiostro);font-weight:600}
+.ar-r span{font-size:12px;line-height:1.35}
+.ar-r:has(input:checked){border-color:var(--inchiostro);box-shadow:0 0 0 2px var(--inchiostro) inset}
+.ar-r.r1:has(input:checked){background:var(--verde-chiaro)}
+.ar-r.r2:has(input:checked){background:#E6EEDC}
+.ar-r.r3:has(input:checked){background:var(--ambra-chiaro)}
+.ar-r.r4:has(input:checked){background:var(--rosso-chiaro)}
+.ar-r:has(input:focus-visible){outline:2px solid var(--blu);outline-offset:2px}
+.frm .ar-ctr input,.frm .ar-ctr select{width:100%}
+.frm input.errore{border-color:var(--rosso);background:var(--rosso-chiaro)}
+@media (max-width:760px){
+  .ar-rischi{grid-template-columns:1fr 1fr}
+  table.tab-ar,.tab-ar tbody{display:block}
+  .tab-ar thead{display:none}
+  .tab-ar tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cl risk" "pr pr" "pross doc" "sit az";column-gap:10px;row-gap:4px;padding:12px 2px;border-bottom:1px solid var(--riga)}
+  .tab-ar tbody tr:hover td{background:none}
+  .tab-ar td{display:block;border:0;padding:0}
+  .tab-ar td:nth-child(1){grid-area:cl;font-size:15px}
+  .tab-ar td:nth-child(2){grid-area:pr;font-size:13px;color:var(--testo-2)}
+  .tab-ar td:nth-child(3){grid-area:risk;text-align:right}
+  .tab-ar td:nth-child(3) .sotto{display:none}
+  .tab-ar td:nth-child(4){display:none}
+  .tab-ar td:nth-child(5){grid-area:pross;font-size:13px}
+  .tab-ar td:nth-child(6){grid-area:doc;font-size:13px;text-align:right}
+  .tab-ar td:nth-child(7){grid-area:sit}
+  .tab-ar td:nth-child(8){grid-area:az;align-self:end}
+  .tab-ar-senza th:nth-child(3),.tab-ar-senza td:nth-child(3){display:none}
+  .ar-ctr colgroup,.ar-ctr thead{display:none}
+  .ar-ctr,.ar-ctr tbody{display:block}
+  .ar-ctr tbody tr[data-id]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:6px 0;border-bottom:1px solid var(--riga)}
+  .ar-ctr td{padding:0}
+  .ar-ctr td:nth-child(3){grid-column:1/3;grid-row:2}
+  .ar-ctr td:nth-child(4){grid-column:3;grid-row:1}
+}
+@media (max-width:760px){.ar-frm .riga:has(.ar-chk){grid-template-columns:1fr}.frm label.ar-chk{align-self:start}}
 </style>
 </head>
 <body>
@@ -1621,7 +1669,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.24.0';
+const VERSIONE_APP = '1.25.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2019,6 +2067,7 @@ function dbVuoto(){
     avvisi: [],
     onorari: [],
     parcelle: [],
+    fascicoli: [],
     dichiarazioni: [],
     scadenze: scadenzeStandard(),
     scadenzeFatte: {},
@@ -2038,7 +2087,8 @@ function completa(o){ // aggiunge i campi mancanti a dati salvati con versioni p
   if (!Array.isArray(o.settings.persone)) o.settings.persone = base.settings.persone;
   if (!Array.isArray(o.settings.tipi)) o.settings.tipi = base.settings.tipi;
   o.settings.patrono = Object.assign({ nome: '', giorno: '', mese: '' }, o.settings.patrono || {});
-  for (const k of ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'onorari', 'parcelle']) if (!Array.isArray(o[k])) o[k] = [];
+  for (const k of ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'onorari', 'parcelle', 'fascicoli']) if (!Array.isArray(o[k])) o[k] = [];
+  for (const x of o.fascicoli) { if (!Array.isArray(x.controlli)) x.controlli = []; if (!x.documento || typeof x.documento !== 'object') x.documento = { tipo: '', numero: '', scadenza: '' }; }
   for (const a of o.avvisi) if (!Array.isArray(a.rate)) a.rate = [];
   for (const p of o.parcelle) { if (!Array.isArray(p.voci)) p.voci = []; if (!Array.isArray(p.incassi)) p.incassi = []; }
   if (o.pf) {
@@ -2161,7 +2211,7 @@ function importaBackup(file){
     const avBackup = (o.avvisi || []).filter(mie), idAv = new Set(avBackup.map(a => a.id));
     o.avvisi = avBackup.concat(db.avvisi.filter(a => !idAv.has(a.id)));
     /* e per onorari pattuiti e parcelle */
-    for (const k of ['onorari', 'parcelle']) { const dalB = (o[k] || []).filter(mie), idB = new Set(dalB.map(x => x.id)); o[k] = dalB.concat((db[k] || []).filter(x => !idB.has(x.id))); }
+    for (const k of ['onorari', 'parcelle', 'fascicoli']) { const dalB = (o[k] || []).filter(mie), idB = new Set(dalB.map(x => x.id)); o[k] = dalB.concat((db[k] || []).filter(x => !idB.has(x.id))); }
     for (const k of ['condivisiVisti', 'sessione', 'utente']) delete o[k];
     db = completa(o);
     salva(); render();
@@ -2198,14 +2248,14 @@ const ui = {
   pgScheda: 'dip', pgChiuse: [], pgConfronta: [], pgCcnlSel: null, pgInvMisura: 'nettoMese', pgInvValore: '', pgPdfAlSalva: true,
   dicAnno: null, dicFiltro: 'tutte', dicCerca: '',
   imuScheda: 'immobili', imuAlComune: null, imuAlAnno: null, imuPdfAlSalva: true,
-  cpFiltro: 'aperte', cpAnno: null, cpCerca: ''
+  cpFiltro: 'aperte', cpAnno: null, cpCerca: '', arFiltro: 'controllare', arCerca: ''
 };
 const UI_INIZIALE = JSON.stringify(ui);
 const chiaveVista = () => CHIAVE_VISTA + (studio.utente ? ':' + studio.utente : '');
 function caricaVista(){
   Object.assign(ui, JSON.parse(UI_INIZIALE));
   try { Object.assign(ui, JSON.parse(localStorage.getItem(chiaveVista()) || '{}')); } catch (e) {}
-  ui.cursore = oggi(); ui.mini = null; ui.rqCerca = ''; ui.clCerca = ''; ui.avCerca = ''; ui.dicCerca = ''; ui.dicAnno = null; ui.cpCerca = '';
+  ui.cursore = oggi(); ui.mini = null; ui.rqCerca = ''; ui.clCerca = ''; ui.avCerca = ''; ui.dicCerca = ''; ui.dicAnno = null; ui.cpCerca = ''; ui.arCerca = '';
   // le viste salvate dalla versione precedente non conoscono gli avvisi: li mostriamo
   ui.mostra = Object.assign({ eventi: true, richieste: true, scadenze: true, avvisi: true }, ui.mostra || {});
   if (!['corso', 'rateizzati', 'chiusi', 'tutti'].includes(ui.avFiltro)) ui.avFiltro = 'corso';
@@ -2213,9 +2263,9 @@ function caricaVista(){
 }
 function salvaVista(){
   try {
-    const { pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, cpFiltro, cpAnno, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio } = ui;
+    const { pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, cpFiltro, cpAnno, arFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio } = ui;
     if (!studio.utente) return;
-    localStorage.setItem(chiaveVista(), JSON.stringify({ pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, cpFiltro, cpAnno, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio }));
+    localStorage.setItem(chiaveVista(), JSON.stringify({ pagina, vista, nascoste, mostra, coloreDa, rqVista, rqPersona, rqArea, rqOrd, rqSu, clSel, avFiltro, cpFiltro, cpAnno, arFiltro, pfScheda, pfChiuse, pgScheda, pgChiuse, pgConfronta, pgPdfAlSalva, dicFiltro, imuScheda, imuAlComune, imuPdfAlSalva, rsArea, rsVisto, contFile, contCliente, contAnno, contScheda, contConto, contDettaglio }));
   } catch (e) {}
 }
 
@@ -2721,12 +2771,12 @@ function tempoVersione(){
   if (t <= cs.ultimoT) t = new Date(Date.parse(cs.ultimoT) + 1).toISOString();
   return (cs.ultimoT = t);
 }
-const listeCondivisibili = () => [['evento', db.eventi], ['richiesta', db.richieste], ['cliente', db.clienti], ['avviso', db.avvisi], ['onorario', db.onorari], ['parcella', db.parcelle]];
-const TIPI_CONDIVISIBILI = ['evento', 'richiesta', 'cliente', 'avviso', 'onorario', 'parcella'];
+const listeCondivisibili = () => [['evento', db.eventi], ['richiesta', db.richieste], ['cliente', db.clienti], ['avviso', db.avvisi], ['onorario', db.onorari], ['parcella', db.parcelle], ['fascicolo', db.fascicoli]];
+const TIPI_CONDIVISIBILI = ['evento', 'richiesta', 'cliente', 'avviso', 'onorario', 'parcella', 'fascicolo'];
 /* clienti, avvisi bonari, onorari pattuiti e parcelle sono comuni a tutto lo studio: ognuno li vede, li modifica e li può eliminare */
-const TIPI_COMUNI = ['cliente', 'avviso', 'onorario', 'parcella'];
-const listaDelTipo = tipo => ({ evento: db.eventi, richiesta: db.richieste, cliente: db.clienti, avviso: db.avvisi, onorario: db.onorari, parcella: db.parcelle })[tipo];
-const titoloVoce = x => !x ? '' : x.numero && x.anno && Array.isArray(x.voci) ? 'n. ' + x.numero + '/' + x.anno + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') :
+const TIPI_COMUNI = ['cliente', 'avviso', 'onorario', 'parcella', 'fascicolo'];
+const listaDelTipo = tipo => ({ evento: db.eventi, richiesta: db.richieste, cliente: db.clienti, avviso: db.avvisi, onorario: db.onorari, parcella: db.parcelle, fascicolo: db.fascicoli })[tipo];
+const titoloVoce = x => !x ? '' : Array.isArray(x.controlli) && 'rischio' in x ? 'di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') : x.numero && x.anno && Array.isArray(x.voci) ? 'n. ' + x.numero + '/' + x.anno + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') :
   x.periodo != null && x.dal ? (x.servizio || x.descrizione || 'onorario') + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') : (x.titolo || x.nome || (x.codiceAtto ? 'n. ' + x.codiceAtto + ' di ' + (nomeCliente(x.clienteId) || 'ditta non indicata') : ''));
 /* restano privati solo i clienti e gli avvisi dei dati di esempio (tranne nella prova online, dove servono a far vedere la condivisione) */
 const voceComune = c => !!c && (!c.demo || PROVA);
@@ -2734,7 +2784,7 @@ const clienteComune = voceComune;
 const altriUtenti = proprietario => UTENTI_STUDIO.map(u => u.id).filter(id => id !== proprietario);
 function condividiClienti(){
   const me = studio.utente;
-  for (const c of db.clienti.concat(db.avvisi || [], db.onorari || [], db.parcelle || [])) {
+  for (const c of db.clienti.concat(db.avvisi || [], db.onorari || [], db.parcelle || [], db.fascicoli || [])) {
     if (!voceComune(c)) continue;
     const altri = altriUtenti(c.proprietario || me);
     if (!Array.isArray(c.condivisoCon) || c.condivisoCon.length !== altri.length || altri.some(id => !c.condivisoCon.includes(id))) c.condivisoCon = altri;
@@ -2829,7 +2879,7 @@ function applicaCondivisi(){
 }
 /* un cliente eliminato da un collega: le proprie voci restano, senza cliente collegato */
 function scollegaCliente(id){
-  for (const l of [db.richieste, db.eventi, db.avvisi, db.onorari, db.parcelle]) for (const x of l || []) if (x.clienteId === id && !diAltri(x)) x.clienteId = '';
+  for (const l of [db.richieste, db.eventi, db.avvisi, db.onorari, db.parcelle, db.fascicoli]) for (const x of l || []) if (x.clienteId === id && !diAltri(x)) x.clienteId = '';
 }
 function registraEsterni(o){
   if (!o) return;
@@ -2873,7 +2923,7 @@ function testoCondivisi(){
 function datiPrivati(){
   const me = studio.utente, visti = {};
   for (const [, lista] of listeCondivisibili()) for (const x of lista) if (diAltri(x)) visti[x.id] = x.agg || '';
-  return Object.assign({}, db, { utente: me, sessione: studio.sessione, condivisiVisti: visti, eventi: db.eventi.filter(x => !diAltri(x)), richieste: db.richieste.filter(x => !diAltri(x)), clienti: db.clienti.filter(x => !diAltri(x)), avvisi: db.avvisi.filter(x => !diAltri(x)), onorari: db.onorari.filter(x => !diAltri(x)), parcelle: db.parcelle.filter(x => !diAltri(x)) });
+  return Object.assign({}, db, { utente: me, sessione: studio.sessione, condivisiVisti: visti, eventi: db.eventi.filter(x => !diAltri(x)), richieste: db.richieste.filter(x => !diAltri(x)), clienti: db.clienti.filter(x => !diAltri(x)), avvisi: db.avvisi.filter(x => !diAltri(x)), onorari: db.onorari.filter(x => !diAltri(x)), parcelle: db.parcelle.filter(x => !diAltri(x)), fascicoli: db.fascicoli.filter(x => !diAltri(x)) });
 }
 
 /* ---------- salvataggio nella cartella ---------- */
@@ -2986,6 +3036,7 @@ function avvisaNovita(lista){
   if (n.length === 1) {
     const x = n[0];
     if (x.tipo === 'cliente') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto il cliente ', modificato: ' ha modificato la scheda del cliente ', eliminato: ' ha eliminato il cliente ', tolto: ' ha tolto il cliente ' })[x.cosa] + '«' + x.titolo + '»');
+    if (x.tipo === 'fascicolo') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aperto il fascicolo antiriciclaggio ', modificato: ' ha aggiornato il fascicolo antiriciclaggio ', eliminato: ' ha eliminato il fascicolo antiriciclaggio ', tolto: ' ha tolto il fascicolo antiriciclaggio ' })[x.cosa] + x.titolo);
     if (x.tipo === 'parcella') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato la parcella ', modificato: ' ha aggiornato la parcella ', eliminato: ' ha eliminato la parcella ', tolto: ' ha tolto la parcella ' })[x.cosa] + x.titolo);
     if (x.tipo === 'onorario') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto l\'onorario pattuito ', modificato: ' ha modificato l\'onorario pattuito ', eliminato: ' ha eliminato l\'onorario pattuito ', tolto: ' ha tolto l\'onorario pattuito ' })[x.cosa] + x.titolo);
     if (x.tipo === 'avviso') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato l\'avviso bonario ', modificato: ' ha aggiornato l\'avviso bonario ', eliminato: ' ha eliminato l\'avviso bonario ', tolto: ' ha tolto l\'avviso bonario ' })[x.cosa] + x.titolo);
@@ -2993,7 +3044,7 @@ function avvisaNovita(lista){
     return toast(nomeUtente(x.da) + ({ nuovo: ' ha condiviso con te ', modificato: ' ha modificato ', eliminato: ' ha eliminato ', tolto: ' non condivide più con te ' })[x.cosa] + cosa + ' «' + x.titolo + '»');
   }
   const conta = (tipo, uno, tanti) => { const k = n.filter(x => x.tipo === tipo).length; return k ? k + ' ' + (k === 1 ? uno : tanti) : ''; };
-  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'parcella', 'parcelle'), conta('onorario', 'onorario pattuito', 'onorari pattuiti'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste')].filter(Boolean);
+  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'parcella', 'parcelle'), conta('onorario', 'onorario pattuito', 'onorari pattuiti'), conta('fascicolo', 'fascicolo antiriciclaggio', 'fascicoli antiriciclaggio'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste')].filter(Boolean);
   toast('Novità da ' + chi + ': ' + elencoNomi(parti) + ' (nuovi, modificati o eliminati).');
 }
 let controlloInCorso = false;
@@ -3067,7 +3118,7 @@ const tracce = { impronte: new Map(), pronto: false };
 const GIORNI_ELIMINATI = 120;
 const CARTELLA_CONFLITTI = 'Conflitti risolti';
 const BLOCCHI_PROFILO = ['settings', 'scadenzeFatte', 'note', 'pf.corrente', 'paghe.corrente', 'imu.corrente', 'imu.aliquote', 'ravv.corrente'];
-const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'onorari', 'parcelle', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu', 'ravv'];
+const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'onorari', 'parcelle', 'fascicoli', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu', 'ravv'];
 const CALCOLI_SALVATI = ['pf', 'paghe', 'imu', 'ravv'];   // raccolte che sono {corrente, salvate}: si uniscono le salvate
 
 const listaProfilo = (d, nome) => CALCOLI_SALVATI.includes(nome) ? (d[nome] && Array.isArray(d[nome].salvate) ? d[nome].salvate : null) : (Array.isArray(d[nome]) ? d[nome] : null);
@@ -4544,6 +4595,20 @@ function caricaEsempio(){
   pc({ clienteId: C.ferraro, data: mp(1) + '-03', voci: [{ id: uid(), descrizione: 'Consulenza sul regime fiscale e assistenza per l\'avviso bonario', servizio: 'Consulenza', importo: 50000 }], cassa: 4, ritenuta: 20 });
   pc({ clienteId: C.bianchi, data: mp(1) + '-05', voci: [voce(oB1, mp(1)), voce(oB2, mp(1))], incassi: [inc(mp(1) + '-25', 30000)] });
 
+  // ANTIRICICLAGGIO: fascicoli in situazioni diverse (documento scaduto, controllo scaduto, controllo vicino, da completare, incarico chiuso)
+  const fa = (o) => db.fascicoli.push(Object.assign({ id: uid(), continuativa: true, inizio: '', mesi: 0, pep: false, scopo: '', controlli: [], fine: '', note: '', creato: ora, demo: true }, o));
+  const vB = arAddMesi(T, -30), vBar = arAddMesi(T, -40), vC = addDaysYmd(arAddMesi(T, -24), 12), vR = arAddMesi(T, -10);
+  fa({ clienteId: C.bianchi, prestazione: 'Tenuta della contabilità', inizio: arAddMesi(T, -62), verifica: vB, rischio: 2, mesi: 36, dichiarazione: vB, titolare: 'Bianchi Luca, amministratore e socio al 60%',
+    documento: { tipo: 'Carta d\'identità', numero: 'CA12345AB', scadenza: t(-20) }, scopo: 'Adempimenti contabili e fiscali dell\'impresa edile' });
+  fa({ clienteId: C.bar, prestazione: 'Tenuta della contabilità', inizio: vBar, verifica: vBar, rischio: 1, mesi: 36, dichiarazione: vBar, titolare: 'Esposito Anna (titolare della ditta)',
+    documento: { tipo: 'Carta d\'identità', numero: 'CB98765CD', scadenza: arAddMesi(T, 26) } });
+  fa({ clienteId: C.colombo, prestazione: 'Elaborazione paghe e adempimenti del lavoro', inizio: vC, verifica: vC, rischio: 3, mesi: 24, dichiarazione: vC, titolare: 'Colombo Pietro e Colombo Marta, soci al 50%',
+    documento: { tipo: 'Passaporto', numero: 'YA1234567', scadenza: arAddMesi(T, 40) } });
+  fa({ clienteId: C.rossi, prestazione: 'Dichiarazioni fiscali', continuativa: true, inizio: vR, verifica: vR, rischio: 1, mesi: 36, dichiarazione: '', titolare: 'Il cliente stesso',
+    documento: { tipo: 'Carta d\'identità', numero: 'CA55555EE', scadenza: arAddMesi(T, 50) } });
+  fa({ clienteId: C.deluca, prestazione: 'Tenuta della contabilità', inizio: arAddMesi(T, -80), verifica: arAddMesi(T, -44), rischio: 2, mesi: 36, dichiarazione: arAddMesi(T, -44), titolare: 'De Luca Antonio (titolare della ditta)',
+    documento: { tipo: 'Patente', numero: 'U1A23456B', scadenza: arAddMesi(T, 10) }, fine: t(-300), note: 'Attività cessata.' });
+
   // REDDITI PF: la simulazione d'esempio del file Excel e una simulazione salvata
   const st = pfStato();
   const es = pfNuova();
@@ -4602,7 +4667,7 @@ function caricaEsempio(){
   si.salvate.push({ id: uid(), nome: 'Rossi Mario, IMU ' + anno, contribuente: 'Rossi Mario', clienteId: C.rossi, anno, sim: { anno, contribuente: ei.contribuente, immobili: ei.immobili, note: '' },
     annuo: Ri.annuo, acconto: Ri.acconto, saldo: Ri.saldo, creato: ora, modificato: ora, demo: true });
 }
-function haDatiEsempio(){ return db.clienti.some(x => x.demo) || !!(db.imu && (db.imu.salvate.some(x => x.demo) || (db.imu.corrente && db.imu.corrente.demo))) || (db.dichiarazioni || []).some(x => x.demo) || db.eventi.some(x => x.demo) || db.richieste.some(x => x.demo) || db.avvisi.some(x => x.demo) || (db.parcelle || []).some(x => x.demo) || (db.onorari || []).some(x => x.demo) || !!(db.pf && (db.pf.salvate.some(x => x.demo) || (db.pf.corrente && db.pf.corrente.demo))) || !!(db.paghe && (db.paghe.salvate.some(x => x.demo) || (db.paghe.corrente && db.paghe.corrente.demo))); }
+function haDatiEsempio(){ return db.clienti.some(x => x.demo) || !!(db.imu && (db.imu.salvate.some(x => x.demo) || (db.imu.corrente && db.imu.corrente.demo))) || (db.dichiarazioni || []).some(x => x.demo) || db.eventi.some(x => x.demo) || db.richieste.some(x => x.demo) || db.avvisi.some(x => x.demo) || (db.parcelle || []).some(x => x.demo) || (db.onorari || []).some(x => x.demo) || (db.fascicoli || []).some(x => x.demo) || !!(db.pf && (db.pf.salvate.some(x => x.demo) || (db.pf.corrente && db.pf.corrente.demo))) || !!(db.paghe && (db.paghe.salvate.some(x => x.demo) || (db.paghe.corrente && db.paghe.corrente.demo))); }
 function rimuoviEsempio(){
   db.clienti = db.clienti.filter(x => !x.demo || diAltri(x));
   db.eventi = db.eventi.filter(x => !x.demo);
@@ -4610,6 +4675,7 @@ function rimuoviEsempio(){
   db.avvisi = db.avvisi.filter(x => !x.demo || diAltri(x));
   db.onorari = db.onorari.filter(x => !x.demo || diAltri(x));
   db.parcelle = db.parcelle.filter(x => !x.demo || diAltri(x));
+  db.fascicoli = db.fascicoli.filter(x => !x.demo || diAltri(x));
   db.dichiarazioni = (db.dichiarazioni || []).filter(x => !x.demo);
   if (db.pf) {
     db.pf.salvate = db.pf.salvate.filter(x => !x.demo);
@@ -4623,7 +4689,7 @@ function rimuoviEsempio(){
     db.imu.salvate = db.imu.salvate.filter(x => !x.demo);
     if (db.imu.corrente && db.imu.corrente.demo) db.imu.corrente = imuNuovo();
   }
-  for (const x of db.eventi.concat(db.richieste, db.avvisi, db.onorari, db.parcelle, db.dichiarazioni, db.pf ? db.pf.salvate : [], db.paghe ? db.paghe.salvate : [])) if (x.clienteId && !cliente(x.clienteId)) x.clienteId = '';
+  for (const x of db.eventi.concat(db.richieste, db.avvisi, db.onorari, db.parcelle, db.fascicoli, db.dichiarazioni, db.pf ? db.pf.salvate : [], db.paghe ? db.paghe.salvate : [])) if (x.clienteId && !cliente(x.clienteId)) x.clienteId = '';
 }
 
 /* =====================================================================
@@ -4645,6 +4711,7 @@ const ICONE = {
   dichiarazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5l1.7 1.7 3.3-3.4"/><path d="M8.5 16h7"/></svg>',
   imu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M9.5 17l5-5"/><circle cx="10" cy="12.6" r=".9"/><circle cx="14" cy="16.4" r=".9"/></svg>',
   aliquote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+  antiriciclaggio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.4 7.5 9.8 4.4-1.4 7.5-5.2 7.5-9.8V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>',
   compensi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.6a4 4 0 1 0 0 6.8"/><path d="M7.6 10.8h5.4M7.6 13.2h5.4"/></svg>',
   messaggio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 10.5 14.5"/><path d="M21 4l-6.5 16-4-5.5L5 10.5z"/></svg>',
   ravvedimento: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.2l2.8 1.8"/><path d="M9.5 3h5M12 3v2.5"/><path d="M4.5 6.5l1.6 1.6"/></svg>',
@@ -4844,6 +4911,7 @@ function renderBarra(){
     ['scadenze', 'Scadenze', ''],
     ['dichiarazioni', 'Dichiarazioni', contaDichiarazioniMenu()],
     ['compensi', 'Compensi', contaCompensiMenu()],
+    ['antiriciclaggio', 'Antiriciclaggio', contaAntiriciclaggioMenu()],
     ['redditi', 'REDDITI PF', ''],
     ['buste', 'BUSTE PAGA', ''],
     ['imu', 'CALCOLO IMU', ''],
@@ -4939,6 +5007,8 @@ function cerca(q){
   if (ravvs.length) { h += '<div class="cerca-gruppo">Ravvedimenti</div>'; ravvs.forEach(s => { risultatiRicerca.push({ tipo: 'ravv', id: s.id }); h += voceRicerca(s.nome, 'Versamento del ' + (s.data ? ravvData(s.data) : '—') + ': ' + fmtEuro(s.tot || 0)); }); }
   const dics = (db.dichiarazioni || []).filter(x => norm(x.nome).includes(nq)).sort((a, b) => b.anno - a.anno).slice(0, 6);
   const avs = db.avvisi.filter(a => norm([a.codiceAtto, dittaAvviso(a), a.note].join(' ')).includes(nq)).slice(0, 6);
+  const frs = db.fascicoli.filter(x => norm([nomeCliente(x.clienteId), x.prestazione].join(' ')).includes(nq)).slice(0, 4);
+  if (frs.length) { h += '<div class="cerca-gruppo">Antiriciclaggio</div>'; frs.forEach(x => { risultatiRicerca.push({ tipo: 'fascicolo', id: x.id }); h += voceRicerca('Fascicolo di ' + nomeCliente(x.clienteId), arStato(x).etichetta); }); }
   const pcs = cpCercaParcelle(nq);
   if (pcs.length) { h += '<div class="cerca-gruppo">Parcelle</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca('Parcella n. ' + cpNumero(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
   if (avs.length) { h += '<div class="cerca-gruppo">Avvisi bonari</div>'; avs.forEach(a => { risultatiRicerca.push({ tipo: 'avviso', id: a.id }); h += voceRicerca('Avviso ' + (a.codiceAtto || ''), dittaAvviso(a) + ', ' + statoAvviso(a).etichetta.toLowerCase()); }); }
@@ -4960,6 +5030,7 @@ function apriRisultato(i){
   else if (r.tipo === 'richiesta') apriRichiesta(r.id);
   else if (r.tipo === 'avviso') apriAvviso(r.id);
   else if (r.tipo === 'parcella') apriParcella(r.id);
+  else if (r.tipo === 'fascicolo') apriFascicolo(r.id);
   else if (r.tipo === 'simulazione') pfApriSalvata(r.id);
   else if (r.tipo === 'dichiarazione') { const x = db.dichiarazioni.find(d => d.id === r.id); if (x) { ui.pagina = 'dichiarazioni'; ui.dicAnno = x.anno; ui.dicCerca = x.nome; ui.dicFiltro = 'tutte'; render(); } }
   else if (r.tipo === 'busta') pgApriSalvata(r.id);
@@ -6383,7 +6454,7 @@ function renderClDett(){
       (simCl.length ? '<section><h3>Simulazioni Redditi PF</h3><div class="compiti">' + simCl.map(s => '<div class="compito" data-az="pf-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Anno d\'imposta ' + esc(s.anno) + ', salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data">' + fmtEuro(Math.round(s.totale * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (busteCl.length ? '<section><h3>Simulazioni buste paga</h3><div class="compiti">' + busteCl.map(s => '<div class="compito" data-az="pg-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Costo azienda ' + fmtEuro(Math.round(s.costo * 100)) + ' al mese, salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="Netto in busta">' + fmtEuro(Math.round(s.netto * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (imuCl.length ? '<section><h3>Calcoli IMU</h3><div class="compiti">' + imuCl.map(s => '<div class="compito" data-az="imu-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>IMU ' + esc(s.anno) + ', acconto ' + fmtEuro(s.acconto * 100) + ', saldo ' + fmtEuro(s.saldo * 100) + ', salvato il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="IMU dell\'anno">' + fmtEuro(Math.round(s.annuo * 100)) + '</span></div>').join('') + '</div></section>' : '') +
-      cpHtmlSchedaCliente(c) +
+      cpHtmlSchedaCliente(c) + arHtmlSchedaCliente(c) +
       (ravvCl.length ? '<section><h3>Ravvedimenti</h3><div class="compiti">' + ravvCl.map(s => '<div class="compito" data-az="ravv-apri-cl" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Versamento del ' + (s.data ? ravvData(s.data) : '—') + ', totale ' + fmtEuro(s.tot || 0) + '</span></div></div>').join('') + '</div></section>' : '') +
       '<section><h3>Storico</h3>' + (storico.length ? '<div class="compiti">' + storico.map(x => x.html).join('') + '</div>' : '<div class="vuoto">Ancora niente in archivio.</div>') + '</section>' +
       (c.note ? '<section><h3>Note</h3><div class="cl-note">' + esc(c.note) + '</div></section>' : '') +
@@ -13939,6 +14010,7 @@ function render(){
     case 'imu': renderImu(pag); break;
     case 'ravvedimento': renderRavvedimento(pag); break;
     case 'compensi': renderCompensi(pag); break;
+    case 'antiriciclaggio': renderAntiriciclaggio(pag); break;
     case 'contabilita': renderContabilita(pag); break;
     case 'scadenze': renderScadenze(pag); break;
     case 'dichiarazioni': renderDichiarazioni(pag); break;
@@ -13961,6 +14033,7 @@ function apriVoce(tipo, id, occ){
   else if (tipo === 'scadenza') apriScadenza(id);
   else if (tipo === 'avviso') apriAvviso(id);
   else if (tipo === 'parcella') apriParcella(id);
+  else if (tipo === 'fascicolo') apriFascicolo(id);
 }
 
 const AZIONI = {
@@ -14022,9 +14095,9 @@ const AZIONI = {
   },
   'carica-esempio': () => { const annulla = istantanea(); caricaEsempio(); salva(); render(); annulla('Dati di esempio caricati'); },
   'cancella-tutto': async () => {
-    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU, ravvedimenti e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti, gli avvisi bonari, gli onorari pattuiti e le parcelle (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
+    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU, ravvedimenti e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti, gli avvisi bonari, gli onorari pattuiti, le parcelle e i fascicoli antiriciclaggio (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
     const annulla = istantanea();
-    db.eventi = []; db.richieste = []; db.clienti = db.clienti.filter(c => studio.utente && voceComune(c)); db.avvisi = db.avvisi.filter(a => studio.utente && voceComune(a)); db.onorari = db.onorari.filter(x => studio.utente && voceComune(x)); db.parcelle = db.parcelle.filter(x => studio.utente && voceComune(x)); db.dichiarazioni = []; db.note = {}; db.scadenzeFatte = {};
+    db.eventi = []; db.richieste = []; db.clienti = db.clienti.filter(c => studio.utente && voceComune(c)); db.avvisi = db.avvisi.filter(a => studio.utente && voceComune(a)); db.onorari = db.onorari.filter(x => studio.utente && voceComune(x)); db.parcelle = db.parcelle.filter(x => studio.utente && voceComune(x)); db.fascicoli = db.fascicoli.filter(x => studio.utente && voceComune(x)); db.dichiarazioni = []; db.note = {}; db.scadenzeFatte = {};
     if (db.pf) { db.pf.salvate = []; db.pf.corrente = pfNuova(); }
     if (db.paghe) { db.paghe.salvate = []; db.paghe.corrente = pgNuova(); }
     if (db.imu) { db.imu.salvate = []; db.imu.corrente = imuNuovo(); }
@@ -14176,7 +14249,7 @@ avvio();
    ===================================================================== */
 const MSG_POSTA_PREDEFINITA = 'https://mail.libero.it/';
 const MSG_MODELLI = [
-  { id: 'libero', nome: 'Messaggio libero', contesti: ['cliente', 'avviso', 'richiesta', 'ravvedimento', 'parcella'], oggetto: '', testo: 'Gentile {cliente},\n\n\n\n{firma}' },
+  { id: 'libero', nome: 'Messaggio libero', contesti: ['cliente', 'avviso', 'richiesta', 'ravvedimento', 'parcella', 'fascicolo'], oggetto: '', testo: 'Gentile {cliente},\n\n\n\n{firma}' },
   { id: 'avviso-ricevuto', nome: 'Avviso bonario arrivato', contesti: ['avviso'], oggetto: 'Avviso bonario n. {codice}',
     testo: 'Gentile {cliente},\n\nle comunichiamo che è arrivata la comunicazione dell\'Agenzia delle Entrate n. {codice} (avviso bonario) di {importo}, da pagare entro il {scadenza}.\n\nCi faccia sapere se preferisce pagare in un\'unica soluzione o chiedere la rateizzazione: ci occupiamo noi di tutto.\n\n{firma}' },
   { id: 'rata-scadenza', nome: 'Rata in scadenza', contesti: ['avviso'], soloRate: true, oggetto: 'Rata {rata} dell\'avviso n. {codice}: scadenza {scadenzaRata}',
@@ -14191,6 +14264,8 @@ const MSG_MODELLI = [
     testo: 'Gentile {cliente},\n\nle inviamo la parcella n. {numero} del {dataParcella}, di {totale}, da pagare entro il {scadenza}{pagamento}.\n\n{voci}\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
   { id: 'sollecito', nome: 'Sollecito di pagamento', contesti: ['parcella'], oggetto: 'Promemoria: parcella n. {numero} da saldare',
     testo: 'Gentile {cliente},\n\ndai nostri controlli la parcella n. {numero} del {dataParcella}, con scadenza il {scadenza}, risulta ancora da saldare per {residuo}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' },
+  { id: 'antiriciclaggio', nome: 'Antiriciclaggio: documenti da aggiornare', contesti: ['fascicolo'], oggetto: 'Aggiornamento dei dati per la normativa antiriciclaggio',
+    testo: 'Gentile {cliente},\n\nper aggiornare il fascicolo previsto dalla normativa antiriciclaggio (d.lgs. 231/2007) ci serve:\n{cosa}\n\nPuò inviarci quanto richiesto rispondendo a questa email oppure portarlo in studio.\n\n{firma}' },
   { id: 'ravvedimento', nome: 'Ravvedimento: importo da versare', contesti: ['ravvedimento'], oggetto: 'Ravvedimento operoso: {totale} da versare entro il {dataVersamento}',
     testo: 'Gentile {cliente},\n\nper regolarizzare con il ravvedimento operoso i versamenti non fatti occorre versare entro il {dataVersamento} un totale di {totale}:\n\n{dettaglio}\n\nIl calcolo vale solo per un pagamento in quella data: se paga in un giorno diverso lo rifacciamo. Se vuole, prepariamo noi il modello F24.\n\n{firma}' }
 ];
@@ -14226,6 +14301,15 @@ function msgContesto(tipo, id){
     const r = richiesta(id); if (!r) return null;
     c.rq = r; c.cliente = cliente(r.clienteId);
     Object.assign(c.valori, { pratica: r.titolo || 'la pratica', scadenza: msgData(r.scadenza) });
+  } else if (tipo === 'fascicolo') {
+    const fx = fascicolo(id); if (!fx) return null;
+    const s = arStato(fx), doc = fx.documento || {}, cl0 = cliente(fx.clienteId), serve = [];
+    if (s.docScaduto || s.docPresto || (!doc.numero && !doc.scadenza)) serve.push('- copia di un documento d\'identità valido' + (s.docScaduto ? ' (quello che abbiamo è scaduto il ' + msgData(doc.scadenza) + ')' : s.docPresto ? ' (quello che abbiamo scade il ' + msgData(doc.scadenza) + ')' : ''));
+    if (!ymdValida(fx.dichiarazione)) serve.push('- la dichiarazione per l\'adeguata verifica (art. 22 del d.lgs. 231/2007), che le prepariamo noi da firmare');
+    if (!fx.titolare && cl0 && !/persona fisica/i.test(cl0.tipo || '')) serve.push('- i dati del titolare effettivo (chi possiede o controlla la società)');
+    if (s.scaduto || s.presto || !serve.length) serve.push('- la conferma che i suoi dati (attività, recapiti' + (cl0 && /persona fisica/i.test(cl0.tipo || '') ? '' : ', titolare effettivo') + ') non sono cambiati, oppure che cosa è cambiato');
+    c.fx = fx; c.cliente = cl0;
+    Object.assign(c.valori, { cosa: serve.join('\n') });
   } else if (tipo === 'parcella') {
     const p = parcella(id); if (!p) return null;
     const C = cpCalcola(p), S = cpImpostazioni();
@@ -14250,6 +14334,7 @@ function msgModelloPredefinito(c){
   if (c.tipo === 'avviso') return c.rate && c.rate.length ? 'rata-scadenza' : 'avviso-ricevuto';
   if (c.tipo === 'richiesta') return c.rq && c.rq.stato === 'fatta' ? 'pratica-completata' : 'documenti';
   if (c.tipo === 'ravvedimento') return 'ravvedimento';
+  if (c.tipo === 'fascicolo') return 'antiriciclaggio';
   if (c.tipo === 'parcella') { const st = cpStato(c.pc); return st.scaduta || (!st.chiuso && st.C.incassato > 0) ? 'sollecito' : 'parcella-invio'; }
   return 'libero';
 }
@@ -14278,7 +14363,7 @@ function apriMessaggio(tipo, id, opz = {}){
   let modello = opz.modello && modelli.some(m => m.id === opz.modello) ? opz.modello : msgModelloPredefinito(c);
   const indirizzi = [cl && cl.email ? ['email', 'Email: ' + cl.email, cl.email] : null, cl && cl.pec ? ['pec', 'PEC: ' + cl.pec, cl.pec] : null].filter(Boolean);
   const wa = cl ? msgNumeroWhatsApp(cl.telefono) : '';
-  const puoAnnotare = tipo === 'avviso' || tipo === 'richiesta' || tipo === 'parcella';
+  const puoAnnotare = tipo === 'avviso' || tipo === 'richiesta' || tipo === 'parcella' || tipo === 'fascicolo';
   const box = apriFinestra('<form class="frm msg-frm" id="frmMsg" novalidate>' +
     '<div class="frm-testa"><h2>' + (cl || c.nomeLibero ? 'Messaggio a ' + esc(c.valori.cliente) : 'Messaggio al cliente') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
     '<div class="riga"><label>Messaggio<select name="modello">' + modelli.map(m => '<option value="' + m.id + '"' + (m.id === modello ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></label>' +
@@ -14288,7 +14373,7 @@ function apriMessaggio(tipo, id, opz = {}){
     (!indirizzi.length ? '<div class="frm-avviso">' + (cl ? 'Nella scheda di ' + esc(cl.nome) + ' non ci sono email né PEC: scrivi l\'indirizzo qui sopra' + (cl ? ' oppure <button type="button" class="btn-testo" data-az="msg-scheda">completa la scheda</button>' : '') + '.' : (tipo === 'avviso' ? 'L\'avviso non è collegato a un cliente in anagrafica' : tipo === 'parcella' ? 'La parcella non è collegata a un cliente in anagrafica' : 'Il contribuente non è tra i clienti in anagrafica') + ': scrivi l\'indirizzo qui sopra.') + '</div>' : '') +
     '<label>Oggetto<input name="oggetto"></label>' +
     '<label>Testo<textarea name="testo" rows="13" spellcheck="true"></textarea></label>' +
-    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'parcella' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
+    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'parcella' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
     '<p class="frm-nota msg-come">«Copia e apri Libero Mail» copia il testo e apre la posta: lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
     '<div class="frm-piede msg-piede"><button type="button" class="btn" data-az="msg-copia" data-v="a">Copia indirizzo</button><button type="button" class="btn" data-az="msg-copia" data-v="oggetto">Copia oggetto</button><button type="button" class="btn" data-az="msg-copia" data-v="testo">Copia testo</button>' +
       '<span class="msg-invia">' + (wa ? '<button type="button" class="btn" data-az="msg-wa" title="Apre WhatsApp con il testo già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '') +
@@ -14311,6 +14396,7 @@ function apriMessaggio(tipo, id, opz = {}){
     if (studio.utente) voce.da = studio.utente;
     if (tipo === 'avviso' && c.av) { (c.av.messaggi = c.av.messaggi || []).push(voce); }
     else if (tipo === 'parcella' && c.pc) { (c.pc.messaggi = c.pc.messaggi || []).push(voce); }
+    else if (tipo === 'fascicolo' && c.fx) { (c.fx.messaggi = c.fx.messaggi || []).push(voce); }
     else if (tipo === 'richiesta' && c.rq) { (c.rq.storico = c.rq.storico || []).push(Object.assign({ data: voce.data, testo: 'Messaggio al cliente: «' + voce.oggetto + '»' + (voce.a ? ' a ' + voce.a : '') }, studio.utente ? { da: studio.utente } : {})); }
     salva();
   };
@@ -14363,10 +14449,10 @@ function msgFinestraModelli(scelto){
     '<div class="frm-piede"><button type="button" class="btn-testo" data-az="msg-ripristina">Torna al testo originale</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="submit" class="btn primario">Salva questo testo</button></div></form>', { classe: 'larga' });
   const f = $('#frmMsgModelli', box);
   const SEGNA = { cliente: 'nome del cliente', firma: 'la firma', codice: 'codice atto', importo: 'importo dell\'avviso', scadenza: 'scadenza', residuo: 'quanto resta da versare', rata: 'numero della rata', scadenzaRata: 'scadenza della rata', importoRata: 'importo della rata', elencoRate: 'elenco delle rate da pagare', pratica: 'oggetto della richiesta', totale: 'totale da pagare', dataVersamento: 'data del versamento', dettaglio: 'dettaglio dei tributi', oggi: 'data di oggi', studio: 'nome dello studio',
-    numero: 'numero della parcella', dataParcella: 'data della parcella', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della parcella' };
+    numero: 'numero della parcella', dataParcella: 'data della parcella', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della parcella', cosa: 'che cosa serve (documento, dichiarazione, titolare effettivo), secondo il fascicolo' };
   const usa = { libero: ['cliente', 'firma'], 'avviso-ricevuto': ['cliente', 'codice', 'importo', 'scadenza', 'firma'], 'rata-scadenza': ['cliente', 'codice', 'rata', 'scadenzaRata', 'importoRata', 'firma'],
     'piano-rate': ['cliente', 'codice', 'elencoRate', 'residuo', 'firma'], documenti: ['cliente', 'pratica', 'firma'], 'pratica-completata': ['cliente', 'pratica', 'firma'], ravvedimento: ['cliente', 'totale', 'dataVersamento', 'dettaglio', 'firma'],
-    'parcella-invio': ['cliente', 'numero', 'dataParcella', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataParcella', 'scadenza', 'residuo', 'pagamento', 'firma'] };
+    'parcella-invio': ['cliente', 'numero', 'dataParcella', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataParcella', 'scadenza', 'residuo', 'pagamento', 'firma'], antiriciclaggio: ['cliente', 'cosa', 'firma'] };
   const carica = () => {
     id = f.mod.value;
     const t = msgTestiModello(id);
@@ -15116,6 +15202,313 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'cpAnno') { ui.cpAnno = e.target.value; salvaVista(); render(); }
 });
+/* =====================================================================
+   ANTIRICICLAGGIO (d.lgs. 231/2007, Regole tecniche CNDCEC 2025): il fascicolo di ogni cliente,
+   comune a tutto lo studio. Il rischio effettivo lo sceglie il professionista (scala 1–4, come nei moduli
+   del CNDCEC); GINEVRA ne ricava le misure di adeguata verifica e la periodicità del controllo costante
+   (36 mesi per rischio non o poco significativo, 24 per abbastanza, 6–12 per molto significativo),
+   ricorda i controlli da fare e i documenti scaduti e, a fine incarico, fino a quando conservare
+   (10 anni dalla fine della prestazione).
+   ===================================================================== */
+const AR_RISCHI = [
+  [1, 'Non significativo', 'semplificate', 36],
+  [2, 'Poco significativo', 'semplificate', 36],
+  [3, 'Abbastanza significativo', 'ordinarie', 24],
+  [4, 'Molto significativo', 'rafforzate', 12]
+];
+const AR_MESI = [36, 24, 12, 6];
+const AR_DOCUMENTI = ['Carta d\'identità', 'Passaporto', 'Patente', 'Permesso di soggiorno', 'Altro'];
+const AR_PRESTAZIONI = ['Tenuta della contabilità', 'Dichiarazioni fiscali', 'Elaborazione paghe e adempimenti del lavoro', 'Consulenza fiscale', 'Consulenza societaria', 'Assistenza al contenzioso tributario', 'Revisione legale', 'Consulenza in operazioni di finanza straordinaria'];
+const AR_FILTRI = [['controllare', 'Da controllare'], ['documenti', 'Documenti'], ['senza', 'Senza fascicolo'], ['tutti', 'Tutti'], ['chiusi', 'Incarichi chiusi']];
+const AR_PRESTO = 30;   // giorni: «tra poco»
+
+const fascicolo = id => db.fascicoli.find(f => f.id === id);
+const fascicoloDi = clienteId => db.fascicoli.find(f => f.clienteId === clienteId) || null;
+const arRischio = n => AR_RISCHI.find(r => r[0] === +n) || null;
+const arMisure = f => f.pep ? 'rafforzate' : (arRischio(f.rischio) || [0, '', ''])[2];
+const arMesiMax = f => f.pep ? 12 : (arRischio(f.rischio) || [0, '', '', 36])[3];
+function arAddMesi(ymd, n){
+  const y = +ymd.slice(0, 4), m = +ymd.slice(5, 7) - 1 + n, d = +ymd.slice(8, 10);
+  const y2 = y + Math.floor(m / 12), m2 = ((m % 12) + 12) % 12;
+  return y2 + '-' + pad(m2 + 1) + '-' + pad(Math.min(d, ultimoGiornoMese(y2, m2)));
+}
+const arConservaFino = f => f.fine ? arAddMesi(f.fine, 120) : '';
+function arUltimoControllo(f){
+  let u = ymdValida(f.verifica) ? f.verifica : '';
+  for (const c of f.controlli || []) if (ymdValida(c.data) && c.data > u) u = c.data;
+  return u;
+}
+function arStato(f, T = oggi()){
+  const chiuso = !!f.fine, ultimo = arUltimoControllo(f), mesi = +f.mesi || arMesiMax(f);
+  const prossimo = !chiuso && f.continuativa && ultimo ? arAddMesi(ultimo, mesi) : '';
+  const doc = f.documento || {}, sd = ymdValida(doc.scadenza) ? doc.scadenza : '';
+  const docScaduto = !chiuso && !!sd && sd < T, docPresto = !chiuso && !!sd && !docScaduto && giorniTra(T, sd) <= AR_PRESTO;
+  const mancano = [];
+  if (!chiuso) {
+    if (!f.rischio) mancano.push('il rischio');
+    if (!ultimo) mancano.push('la data dell\'adeguata verifica');
+    if (!doc.numero && !sd) mancano.push('il documento d\'identità');
+    if (!ymdValida(f.dichiarazione)) mancano.push('la dichiarazione del cliente');
+  }
+  const scaduto = !!prossimo && prossimo < T, presto = !!prossimo && !scaduto && giorniTra(T, prossimo) <= AR_PRESTO;
+  const conserva = arConservaFino(f), finitaConservazione = chiuso && conserva && conserva < T;
+  let chiave, etichetta;
+  if (chiuso) { chiave = 'annullato'; etichetta = finitaConservazione ? 'Conservazione finita il ' + fmtBreve(conserva) : 'Incarico chiuso, conservare fino al ' + fmtBreve(conserva); }
+  else if (scaduto) { chiave = 'ritardo'; etichetta = 'Controllo scaduto'; }
+  else if (docScaduto) { chiave = 'ritardo'; etichetta = 'Documento scaduto'; }
+  else if (mancano.length) { chiave = 'attesa'; etichetta = 'Da completare'; }
+  else if (presto) { chiave = 'attesa'; etichetta = 'Controllo entro il ' + fmtBreve(prossimo); }
+  else { chiave = 'fatta'; etichetta = 'In regola'; }
+  return { chiuso, ultimo, mesi, prossimo, scaduto, presto, docScaduto, docPresto, mancano, conserva, finitaConservazione, chiave, etichetta,
+    attenzione: !chiuso && (scaduto || docScaduto) };
+}
+function contaAntiriciclaggioMenu(){
+  const n = (db.fascicoli || []).filter(f => arStato(f).attenzione).length;
+  return n ? '<span class="conta rosso" title="' + n + (n === 1 ? ' fascicolo con un controllo o un documento scaduto' : ' fascicoli con controlli o documenti scaduti') + '">' + n + '</span>' : '';
+}
+const arClientiSenza = () => db.clienti.filter(c => !fascicoloDi(c.id)).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+
+/* ---------- pagina ---------- */
+function renderAntiriciclaggio(pag){
+  if (!AR_FILTRI.some(x => x[0] === ui.arFiltro)) ui.arFiltro = 'controllare';
+  const T = oggi(), st = db.fascicoli.map(f => ({ f, s: arStato(f, T) }));
+  const conta = {
+    controllare: st.filter(x => !x.s.chiuso && (x.s.scaduto || x.s.presto || x.s.mancano.length)).length,
+    documenti: st.filter(x => x.s.docScaduto || x.s.docPresto).length,
+    senza: arClientiSenza().length
+  };
+  pag.innerHTML = '<div class="pag-testa cp-testa"><h1>Antiriciclaggio</h1>' +
+    '<div class="seg">' + AR_FILTRI.map(([k, n]) => '<button data-az="ar-filtro" data-v="' + k + '" class="' + (ui.arFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
+    '<button class="btn primario" data-az="ar-nuovo">Nuovo fascicolo</button></div>' +
+    '<div class="filtri"><input type="search" id="arCerca" placeholder="Cerca per cliente o prestazione" value="' + esc(ui.arCerca || '') + '" aria-label="Cerca fascicoli"><span id="arRiepilogo" class="riepilogo"></span></div>' +
+    '<div id="arCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
+  renderArCorpo();
+}
+function renderArCorpo(){
+  const el = $('#arCorpo');
+  if (!el) return;
+  const T = oggi(), q = norm((ui.arCerca || '').trim());
+  const tutti = db.fascicoli.map(f => ({ f, s: arStato(f, T) }));
+  const aperti = tutti.filter(x => !x.s.chiuso), att = aperti.filter(x => x.s.attenzione).length;
+  $('#arRiepilogo').innerHTML = db.fascicoli.length ? aperti.length + (aperti.length === 1 ? ' fascicolo aperto' : ' fascicoli aperti') + (att ? ', <b>' + att + ' con controlli o documenti scaduti</b>' : '') +
+    (conta => conta ? ', ' + conta + (conta === 1 ? ' cliente senza fascicolo' : ' clienti senza fascicolo') : '')(arClientiSenza().length) : '';
+  if (ui.arFiltro === 'senza') {
+    let L = arClientiSenza();
+    if (q) L = L.filter(c => norm(c.nome).includes(q));
+    el.innerHTML = '<div class="pag-corpo" style="padding-top:0;overflow:visible">' + (L.length ? '<table class="tab tab-ar-senza"><thead><tr><th>Cliente</th><th>Tipo</th><th>Servizi</th><th></th></tr></thead><tbody>' +
+      L.map(c => '<tr data-az="ar-nuovo" data-cliente="' + esc(c.id) + '"><td class="tt">' + esc(c.nome) + '</td><td>' + esc(c.tipo || '') + '</td><td>' + esc((c.servizi || []).join(', ')) + '</td><td class="dx"><span class="btn-testo">Apri il fascicolo</span></td></tr>').join('') + '</tbody></table>'
+      : '<div class="vuoto" style="padding:20px 10px">' + (q ? 'Nessun cliente corrisponde alla ricerca.' : 'Tutti i clienti hanno il fascicolo antiriciclaggio.') + '</div>') + '</div>';
+    return;
+  }
+  if (!db.fascicoli.length) {
+    el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:640px">Qui tieni il fascicolo antiriciclaggio di ogni cliente: prestazione, rischio effettivo, documento, titolare effettivo, dichiarazione del cliente e controlli. ' +
+      'Dal rischio GINEVRA ricava le misure (semplificate, ordinarie, rafforzate) e quando fare il prossimo controllo costante, e ti avvisa dei documenti scaduti. I fascicoli sono comuni a tutto lo studio.<br><br>' +
+      'Comincia da «Senza fascicolo»: ci sono i clienti in anagrafica che non ne hanno ancora uno.</div></div>';
+    return;
+  }
+  let L = tutti.filter(x => ui.arFiltro === 'chiusi' ? x.s.chiuso : ui.arFiltro === 'tutti' ? !x.s.chiuso : ui.arFiltro === 'documenti' ? x.s.docScaduto || x.s.docPresto : !x.s.chiuso && (x.s.scaduto || x.s.presto || x.s.mancano.length));
+  if (q) L = L.filter(x => norm([nomeCliente(x.f.clienteId), x.f.prestazione, x.f.titolare].join(' ')).includes(q));
+  const peso = s => s.scaduto ? 0 : s.docScaduto ? 1 : s.presto ? 2 : s.mancano.length ? 3 : 4;
+  L.sort((a, b) => ui.arFiltro === 'chiusi' ? (b.f.fine || '').localeCompare(a.f.fine || '') : peso(a.s) - peso(b.s) || (a.s.prossimo || '9999').localeCompare(b.s.prossimo || '9999') || nomeCliente(a.f.clienteId).localeCompare(nomeCliente(b.f.clienteId), 'it'));
+  const righe = L.map(({ f, s }) => {
+    const r = arRischio(f.rischio), doc = f.documento || {};
+    const pross = s.chiuso ? '<span class="sotto">' + esc(s.etichetta) + '</span>' : s.prossimo ? '<span class="etichetta-data ' + (s.scaduto ? 'rosso' : s.presto ? 'ambra' : '') + '">' + fmtBreve(s.prossimo) + (s.scaduto ? ', scaduto' : '') + '</span>' : '<span class="sotto">' + (f.continuativa ? 'manca la verifica' : 'prestazione una tantum') + '</span>';
+    const docH = doc.scadenza ? '<span class="' + (s.docScaduto ? 'cp-rosso' : s.docPresto ? 'ar-ambra' : '') + '">' + esc(doc.tipo || 'Documento') + (s.docScaduto ? ' scaduto il ' : ' fino al ') + fmtBreve(doc.scadenza) + '</span>' : doc.numero ? esc(doc.tipo || 'Documento') : '<span class="sotto">manca</span>';
+    return '<tr class="' + (s.chiuso ? 'chiuso' : '') + '" data-apri="fascicolo" data-id="' + esc(f.id) + '"><td class="tt">' + esc(nomeCliente(f.clienteId) || 'Cliente eliminato') + (f.pep ? ' <span class="pill ritardo" title="Persona politicamente esposta">PEP</span>' : '') + '</td>' +
+      '<td>' + esc(f.prestazione || '') + (f.continuativa ? '' : '<span class="sotto">una tantum</span>') + '</td>' +
+      '<td>' + (r ? '<span class="ar-rischio r' + r[0] + '">' + r[0] + ' ' + esc(r[1].toLowerCase()) + '</span><span class="sotto">misure ' + esc(arMisure(f)) + '</span>' : '<span class="sotto">da valutare</span>') + '</td>' +
+      '<td class="num">' + (s.ultimo ? fmtBreve(s.ultimo) : '') + '</td><td>' + pross + '</td><td>' + docH + '</td>' +
+      '<td><span class="pill ' + s.chiave + '">' + esc(s.chiuso ? 'Chiuso' : s.etichetta) + '</span>' + (s.mancano.length && !s.chiuso ? '<span class="sotto">manca ' + esc(elencoNomi(s.mancano)) + '</span>' : '') + ((f.messaggi || []).length ? '<span class="sotto msg-ultimo">' + htmlUltimoMessaggio(f) + '</span>' : '') + '</td>' +
+      '<td class="cp-az">' + (s.chiuso ? '' : '<button class="btn-ico piccolo av-msg" data-az="msg-fascicolo" data-id="' + esc(f.id) + '" title="Chiedi al cliente documento o dichiarazione" aria-label="Scrivi al cliente">' + ICONE.messaggio + '</button>') + '</td></tr>';
+  }).join('');
+  const vuoto = q ? 'Nessun fascicolo corrisponde alla ricerca.' : ({ controllare: 'Niente da controllare: i fascicoli aperti sono in regola.', documenti: 'Nessun documento scaduto o in scadenza.', chiusi: 'Nessun incarico chiuso.', tutti: 'Nessun fascicolo aperto.' })[ui.arFiltro];
+  el.innerHTML = '<div class="pag-corpo" style="padding-top:0;overflow:visible"><table class="tab tab-ar"><thead><tr><th>Cliente</th><th>Prestazione</th><th>Rischio</th><th>Ultimo controllo</th><th>Prossimo controllo</th><th>Documento</th><th>Situazione</th><th></th></tr></thead><tbody>' + righe + '</tbody></table>' +
+    (L.length ? '' : '<div class="vuoto" style="padding:20px 10px">' + vuoto + '</div>') + '</div>';
+}
+
+/* ---------- finestra del fascicolo ---------- */
+function apriFascicolo(id, preset){
+  const fx = id ? fascicolo(id) : null;
+  if (id && !fx) return;
+  if (!fx && preset && preset.clienteId && fascicoloDi(preset.clienteId)) return apriFascicolo(fascicoloDi(preset.clienteId).id);
+  const v = fx ? JSON.parse(JSON.stringify(fx)) : Object.assign({ clienteId: '', prestazione: '', continuativa: true, inizio: '', verifica: oggi(), rischio: 0, mesi: 0, documento: { tipo: AR_DOCUMENTI[0], numero: '', scadenza: '' },
+    titolare: '', pep: false, scopo: '', dichiarazione: '', controlli: [], fine: '', note: '' }, preset || {});
+  v.documento = Object.assign({ tipo: AR_DOCUMENTI[0], numero: '', scadenza: '' }, v.documento || {});
+  let controlli = (v.controlli || []).map(c => Object.assign({ id: uid(), data: '', rischio: v.rischio || 0, note: '' }, c));
+  let mesiToccati = !!(fx && fx.mesi);
+  const cl = cliente(v.clienteId), comune = studio.utente && (!fx || voceComune(fx));
+  const box = apriFinestra('<form class="frm ar-frm" id="frmAr" autocomplete="off" novalidate>' +
+    '<div class="frm-testa"><h2>' + (fx ? 'Antiriciclaggio: ' + esc(nomeCliente(fx.clienteId) || 'fascicolo') : 'Nuovo fascicolo antiriciclaggio') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    (comune ? '<div class="frm-avviso cond-info">' + ICONE.condiviso + '<span>' + (fx && diAltri(fx) ? 'Aperto da <b>' + esc(nomeUtente(fx.proprietario)) + '</b>. ' : '') +
+      'I fascicoli antiriciclaggio sono comuni a tutto lo studio: li vedono e li possono aggiornare anche ' + esc(elencoNomi(altriUtenti(studio.utente).map(nomeUtente))) + '.</span></div>' : '') +
+    '<label>Cliente' + htmlCliente(v.clienteId) + '</label><div class="frm-avviso" id="arGia" hidden></div>' +
+    '<div class="riga"><label>Prestazione<input name="prestazione" list="arPrestazioni" value="' + esc(v.prestazione || '') + '" placeholder="Tenuta della contabilità"></label>' +
+      '<label class="chk ar-chk"><input type="checkbox" name="continuativa"' + (v.continuativa ? ' checked' : '') + '> Prestazione continuativa (con controllo costante)</label></div>' +
+    '<datalist id="arPrestazioni">' + AR_PRESTAZIONI.map(p => '<option value="' + esc(p) + '">').join('') + '</datalist>' +
+    '<div class="riga tre"><label>Incarico dal<input type="date" name="inizio" value="' + esc(v.inizio || '') + '"></label><label>Adeguata verifica il<input type="date" name="verifica" value="' + esc(v.verifica || '') + '"></label>' +
+      '<label>Dichiarazione del cliente il<input type="date" name="dichiarazione" value="' + esc(v.dichiarazione || '') + '"></label></div>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Rischio effettivo</span><div class="ar-rischi" role="radiogroup" aria-label="Rischio effettivo">' +
+      AR_RISCHI.map(([n, nome, mis, mesi]) => '<label class="ar-r r' + n + '"><input type="radio" name="rischio" value="' + n + '"' + (+v.rischio === n ? ' checked' : '') + '><b>' + n + ' ' + esc(nome) + '</b><span>misure ' + mis + ', controllo almeno ogni ' + (n === 4 ? '6–12' : mesi) + ' mesi</span></label>').join('') + '</div></div>' +
+    '<div class="riga"><label>Controllo costante ogni<select name="mesi">' + AR_MESI.map(m => '<option value="' + m + '"' + ((+v.mesi || arMesiMax(v)) === m ? ' selected' : '') + '>' + m + ' mesi</option>').join('') + '</select></label>' +
+      '<label class="chk ar-chk"><input type="checkbox" name="pep"' + (v.pep ? ' checked' : '') + '> Persona politicamente esposta (PEP)</label></div>' +
+    '<div class="nota-calcolo" id="arNota"></div>' +
+    '<div class="riga tre"><label>Documento<select name="docTipo">' + AR_DOCUMENTI.map(d => '<option' + (d === v.documento.tipo ? ' selected' : '') + '>' + esc(d) + '</option>').join('') + '</select></label>' +
+      '<label>Numero<input name="docNumero" value="' + esc(v.documento.numero || '') + '" spellcheck="false"></label><label>Scade il<input type="date" name="docScadenza" value="' + esc(v.documento.scadenza || '') + '"></label></div>' +
+    '<label>Titolare effettivo<input name="titolare" value="' + esc(v.titolare || '') + '" placeholder="' + (cl && /persona fisica/i.test(cl.tipo || '') ? 'Il cliente stesso' : 'Nome e codice fiscale di chi possiede o controlla la società') + '"></label>' +
+    '<label>Scopo e natura della prestazione<textarea name="scopo" rows="2" placeholder="Per esempio: adempimenti contabili e fiscali dell\'attività d\'impresa">' + esc(v.scopo || '') + '</textarea></label>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Controlli</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab ar-ctr"><colgroup><col style="width:170px"><col style="width:210px"><col><col style="width:40px"></colgroup>' +
+      '<thead><tr><th>Data</th><th>Rischio</th><th>Esito e note</th><th></th></tr></thead><tbody id="arControlli"></tbody></table></div>' +
+      '<div class="rate-piede"><button type="button" class="btn-testo" data-az="ar-agg-ctr">Registra un controllo oggi</button><span id="arProssimo"></span></div></div></div>' +
+    '<div class="riga"><label>Fine dell\'incarico<input type="date" name="fine" value="' + esc(v.fine || '') + '"></label><span class="frm-nota" id="arConserva"></span></div>' +
+    '<label>Note<textarea name="note" rows="2">' + esc(v.note || '') + '</textarea></label>' +
+    (fx && (fx.messaggi || []).length ? '<p class="frm-nota msg-log">' + htmlUltimoMessaggio(fx, true) + '</p>' : '') +
+    '<div class="frm-avviso rosso" id="arErrore" hidden></div>' +
+    '<div class="frm-piede">' + (fx ? '<button type="button" class="btn-testo pericolo" data-az="ar-elimina">Elimina</button><button type="button" class="btn-testo" data-az="ar-messaggio">Scrivi al cliente</button>' +
+      (PROVA ? '' : '<button type="button" class="btn-testo" data-az="ar-pdf">Salva in PDF</button>') : '') +
+      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (fx ? 'Salva modifiche' : 'Apri il fascicolo') + '</button></div></form>', { classe: 'larga' });
+  const f = $('#frmAr', box);
+  attivaCombo(box);
+  const rischio = () => +((f.querySelector('[name=rischio]:checked') || {}).value || 0);
+  const leggiCtr = () => $$('#arControlli tr[data-id]', box).map(tr => ({ id: tr.dataset.id, data: $('.c-data', tr).value, rischio: +$('.c-rischio', tr).value || 0, note: $('.c-note', tr).value, da: tr.dataset.da || '' }));
+  const statoForm = () => ({ continuativa: f.continuativa.checked, verifica: f.verifica.value, rischio: rischio(), mesi: +f.mesi.value, pep: f.pep.checked, controlli: leggiCtr(),
+    documento: { tipo: f.docTipo.value, numero: f.docNumero.value.trim(), scadenza: f.docScadenza.value }, dichiarazione: f.dichiarazione.value, fine: f.fine.value });
+  const disegnaCtr = () => {
+    $('#arControlli', box).innerHTML = controlli.length ? controlli.map((c, i) => '<tr data-id="' + esc(c.id) + '" data-da="' + esc(c.da || '') + '"><td><input type="date" class="c-data" value="' + esc(c.data) + '" aria-label="Data del controllo ' + (i + 1) + '"></td>' +
+      '<td><select class="c-rischio" aria-label="Rischio al controllo ' + (i + 1) + '"><option value="0">—</option>' + AR_RISCHI.map(r => '<option value="' + r[0] + '"' + (+c.rischio === r[0] ? ' selected' : '') + '>' + r[0] + ' ' + r[1].toLowerCase() + '</option>').join('') + '</select></td>' +
+      '<td><input class="c-note" value="' + esc(c.note || '') + '" placeholder="Dati confermati, nessuna anomalia…" aria-label="Note del controllo ' + (i + 1) + '"></td>' +
+      '<td><button type="button" class="btn-ico piccolo" data-az="ar-togli-ctr" title="Togli questo controllo" aria-label="Togli il controllo ' + (i + 1) + '">×</button></td></tr>').join('')
+      : '<tr><td colspan="4" class="vuoto-rate">Nessun controllo dopo l\'adeguata verifica. A ogni controllo costante registralo qui: il prossimo si calcola da lì.</td></tr>';
+    aggiorna();
+  };
+  const aggiorna = () => {
+    const s = statoForm(), st = arStato(s), r = arRischio(s.rischio), max = arMesiMax(s), parti = [];
+    if (r) parti.push('Misure di adeguata verifica <b>' + (s.pep ? 'rafforzate' : r[2]) + '</b>' + (s.pep && r[2] !== 'rafforzate' ? ' (per una PEP la verifica è sempre rafforzata)' : '') + '.');
+    else parti.push('Scegli il rischio effettivo, come risulta dalla valutazione del rischio (modulo del CNDCEC).');
+    if (r && s.mesi > max) parti.push('<span class="cp-rosso">Con questo rischio il controllo va fatto almeno ogni ' + max + ' mesi.</span>');
+    if (s.rischio === 4 && s.mesi === 12 && !s.pep) parti.push('Rischio molto significativo: valuta un controllo ogni 6 mesi.');
+    $('#arNota', box).innerHTML = parti.join(' ');
+    $('#arProssimo', box).innerHTML = s.fine ? '' : !s.continuativa ? 'Prestazione una tantum: niente controllo costante.' : st.prossimo ? 'Prossimo controllo: <b' + (st.scaduto ? ' class="cp-rosso"' : '') + '>' + esc(fmtGiornoMeseAnno(st.prossimo)) + '</b>' + (st.scaduto ? ', scaduto' : '') : 'Scrivi la data dell\'adeguata verifica.';
+    $('#arConserva', box).textContent = s.fine ? 'Fascicolo da conservare fino al ' + fmtGiornoMeseAnno(arConservaFino(s)) + ' (10 anni dalla fine della prestazione).' : '';
+    const sd = s.documento.scadenza;
+    f.docScadenza.classList.toggle('errore', !!sd && sd < oggi() && !s.fine);
+  };
+  const controllaGia = () => {
+    const cid = f.clienteId.value, g = cid ? fascicoloDi(cid) : null, el = $('#arGia', box);
+    el.hidden = !(g && (!fx || g.id !== fx.id));
+    if (!el.hidden) el.innerHTML = nomeCliente(cid) + ' ha già il fascicolo antiriciclaggio. <button type="button" class="btn-testo" data-az="ar-apri-gia" data-id="' + esc(g.id) + '">Aprilo</button>';
+    const t = cliente(cid);
+    f.titolare.placeholder = t && /persona fisica/i.test(t.tipo || '') ? 'Il cliente stesso' : 'Nome e codice fiscale di chi possiede o controlla la società';
+  };
+  box.addEventListener('cambiocliente', () => { controllaGia(); box.dataset.modificata = '1'; });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.classList.contains('combo-in')) e.preventDefault(); });
+  f.addEventListener('input', aggiorna);
+  f.addEventListener('change', e => {
+    if (e.target.name === 'mesi') mesiToccati = true;
+    if ((e.target.name === 'rischio' || e.target.name === 'pep') && !mesiToccati) f.mesi.value = String(arMesiMax(statoForm()));
+    aggiorna();
+  });
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]');
+    if (!b || !box.contains(b)) return;
+    const az = b.dataset.az;
+    if (az === 'ar-agg-ctr') { controlli = leggiCtr(); controlli.push({ id: uid(), data: oggi(), rischio: rischio(), note: '', da: studio.utente || '' }); disegnaCtr(); box.dataset.modificata = '1'; $$('#arControlli .c-note', box).pop().focus(); }
+    else if (az === 'ar-togli-ctr') { controlli = leggiCtr().filter(c => c.id !== b.closest('tr').dataset.id); disegnaCtr(); box.dataset.modificata = '1'; }
+    else if (az === 'ar-apri-gia') apriFascicolo(b.dataset.id);
+    else if (az === 'ar-messaggio') { if (box.dataset.modificata) toast('Salva prima le modifiche del fascicolo: il messaggio usa i dati salvati.'); else apriMessaggio('fascicolo', fx.id); }
+    else if (az === 'ar-pdf') { if (box.dataset.modificata) toast('Salva prima le modifiche: il PDF usa i dati salvati.'); else arSalvaPdf(fx); }
+    else if (az === 'ar-elimina') {
+      const s = arStato(fx);
+      const testo = s.chiuso && !s.finitaConservazione ? 'Attenzione: va conservato fino al ' + fmtGiornoMeseAnno(s.conserva) + '. ' : !s.chiuso ? 'Se l\'incarico è finito, invece, scrivi la data di fine: il fascicolo resta da conservare per 10 anni. ' : '';
+      if (!await conferma('Eliminare il fascicolo di ' + (nomeCliente(fx.clienteId) || 'questo cliente') + '?', testo + 'Sparisce per tutto lo studio.', 'Elimina', true)) return;
+      const annulla = istantanea();
+      db.fascicoli = db.fascicoli.filter(x => x.id !== fx.id);
+      salva(); chiudiFinestra(true); render(); annulla('Fascicolo antiriciclaggio eliminato');
+    }
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(f), err = m => { const x = $('#arErrore', box); x.textContent = m; x.hidden = false; x.scrollIntoView({ block: 'nearest' }); };
+    $('#arErrore', box).hidden = true;
+    if (!String(fd.get('clienteNome') || '').trim()) return err('Scegli il cliente.');
+    for (const [k, nome] of [['inizio', 'dell\'inizio dell\'incarico'], ['verifica', 'dell\'adeguata verifica'], ['dichiarazione', 'della dichiarazione'], ['docScadenza', 'di scadenza del documento'], ['fine', 'di fine incarico']])
+      if (fd.get(k) && !ymdValida(String(fd.get(k)))) return err('La data ' + nome + ' non è valida.');
+    if (fd.get('fine') && fd.get('inizio') && String(fd.get('fine')) < String(fd.get('inizio'))) return err('La fine dell\'incarico è prima dell\'inizio.');
+    const ctr = [];
+    for (const [i, c] of leggiCtr().entries()) {
+      if (!c.data && !c.note.trim()) continue;
+      if (!ymdValida(c.data)) return err('Scrivi la data del controllo ' + (i + 1) + '.');
+      const o = { id: c.id, data: c.data, rischio: c.rischio, note: c.note.trim() };
+      if (c.da) o.da = c.da;
+      ctr.push(o);
+    }
+    ctr.sort((a, b) => a.data.localeCompare(b.data));
+    const nuovi = [], cid0 = String(fd.get('clienteId') || '');
+    const g = cid0 ? fascicoloDi(cid0) : null;
+    if (g && (!fx || g.id !== fx.id)) return err(nomeCliente(cid0) + ' ha già il fascicolo antiriciclaggio: aprilo e aggiornalo.');
+    const annulla = istantanea();
+    const dati = { clienteId: risolviCliente(fd, nuovi), prestazione: String(fd.get('prestazione') || '').trim(), continuativa: f.continuativa.checked, inizio: String(fd.get('inizio') || ''),
+      verifica: String(fd.get('verifica') || ''), rischio: rischio(), mesi: +f.mesi.value, pep: f.pep.checked,
+      documento: { tipo: f.docTipo.value, numero: f.docNumero.value.trim(), scadenza: String(fd.get('docScadenza') || '') },
+      titolare: String(fd.get('titolare') || '').trim(), scopo: String(fd.get('scopo') || '').trim(), dichiarazione: String(fd.get('dichiarazione') || ''), controlli: ctr,
+      fine: String(fd.get('fine') || ''), note: String(fd.get('note') || '').trim() };
+    let x = fx;
+    if (fx) Object.assign(fx, dati, { modificato: adessoIso() });
+    else { x = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.fascicoli.push(x); }
+    salva(); chiudiFinestra(true); render();
+    const s = arStato(x);
+    let msg = (fx ? 'Fascicolo salvato' : 'Fascicolo aperto') + ': ' + (nomeCliente(x.clienteId) || '');
+    if (s.chiuso) msg += ', da conservare fino al ' + fmtGiornoMeseAnno(s.conserva);
+    else if (s.prossimo) msg += ', prossimo controllo ' + fmtGiornoMeseAnno(s.prossimo);
+    if (!s.chiuso && s.mancano.length) msg += '. Manca ' + elencoNomi(s.mancano);
+    if (nuovi.length) msg += '. Nuovo cliente in anagrafica: ' + nuovi.join(', ');
+    annulla(msg);
+  });
+  disegnaCtr(); controllaGia();
+}
+
+/* ---------- scheda del cliente ---------- */
+function arHtmlSchedaCliente(c){
+  const f = fascicoloDi(c.id);
+  if (!f) return '<section><h3>Antiriciclaggio</h3><div class="vuoto">Nessun fascicolo.</div><button class="btn-testo" data-az="ar-nuovo" data-cliente="' + esc(c.id) + '">Apri il fascicolo</button></section>';
+  const s = arStato(f), r = arRischio(f.rischio);
+  return '<section><h3>Antiriciclaggio</h3><div class="compiti"><div class="compito" data-apri="fascicolo" data-id="' + esc(f.id) + '"><div class="compito-testo"><b>' + (r ? 'Rischio ' + r[0] + ' ' + esc(r[1].toLowerCase()) + ', misure ' + esc(arMisure(f)) : 'Rischio da valutare') + '</b>' +
+    '<span>' + esc(s.chiuso ? s.etichetta : [s.prossimo ? 'prossimo controllo ' + fmtBreve(s.prossimo) + (s.scaduto ? ' (scaduto)' : '') : '', s.docScaduto ? 'documento scaduto' : '', s.mancano.length ? 'manca ' + elencoNomi(s.mancano) : ''].filter(Boolean).join(', ') || 'in regola') + '</span></div>' +
+    '<span class="pill ' + s.chiave + '">' + esc(s.chiuso ? 'Chiuso' : s.etichetta) + '</span></div></div></section>';
+}
+
+/* ---------- PDF del fascicolo ---------- */
+function arPdf(f){
+  const I = new ProspettoPdf(v => fmtEuro(v)), s = arStato(f), cl = cliente(f.clienteId), r = arRischio(f.rischio), doc = f.documento || {}, nome = cl ? cl.nome : 'Cliente';
+  const titolo = 'Fascicolo antiriciclaggio';
+  I.intestazione(db.settings.studio || '', titolo, nome + '. Stampato il ' + fmtGiornoMeseAnno(oggi()) + '.');
+  const g = [['Cliente', nome]];
+  if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
+  if (cl && cl.piva) g.push(['Partita IVA', cl.piva]);
+  g.push(['Prestazione', (f.prestazione || '—') + (f.continuativa ? ' (continuativa)' : ' (una tantum)')], ['Incarico dal', f.inizio ? msgData(f.inizio) : '—'], ['Adeguata verifica', f.verifica ? msgData(f.verifica) : '—'],
+    ['Rischio effettivo', r ? r[0] + ' ' + r[1].toLowerCase() : 'da valutare'], ['Misure', r || f.pep ? arMisure(f) : '—'], ['Controllo costante', f.continuativa ? 'ogni ' + s.mesi + ' mesi' : 'non previsto'],
+    ['Prossimo controllo', s.prossimo ? msgData(s.prossimo) : '—'], ['PEP', f.pep ? 'sì' : 'no'], ['Titolare effettivo', f.titolare || '—'],
+    ['Documento', [doc.tipo, doc.numero ? 'n. ' + doc.numero : '', doc.scadenza ? 'scade il ' + msgData(doc.scadenza) : ''].filter(Boolean).join(', ') || '—'],
+    ['Dichiarazione del cliente', f.dichiarazione ? msgData(f.dichiarazione) : 'non ancora ricevuta']);
+  if (f.fine) g.push(['Fine incarico', msgData(f.fine)], ['Conservare fino al', msgData(s.conserva)]);
+  I.griglia(g);
+  if (f.scopo) I.sezione({ titolo: 'Scopo e natura della prestazione', righe: [[f.scopo, '']] });
+  const ctr = [{ data: f.verifica, rischio: f.rischio, note: 'Adeguata verifica' }].filter(x => x.data).concat(f.controlli || []);
+  if (ctr.length) I.sezione({ titolo: 'Verifiche e controlli', tabella: { colonne: ['Data', 'Rischio', '', '', 'Esito e note'], righe: ctr.map(c => [msgData(c.data), arRischio(c.rischio) ? c.rischio + ' ' + arRischio(c.rischio)[1].toLowerCase() : '—', '', '', c.note || '']) } });
+  const note = [];
+  if (s.mancano.length) note.push('Da completare: ' + elencoNomi(s.mancano) + '.');
+  if (f.note) note.push(f.note);
+  note.push('Misure e periodicità secondo le Regole tecniche CNDCEC (d.lgs. 231/2007): rischio 1–2 misure semplificate e controllo almeno ogni 36 mesi, 3 ordinarie e 24 mesi, 4 rafforzate e 6–12 mesi. Conservazione: 10 anni dalla fine della prestazione.');
+  I.note(note);
+  return { byte: I.chiudi(titolo + ' - ' + nome), nome: 'Antiriciclaggio - ' + nome };
+}
+async function arSalvaPdf(f){ const { byte, nome } = arPdf(f); return pgEsitoPdf(await salvaPdf(nome, byte)); }
+
+Object.assign(AZIONI, {
+  'ar-filtro': b => { ui.arFiltro = b.dataset.v; salvaVista(); render(); },
+  'ar-nuovo': b => apriFascicolo(null, b && b.dataset.cliente ? { clienteId: b.dataset.cliente } : null),
+  'msg-fascicolo': b => apriMessaggio('fascicolo', b.dataset.id)
+});
+document.addEventListener('input', e => { if (e.target.id === 'arCerca') { ui.arCerca = e.target.value; renderArCorpo(); } });
 </script>
 </body>
 </html>
