@@ -1695,6 +1695,17 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 @media (max-width:760px){.cp-cal-scegli .cp-cal-lung{display:none}.cp-cal-scegli .cp-cal-ini{display:inline}}
 .cp-cal-m.pregresso{background:repeating-linear-gradient(135deg,#CFE8D6 0 5px,#DCEFE1 5px 10px);border-color:#B5DABF}
 .cp-cal-leg i.pre{background:repeating-linear-gradient(135deg,#CFE8D6 0 3px,#E4F3E8 3px 6px);border:1px solid #9CCBAA}
+/* totali in alto nei compensi */
+.cp-somme{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px 22px;padding:10px 24px 12px;border-bottom:1px solid var(--riga);flex:none}
+.cp-somme:empty{display:none}
+.cp-somme-testa{display:flex;flex-direction:column;justify-content:center;font-weight:600;font-size:13.5px;color:var(--inchiostro);margin-right:6px;min-width:150px}
+.cp-somme-testa small{font-weight:400;color:var(--testo-3);font-size:12px}
+.cp-somma{display:flex;flex-direction:column;gap:1px}
+.cp-somma span{font-size:12px;color:var(--testo-3)}
+.cp-somma b{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:16px;font-weight:500;color:var(--inchiostro);white-space:nowrap}
+.cp-somma.forte b{font-weight:700}
+.cp-somma.rosso b{color:var(--rosso);font-weight:700}
+@media (max-width:760px){.cp-somme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 14px;gap:8px 12px}.cp-somme-testa{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:0 8px;align-items:baseline;min-width:0}.cp-somma b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1742,7 +1753,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.28.1';
+const VERSIONE_APP = '1.28.2';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -14829,9 +14840,20 @@ function renderCompensi(pag){
     '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
       (conAnno ? '<label class="cp-anno">Anno<select id="cpAnno"><option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti</option>' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></label>' : '') +
-      '<span id="cpRiepilogo" class="riepilogo"></span><span class="cp-filtri-az"><button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
+      '<span class="cp-filtri-az"><button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
+    '<div class="cp-somme" id="cpSomme" aria-live="polite"></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
+}
+/* i totali in alto: imponibile, IVA e totale delle fatture che si vedono (le annullate non si contano), poi incassato e da incassare */
+function cpHtmlSomme(L, titolo){
+  const A = L.filter(x => !x.p.annullata);
+  if (!A.length) return '';
+  const s = k => A.reduce((t, x) => t + x.st.C[k], 0), sc = A.filter(x => x.st.scaduta).reduce((t, x) => t + x.st.C.residuo, 0), ann = L.length - A.length;
+  const box = (et, v, cls) => '<div class="cp-somma' + (cls ? ' ' + cls : '') + '"><span>' + et + '</span><b>' + fmtEuro(v) + '</b></div>';
+  return '<div class="cp-somme-testa">' + esc(titolo) + (ann ? '<small>' + ann + (ann === 1 ? ' annullata esclusa' : ' annullate escluse') + '</small>' : '') + '</div>' +
+    box('Imponibile', s('imponibile')) + box('IVA', s('iva')) + box('Totale', s('totale'), 'forte') + box('Incassato', s('incassato')) + box('Da incassare', s('residuo'), s('residuo') ? 'forte' : '') +
+    (sc ? box('di cui scaduto', sc, 'rosso') : '');
 }
 function renderCpCorpo(){
   const el = $('#cpCorpo');
@@ -14839,17 +14861,8 @@ function renderCpCorpo(){
   const T = oggi(), conAnno = !['aperte', 'scadute'].includes(ui.cpFiltro);
   const tutte = db.parcelle.map(p => ({ p, st: cpStato(p, T) }));
   const nellAnno = x => ui.cpAnno === 'tutti' || String(x.p.anno) === String(ui.cpAnno);
-  const somma = (L, k) => L.reduce((t, x) => t + x.st.C[k], 0);
-  const rie = $('#cpRiepilogo');
-  if (!conAnno) {
-    const ap = tutte.filter(x => !x.st.chiuso), sc = ap.filter(x => x.st.scaduta);
-    rie.innerHTML = ap.length ? ap.length + (ap.length === 1 ? ' fattura da incassare' : ' fatture da incassare') + ', in tutto ' + fmtEuro(somma(ap, 'residuo')) +
-      (sc.length ? ', <b>' + fmtEuro(somma(sc, 'residuo')) + ' scaduti</b>' : '') : '';
-  } else {
-    const A = tutte.filter(x => nellAnno(x) && !x.p.annullata);
-    rie.innerHTML = A.length ? (ui.cpAnno === 'tutti' ? 'In tutto' : 'Fatture del ' + ui.cpAnno) + ': ' + A.length + ', fatturato ' + fmtEuro(somma(A, 'totale')) +
-      ', incassato ' + fmtEuro(somma(A, 'incassato')) + ', da incassare ' + fmtEuro(somma(A, 'residuo')) : '';
-  }
+  const som = $('#cpSomme'), nF = n => n + (n === 1 ? ' fattura' : ' fatture'), anno = ui.cpAnno === 'tutti' ? '' : ' del ' + ui.cpAnno;
+  if (som) som.innerHTML = '';
   if (!db.parcelle.length) {
     el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:620px">Qui tieni il conto dei compensi dello studio: le fatture, quanto è stato incassato e chi deve ancora pagare. ' +
       'Le fatture sono comuni a tutto lo studio.<br><br>Registra una fattura con «Nuova fattura» e segna nel calendario del cliente il trimestre che fatturi: la volta dopo si vede subito che è già fatturato. ' +
@@ -14857,10 +14870,18 @@ function renderCpCorpo(){
       'GINEVRA non manda la fattura elettronica: registra qui le fatture che emettete.</div></div>';
     return;
   }
-  if (ui.cpFiltro === 'riepilogo') { el.innerHTML = cpHtmlRiepilogo(tutte.filter(nellAnno)); return; }
+  if (ui.cpFiltro === 'riepilogo') {
+    const A = tutte.filter(nellAnno);
+    if (som) som.innerHTML = cpHtmlSomme(A, nF(A.filter(x => !x.p.annullata).length) + (anno || ' in tutto'));
+    el.innerHTML = cpHtmlRiepilogo(A); return;
+  }
   const q = norm((ui.cpCerca || '').trim());
   let lista = tutte.filter(x => ui.cpFiltro === 'aperte' ? !x.st.chiuso : ui.cpFiltro === 'scadute' ? x.st.scaduta : ui.cpFiltro === 'incassate' ? x.st.chiave === 'fatta' && nellAnno(x) : nellAnno(x));
   if (q) lista = lista.filter(x => norm([cpNumero(x.p), nomeCliente(x.p.clienteId), x.p.note].concat((x.p.voci || []).map(v => v.descrizione)).join(' ')).includes(q));
+  if (som) {
+    const n = lista.filter(x => !x.p.annullata).length;
+    som.innerHTML = cpHtmlSomme(lista, nF(n) + ({ aperte: ' da incassare', scadute: ' scadute', incassate: ' incassate' + anno, tutte: anno || ' in tutto' })[ui.cpFiltro] + (q ? ', con la ricerca' : ''));
+  }
   lista.sort(conAnno ? (a, b) => (b.p.data || '').localeCompare(a.p.data || '') || b.p.numero - a.p.numero
     : (a, b) => (a.p.scadenza || '9999').localeCompare(b.p.scadenza || '9999') || a.p.numero - b.p.numero);
   const doppie = new Set();
