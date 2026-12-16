@@ -1669,7 +1669,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.25.0';
+const VERSIONE_APP = '1.26.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -3037,14 +3037,14 @@ function avvisaNovita(lista){
     const x = n[0];
     if (x.tipo === 'cliente') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto il cliente ', modificato: ' ha modificato la scheda del cliente ', eliminato: ' ha eliminato il cliente ', tolto: ' ha tolto il cliente ' })[x.cosa] + '«' + x.titolo + '»');
     if (x.tipo === 'fascicolo') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aperto il fascicolo antiriciclaggio ', modificato: ' ha aggiornato il fascicolo antiriciclaggio ', eliminato: ' ha eliminato il fascicolo antiriciclaggio ', tolto: ' ha tolto il fascicolo antiriciclaggio ' })[x.cosa] + x.titolo);
-    if (x.tipo === 'parcella') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato la parcella ', modificato: ' ha aggiornato la parcella ', eliminato: ' ha eliminato la parcella ', tolto: ' ha tolto la parcella ' })[x.cosa] + x.titolo);
-    if (x.tipo === 'onorario') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto l\'onorario pattuito ', modificato: ' ha modificato l\'onorario pattuito ', eliminato: ' ha eliminato l\'onorario pattuito ', tolto: ' ha tolto l\'onorario pattuito ' })[x.cosa] + x.titolo);
+    if (x.tipo === 'parcella') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato la fattura ', modificato: ' ha aggiornato la fattura ', eliminato: ' ha eliminato la fattura ', tolto: ' ha tolto la fattura ' })[x.cosa] + x.titolo);
+    if (x.tipo === 'onorario') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto il compenso pattuito ', modificato: ' ha modificato il compenso pattuito ', eliminato: ' ha eliminato il compenso pattuito ', tolto: ' ha tolto il compenso pattuito ' })[x.cosa] + x.titolo);
     if (x.tipo === 'avviso') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato l\'avviso bonario ', modificato: ' ha aggiornato l\'avviso bonario ', eliminato: ' ha eliminato l\'avviso bonario ', tolto: ' ha tolto l\'avviso bonario ' })[x.cosa] + x.titolo);
     const cosa = x.tipo === 'evento' ? 'l\'impegno' : 'la richiesta';
     return toast(nomeUtente(x.da) + ({ nuovo: ' ha condiviso con te ', modificato: ' ha modificato ', eliminato: ' ha eliminato ', tolto: ' non condivide più con te ' })[x.cosa] + cosa + ' «' + x.titolo + '»');
   }
   const conta = (tipo, uno, tanti) => { const k = n.filter(x => x.tipo === tipo).length; return k ? k + ' ' + (k === 1 ? uno : tanti) : ''; };
-  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'parcella', 'parcelle'), conta('onorario', 'onorario pattuito', 'onorari pattuiti'), conta('fascicolo', 'fascicolo antiriciclaggio', 'fascicoli antiriciclaggio'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste')].filter(Boolean);
+  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'fattura', 'fatture'), conta('onorario', 'compenso pattuito', 'compensi pattuiti'), conta('fascicolo', 'fascicolo antiriciclaggio', 'fascicoli antiriciclaggio'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste')].filter(Boolean);
   toast('Novità da ' + chi + ': ' + elencoNomi(parti) + ' (nuovi, modificati o eliminati).');
 }
 let controlloInCorso = false;
@@ -4574,7 +4574,7 @@ function caricaEsempio(){
   c = calcolaScadenzaAvviso(t(-140), 60);
   av({ clienteId: C.rossi, codiceAtto: '05172839460', importo: 31200, ricevuto: t(-140), scadenza: c.effettiva, stato: 'pagato', pagatoIl: addDaysYmd(c.effettiva, -6) });
 
-  // COMPENSI: onorari pattuiti e qualche parcella dei mesi passati (una scaduta, una incassata in parte)
+  // COMPENSI: compensi pattuiti e qualche fattura dei mesi passati (una scaduta, una incassata in parte)
   const m0 = T.slice(0, 7), mp = n => cpAddMesi(m0, -n);
   const on = (o) => { const x = Object.assign({ id: uid(), descrizione: '', al: '', creato: ora, demo: true }, o); db.onorari.push(x); return x; };
   const oB1 = on({ clienteId: C.bianchi, servizio: 'Contabilità', descrizione: 'Tenuta della contabilità', importo: 30000, periodo: 1, dal: mp(8) });
@@ -4585,14 +4585,14 @@ function caricaEsempio(){
   const voce = (o, m) => ({ id: uid(), descrizione: o.descrizione + ' – ' + cpEtichettaPeriodo(m, o.periodo), servizio: o.servizio, importo: o.importo, onorarioId: o.id, periodo: m });
   const pc = (o) => {
     const anno = +o.data.slice(0, 4);
-    db.parcelle.push(Object.assign({ id: uid(), anno, numero: cpProssimoNumero(anno), scadenza: addDaysYmd(o.data, 30), iva: 22, cassa: 0, ritenuta: 0, incassi: [], annullata: false, note: '', creato: ora, demo: true }, o));
+    db.parcelle.push(Object.assign({ id: uid(), anno, numero: cpProssimoNumero(anno), scadenza: addDaysYmd(o.data, 30), iva: 22, incassi: [], annullata: false, note: '', creato: ora, demo: true }, o));
   };
   const inc = (data, importo) => ({ id: uid(), data, importo, modo: 'Bonifico', note: '' });
   const barM = cpAddMesi(oBar.dal, Math.floor(cpMesiTra(oBar.dal, mp(1)) / 3) * 3);   // l'ultimo trimestre già cominciato
   pc({ clienteId: C.bar, data: barM + '-05', voci: [voce(oBar, barM)], incassi: [inc(addDaysYmd(barM + '-05', 12), 54900)] });
   pc({ clienteId: C.bianchi, data: mp(2) + '-05', voci: [voce(oB1, mp(2)), voce(oB2, mp(2))], incassi: [inc(mp(2) + '-28', 51240)] });
   pc({ clienteId: C.colombo, data: mp(2) + '-05', voci: [voce(oC, mp(2))] });
-  pc({ clienteId: C.ferraro, data: mp(1) + '-03', voci: [{ id: uid(), descrizione: 'Consulenza sul regime fiscale e assistenza per l\'avviso bonario', servizio: 'Consulenza', importo: 50000 }], cassa: 4, ritenuta: 20 });
+  pc({ clienteId: C.ferraro, data: mp(1) + '-03', voci: [{ id: uid(), descrizione: 'Consulenza sul regime fiscale e assistenza per l\'avviso bonario', servizio: 'Consulenza', importo: 50000 }], scadenza: addDaysYmd(mp(1) + '-03', 60) });
   pc({ clienteId: C.bianchi, data: mp(1) + '-05', voci: [voce(oB1, mp(1)), voce(oB2, mp(1))], incassi: [inc(mp(1) + '-25', 30000)] });
 
   // ANTIRICICLAGGIO: fascicoli in situazioni diverse (documento scaduto, controllo scaduto, controllo vicino, da completare, incarico chiuso)
@@ -5010,7 +5010,7 @@ function cerca(q){
   const frs = db.fascicoli.filter(x => norm([nomeCliente(x.clienteId), x.prestazione].join(' ')).includes(nq)).slice(0, 4);
   if (frs.length) { h += '<div class="cerca-gruppo">Antiriciclaggio</div>'; frs.forEach(x => { risultatiRicerca.push({ tipo: 'fascicolo', id: x.id }); h += voceRicerca('Fascicolo di ' + nomeCliente(x.clienteId), arStato(x).etichetta); }); }
   const pcs = cpCercaParcelle(nq);
-  if (pcs.length) { h += '<div class="cerca-gruppo">Parcelle</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca('Parcella n. ' + cpNumero(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
+  if (pcs.length) { h += '<div class="cerca-gruppo">Fatture</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca('Fattura n. ' + cpNumero(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
   if (avs.length) { h += '<div class="cerca-gruppo">Avvisi bonari</div>'; avs.forEach(a => { risultatiRicerca.push({ tipo: 'avviso', id: a.id }); h += voceRicerca('Avviso ' + (a.codiceAtto || ''), dittaAvviso(a) + ', ' + statoAvviso(a).etichetta.toLowerCase()); }); }
   if (dics.length) { h += '<div class="cerca-gruppo">Dichiarazioni dei redditi</div>'; dics.forEach(x => { risultatiRicerca.push({ tipo: 'dichiarazione', id: x.id }); h += voceRicerca(x.nome, dicTipo(x.tipo).nome + ' ' + x.anno + ', ' + (x.fatta ? 'fatta' : 'da fare') + (x.importo != null ? ', da pagare ' + fmtEuro(x.importo) : '')); }); }
   if (!h) h = '<div class="cerca-vuoto">Nessun risultato per «' + esc(q.trim()) + '».</div>';
@@ -12850,6 +12850,12 @@ function attivaEventiCont(root){
     else if (az === 'cont-stampa') contStampa();
     else contAzioneAltra(az, b);
   });
+  root.addEventListener('focusout', e => {
+    const t = e.target;
+    if (t.type !== 'date' || !t.closest('#contLgOpz')) return;
+    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#contLgOpz')) return;   // si passa all'altro campo o a un pulsante: il pulsante usa già le date nuove
+    contCambioLibro(t, true);
+  });
   root.addEventListener('change', e => {
     if (contCambioLibro(e.target)) return;
     if (e.target.id === 'contMastrinoConto') { ui.contConto = e.target.value; render(); }
@@ -13158,7 +13164,7 @@ function contPagineGiornale(d, o){
 }
 function contHtmlLibro(a, B){
   const d = a.dati, g = d.giornale, o = contLgOpzioni(), P = contPagineGiornale(d, o), ult = g.stampe[g.stampe.length - 1];
-  let h = '<div class="cont-lg-opz" id="contLgOpz"><div class="cont-lg-stato">' +
+  let h = '<div class="cont-lg-opz" id="contLgOpz" data-dal="' + esc(o.dal) + '" data-al="' + esc(o.al) + '"><div class="cont-lg-stato">' +
     (g.stampatoFino ? 'Stampato in definitivo fino al <b>' + fmtDataCont(g.stampatoFino) + '</b>, ultima pagina <b>' + a.anno + '/' + g.ultimaPagina + '</b>. Le scritture fino a quel giorno non si possono più cambiare.' +
       (ult ? ' <button class="btn-testo pericolo" data-az="cont-lg-annulla">Annulla l\'ultima stampa definitiva (' + fmtDataCont(ult.dal) + ' – ' + fmtDataCont(ult.al) + ')</button>' : '')
       : 'Il libro giornale del ' + a.anno + ' non è ancora stato stampato in definitivo.') + '</div>' +
@@ -13475,13 +13481,16 @@ function contAzioneAltra(az, b){
   else if (az === 'cont-riprendi-saldi') contRiprendiSaldi();
   else if (az === 'cont-apri-anno') contApri(cont.aperta.clienteId, +b.dataset.a);
 }
-function contCambioLibro(t){
+function contCambioLibro(t, uscita){
   const box = t.closest('#contLgOpz'); if (!box) return false;
-  const v = n => box.querySelector('[name="' + n + '"]');
-  if (/^\d{4}-\d\d-\d\d$/.test(v('dal').value)) ui.contLgDal = v('dal').value;
-  if (/^\d{4}-\d\d-\d\d$/.test(v('al').value)) ui.contLgAl = v('al').value;
+  const v = n => box.querySelector('[name="' + n + '"]'), completa = s => /^\d{4}-\d\d-\d\d$/.test(s) && +s.slice(0, 4) >= 1900;
+  if (completa(v('dal').value)) ui.contLgDal = v('dal').value;
+  if (completa(v('al').value)) ui.contLgAl = v('al').value;
   ui.contLgPag = Math.max(1, parseInt(v('pag').value, 10) || 1);
   ui.contLgIntest = v('intest').checked;
+  /* nei campi data si ridisegna quando si esce dal campo: ridisegnare mentre si scrive toglierebbe il cursore a metà anno */
+  if (t.type === 'date' && !uscita) return true;
+  if (uscita && box.dataset.dal === ui.contLgDal && box.dataset.al === ui.contLgAl) return true;
   render();
   return true;
 }
@@ -13671,6 +13680,8 @@ function ravvRenderScheda(fuoco){
   main.scrollTop = fuoco === undefined ? 0 : scroll;
   if (fuoco) { const f = main.querySelector(fuoco); if (f) { f.focus(); if (f.select && f.tagName === 'INPUT' && f.type !== 'date') f.select(); } }
 }
+/* il campo data dà valori come 0002-12-16 mentre si scrive l'anno: si usa solo quando l'anno è completo */
+const ravvDataCompleta = v => ymdValida(v) && +v.slice(0, 4) >= 1900;
 function ravvAggiorna(modificata = true){
   const sim = ravvCorrente(), R = ravvCalcola(sim);
   if (modificata) { sim.modificata = true; salva(); }
@@ -13679,8 +13690,17 @@ function ravvAggiorna(modificata = true){
   if (ui.ravvScheda === 'tributi') for (const x of R.righe) {
     const box = $('#ravvRis-' + x.r.id); if (box) box.innerHTML = ravvHtmlRisultato(x);
     const d = $('.ravv-riga[data-id="' + x.r.id + '"] .imu-imm-desc'); if (d) d.textContent = x.T ? x.T.cod + ' ' + x.T.nome : '';
-    const a = $('.ravv-riga[data-id="' + x.r.id + '"] [data-ravv="anno"]'); if (a && x.T && x.scad) a.placeholder = String(x.anno);
-    const t = $('.ravv-riga[data-id="' + x.r.id + '"] .ravv-termine small'); if (t && x.T && x.scad) t.textContent = 'proposto ' + ravvData(ravvTermine(x.T, x.scad, 1).data);
+    const a = $('.ravv-riga[data-id="' + x.r.id + '"] [data-ravv="anno"]'); if (a) a.placeholder = x.T && x.scad ? String(x.anno) : '';
+    const t = $('.ravv-riga[data-id="' + x.r.id + '"] .ravv-termine small'); if (t) t.textContent = x.T && x.scad ? 'proposto ' + ravvData(ravvTermine(x.T, x.scad, 1).data) : '';
+    /* la nota sotto la scadenza e il mese proposto si aggiornano qui: ridisegnare la riga mentre si scrive la data toglierebbe il cursore dal campo */
+    const sc = $('.ravv-riga[data-id="' + x.r.id + '"] [data-ravv="scadenza"]');
+    if (sc) {
+      const testa = sc.closest('.imu-campo').firstElementChild, nota = x.slittata ? 'slitta al ' + ravvData(x.scad) : '';
+      let sm = testa.querySelector('small');
+      if (nota && !sm) { sm = document.createElement('small'); testa.appendChild(sm); }
+      if (sm) { if (nota) sm.textContent = nota; else sm.remove(); }
+    }
+    const mo = $('.ravv-riga[data-id="' + x.r.id + '"] [data-ravv="mese"] option[value=""]'); if (mo) mo.textContent = x.scad ? 'proposto: ' + MESI[x.mese - 1] : '—';
   }
 }
 function ravvSelectTributo(cod){
@@ -13830,7 +13850,7 @@ function attivaEventiRavv(root){
     const t = e.target;
     if (t.matches && t.matches('.imu-comune input')) { imuMostraSuggerimenti(t); return; }
     if (t.dataset.ravvSim === 'contribuente') { sim().contribuente = t.value; ravvAggiorna(); return; }
-    if (t.dataset.ravvSim === 'data') { if (ymdValida(t.value)) { sim().data = t.value; ravvAggiorna(); } return; }
+    if (t.dataset.ravvSim === 'data') { if (ravvDataCompleta(t.value)) { sim().data = t.value; ravvAggiorna(); } return; }
     const k = t.dataset.ravv, r = k && riga(t);
     if (!r) return;
     if (k === 'importo') {
@@ -13845,7 +13865,7 @@ function attivaEventiRavv(root){
       t.classList.toggle('errore', !ok); if (!ok) return;
       r.anno = v ? +v : null; ravvAggiorna(); return;
     }
-    if (k === 'scadenza' || k === 'termine') { if (!t.value || ymdValida(t.value)) { r[k] = t.value; ravvAggiorna(); } }
+    if (k === 'scadenza' || k === 'termine') { if (!t.value || ravvDataCompleta(t.value)) { r[k] = t.value; ravvAggiorna(); } }
   });
   root.addEventListener('change', e => {
     const t = e.target, k = t.dataset.ravv, r = k && riga(t);
@@ -13861,7 +13881,6 @@ function attivaEventiRavv(root){
     if (k === 'mese') { r.mese = t.value ? +t.value : null; ravvAggiorna(); return; }
     if (k === 'ente' && t.tagName === 'SELECT') { r.ente = t.value; ravvAggiorna(); return; }
     if (k === 'importo') { const v = t.value.trim() ? parseEuro(t.value) : 0; if (v != null && !Number.isNaN(v)) t.value = v ? fmtImportoCampo(v) : ''; return; }
-    if (k === 'scadenza') ridisegna('');
   });
 }
 
@@ -14095,7 +14114,7 @@ const AZIONI = {
   },
   'carica-esempio': () => { const annulla = istantanea(); caricaEsempio(); salva(); render(); annulla('Dati di esempio caricati'); },
   'cancella-tutto': async () => {
-    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU, ravvedimenti e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti, gli avvisi bonari, gli onorari pattuiti, le parcelle e i fascicoli antiriciclaggio (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
+    if (!await conferma('Cancellare tutti i tuoi dati?', 'Impegni, richieste, dichiarazioni, simulazioni Redditi PF e buste paga, calcoli IMU, ravvedimenti e note del tuo profilo verranno eliminati, anche quelli che hai condiviso. Restano i clienti, gli avvisi bonari, i compensi pattuiti, le fatture e i fascicoli antiriciclaggio (sono comuni a tutto lo studio), le cose che i colleghi hanno condiviso con te, le impostazioni e le aliquote IMU dei comuni. Se vuoi tenerne una copia, prima scarica un backup.', 'Cancella tutto', true)) return;
     const annulla = istantanea();
     db.eventi = []; db.richieste = []; db.clienti = db.clienti.filter(c => studio.utente && voceComune(c)); db.avvisi = db.avvisi.filter(a => studio.utente && voceComune(a)); db.onorari = db.onorari.filter(x => studio.utente && voceComune(x)); db.parcelle = db.parcelle.filter(x => studio.utente && voceComune(x)); db.fascicoli = db.fascicoli.filter(x => studio.utente && voceComune(x)); db.dichiarazioni = []; db.note = {}; db.scadenzeFatte = {};
     if (db.pf) { db.pf.salvate = []; db.pf.corrente = pfNuova(); }
@@ -14260,10 +14279,10 @@ const MSG_MODELLI = [
     testo: 'Gentile {cliente},\n\nper {pratica} ci servono i seguenti documenti:\n- \n- \n\nPuò inviarli rispondendo a questa email oppure portarli in studio.\n\n{firma}' },
   { id: 'pratica-completata', nome: 'Pratica completata', contesti: ['richiesta'], oggetto: '{pratica}: completata',
     testo: 'Gentile {cliente},\n\nla informiamo che abbiamo completato: {pratica}.\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
-  { id: 'parcella-invio', nome: 'Invio della parcella', contesti: ['parcella'], oggetto: 'Parcella n. {numero} del {dataParcella}',
-    testo: 'Gentile {cliente},\n\nle inviamo la parcella n. {numero} del {dataParcella}, di {totale}, da pagare entro il {scadenza}{pagamento}.\n\n{voci}\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
-  { id: 'sollecito', nome: 'Sollecito di pagamento', contesti: ['parcella'], oggetto: 'Promemoria: parcella n. {numero} da saldare',
-    testo: 'Gentile {cliente},\n\ndai nostri controlli la parcella n. {numero} del {dataParcella}, con scadenza il {scadenza}, risulta ancora da saldare per {residuo}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' },
+  { id: 'parcella-invio', nome: 'Invio della fattura', contesti: ['parcella'], oggetto: 'Fattura n. {numero} del {dataFattura}',
+    testo: 'Gentile {cliente},\n\nle inviamo la fattura n. {numero} del {dataFattura}, di {totale}, da pagare entro il {scadenza}{pagamento}.\n\n{voci}\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' },
+  { id: 'sollecito', nome: 'Sollecito di pagamento', contesti: ['parcella'], oggetto: 'Promemoria: fattura n. {numero} da saldare',
+    testo: 'Gentile {cliente},\n\ndai nostri controlli la fattura n. {numero} del {dataFattura}, con scadenza il {scadenza}, risulta ancora da saldare per {residuo}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' },
   { id: 'antiriciclaggio', nome: 'Antiriciclaggio: documenti da aggiornare', contesti: ['fascicolo'], oggetto: 'Aggiornamento dei dati per la normativa antiriciclaggio',
     testo: 'Gentile {cliente},\n\nper aggiornare il fascicolo previsto dalla normativa antiriciclaggio (d.lgs. 231/2007) ci serve:\n{cosa}\n\nPuò inviarci quanto richiesto rispondendo a questa email oppure portarlo in studio.\n\n{firma}' },
   { id: 'ravvedimento', nome: 'Ravvedimento: importo da versare', contesti: ['ravvedimento'], oggetto: 'Ravvedimento operoso: {totale} da versare entro il {dataVersamento}',
@@ -14314,10 +14333,10 @@ function msgContesto(tipo, id){
     const p = parcella(id); if (!p) return null;
     const C = cpCalcola(p), S = cpImpostazioni();
     c.pc = p; c.cliente = cliente(p.clienteId);
-    Object.assign(c.valori, { numero: cpNumero(p), dataParcella: msgData(p.data), scadenza: msgData(p.scadenza || p.data), totale: msgEuro(C.netto), residuo: msgEuro(C.residuo),
+    Object.assign(c.valori, { numero: cpNumero(p), dataFattura: msgData(p.data), dataParcella: msgData(p.data), scadenza: msgData(p.scadenza || p.data), totale: msgEuro(C.totale), residuo: msgEuro(C.residuo),
       pagamento: S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '', iban: S.iban,
-      voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo)).join('\n') + (C.cassa ? '\nContributo cassa ' + p.cassa + '%: ' + msgEuro(C.cassa) : '') + '\nIVA' + (+p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
-        (C.ritenuta ? '\nTotale ' + msgEuro(C.totale) + ', meno ritenuta d\'acconto ' + msgEuro(C.ritenuta) + ': netto a pagare ' + msgEuro(C.netto) : '\nTotale: ' + msgEuro(C.totale)) });
+      voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo)).join('\n') + '\nIVA' + (+p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
+        '\nTotale: ' + msgEuro(C.totale) });
   } else if (tipo === 'ravvedimento') {
     const sim = ravvCorrente(), R = ravvCalcola(sim);
     c.cliente = pfClientePerNome((sim.contribuente || '').trim());
@@ -14370,10 +14389,10 @@ function apriMessaggio(tipo, id, opz = {}){
       (c.rate && c.rate.length > 1 ? '<label class="msg-rata">Rata<select name="rata">' + c.rate.map((p, i) => '<option value="' + i + '"' + (i === (opz.rata || 0) ? ' selected' : '') + '>' + p.n + ' di ' + p.tot + ', ' + fmtBreve(p.data) + (p.importo != null ? ', ' + fmtEuro(p.importo) : '') + '</option>').join('') + '</select></label>' : '') + '</div>' +
     '<label>A<span class="msg-a">' + (indirizzi.length ? '<select name="scelta">' + indirizzi.map(([k, l]) => '<option value="' + k + '">' + esc(l) + '</option>').join('') + '<option value="altro">Un altro indirizzo…</option></select>' : '') +
       '<input name="a" type="email" value="' + esc(indirizzi.length ? indirizzi[0][2] : '') + '" placeholder="indirizzo@email.it"' + (indirizzi.length ? ' hidden' : '') + '></span></label>' +
-    (!indirizzi.length ? '<div class="frm-avviso">' + (cl ? 'Nella scheda di ' + esc(cl.nome) + ' non ci sono email né PEC: scrivi l\'indirizzo qui sopra' + (cl ? ' oppure <button type="button" class="btn-testo" data-az="msg-scheda">completa la scheda</button>' : '') + '.' : (tipo === 'avviso' ? 'L\'avviso non è collegato a un cliente in anagrafica' : tipo === 'parcella' ? 'La parcella non è collegata a un cliente in anagrafica' : 'Il contribuente non è tra i clienti in anagrafica') + ': scrivi l\'indirizzo qui sopra.') + '</div>' : '') +
+    (!indirizzi.length ? '<div class="frm-avviso">' + (cl ? 'Nella scheda di ' + esc(cl.nome) + ' non ci sono email né PEC: scrivi l\'indirizzo qui sopra' + (cl ? ' oppure <button type="button" class="btn-testo" data-az="msg-scheda">completa la scheda</button>' : '') + '.' : (tipo === 'avviso' ? 'L\'avviso non è collegato a un cliente in anagrafica' : tipo === 'parcella' ? 'La fattura non è collegata a un cliente in anagrafica' : 'Il contribuente non è tra i clienti in anagrafica') + ': scrivi l\'indirizzo qui sopra.') + '</div>' : '') +
     '<label>Oggetto<input name="oggetto"></label>' +
     '<label>Testo<textarea name="testo" rows="13" spellcheck="true"></textarea></label>' +
-    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'parcella' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
+    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'fattura' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
     '<p class="frm-nota msg-come">«Copia e apri Libero Mail» copia il testo e apre la posta: lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
     '<div class="frm-piede msg-piede"><button type="button" class="btn" data-az="msg-copia" data-v="a">Copia indirizzo</button><button type="button" class="btn" data-az="msg-copia" data-v="oggetto">Copia oggetto</button><button type="button" class="btn" data-az="msg-copia" data-v="testo">Copia testo</button>' +
       '<span class="msg-invia">' + (wa ? '<button type="button" class="btn" data-az="msg-wa" title="Apre WhatsApp con il testo già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '') +
@@ -14449,10 +14468,10 @@ function msgFinestraModelli(scelto){
     '<div class="frm-piede"><button type="button" class="btn-testo" data-az="msg-ripristina">Torna al testo originale</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="submit" class="btn primario">Salva questo testo</button></div></form>', { classe: 'larga' });
   const f = $('#frmMsgModelli', box);
   const SEGNA = { cliente: 'nome del cliente', firma: 'la firma', codice: 'codice atto', importo: 'importo dell\'avviso', scadenza: 'scadenza', residuo: 'quanto resta da versare', rata: 'numero della rata', scadenzaRata: 'scadenza della rata', importoRata: 'importo della rata', elencoRate: 'elenco delle rate da pagare', pratica: 'oggetto della richiesta', totale: 'totale da pagare', dataVersamento: 'data del versamento', dettaglio: 'dettaglio dei tributi', oggi: 'data di oggi', studio: 'nome dello studio',
-    numero: 'numero della parcella', dataParcella: 'data della parcella', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della parcella', cosa: 'che cosa serve (documento, dichiarazione, titolare effettivo), secondo il fascicolo' };
+    numero: 'numero della fattura', dataFattura: 'data della fattura', pagamento: 'come pagare (bonifico sull\'IBAN dello studio, se c\'è in Impostazioni)', voci: 'voci della fattura', cosa: 'che cosa serve (documento, dichiarazione, titolare effettivo), secondo il fascicolo' };
   const usa = { libero: ['cliente', 'firma'], 'avviso-ricevuto': ['cliente', 'codice', 'importo', 'scadenza', 'firma'], 'rata-scadenza': ['cliente', 'codice', 'rata', 'scadenzaRata', 'importoRata', 'firma'],
     'piano-rate': ['cliente', 'codice', 'elencoRate', 'residuo', 'firma'], documenti: ['cliente', 'pratica', 'firma'], 'pratica-completata': ['cliente', 'pratica', 'firma'], ravvedimento: ['cliente', 'totale', 'dataVersamento', 'dettaglio', 'firma'],
-    'parcella-invio': ['cliente', 'numero', 'dataParcella', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataParcella', 'scadenza', 'residuo', 'pagamento', 'firma'], antiriciclaggio: ['cliente', 'cosa', 'firma'] };
+    'parcella-invio': ['cliente', 'numero', 'dataFattura', 'totale', 'scadenza', 'pagamento', 'voci', 'firma'], sollecito: ['cliente', 'numero', 'dataFattura', 'scadenza', 'residuo', 'pagamento', 'firma'], antiriciclaggio: ['cliente', 'cosa', 'firma'] };
   const carica = () => {
     id = f.mod.value;
     const t = msgTestiModello(id);
@@ -14509,7 +14528,7 @@ AZIONI['ravv-apri-cl'] = b => ravvApriSalvato(b.dataset.id);
 /* =====================================================================
    COMPENSI E INCASSI dello studio, comuni a tutti e tre (come clienti e avvisi bonari).
    - Onorari pattuiti: per ogni cliente il compenso concordato (servizio, importo, ogni quanto, dal / al).
-   - Parcelle: numero per anno, voci, IVA, contributo cassa e ritenuta d'acconto facoltativi, scadenza,
+   - Fatture (lo studio è una società: imponibile più IVA, niente cassa né ritenuta): numero per anno, voci, IVA, scadenza,
      incassi anche parziali. Non sostituiscono la fattura elettronica: servono a sapere quanto si è
      fatturato, quanto è entrato e chi deve ancora pagare.
    - «Prepara le parcelle»: dagli onorari pattuiti, quelle del mese scelto (senza doppioni).
@@ -14531,8 +14550,6 @@ function cpImpostazioni(){
   if (!s.compensi || typeof s.compensi !== 'object') s.compensi = {};
   const c = s.compensi;
   if (!CP_IVA.includes(c.iva)) c.iva = 22;
-  if (![0, 4].includes(c.cassa)) c.cassa = 0;
-  if (![0, 20].includes(c.ritenuta)) c.ritenuta = 0;
   if (!(Number.isInteger(c.giorni) && c.giorni >= 0 && c.giorni <= 365)) c.giorni = 30;
   if (typeof c.iban !== 'string') c.iban = '';
   return c;
@@ -14548,11 +14565,9 @@ function cpLeggiImporto(s){
 /* ---------- conti di una parcella ---------- */
 function cpCalcola(p){
   const imponibile = (p.voci || []).reduce((t, v) => t + (v.importo || 0), 0);
-  const cassa = cpPerc(imponibile, +p.cassa || 0), base = imponibile + cassa;
-  const iva = cpPerc(base, +p.iva || 0), totale = base + iva;
-  const ritenuta = cpPerc(imponibile, +p.ritenuta || 0), netto = totale - ritenuta;
+  const iva = cpPerc(imponibile, +p.iva || 0), totale = imponibile + iva;   // società: imponibile più IVA, niente cassa né ritenuta
   const incassato = (p.incassi || []).reduce((t, x) => t + (x.importo || 0), 0);
-  return { imponibile, cassa, iva, totale, ritenuta, netto, incassato, residuo: Math.max(0, netto - incassato), inPiu: Math.max(0, incassato - netto) };
+  return { imponibile, iva, totale, incassato, residuo: Math.max(0, totale - incassato), inPiu: Math.max(0, incassato - totale) };
 }
 function cpStato(p, T = oggi()){
   const C = cpCalcola(p);
@@ -14602,7 +14617,7 @@ function cpDovuti(M, clienteId){
     if (M < o.dal || (o.al && M > o.al)) continue;
     const n = +o.periodo || 0;
     if (n === 0 ? M !== o.dal : cpMesiTra(o.dal, M) % n !== 0) continue;
-    out.push({ o, periodo: M, descrizione: (o.descrizione || o.servizio || 'Onorario') + (n ? ' – ' + cpEtichettaPeriodo(M, n) : ''), servizio: o.servizio || '', importo: o.importo, gia: cpInParcella(o.id, M) });
+    out.push({ o, periodo: M, descrizione: (o.descrizione || o.servizio || 'Compenso') + (n ? ' – ' + cpEtichettaPeriodo(M, n) : ''), servizio: o.servizio || '', importo: o.importo, gia: cpInParcella(o.id, M) });
   }
   return out.sort((a, b) => nomeCliente(a.o.clienteId).localeCompare(nomeCliente(b.o.clienteId), 'it') || a.descrizione.localeCompare(b.descrizione));
 }
@@ -14617,7 +14632,7 @@ function contaCompensiMenu(){
   const aperte = (db.parcelle || []).map(p => cpStato(p)).filter(s => !s.chiuso);
   if (!aperte.length) return '';
   const sc = aperte.filter(s => s.scaduta).length;
-  return '<span class="conta' + (sc ? ' rosso' : '') + '" title="' + aperte.length + (aperte.length === 1 ? ' parcella da incassare' : ' parcelle da incassare') + (sc ? ', ' + sc + (sc === 1 ? ' scaduta' : ' scadute') : '') + '">' + aperte.length + '</span>';
+  return '<span class="conta' + (sc ? ' rosso' : '') + '" title="' + aperte.length + (aperte.length === 1 ? ' fattura da incassare' : ' fatture da incassare') + (sc ? ', ' + sc + (sc === 1 ? ' scaduta' : ' scadute') : '') + '">' + aperte.length + '</span>';
 }
 function cpAnni(){
   const s = new Set([cpAnnoOggi()]);
@@ -14632,11 +14647,11 @@ function renderCompensi(pag){
   const conAnno = !['aperte', 'scadute'].includes(ui.cpFiltro);
   pag.innerHTML = '<div class="pag-testa cp-testa"><h1>Compensi e incassi</h1>' +
     '<div class="seg">' + CP_FILTRI.map(([k, n]) => '<button data-az="cp-filtro" data-v="' + k + '" class="' + (ui.cpFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
-    '<button class="btn primario" data-az="cp-nuova">Nuova parcella</button></div>' +
-    '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca parcelle">' +
+    '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
+    '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
       (conAnno ? '<label class="cp-anno">Anno<select id="cpAnno"><option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti</option>' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></label>' : '') +
-      '<span id="cpRiepilogo" class="riepilogo"></span><span class="cp-filtri-az"><button class="btn" data-az="cp-onorari" title="Il compenso concordato con ogni cliente">Onorari pattuiti</button>' +
-      '<button class="btn" data-az="cp-prepara" title="Crea le parcelle del mese dagli onorari pattuiti">Prepara le parcelle</button></span></div>' +
+      '<span id="cpRiepilogo" class="riepilogo"></span><span class="cp-filtri-az"><button class="btn" data-az="cp-onorari" title="Il compenso concordato con ogni cliente">Compensi pattuiti</button>' +
+      '<button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
 }
@@ -14650,18 +14665,18 @@ function renderCpCorpo(){
   const rie = $('#cpRiepilogo');
   if (!conAnno) {
     const ap = tutte.filter(x => !x.st.chiuso), sc = ap.filter(x => x.st.scaduta);
-    rie.innerHTML = ap.length ? ap.length + (ap.length === 1 ? ' parcella da incassare' : ' parcelle da incassare') + ', in tutto ' + fmtEuro(somma(ap, 'residuo')) +
+    rie.innerHTML = ap.length ? ap.length + (ap.length === 1 ? ' fattura da incassare' : ' fatture da incassare') + ', in tutto ' + fmtEuro(somma(ap, 'residuo')) +
       (sc.length ? ', <b>' + fmtEuro(somma(sc, 'residuo')) + ' scaduti</b>' : '') : '';
   } else {
-    const A = tutte.filter(x => nellAnno(x) && !x.p.annullata), rit = somma(A, 'ritenuta');
-    rie.innerHTML = A.length ? (ui.cpAnno === 'tutti' ? 'In tutto' : 'Parcelle del ' + ui.cpAnno) + ': ' + A.length + ', fatturato ' + fmtEuro(somma(A, 'totale')) +
-      (rit ? ', ritenute ' + fmtEuro(rit) : '') + ', incassato ' + fmtEuro(somma(A, 'incassato')) + ', da incassare ' + fmtEuro(somma(A, 'residuo')) : '';
+    const A = tutte.filter(x => nellAnno(x) && !x.p.annullata);
+    rie.innerHTML = A.length ? (ui.cpAnno === 'tutti' ? 'In tutto' : 'Fatture del ' + ui.cpAnno) + ': ' + A.length + ', fatturato ' + fmtEuro(somma(A, 'totale')) +
+      ', incassato ' + fmtEuro(somma(A, 'incassato')) + ', da incassare ' + fmtEuro(somma(A, 'residuo')) : '';
   }
   if (!db.parcelle.length) {
-    el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:620px">Qui tieni il conto dei compensi dello studio: le parcelle, quanto è stato incassato e chi deve ancora pagare. ' +
-      'Parcelle e onorari sono comuni a tutto lo studio.<br><br>Comincia dagli <b>onorari pattuiti</b> con ogni cliente (per esempio la contabilità ogni mese o ogni 3 mesi): ' +
-      'poi «Prepara le parcelle» crea quelle del mese in un colpo solo. Oppure registra una parcella con «Nuova parcella».<br><br>' +
-      'GINEVRA non manda la fattura elettronica: registra qui le parcelle che emettete.</div></div>';
+    el.innerHTML = '<div class="pag-corpo"><div class="vuoto" style="max-width:620px">Qui tieni il conto dei compensi dello studio: le fatture, quanto è stato incassato e chi deve ancora pagare. ' +
+      'Fatture e compensi sono comuni a tutto lo studio.<br><br>Comincia dai <b>compensi pattuiti</b> con ogni cliente (per esempio la contabilità ogni mese o ogni 3 mesi): ' +
+      'poi «Prepara le fatture» crea quelle del mese in un colpo solo. Oppure registra una fattura con «Nuova fattura».<br><br>' +
+      'GINEVRA non manda la fattura elettronica: registra qui le fatture che emettete.</div></div>';
     return;
   }
   if (ui.cpFiltro === 'riepilogo') { el.innerHTML = cpHtmlRiepilogo(tutte.filter(nellAnno)); return; }
@@ -14679,21 +14694,21 @@ function renderCpCorpo(){
       const quando = st.chiuso ? '' : n < 0 ? et.testo : n === 0 ? 'oggi' : n === 1 ? 'domani' : n <= 30 ? 'tra ' + n + ' giorni' : '';
       sc = '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(p.scadenza) + (quando ? ', ' + quando : '') + '</span>';
     }
-    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra parcella con lo stesso numero">numero doppio</span>' : '') + '</td>' +
+    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura con lo stesso numero">numero doppio</span>' : '') + '</td>' +
       '<td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td><td class="tt">' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</td><td class="cp-descr">' + esc(cpDescrizione(p)) + '</td>' +
-      '<td class="num dx">' + fmtEuro(st.C.totale) + (st.C.ritenuta ? '<span class="sotto">netto ' + fmtEuro(st.C.netto) + '</span>' : '') + '</td>' +
+      '<td class="num dx">' + fmtEuro(st.C.totale) + '</td>' +
       '<td class="num dx">' + (st.chiuso ? '' : fmtEuro(st.C.residuo)) + '</td><td>' + sc + '</td>' +
       '<td><span class="pill ' + st.chiave + '">' + esc(st.etichetta) + '</span>' + ((p.messaggi || []).length ? '<span class="sotto msg-ultimo">' + htmlUltimoMessaggio(p) + '</span>' : '') + '</td>' +
       '<td class="cp-az">' + (st.chiuso ? '' : '<button class="btn-ico piccolo" data-az="cp-incassa" data-id="' + esc(p.id) + '" title="Segna incassata oggi: ' + esc(fmtEuro(st.C.residuo)) + '" aria-label="Segna incassata">✓</button>' +
         '<button class="btn-ico piccolo av-msg" data-az="msg-parcella" data-id="' + esc(p.id) + '" title="Scrivi al cliente" aria-label="Scrivi al cliente">' + ICONE.messaggio + '</button>') + '</td></tr>';
   }).join('');
-  const vuoto = q ? 'Nessuna parcella corrisponde alla ricerca.' : ui.cpFiltro === 'aperte' ? 'Nessuna parcella da incassare: tutto incassato.' : ui.cpFiltro === 'scadute' ? 'Nessuna parcella scaduta.' : 'Nessuna parcella in questo anno.';
+  const vuoto = q ? 'Nessuna fattura corrisponde alla ricerca.' : ui.cpFiltro === 'aperte' ? 'Nessuna fattura da incassare: tutto incassato.' : ui.cpFiltro === 'scadute' ? 'Nessuna fattura scaduta.' : 'Nessuna fattura in questo anno.';
   el.innerHTML = '<div class="pag-corpo" style="padding-top:0;overflow:visible"><table class="tab tab-cp"><thead><tr><th>Numero</th><th>Data</th><th>Cliente</th><th>Descrizione</th><th class="dx">Totale</th><th class="dx">Da incassare</th><th>Scadenza</th><th>Situazione</th><th></th></tr></thead><tbody>' + righe + '</tbody></table>' +
     (lista.length ? '' : '<div class="vuoto" style="padding:20px 10px">' + vuoto + '</div>') + '</div>';
 }
 function cpHtmlRiepilogo(L){
   const A = L.filter(x => !x.p.annullata), anno = ui.cpAnno;
-  if (!A.length) return '<div class="pag-corpo"><div class="vuoto">Nessuna parcella ' + (anno === 'tutti' ? '' : 'del ' + anno) + '.</div></div>';
+  if (!A.length) return '<div class="pag-corpo"><div class="vuoto">Nessuna fattura ' + (anno === 'tutti' ? '' : 'del ' + anno) + '.</div></div>';
   const T = oggi(), tab = (titolo, colonne, righe, piede) => '<section class="cp-rie"><h2>' + titolo + '</h2><table class="tab cp-tab-rie"><thead><tr>' + colonne.map((c, i) => '<th' + (i ? ' class="dx"' : '') + '>' + c + '</th>').join('') + '</tr></thead><tbody>' + righe.join('') + '</tbody>' +
     (piede ? '<tfoot><tr>' + piede.map((c, i) => '<td' + (i ? ' class="num dx"' : '') + '>' + c + '</td>').join('') + '</tr></tfoot>' : '') + '</table></section>';
   const tot = k => A.reduce((t, x) => t + x.st.C[k], 0);
@@ -14719,11 +14734,11 @@ function cpHtmlRiepilogo(L){
   const tR = [...perT].sort((a, b) => a[0].localeCompare(b[0])).map(([k, r]) => '<tr><td class="tt">' + (anno === 'tutti' ? k : capit(cpNomeMese(k))) + '</td><td class="num dx">' + fmtEuro(r.f) + '</td><td class="num dx">' + fmtEuro(r.i) + '</td></tr>');
   const iTot = [...perT.values()].reduce((t, r) => t + r.i, 0);
   return '<div class="pag-corpo cp-riepilogo">' +
-    tab('Per cliente', ['Cliente', 'Parcelle', 'Fatturato', 'Incassato', 'Da incassare', 'Scaduto'], clR, ['Totale', String(A.length), fmtEuro(tot('totale')), fmtEuro(tot('incassato')), fmtEuro(tot('residuo')), scTot ? fmtEuro(scTot) : '']) +
+    tab('Per cliente', ['Cliente', 'Fatture', 'Fatturato', 'Incassato', 'Da incassare', 'Scaduto'], clR, ['Totale', String(A.length), fmtEuro(tot('totale')), fmtEuro(tot('incassato')), fmtEuro(tot('residuo')), scTot ? fmtEuro(scTot) : '']) +
     '<div class="cp-rie-due">' + tab('Per servizio (imponibile)', ['Servizio', 'Imponibile'], svR, ['Totale', fmtEuro(tot('imponibile'))]) +
     tab(anno === 'tutti' ? 'Anno per anno' : 'Mese per mese', [anno === 'tutti' ? 'Anno' : 'Mese', 'Fatturato', 'Incassi entrati'], tR, ['Totale', fmtEuro(tot('totale')), fmtEuro(iTot)]) + '</div>' +
-    '<p class="frm-nota">Fatturato: totale delle parcelle (IVA compresa) con data nel periodo. «Incassi entrati»: soldi arrivati nel periodo, anche per parcelle degli anni prima. ' +
-    (tot('ritenuta') ? 'Le ritenute d\'acconto (' + fmtEuro(tot('ritenuta')) + ') le versa il cliente: non sono da incassare. ' : '') + 'Le parcelle annullate non si contano.</p></div>';
+    '<p class="frm-nota">Fatturato: totale delle fatture (IVA compresa) con data nel periodo. «Incassi entrati»: soldi arrivati nel periodo, anche per fatture degli anni prima. ' +
+    'Le fatture annullate non si contano.</p></div>';
 }
 
 /* ---------- segnare incassata con un clic ---------- */
@@ -14736,7 +14751,7 @@ function cpIncassaTutto(id){
   (p.incassi = p.incassi || []).push({ id: uid(), data: oggi(), importo: imp, modo: cpImpostazioni().modo || 'Bonifico', note: '' });
   p.modificato = adessoIso();
   salva(); render();
-  annulla('Parcella n. ' + cpNumero(p) + ' incassata: ' + fmtEuro(imp));
+  annulla('Fattura n. ' + cpNumero(p) + ' incassata: ' + fmtEuro(imp));
 }
 
 /* ---------- finestra della parcella ---------- */
@@ -14745,7 +14760,7 @@ function apriParcella(id, preset, opz = {}){
   if (id && !p) return;
   const S = cpImpostazioni();
   const v = opz.bozza ? JSON.parse(JSON.stringify(opz.bozza)) : p ? JSON.parse(JSON.stringify(p)) :
-    Object.assign({ clienteId: '', data: oggi(), scadenza: '', voci: [], iva: S.iva, cassa: S.cassa, ritenuta: S.ritenuta, incassi: [], annullata: false, note: '' }, preset || {});
+    Object.assign({ clienteId: '', data: oggi(), scadenza: '', voci: [], iva: S.iva, incassi: [], annullata: false, note: '' }, preset || {});
   if (!v.anno) v.anno = +(v.data || oggi()).slice(0, 4);
   if (!v.numero) v.numero = cpProssimoNumero(v.anno);
   if (!v.scadenza && !p && !opz.bozza) v.scadenza = addDaysYmd(v.data, S.giorni);
@@ -14756,9 +14771,9 @@ function apriParcella(id, preset, opz = {}){
   if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' });
   const comune = studio.utente && (!p || voceComune(p));
   const box = apriFinestra('<form class="frm cp-frm" id="frmCp" autocomplete="off" novalidate>' +
-    '<div class="frm-testa"><h2>' + (p ? 'Parcella n. ' + esc(cpNumero(p)) : 'Nuova parcella') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<div class="frm-testa"><h2>' + (p ? 'Fattura n. ' + esc(cpNumero(p)) : 'Nuova fattura') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
     (comune ? '<div class="frm-avviso cond-info">' + ICONE.condiviso + '<span>' + (p && diAltri(p) ? 'Registrata da <b>' + esc(nomeUtente(p.proprietario)) + '</b>. ' : '') +
-      'Parcelle e incassi sono comuni a tutto lo studio: li vedono e li possono aggiornare anche ' + esc(elencoNomi(altriUtenti(studio.utente).map(nomeUtente))) + '.</span></div>' : '') +
+      'Fatture e incassi sono comuni a tutto lo studio: li vedono e li possono aggiornare anche ' + esc(elencoNomi(altriUtenti(studio.utente).map(nomeUtente))) + '.</span></div>' : '') +
     '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
     '<div class="riga tre"><label>Numero<span class="cp-num"><input name="numero" inputmode="numeric" value="' + esc(String(v.numero)) + '"><span id="cpAnnoN">/' + esc(String(v.anno)) + '</span></span></label>' +
       '<label>Data<input type="date" name="data" value="' + esc(v.data || '') + '"></label><label>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
@@ -14766,20 +14781,18 @@ function apriParcella(id, preset, opz = {}){
     '<div class="campo-gruppo"><span class="campo-lbl">Voci</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-voci"><colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Descrizione</th><th>Servizio</th><th>Importo</th><th></th></tr></thead><tbody id="cpVoci"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-voce">Aggiungi una voce</button><button type="button" class="btn-testo" data-az="cp-usa-onorari" id="cpUsaOn" hidden></button></span><span id="cpImponibile"></span></div></div></div>' +
-    '<div class="riga tre"><label>IVA<select name="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (+v.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select></label>' +
-      '<label>Contributo cassa<select name="cassa"><option value="0"' + (+v.cassa ? '' : ' selected') + '>Nessuno</option><option value="4"' + (+v.cassa === 4 ? ' selected' : '') + '>4%</option></select></label>' +
-      '<label>Ritenuta d\'acconto<select name="ritenuta"><option value="0"' + (+v.ritenuta ? '' : ' selected') + '>Nessuna</option><option value="20"' + (+v.ritenuta === 20 ? ' selected' : '') + '>20%</option></select></label></div>' +
+    '<div class="riga"><label>IVA<select name="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (+v.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select></label><span></span></div>' +
     '<div class="cp-totali" id="cpTotali"></div>' +
     '<div class="campo-gruppo"><span class="campo-lbl">Incassi</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-inc"><colgroup><col style="width:170px"><col style="width:150px"><col style="width:160px"><col><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Data</th><th>Importo</th><th>Modo</th><th>Note</th><th></th></tr></thead><tbody id="cpIncassi"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-inc">Aggiungi un incasso</button><button type="button" class="btn-testo" data-az="cp-tutto">Incassata tutta oggi</button></span><span id="cpResiduo"></span></div></div></div>' +
     '<label>Note<textarea name="note" rows="2" placeholder="Accordi con il cliente, riferimento della fattura elettronica…">' + esc(v.note || '') + '</textarea></label>' +
     (p && (p.messaggi || []).length ? '<p class="frm-nota msg-log">' + htmlUltimoMessaggio(p, true) + '</p>' : '') +
-    '<label class="chk"><input type="checkbox" name="annullata"' + (v.annullata ? ' checked' : '') + '> Parcella annullata (resta nell\'elenco ma non si conta nei totali)</label>' +
+    '<label class="chk"><input type="checkbox" name="annullata"' + (v.annullata ? ' checked' : '') + '> Fattura annullata (resta nell\'elenco ma non si conta nei totali)</label>' +
     '<div class="frm-avviso rosso" id="cpErrore" hidden></div>' +
     '<div class="frm-piede">' + (p ? '<button type="button" class="btn-testo pericolo" data-az="cp-elimina">Elimina</button><button type="button" class="btn-testo" data-az="cp-messaggio">Scrivi al cliente</button>' +
       (PROVA ? '' : '<button type="button" class="btn-testo" data-az="cp-pdf">Salva in PDF</button>') : '') +
-      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (p ? 'Salva modifiche' : 'Registra parcella') + '</button></div></form>', { classe: 'larga' });
+      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (p ? 'Salva modifiche' : 'Registra fattura') + '</button></div></form>', { classe: 'larga' });
   const f = $('#frmCp', box);
   attivaCombo(box);
   const segnaModificata = () => { box.dataset.modificata = '1'; };
@@ -14791,7 +14804,7 @@ function apriParcella(id, preset, opz = {}){
   const leggiIncassi = () => $$('#cpIncassi tr[data-id]', box).map(tr => ({ id: tr.dataset.id, data: $('.i-data', tr).value, imp: $('.i-imp', tr).value.trim(), modo: $('.i-modo', tr).value, note: $('.i-note', tr).value }));
   const statoForm = () => ({
     voci: leggiVoci().map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: cpLeggiImporto(x.imp) || 0 })),
-    incassi: leggiIncassi().map(x => ({ importo: parseEuro(x.imp) || 0 })), iva: +f.iva.value, cassa: +f.cassa.value, ritenuta: +f.ritenuta.value
+    incassi: leggiIncassi().map(x => ({ importo: parseEuro(x.imp) || 0 })), iva: +f.iva.value
   });
   const disegnaVoci = () => {
     $('#cpVoci', box).innerHTML = voci.map((r, i) => '<tr data-id="' + esc(r.id) + '"><td><input class="v-descr" value="' + esc(r.descrizione) + '" placeholder="Tenuta della contabilità – dicembre 2026" aria-label="Descrizione della voce ' + (i + 1) + '"></td>' +
@@ -14814,19 +14827,18 @@ function apriParcella(id, preset, opz = {}){
     const C = cpCalcola(statoForm());
     const r = (et, val, cls) => '<div class="' + (cls || '') + '"><span>' + et + '</span><b>' + fmtEuro(val) + '</b></div>';
     $('#cpImponibile', box).textContent = 'Imponibile ' + fmtEuro(C.imponibile);
-    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + (C.cassa ? r('Contributo cassa ' + f.cassa.value + '%', C.cassa) : '') + r(+f.iva.value ? 'IVA ' + f.iva.value + '%' : 'IVA', C.iva) +
-      r('Totale parcella', C.totale, 'forte') + (C.ritenuta ? r('Ritenuta d\'acconto ' + f.ritenuta.value + '%', -C.ritenuta) + r('Netto a pagare', C.netto, 'forte') : '');
-    $('#cpResiduo', box).innerHTML = C.incassato ? 'Incassato ' + fmtEuro(C.incassato) + (C.residuo ? ', <b>da incassare ' + fmtEuro(C.residuo) + '</b>' : C.inPiu ? ', <b>' + fmtEuro(C.inPiu) + ' in più del dovuto</b>' : ', tutto incassato') : C.netto > 0 ? 'Da incassare ' + fmtEuro(C.netto) : '';
+    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + r(+f.iva.value ? 'IVA ' + f.iva.value + '%' : 'IVA', C.iva) + r('Totale fattura', C.totale, 'forte');
+    $('#cpResiduo', box).innerHTML = C.incassato ? 'Incassato ' + fmtEuro(C.incassato) + (C.residuo ? ', <b>da incassare ' + fmtEuro(C.residuo) + '</b>' : C.inPiu ? ', <b>' + fmtEuro(C.inPiu) + ' in più del dovuto</b>' : ', tutto incassato') : C.totale > 0 ? 'Da incassare ' + fmtEuro(C.totale) : '';
     $('[data-az="cp-tutto"]', box).hidden = !(C.residuo > 0);
     aggiornaNota();
   };
   const aggiornaNota = () => {
     const anno = +(f.data.value || oggi()).slice(0, 4), n = +f.numero.value, el = $('#cpNota', box), d = n ? cpDoppia(anno, n, p && p.id) : null, parti = [];
     $('#cpAnnoN', box).textContent = '/' + anno;
-    if (d) parti.push('<span class="cp-rosso">C\'è già la parcella n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
+    if (d) parti.push('<span class="cp-rosso">C\'è già la fattura n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
     if (f.data.value && f.scadenza.value) {
       const g = giorniTra(f.data.value, f.scadenza.value);
-      parti.push(g < 0 ? '<span class="cp-rosso">La scadenza è prima della data della parcella.</span>' : g === 0 ? 'Da pagare a vista.' : 'Da pagare entro ' + g + ' giorni.');
+      parti.push(g < 0 ? '<span class="cp-rosso">La scadenza è prima della data della fattura.</span>' : g === 0 ? 'Da pagare a vista.' : 'Da pagare entro ' + g + ' giorni.');
     }
     el.innerHTML = parti.join(' ');
   };
@@ -14835,7 +14847,7 @@ function apriParcella(id, preset, opz = {}){
     const giaQui = new Set(leggiVoci().filter(x => x.onorarioId).map(x => x.onorarioId + ':' + x.periodo));
     const dov = cid ? cpDovuti(m, cid).filter(x => !x.gia && !giaQui.has(x.o.id + ':' + x.periodo)) : [];
     b.hidden = !dov.length;
-    b.textContent = dov.length === 1 ? 'Aggiungi l\'onorario pattuito di ' + cpNomeMese(m) : 'Aggiungi i ' + dov.length + ' onorari pattuiti di ' + cpNomeMese(m);
+    b.textContent = dov.length === 1 ? 'Aggiungi il compenso pattuito di ' + cpNomeMese(m) : 'Aggiungi i ' + dov.length + ' compensi pattuiti di ' + cpNomeMese(m);
     return dov;
   };
   box.addEventListener('cambiocliente', () => { aggiornaOnorari(); segnaModificata(); });
@@ -14854,7 +14866,7 @@ function apriParcella(id, preset, opz = {}){
     }
     aggiorna();
   });
-  f.addEventListener('change', e => { if (['iva', 'cassa', 'ritenuta'].includes(e.target.name)) aggiorna(); });
+  f.addEventListener('change', e => { if (e.target.name === 'iva') aggiorna(); });
   box.addEventListener('click', async e => {
     const b = e.target.closest('[data-az]');
     if (!b || !box.contains(b)) return;
@@ -14875,14 +14887,14 @@ function apriParcella(id, preset, opz = {}){
       incassi = leggiIncassi(); incassi.push({ id: uid(), data: oggi(), imp: fmtImportoCampo(C.residuo), modo: S.modo || 'Bonifico', note: '' });
       disegnaIncassi(); segnaModificata();
     }
-    else if (az === 'cp-messaggio') { if (box.dataset.modificata) toast('Salva prima le modifiche della parcella: il messaggio usa i dati salvati.'); else apriMessaggio('parcella', p.id); }
+    else if (az === 'cp-messaggio') { if (box.dataset.modificata) toast('Salva prima le modifiche della fattura: il messaggio usa i dati salvati.'); else apriMessaggio('parcella', p.id); }
     else if (az === 'cp-pdf') { if (box.dataset.modificata) toast('Salva prima le modifiche: il PDF usa i dati salvati.'); else cpSalvaPdf(p); }
     else if (az === 'cp-elimina') {
       const colleghi = studio.utente && voceComune(p) ? elencoNomi(altriUtenti(studio.utente).map(nomeUtente)) : '';
-      if (!await conferma('Eliminare la parcella n. ' + cpNumero(p) + '?', 'Si eliminano anche gli incassi registrati.' + (colleghi ? ' Sparisce anche per ' + colleghi + '.' : '') + ' Se è stata emessa e poi stornata, invece, segnala come annullata.', 'Elimina', true)) return;
+      if (!await conferma('Eliminare la fattura n. ' + cpNumero(p) + '?', 'Si eliminano anche gli incassi registrati.' + (colleghi ? ' Sparisce anche per ' + colleghi + '.' : '') + ' Se è stata emessa e poi stornata, invece, segnala come annullata.', 'Elimina', true)) return;
       const annulla = istantanea();
       db.parcelle = db.parcelle.filter(x => x.id !== p.id);
-      salva(); chiudiFinestra(true); render(); annulla('Parcella n. ' + cpNumero(p) + ' eliminata');
+      salva(); chiudiFinestra(true); render(); annulla('Fattura n. ' + cpNumero(p) + ' eliminata');
     }
   });
   f.addEventListener('submit', async e => {
@@ -14891,9 +14903,9 @@ function apriParcella(id, preset, opz = {}){
     const fd = new FormData(f);
     if (!String(fd.get('clienteNome') || '').trim()) return errore('Scegli il cliente.');
     const numero = +String(fd.get('numero') || '').trim();
-    if (!Number.isInteger(numero) || numero < 1) return errore('Scrivi il numero della parcella (1, 2, 3…).');
+    if (!Number.isInteger(numero) || numero < 1) return errore('Scrivi il numero della fattura (1, 2, 3…).');
     const data = String(fd.get('data') || '');
-    if (!ymdValida(data)) return errore('Scrivi la data della parcella.');
+    if (!ymdValida(data)) return errore('Scrivi la data della fattura.');
     let scadenza = String(fd.get('scadenza') || '');
     if (scadenza && !ymdValida(scadenza)) return errore('La scadenza non è una data valida.');
     if (!scadenza) scadenza = data;
@@ -14909,7 +14921,7 @@ function apriParcella(id, preset, opz = {}){
       vociOut.push(o);
     }
     if (!vociOut.length) return errore('Scrivi almeno una voce, con descrizione e importo.');
-    if (vociOut.reduce((t, x) => t + x.importo, 0) <= 0) return errore('L\'imponibile della parcella deve essere più di zero.');
+    if (vociOut.reduce((t, x) => t + x.importo, 0) <= 0) return errore('L\'imponibile della fattura deve essere più di zero.');
     const incOut = [];
     for (const [i, r] of leggiIncassi().entries()) {
       if (!r.data && !r.imp) continue;
@@ -14920,26 +14932,26 @@ function apriParcella(id, preset, opz = {}){
     }
     incOut.sort((a, b) => a.data.localeCompare(b.data));
     const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id);
-    if (d && !await conferma('Numero già usato', 'C\'è già la parcella n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
-    const bozza = { clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value, cassa: +f.cassa.value, ritenuta: +f.ritenuta.value,
+    if (d && !await conferma('Numero già usato', 'C\'è già la fattura n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
+    const bozza = { clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value,
       voci: leggiVoci(), incassi: leggiIncassi(), annullata: f.annullata.checked, note: String(fd.get('note') || '') };
     const nomeCl = String(fd.get('clienteNome') || ''), idP = p ? p.id : null;
     const riprendi = () => {
-      if (idP && !parcella(idP)) return toast('La parcella non c\'è più: non si può riprendere.');
+      if (idP && !parcella(idP)) return toast('La fattura non c\'è più: non si può riprendere.');
       apriParcella(idP, null, { bozza });
       const inp = $('#frmCp .combo-in'); if (inp) inp.value = nomeCl;
       $('#finestra .finestra').dataset.modificata = '1';
       toast('Salvataggio annullato: continua pure da dove eri rimasto.');
     };
     const annulla = istantanea(), nuovi = [];
-    const dati = { clienteId: risolviCliente(fd, nuovi), anno, numero, data, scadenza, voci: vociOut, iva: +f.iva.value, cassa: +f.cassa.value, ritenuta: +f.ritenuta.value,
+    const dati = { clienteId: risolviCliente(fd, nuovi), anno, numero, data, scadenza, voci: vociOut, iva: +f.iva.value,
       incassi: incOut, annullata: f.annullata.checked, note: String(fd.get('note') || '').trim() };
     let x = p;
     if (p) Object.assign(p, dati, { modificato: adessoIso() });
     else { x = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.parcelle.push(x); }
     salva(); chiudiFinestra(true); render();
     const st = cpStato(x);
-    let msg = (p ? 'Parcella n. ' : 'Registrata la parcella n. ') + cpNumero(x) + (p ? ' salvata' : '') + (x.annullata ? ', annullata' : st.chiuso ? ', incassata' : ', da incassare ' + fmtEuro(st.C.residuo));
+    let msg = (p ? 'Fattura n. ' : 'Registrata la fattura n. ') + cpNumero(x) + (p ? ' salvata' : '') + (x.annullata ? ', annullata' : st.chiuso ? ', incassata' : ', da incassare ' + fmtEuro(st.C.residuo));
     if (nuovi.length) msg += '. Nuovo cliente in anagrafica: ' + nuovi.join(', ');
     annulla(msg, riprendi);
   });
@@ -14950,12 +14962,12 @@ function apriParcella(id, preset, opz = {}){
 function apriOnorari(clienteId, idModifica){
   const sel = clienteId || '';
   const box = apriFinestra('<div class="frm cp-on">' +
-    '<div class="frm-testa"><h2>Onorari pattuiti</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
-    '<p class="frm-nota" style="margin-top:-4px">Il compenso concordato con ogni cliente. Da qui «Prepara le parcelle» crea le parcelle del mese. Gli onorari sono comuni a tutto lo studio.</p>' +
+    '<div class="frm-testa"><h2>Compensi pattuiti</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota" style="margin-top:-4px">Il compenso concordato con ogni cliente. Da qui «Prepara le fatture» crea le fatture del mese. I compensi sono comuni a tutto lo studio.</p>' +
     '<div class="riga"><label>Cliente<select id="onFiltro"></select></label><span></span></div>' +
     '<div id="onLista"></div>' +
     '<form id="frmOn" class="frm cp-on-frm" autocomplete="off" novalidate></form>' +
-    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-prepara">Prepara le parcelle</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
+    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-prepara">Prepara le fatture</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
   let filtro = sel, inModifica = idModifica || null;
   const disegnaFiltro = () => {
     const ids = [...new Set(db.onorari.map(o => o.clienteId).filter(id => cliente(id)))];
@@ -14966,36 +14978,36 @@ function apriOnorari(clienteId, idModifica){
   const disegnaLista = () => {
     const L = db.onorari.filter(o => !filtro || o.clienteId === filtro).sort((a, b) => nomeCliente(a.clienteId).localeCompare(nomeCliente(b.clienteId), 'it') || (a.servizio || '').localeCompare(b.servizio || ''));
     const T = oggi().slice(0, 7);
-    $('#onLista', box).innerHTML = L.length ? '<div class="rate-scroll cp-on-scroll"><table class="tab cp-tab-on"><thead><tr><th>Cliente</th><th>Servizio</th><th class="dx">Importo</th><th>Quando</th><th>Periodo</th><th>Ultima parcella</th><th></th></tr></thead><tbody>' +
+    $('#onLista', box).innerHTML = L.length ? '<div class="rate-scroll cp-on-scroll"><table class="tab cp-tab-on"><thead><tr><th>Cliente</th><th>Servizio</th><th class="dx">Importo</th><th>Quando</th><th>Periodo</th><th>Ultima fattura</th><th></th></tr></thead><tbody>' +
       L.map(o => {
         const u = cpUltimaFatturata(o), finito = o.al && o.al < T;
         return '<tr class="' + (finito ? 'chiuso' : '') + (o.id === inModifica ? ' sel' : '') + '" data-az="on-modifica" data-id="' + esc(o.id) + '"><td class="tt">' + esc(nomeCliente(o.clienteId) || 'Cliente eliminato') + '</td>' +
           '<td>' + esc(o.servizio || '') + (o.descrizione ? '<span class="sotto">' + esc(o.descrizione) + '</span>' : '') + '</td><td class="num dx">' + fmtEuro(o.importo) + '<span class="sotto">più IVA</span></td>' +
           '<td>' + esc(cpQuando(o)) + '</td><td>' + (o.dal ? 'dal ' + esc(cpNomeMese(o.dal)) : '') + (o.al ? '<span class="sotto">al ' + esc(cpNomeMese(o.al)) + '</span>' : '') + '</td>' +
           '<td>' + (u ? esc(capit(cpEtichettaPeriodo(u, +o.periodo || 1))) : '<span class="sotto">ancora nessuna</span>') + '</td>' +
-          '<td class="c"><button type="button" class="btn-ico piccolo" data-az="on-elimina" data-id="' + esc(o.id) + '" title="Elimina questo onorario" aria-label="Elimina">×</button></td></tr>';
-      }).join('') + '</tbody></table></div>' : '<div class="vuoto" style="padding:6px 0 12px">' + (filtro ? 'Nessun onorario pattuito con ' + esc(nomeCliente(filtro)) + '.' : 'Nessun onorario pattuito. Aggiungi il primo qui sotto.') + '</div>';
+          '<td class="c"><button type="button" class="btn-ico piccolo" data-az="on-elimina" data-id="' + esc(o.id) + '" title="Elimina questo compenso" aria-label="Elimina">×</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="vuoto" style="padding:6px 0 12px">' + (filtro ? 'Nessun compenso pattuito con ' + esc(nomeCliente(filtro)) + '.' : 'Nessun compenso pattuito. Aggiungi il primo qui sotto.') + '</div>';
   };
   const disegnaForm = () => {
     const o = inModifica ? onorario(inModifica) : null;
     const v = o || { clienteId: filtro, servizio: '', descrizione: '', importo: null, periodo: 1, dal: oggi().slice(0, 7), al: '' };
     const fo = $('#frmOn', box);
-    fo.innerHTML = '<h3>' + (o ? 'Modifica l\'onorario' : 'Nuovo onorario') + '</h3>' +
+    fo.innerHTML = '<h3>' + (o ? 'Modifica il compenso' : 'Nuovo compenso') + '</h3>' +
       '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
       '<div class="riga tre"><label>Servizio<select name="servizio"><option value="">—</option>' + CP_SERVIZI.map(s => '<option' + (s === v.servizio ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></label>' +
         '<label>Importo (senza IVA)<span class="campo-euro"><input name="importo" inputmode="decimal" value="' + esc(fmtImportoCampo(v.importo)) + '" placeholder="0,00"><span>€</span></span></label>' +
         '<label>Quando<select name="periodo">' + CP_PERIODI.map(([n, t]) => '<option value="' + n + '"' + ((+v.periodo || 0) === n ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label></div>' +
-      '<label>Descrizione in parcella<input name="descrizione" value="' + esc(v.descrizione || '') + '" placeholder="Tenuta della contabilità (se vuota si usa il servizio)"></label>' +
+      '<label>Descrizione in fattura<input name="descrizione" value="' + esc(v.descrizione || '') + '" placeholder="Tenuta della contabilità (se vuota si usa il servizio)"></label>' +
       '<div class="riga tre"><label>Dal mese<input type="month" name="dal" value="' + esc(v.dal || '') + '"></label><label>Al mese (facoltativo)<input type="month" name="al" value="' + esc(v.al || '') + '"></label><span class="frm-nota" id="onNota"></span></div>' +
       '<div class="frm-avviso rosso" id="onErrore" hidden></div>' +
-      '<div class="frm-piede">' + (o ? '<button type="button" class="btn-testo" data-az="on-nuovo">Annulla la modifica</button>' : '') + '<span class="spazio"></span><button type="submit" class="btn primario">' + (o ? 'Salva l\'onorario' : 'Aggiungi l\'onorario') + '</button></div>';
+      '<div class="frm-piede">' + (o ? '<button type="button" class="btn-testo" data-az="on-nuovo">Annulla la modifica</button>' : '') + '<span class="spazio"></span><button type="submit" class="btn primario">' + (o ? 'Salva il compenso' : 'Aggiungi il compenso') + '</button></div>';
     attivaCombo(fo);
     notaOn();
   };
   const notaOn = () => {
     const fo = $('#frmOn', box), n = +fo.periodo.value, dal = fo.dal.value;
-    $('#onNota', box).textContent = !cpMeseValido(dal) ? '' : n === 0 ? 'Una parcella sola, a ' + cpNomeMese(dal) + '.' :
-      'Parcella ' + (n === 1 ? 'ogni mese' : 'ogni ' + n + ' mesi') + ' a partire da ' + cpNomeMese(dal) + (n > 1 ? ' (la prima per ' + cpEtichettaPeriodo(dal, n) + ')' : '') + '.';
+    $('#onNota', box).textContent = !cpMeseValido(dal) ? '' : n === 0 ? 'Una fattura sola, a ' + cpNomeMese(dal) + '.' :
+      'Fattura ' + (n === 1 ? 'ogni mese' : 'ogni ' + n + ' mesi') + ' a partire da ' + cpNomeMese(dal) + (n > 1 ? ' (la prima per ' + cpEtichettaPeriodo(dal, n) + ')' : '') + '.';
   };
   const ridisegna = () => { disegnaFiltro(); disegnaLista(); disegnaForm(); delete box.dataset.modificata; };
   ridisegna();
@@ -15009,11 +15021,11 @@ function apriOnorari(clienteId, idModifica){
     if (b.dataset.az === 'on-elimina') {
       e.stopPropagation();
       const o = onorario(b.dataset.id);
-      if (!o || !await conferma('Eliminare l\'onorario pattuito?', (o.servizio || o.descrizione || 'Onorario') + ' di ' + (nomeCliente(o.clienteId) || 'cliente') + ', ' + fmtEuro(o.importo) + '. Le parcelle già fatte restano.', 'Elimina', true)) return;
+      if (!o || !await conferma('Eliminare il compenso pattuito?', (o.servizio || o.descrizione || 'Compenso') + ' di ' + (nomeCliente(o.clienteId) || 'cliente') + ', ' + fmtEuro(o.importo) + '. Le fatture già fatte restano.', 'Elimina', true)) return;
       const annulla = istantanea();
       db.onorari = db.onorari.filter(x => x.id !== o.id);
       if (inModifica === o.id) inModifica = null;
-      salva(); ridisegna(); render(); annulla('Onorario eliminato');
+      salva(); ridisegna(); render(); annulla('Compenso eliminato');
     } else if (b.dataset.az === 'on-modifica') { inModifica = b.dataset.id; disegnaLista(); disegnaForm(); delete box.dataset.modificata; $('#frmOn', box).scrollIntoView({ block: 'nearest' }); }
     else if (b.dataset.az === 'on-nuovo') { inModifica = null; disegnaLista(); disegnaForm(); delete box.dataset.modificata; }
   });
@@ -15026,7 +15038,7 @@ function apriOnorari(clienteId, idModifica){
     if (imp == null || isNaN(imp) || imp <= 0) return err('Scrivi l\'importo pattuito, senza IVA: per esempio 250,00.');
     if (!fd.get('servizio') && !String(fd.get('descrizione') || '').trim()) return err('Scegli il servizio o scrivi la descrizione.');
     const dal = String(fd.get('dal') || ''), al = String(fd.get('al') || '');
-    if (!cpMeseValido(dal)) return err('Scegli il mese da cui vale l\'onorario.');
+    if (!cpMeseValido(dal)) return err('Scegli il mese da cui vale il compenso.');
     if (al && (!cpMeseValido(al) || al < dal)) return err('Il mese finale deve venire dopo quello iniziale.');
     const annulla = istantanea(), nuovi = [];
     const dati = { clienteId: risolviCliente(fd, nuovi), servizio: String(fd.get('servizio') || ''), descrizione: String(fd.get('descrizione') || '').trim(), importo: imp, periodo: +fd.get('periodo') || 0, dal, al };
@@ -15036,7 +15048,7 @@ function apriOnorari(clienteId, idModifica){
     if (filtro && dati.clienteId !== filtro) filtro = dati.clienteId;
     inModifica = null;
     salva(); ridisegna(); render();
-    annulla((o ? 'Onorario salvato: ' : 'Onorario aggiunto: ') + (dati.servizio || dati.descrizione) + ', ' + fmtEuro(imp) + ' ' + cpQuando(dati).toLowerCase() + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
+    annulla((o ? 'Compenso salvato: ' : 'Compenso aggiunto: ') + (dati.servizio || dati.descrizione) + ', ' + fmtEuro(imp) + ' ' + cpQuando(dati).toLowerCase() + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
   });
 }
 
@@ -15044,14 +15056,14 @@ function apriOnorari(clienteId, idModifica){
 function cpFinestraPrepara(){
   const S = cpImpostazioni();
   const box = apriFinestra('<form class="frm cp-prep" id="frmPrep" autocomplete="off" novalidate>' +
-    '<div class="frm-testa"><h2>Prepara le parcelle</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
-    '<div class="riga tre"><label>Mese<input type="month" name="mese" value="' + oggi().slice(0, 7) + '"></label><label>Data delle parcelle<input type="date" name="data" value="' + oggi() + '"></label>' +
+    '<div class="frm-testa"><h2>Prepara le fatture</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<div class="riga tre"><label>Mese<input type="month" name="mese" value="' + oggi().slice(0, 7) + '"></label><label>Data delle fatture<input type="date" name="data" value="' + oggi() + '"></label>' +
       '<label>Da pagare entro (giorni)<input name="giorni" inputmode="numeric" value="' + S.giorni + '"></label></div>' +
-    '<p class="frm-nota">Dagli onorari pattuiti: una parcella per cliente con le voci del mese scelto. IVA ' + (S.iva ? S.iva + '%' : 'esclusa') + (S.cassa ? ', cassa ' + S.cassa + '%' : '') + (S.ritenuta ? ', ritenuta ' + S.ritenuta + '%' : '') +
+    '<p class="frm-nota">Dai compensi pattuiti: una fattura per cliente con le voci del mese scelto. IVA ' + (S.iva ? S.iva + '%' : 'esclusa') +
       ' (si cambia in Impostazioni). Quelle già fatte non si ripetono.</p>' +
     '<div id="prepLista" class="cp-prep-lista"></div>' +
     '<div class="frm-avviso rosso" id="prepErrore" hidden></div>' +
-    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-onorari">Onorari pattuiti</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario" id="prepCrea">Crea le parcelle</button></div></form>', { classe: 'larga' });
+    '<div class="frm-piede"><button type="button" class="btn-testo" data-az="cp-onorari">Compensi pattuiti</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario" id="prepCrea">Crea le fatture</button></div></form>', { classe: 'larga' });
   const f = $('#frmPrep', box);
   let dov = [];
   const disegna = () => {
@@ -15059,13 +15071,13 @@ function cpFinestraPrepara(){
     dov = cpMeseValido(M) ? cpDovuti(M) : [];
     const perCl = new Map();
     for (const d of dov) { if (!perCl.has(d.o.clienteId)) perCl.set(d.o.clienteId, []); perCl.get(d.o.clienteId).push(d); }
-    el.innerHTML = !cpMeseValido(M) ? '<div class="vuoto">Scegli il mese.</div>' : !dov.length ? '<div class="vuoto">Nessun onorario pattuito da fatturare per ' + esc(cpNomeMese(M)) + '. ' + (db.onorari.length ? '' : 'Aggiungi prima gli onorari pattuiti con i clienti.') + '</div>' :
+    el.innerHTML = !cpMeseValido(M) ? '<div class="vuoto">Scegli il mese.</div>' : !dov.length ? '<div class="vuoto">Nessun compenso pattuito da fatturare per ' + esc(cpNomeMese(M)) + '. ' + (db.onorari.length ? '' : 'Aggiungi prima i compensi pattuiti con i clienti.') + '</div>' :
       [...perCl].map(([cid, L]) => {
         const nuovi = L.filter(d => !d.gia), tot = nuovi.reduce((t, d) => t + d.importo, 0);
         return '<div class="cp-prep-cl"><label class="chk cp-prep-testa"><input type="checkbox" data-cl="' + esc(cid) + '"' + (nuovi.length ? ' checked' : ' disabled') + '><b>' + esc(nomeCliente(cid)) + '</b>' +
           (nuovi.length ? '<span>' + fmtEuro(tot) + ' più IVA</span>' : '<span>già fatta</span>') + '</label>' +
           L.map(d => '<label class="chk cp-prep-voce' + (d.gia ? ' fatta' : '') + '"><input type="checkbox" data-voce="' + esc(d.o.id) + '" data-cl="' + esc(cid) + '"' + (d.gia ? ' disabled' : ' checked') + '><span>' + esc(d.descrizione) + '</span><span class="num">' + fmtEuro(d.importo) + '</span>' +
-            (d.gia ? '<small>nella parcella n. ' + esc(cpNumero(d.gia)) + '</small>' : '') + '</label>').join('') + '</div>';
+            (d.gia ? '<small>nella fattura n. ' + esc(cpNumero(d.gia)) + '</small>' : '') + '</label>').join('') + '</div>';
       }).join('');
     conta();
   };
@@ -15073,7 +15085,7 @@ function cpFinestraPrepara(){
     const cl = new Set($$('input[data-voce]:checked', box).map(x => x.dataset.cl));
     const bt = $('#prepCrea', box);
     bt.disabled = !cl.size;
-    bt.textContent = cl.size ? (cl.size === 1 ? 'Crea 1 parcella' : 'Crea ' + cl.size + ' parcelle') : 'Crea le parcelle';
+    bt.textContent = cl.size ? (cl.size === 1 ? 'Crea 1 fattura' : 'Crea ' + cl.size + ' fatture') : 'Crea le fatture';
   };
   f.addEventListener('input', e => { if (e.target.name === 'mese') disegna(); });
   f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
@@ -15086,24 +15098,24 @@ function cpFinestraPrepara(){
   f.addEventListener('submit', e => {
     e.preventDefault();
     const data = f.data.value, giorni = +f.giorni.value, M = f.mese.value, err = m => { const x = $('#prepErrore', box); x.textContent = m; x.hidden = false; };
-    if (!ymdValida(data)) return err('Scrivi la data delle parcelle.');
+    if (!ymdValida(data)) return err('Scrivi la data delle fatture.');
     if (!(Number.isInteger(giorni) && giorni >= 0 && giorni <= 365)) return err('I giorni per pagare vanno da 0 a 365.');
     const scelti = new Set($$('input[data-voce]:checked', box).map(x => x.dataset.voce));
     const perCl = new Map();
     for (const d of dov) if (scelti.has(d.o.id) && !d.gia && !cpInParcella(d.o.id, d.periodo)) { if (!perCl.has(d.o.clienteId)) perCl.set(d.o.clienteId, []); perCl.get(d.o.clienteId).push(d); }
-    if (!perCl.size) return err('Scegli almeno un onorario.');
+    if (!perCl.size) return err('Scegli almeno un compenso.');
     const annulla = istantanea(), anno = +data.slice(0, 4), prese = [], fatte = [];
     for (const [cid, L] of [...perCl].sort((a, b) => nomeCliente(a[0]).localeCompare(nomeCliente(b[0]), 'it'))) {
       const numero = cpProssimoNumero(anno, prese);
       prese.push(numero);
-      const p = { id: uid(), creato: adessoIso(), clienteId: cid, anno, numero, data, scadenza: addDaysYmd(data, giorni), iva: S.iva, cassa: S.cassa, ritenuta: S.ritenuta, incassi: [], annullata: false, note: '',
+      const p = { id: uid(), creato: adessoIso(), clienteId: cid, anno, numero, data, scadenza: addDaysYmd(data, giorni), iva: S.iva, incassi: [], annullata: false, note: '',
         voci: L.map(d => ({ id: uid(), descrizione: d.descrizione, servizio: d.servizio, importo: d.importo, onorarioId: d.o.id, periodo: d.periodo })) };
       db.parcelle.push(p); fatte.push(p);
     }
     ui.cpFiltro = 'aperte';
     salva(); chiudiFinestra(true);
     if (ui.pagina !== 'compensi') vaiPagina('compensi'); else render();
-    annulla(fatte.length === 1 ? 'Creata la parcella n. ' + cpNumero(fatte[0]) + ' per ' + nomeCliente(fatte[0].clienteId) : 'Create ' + fatte.length + ' parcelle per ' + cpNomeMese(M) + ': dalla n. ' + cpNumero(fatte[0]) + ' alla n. ' + cpNumero(fatte[fatte.length - 1]));
+    annulla(fatte.length === 1 ? 'Creata la fattura n. ' + cpNumero(fatte[0]) + ' per ' + nomeCliente(fatte[0].clienteId) : 'Create ' + fatte.length + ' fatture per ' + cpNomeMese(M) + ': dalla n. ' + cpNumero(fatte[0]) + ' alla n. ' + cpNumero(fatte[fatte.length - 1]));
   });
   disegna();
 }
@@ -15116,16 +15128,16 @@ function cpHtmlSchedaCliente(c){
   const anno = String(cpAnnoOggi()), fattAnno = pc.filter(x => String(x.p.anno) === anno && !x.p.annullata).reduce((t, x) => t + x.st.C.totale, 0);
   const vivi = on.filter(o => !o.al || o.al >= T);
   return '<section><h3>Compensi</h3>' +
-    (vivi.length ? '<div class="compiti">' + vivi.map(o => '<div class="compito" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '" data-on="' + esc(o.id) + '"><div class="compito-testo"><b>' + esc(o.servizio || o.descrizione) + ', ' + fmtEuro(o.importo) + ' più IVA</b><span>' + esc(cpQuando(o)) + (o.dal ? ', dal ' + esc(cpNomeMese(o.dal)) : '') + '</span></div></div>').join('') + '</div>' : '<div class="vuoto">' + (pc.length ? 'Nessun onorario pattuito.' : 'Nessun onorario pattuito e nessuna parcella.') + '</div>') +
-    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="width:64px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Parcella n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + '</span></div></div>').join('') + '</div>' : '') +
+    (vivi.length ? '<div class="compiti">' + vivi.map(o => '<div class="compito" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '" data-on="' + esc(o.id) + '"><div class="compito-testo"><b>' + esc(o.servizio || o.descrizione) + ', ' + fmtEuro(o.importo) + ' più IVA</b><span>' + esc(cpQuando(o)) + (o.dal ? ', dal ' + esc(cpNomeMese(o.dal)) : '') + '</span></div></div>').join('') + '</div>' : '<div class="vuoto">' + (pc.length ? 'Nessun compenso pattuito.' : 'Nessun compenso pattuito e nessuna fattura.') + '</div>') +
+    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="width:64px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + '</span></div></div>').join('') + '</div>' : '') +
     (pc.length ? '<p class="sotto cp-cl-tot">' + (res ? 'Da incassare ' + fmtEuro(res) + '. ' : '') + 'Fatturato nel ' + anno + ': ' + fmtEuro(fattAnno) + '.</p>' : '') +
-    '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '">Onorari pattuiti</button><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova parcella</button>' +
-      (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue parcelle</button>' : '') + '</div></section>';
+    '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-onorari-cl" data-id="' + esc(c.id) + '">Compensi pattuiti</button><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova fattura</button>' +
+      (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue fatture</button>' : '') + '</div></section>';
 }
 
 /* ---------- PDF della parcella ---------- */
 function cpPdf(p){
-  const C = cpCalcola(p), I = new ProspettoPdf(v => fmtEuro(v)), S = cpImpostazioni(), cl = cliente(p.clienteId), titolo = 'Parcella n. ' + cpNumero(p);
+  const C = cpCalcola(p), I = new ProspettoPdf(v => fmtEuro(v)), S = cpImpostazioni(), cl = cliente(p.clienteId), titolo = 'Fattura n. ' + cpNumero(p);
   I.intestazione(db.settings.studio || '', titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
   const g = [['Cliente', cl ? cl.nome : '—']];
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
@@ -15134,18 +15146,16 @@ function cpPdf(p){
   I.griglia(g);
   I.sezione({ titolo: 'Voci', tabella: { colonne: ['Descrizione', '', '', '', 'Importo'], righe: (p.voci || []).map(v => [v.descrizione, '', '', '', fmtEuro(v.importo)]), piede: ['Imponibile', '', '', '', fmtEuro(C.imponibile)] } });
   const r = [['Imponibile', fmtEuro(C.imponibile)]];
-  if (C.cassa) r.push(['Contributo cassa ' + p.cassa + '%', fmtEuro(C.cassa)]);
-  r.push([+p.iva ? 'IVA ' + p.iva + '%' : 'IVA', fmtEuro(C.iva)], ['Totale parcella', fmtEuro(C.totale), true]);
-  if (C.ritenuta) r.push(['Ritenuta d\'acconto ' + p.ritenuta + '%', '-' + fmtEuro(C.ritenuta)], ['Netto a pagare', fmtEuro(C.netto), true]);
+  r.push([+p.iva ? 'IVA ' + p.iva + '%' : 'IVA', fmtEuro(C.iva)], ['Totale fattura', fmtEuro(C.totale), true]);
   I.sezione({ titolo: 'Totale', righe: r });
   if ((p.incassi || []).length) I.sezione({ titolo: 'Pagamenti ricevuti', tabella: { colonne: ['Data', 'Modo', '', '', 'Importo'], righe: p.incassi.map(x => [msgData(x.data), x.modo || '', '', '', fmtEuro(x.importo)]), piede: ['Da pagare ancora', '', '', '', fmtEuro(C.residuo)] } });
-  I.evidenza(C.residuo ? 'Da pagare' + (p.scadenza ? ' entro il ' + msgData(p.scadenza) : '') : 'Pagata', fmtEuro(C.residuo ? C.residuo : C.netto));
+  I.evidenza(C.residuo ? 'Da pagare' + (p.scadenza ? ' entro il ' + msgData(p.scadenza) : '') : 'Pagata', fmtEuro(C.residuo ? C.residuo : C.totale));
   const note = [];
-  if (S.iban && C.residuo) note.push('Pagamento con bonifico sull\'IBAN ' + S.iban + ', indicando il numero della parcella.');
+  if (S.iban && C.residuo) note.push('Pagamento con bonifico sull\'IBAN ' + S.iban + ', indicando il numero della fattura.');
   if (p.note) note.push(p.note);
-  note.push('Prospetto della parcella: non sostituisce la fattura elettronica.');
+  note.push('Copia di cortesia: la fattura valida è quella elettronica trasmessa con il Sistema di Interscambio.');
   I.note(note);
-  return { byte: I.chiudi(titolo + ' - ' + (cl ? cl.nome : '')), nome: 'Parcella ' + p.anno + '-' + pad(p.numero) + ' - ' + (cl ? cl.nome : 'cliente') };
+  return { byte: I.chiudi(titolo + ' - ' + (cl ? cl.nome : '')), nome: 'Fattura ' + p.anno + '-' + pad(p.numero) + ' - ' + (cl ? cl.nome : 'cliente') };
 }
 async function cpSalvaPdf(p){
   const { byte, nome } = cpPdf(p);
@@ -15155,10 +15165,8 @@ async function cpSalvaPdf(p){
 /* ---------- Impostazioni ---------- */
 function htmlSezioneCompensi(){
   const S = cpImpostazioni();
-  return '<section id="impCompensi"><h2>Compensi e parcelle</h2><p class="sotto">Valori proposti per le parcelle nuove e per «Prepara le parcelle». Ogni parcella si può comunque cambiare.</p>' +
+  return '<section id="impCompensi"><h2>Compensi e fatture</h2><p class="sotto">Valori proposti per le fatture nuove e per «Prepara le fatture». Ogni fattura si può comunque cambiare.</p>' +
     '<div class="riga-imp"><label class="campo">IVA<select data-cp-imp="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (S.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select></label>' +
-      '<label class="campo">Contributo cassa<select data-cp-imp="cassa"><option value="0"' + (S.cassa ? '' : ' selected') + '>Nessuno</option><option value="4"' + (S.cassa === 4 ? ' selected' : '') + '>4%</option></select></label>' +
-      '<label class="campo">Ritenuta d\'acconto<select data-cp-imp="ritenuta"><option value="0"' + (S.ritenuta ? '' : ' selected') + '>Nessuna</option><option value="20"' + (S.ritenuta === 20 ? ' selected' : '') + '>20%</option></select></label>' +
       '<label class="campo">Da pagare entro (giorni)<input data-cp-imp="giorni" inputmode="numeric" value="' + S.giorni + '" style="width:90px"></label></div>' +
     '<div class="riga-imp"><label class="campo">IBAN dello studio (per i messaggi e il PDF)<input data-cp-imp="iban" value="' + esc(S.iban) + '" placeholder="IT00 X000 0000 0000 0000 0000 000" style="width:340px" spellcheck="false"></label></div></section>';
 }
@@ -15181,7 +15189,7 @@ document.addEventListener('change', e => {
 
 /* ---------- ricerca generale ---------- */
 function cpCercaParcelle(nq){
-  return db.parcelle.filter(p => norm([cpNumero(p), 'parcella ' + cpNumero(p), nomeCliente(p.clienteId), p.note].concat((p.voci || []).map(v => v.descrizione)).join(' ')).includes(nq))
+  return db.parcelle.filter(p => norm([cpNumero(p), 'fattura ' + cpNumero(p), nomeCliente(p.clienteId), p.note].concat((p.voci || []).map(v => v.descrizione)).join(' ')).includes(nq))
     .sort((a, b) => (b.data || '').localeCompare(a.data || '')).slice(0, 6);
 }
 
