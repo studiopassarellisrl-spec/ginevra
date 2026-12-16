@@ -1693,6 +1693,8 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 @container (min-width:520px){.cp-cal-vista .cp-cal-lung{display:inline}.cp-cal-vista .cp-cal-ini{display:none}}
 .cp-cal-scheda{container-type:inline-size}
 @media (max-width:760px){.cp-cal-scegli .cp-cal-lung{display:none}.cp-cal-scegli .cp-cal-ini{display:inline}}
+.cp-cal-m.pregresso{background:repeating-linear-gradient(135deg,#CFE8D6 0 5px,#DCEFE1 5px 10px);border-color:#B5DABF}
+.cp-cal-leg i.pre{background:repeating-linear-gradient(135deg,#CFE8D6 0 3px,#E4F3E8 3px 6px);border:1px solid #9CCBAA}
 </style>
 </head>
 <body>
@@ -1740,7 +1742,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.28.0';
+const VERSIONE_APP = '1.28.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -14775,7 +14777,7 @@ function cpDovuti(M, clienteId){
 /* i periodi dei compensi pattuiti ancora da fatturare, fino al mese M compreso (al massimo un anno indietro).
    Un periodo è già fatturato se una fattura ha quel compenso per quel periodo, oppure se tutti i suoi mesi sono
    segnati nel calendario del cliente da una fattura scritta a mano (senza voci prese dai compensi pattuiti).
-   Si parte dal periodo dopo l'ultima fattura di quel compenso. «ultimo» è il periodo più recente di ogni compenso. */
+   Si parte dal periodo dopo l'ultima fattura di quel compenso; quello che viene prima della prima fattura del cliente conta come già fatturato. «ultimo» è il periodo più recente di ogni compenso. */
 function cpDaFatturare(M, clienteId){
   const out = [], da = cpAddMesi(M, -11), fattCl = new Map();
   for (const o of db.onorari) {
@@ -14784,13 +14786,13 @@ function cpDaFatturare(M, clienteId){
     if (!fattCl.has(o.clienteId)) {
       const m = new Set();
       for (const p of db.parcelle) if (p.clienteId === o.clienteId && !p.annullata && !(p.voci || []).some(v => v.onorarioId)) cpMesiCoperti(p).forEach(x => m.add(x));
-      fattCl.set(o.clienteId, m);
+      fattCl.set(o.clienteId, { m, primo: cpPrimoMese(o.clienteId) });
     }
-    const fatt = fattCl.get(o.clienteId), n = +o.periodo || 0, miei = [], ultima = cpUltimaFatturata(o);
+    const { m: fatt, primo } = fattCl.get(o.clienteId), n = +o.periodo || 0, miei = [], ultima = cpUltimaFatturata(o);
     for (let s = o.dal; s <= M && (!o.al || s <= o.al); s = n ? cpAddMesi(s, n) : '9999-12') {
       if (s < da || (ultima && s <= ultima)) continue;   // i periodi prima dell'ultima fattura di quel compenso non si ripropongono
       const mesi = Array.from({ length: n || 1 }, (_, i) => cpAddMesi(s, i));
-      if (cpInParcella(o.id, s) || mesi.every(m => fatt.has(m))) continue;
+      if (cpInParcella(o.id, s) || mesi.every(m => fatt.has(m) || (primo && m < primo))) continue;   // prima della prima fattura del cliente: pregresso, già fatturato
       miei.push({ o, periodo: s, mesi, chiave: o.id + '|' + s, descrizione: (o.descrizione || o.servizio || 'Compenso') + (n ? ' – ' + cpEtichettaPeriodo(s, n) : ''), servizio: o.servizio || '', importo: o.importo });
     }
     miei.forEach((x, i) => { x.ultimo = i === miei.length - 1; });
@@ -15027,7 +15029,8 @@ function apriParcella(id, preset, opz = {}){
     const fatt = cid ? cpMesiFatturati(cid, p && p.id) : new Map(), doppi = [...periodi].filter(m => fatt.has(m)).sort();
     const nums = [...new Set(doppi.flatMap(m => fatt.get(m).map(x => 'n. ' + cpNumero(x))))];
     $('#cpCalNota', box).innerHTML = (periodi.size ? 'Questa fattura: <b>' + esc(cpEtichettaPeriodi([...periodi])) + '</b>.' : cid ? 'Segna il periodo che fatturi: così la prossima volta si vede subito che è già fatturato.' : 'Scegli il cliente: compaiono in verde i periodi già fatturati.') +
-      (doppi.length ? ' <span class="cp-rosso">Attenzione: ' + esc(cpEtichettaPeriodi(doppi)) + (doppi.length === 1 ? ' è' : ' sono') + ' già nella fattura ' + esc(nums.join(', ')) + '.</span>' : '');
+      (doppi.length ? ' <span class="cp-rosso">Attenzione: ' + esc(cpEtichettaPeriodi(doppi)) + (doppi.length === 1 ? ' è' : ' sono') + ' già nella fattura ' + esc(nums.join(', ')) + '.</span>' : '') +
+      ((pr => pr ? ' Prima di ' + esc(cpNomeMese(pr)) + ' è tutto già fatturato (il periodo prima della prima fattura registrata).' : '')(cid ? cpPrimoMese(cid, p && p.id, periodi) : ''));
   };
   const aggiornaOnorari = () => {
     const b = $('#cpUsaOn', box), cid = f.clienteId.value, m = (f.data.value || oggi()).slice(0, 7);
@@ -15230,7 +15233,7 @@ function cpHtmlSchedaCliente(c){
   const vivi = on.filter(o => !o.al || o.al >= T);
   return '<section><h3>Compensi</h3>' + cpCalendarioScheda(c) +
     (vivi.length ? '<div class="compiti">' + vivi.map(o => '<div class="compito" data-az="cl-compensi" data-id="' + esc(c.id) + '" title="Modifica i compensi pattuiti"><div class="compito-testo"><b>' + esc(o.servizio || o.descrizione) + ', ' + fmtEuro(o.importo) + ' più IVA</b><span>' + esc(cpQuando(o)) + (o.dal ? ', dal ' + esc(cpNomeMese(o.dal)) : '') + (o.al ? ' al ' + esc(cpNomeMese(o.al)) : '') + '</span></div></div>').join('') + '</div>' : '') +
-    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="width:64px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + (cpMesiCoperti(x.p).length ? ', ' + esc(cpEtichettaPeriodi(cpMesiCoperti(x.p))) : '') + '</span></div></div>').join('') + '</div>' : '') +
+    (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="min-width:64px;white-space:nowrap;margin-right:8px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + (cpMesiCoperti(x.p).length ? ', ' + esc(cpEtichettaPeriodi(cpMesiCoperti(x.p))) : '') + '</span></div></div>').join('') + '</div>' : '') +
     (pc.length ? '<p class="sotto cp-cl-tot">' + (res ? 'Da incassare ' + fmtEuro(res) + '. ' : '') + 'Fatturato nel ' + anno + ': ' + fmtEuro(fattAnno) + '.</p>' : '') +
     '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova fattura</button><button class="btn-testo" data-az="cl-compensi" data-id="' + esc(c.id) + '">' + (on.length ? 'Modifica i compensi pattuiti' : 'Aggiungi i compensi pattuiti') + '</button>' +
       (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue fatture</button>' : '') + '</div></section>';
@@ -15670,22 +15673,32 @@ function cpMesiFatturati(clienteId, tranneId){
   return m;
 }
 /* il mini calendario: o = { clienteId, da (primo anno), anni, sel (Set dei mesi della fattura) , tranneId, scelta (si clicca) } */
+/* il primo mese fatturato del cliente in GINEVRA: tutto quello che c'è prima conta come già fatturato
+   (il pregresso, da prima di usare il programma, non si registra). Con sel conta anche la fattura che si sta scrivendo. */
+function cpPrimoMese(clienteId, tranneId, sel){
+  let primo = '';
+  for (const p of db.parcelle) if (p.clienteId === clienteId && !p.annullata && p.id !== tranneId) for (const m of cpMesiCoperti(p)) if (!primo || m < primo) primo = m;
+  if (sel) for (const m of sel) if (cpMeseValido(m) && (!primo || m < primo)) primo = m;
+  return primo;
+}
 function cpHtmlCalendario(o){
   const fatt = o.clienteId ? cpMesiFatturati(o.clienteId, o.tranneId) : new Map(), anni = o.anni || 2, sel = o.sel || new Set();
+  const primo = o.clienteId ? cpPrimoMese(o.clienteId, o.tranneId, sel) : '', pre = m => !!primo && m < primo;
   let h = '<div class="cp-cal' + (o.scelta ? ' cp-cal-scegli' : ' cp-cal-vista') + '"><div class="cp-cal-nav"><button type="button" class="btn-ico piccolo" data-az="cp-cal-anni" data-v="-1"' + (o.clienteId && !o.scelta ? ' data-cliente="' + esc(o.clienteId) + '"' : '') + ' aria-label="Anno prima" title="Anno prima">‹</button>' +
     '<span>' + o.da + (anni > 1 ? '–' + (o.da + anni - 1) : '') + '</span><button type="button" class="btn-ico piccolo" data-az="cp-cal-anni" data-v="1"' + (o.clienteId && !o.scelta ? ' data-cliente="' + esc(o.clienteId) + '"' : '') + ' aria-label="Anno dopo" title="Anno dopo">›</button>' +
-    '<span class="cp-cal-leg">' + (o.scelta ? '<i class="sel"></i>questa fattura ' : '') + '<i class="fatt"></i>già fatturato</span></div>';
+    '<span class="cp-cal-leg">' + (o.scelta ? '<i class="sel"></i>questa fattura ' : '') + '<i class="fatt"></i>già fatturato' + (primo ? ' <i class="pre"></i>prima di ' + esc(cpNomeMese(primo)) : '') + '</span></div>';
   for (let y = o.da; y < o.da + anni; y++) {
     h += '<div class="cp-cal-anno"><b class="cp-cal-a">' + y + '</b>';
     for (let q = 0; q < 4; q++) {
-      const mesi = [1, 2, 3].map(k => y + '-' + pad(q * 3 + k)), qSel = mesi.every(m => sel.has(m)), qFatt = mesi.every(m => fatt.has(m));
+      const mesi = [1, 2, 3].map(k => y + '-' + pad(q * 3 + k)), qSel = mesi.every(m => sel.has(m)), qFatt = mesi.every(m => fatt.has(m) || (pre(m) && !sel.has(m)));
       h += '<div class="cp-cal-q' + (qSel ? ' sel' : '') + (qFatt ? ' fatt' : '') + '">' +
         (o.scelta ? '<button type="button" class="cp-cal-qt" data-az="cp-cal-q" data-v="' + y + '-' + (q + 1) + '" title="' + (qSel ? 'Togli' : 'Segna') + ' tutto il ' + (q + 1) + '° trimestre ' + y + '">' + (q + 1) + '° trim.</button>'
           : '<span class="cp-cal-qt">' + (q + 1) + '° trim.</span>') +
         '<div class="cp-cal-mesi">' + mesi.map(m => {
-          const F = fatt.get(m) || [], s = sel.has(m), nome = MESI[+m.slice(5, 7) - 1] + ' ' + y;
-          const tit = (s ? nome + ': in questa fattura' : nome) + (F.length ? (s ? '. Attenzione: già nella fattura ' : ': fatturato con la fattura ') + F.map(p => 'n. ' + cpNumero(p)).join(', ') : s ? '' : ': non fatturato');
-          const cls = 'cp-cal-m' + (s ? ' sel' : '') + (F.length ? ' fatt' : '') + (s && F.length ? ' doppio' : '');
+          const F = fatt.get(m) || [], s = sel.has(m), nome = MESI[+m.slice(5, 7) - 1] + ' ' + y, p0 = !F.length && !s && pre(m);
+          const tit = (s ? nome + ': in questa fattura' : nome) + (F.length ? (s ? '. Attenzione: già nella fattura ' : ': fatturato con la fattura ') + F.map(p => 'n. ' + cpNumero(p)).join(', ')
+            : p0 ? ': già fatturato (prima della prima fattura registrata in GINEVRA, di ' + cpNomeMese(primo) + ')' : s ? '' : ': non fatturato');
+          const cls = 'cp-cal-m' + (s ? ' sel' : '') + (F.length || p0 ? ' fatt' : '') + (p0 ? ' pregresso' : '') + (s && F.length ? ' doppio' : '');
           const dentro = '<span class="cp-cal-lung">' + MESI_BREVI[+m.slice(5, 7) - 1] + '</span><span class="cp-cal-ini">' + MESI_BREVI[+m.slice(5, 7) - 1][0].toUpperCase() + '</span>' + (F.length ? '<small>' + esc(F.map(p => p.numero).join(',')) + '</small>' : '');
           if (o.scelta) return '<button type="button" class="' + cls + '" data-az="cp-cal-m" data-v="' + m + '" title="' + esc(tit) + '" aria-pressed="' + s + '">' + dentro + '</button>';
           if (F.length) return '<button type="button" class="' + cls + '" data-apri="parcella" data-id="' + esc(F[0].id) + '" title="' + esc(tit) + '">' + dentro + '</button>';
