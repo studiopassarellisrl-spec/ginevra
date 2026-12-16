@@ -1508,7 +1508,7 @@ body.pdf-aperto{overflow:hidden}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.19.0';
+const VERSIONE_APP = '1.20.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4094,11 +4094,11 @@ function renderRassegna(pag){
 function htmlRassegnaOggi(){
   const g = ultimaRassegna();
   if (!g || addDaysYmd(g.data, 3) < oggi()) return '';
-  const voci = g.voci.slice().sort((a, b) => (b.importante ? 1 : 0) - (a.importante ? 1 : 0)).slice(0, 4);
+  const voci = g.voci.slice().sort((a, b) => (b.importante ? 1 : 0) - (a.importante ? 1 : 0));   // tutti i titoli, prima quelli importanti
   return '<h3 class="rs-oggi-titolo">Rassegna stampa' + (g.data === oggi() ? ' di oggi' : ' di ' + esc(fmtMedia(g.data))) + '</h3><div class="rs-oggi">' +
     voci.map(v => '<div class="rs-oggi-voce"><span class="rs-area ' + v.area + '">' + AREE_RASSEGNA[v.area] + '</span>' +
       (v.link ? '<a href="' + esc(v.link) + '" target="_blank" rel="noopener noreferrer">' + esc(v.titolo) + '</a>' : '<span>' + esc(v.titolo) + '</span>') + '</div>').join('') +
-    '<button class="btn-testo" data-pagina="rassegna">Leggi tutta la rassegna (' + g.voci.length + ')</button></div>';
+    '<button class="btn-testo" data-pagina="rassegna">Apri la rassegna con i riassunti</button></div>';
 }
 
 /* =====================================================================
@@ -6021,6 +6021,7 @@ function renderOggi(pag){
   const ritardo = aperte.filter(inRitardo).sort(perData);
   const diOggi = aperte.filter(r => r.scadenza === T).sort(perData);
   const prossime = aperte.filter(r => r.scadenza > T && r.scadenza <= addDaysYmd(T, 7)).sort(perData);
+  const oltre = aperte.filter(r => r.scadenza > addDaysYmd(T, 7)).sort(perData);
   const senza = aperte.filter(r => !r.scadenza).sort((a, b) => (b.ricevuta || '').localeCompare(a.ricevuta || ''));
   const scad = scadenzeNelPeriodo(T, addDaysYmd(T, 21));
   const festa = festaDi(T);
@@ -6048,7 +6049,7 @@ function renderOggi(pag){
   const domani = evDomani.length ? '<div class="compiti">' + evDomani.map(e => '<div class="compito" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + D + '"><span class="etichetta-data" style="width:44px;text-align:right">' + (e.tuttoGiorno ? 'giorno' : oraBreve(e.inizio)) + '</span><div class="compito-testo"><b>' + esc(e.titolo) + htmlCond(e) + '</b>' + (e.clienteId ? '<span>' + esc(nomeCliente(e.clienteId)) + '</span>' : '') + '</div></div>').join('') + '</div>' : '<div class="vuoto">Niente in agenda.</div>';
 
   const gruppo = (titolo, lista, cls = '') => lista.length ? '<div class="gruppo-titolo ' + cls + '">' + titolo + '</div><div class="compiti">' + lista.map(r => htmlCompitoRichiesta(r)).join('') + '</div>' : '';
-  const nessunaRq = !ritardo.length && !diOggi.length && !prossime.length && !senza.length;
+  const nessunaRq = !ritardo.length && !diOggi.length && !prossime.length && !oltre.length && !senza.length;
 
   pag.innerHTML =
     '<div class="oggi-testa"><div class="oggi-saluto"><h1>' + saluto + '</h1><p>' + capit(fmtLunga(T)) + (festa ? ', ' + esc(festa.nome) : '') + '</p></div>' +
@@ -6061,8 +6062,7 @@ function renderOggi(pag){
         '<h3>Domani, ' + fmtMedia(D) + '</h3>' + domani + htmlRassegnaOggi() + '</section>' +
       '<section class="oggi-col"><h2>Richieste da evadere <small>' + aperte.length + ' aperte</small><span style="margin-left:auto"></span><button class="btn piccolo" data-az="nuova-rq">Nuova richiesta</button></h2>' +
         (nessunaRq ? '<div class="vuoto">Nessuna richiesta aperta. Quando un cliente chiede qualcosa, annotalo qui con «Nuova richiesta».</div>' : '') +
-        gruppo('In ritardo', ritardo, 'rosso') + gruppo('Da evadere oggi', diOggi) + gruppo('Entro sette giorni', prossime) + gruppo('Senza una data', senza.slice(0, 8)) +
-        (senza.length > 8 ? '<div class="altre"><button class="btn-testo" data-pagina="richieste">Vedi tutte le richieste</button></div>' : '') +
+        gruppo('In ritardo', ritardo, 'rosso') + gruppo('Da evadere oggi', diOggi) + gruppo('Entro sette giorni', prossime) + gruppo('Più avanti', oltre) + gruppo('Senza una data', senza) +
       '</section>' +
       '<section class="oggi-col"><h2>Avvisi bonari <small>da pagare entro 30 giorni</small></h2>' +
         (avOggi.length ? '<div class="compiti">' + avOggi.map(htmlCompitoAvviso).join('') + '</div>' : '<div class="vuoto">Nessun avviso bonario da pagare nei prossimi 30 giorni.</div>') +
