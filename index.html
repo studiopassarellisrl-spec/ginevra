@@ -1715,6 +1715,60 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .cp-somma.forte b{font-weight:700}
 .cp-somma.rosso b{color:var(--rosso);font-weight:700}
 @media (max-width:760px){.cp-somme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 14px;gap:8px 12px}.cp-somme-testa{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:0 8px;align-items:baseline;min-width:0}.cp-somma b{font-size:15px}}
+/* note di credito */
+.pill.nc{background:var(--fondo-2);color:var(--inchiostro)}
+.tab-cp tr.cp-nc td.num.dx{color:var(--rosso)}
+/* REDDITI PF: le schede dei quadri */
+.pf-schede{flex-wrap:wrap;row-gap:0;padding-top:4px}
+.pf-schede button{padding:8px 9px 7px;font-size:13px;position:relative}
+.pf-schede button.ris{font-weight:600}
+.pf-schede button.ris:first-of-type,.pf-schede button[data-v="riepilogo"]{margin-left:10px;border-left:1px solid var(--riga);padding-left:14px}
+.pf-usato{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blu);margin-left:5px;vertical-align:2px}
+.pf-righe-q{max-width:980px}
+.pf-righe-el{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.pf-riga-q{display:grid;grid-template-columns:26px minmax(0,1fr) 30px;gap:8px;align-items:start;border:1px solid var(--riga);border-radius:var(--r);padding:10px 10px 8px;background:var(--carta)}
+.pf-riga-n{font-weight:600;color:var(--testo-3);font-size:13px;padding-top:20px;text-align:center}
+.pf-riga-campi{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.pf-r-campo{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--testo-3);min-width:110px;flex:1 1 120px}
+.pf-r-campo.pf-r-desc{flex:2 1 220px}
+.pf-r-campo input,.pf-r-campo select{height:32px;border:1px solid var(--riga-forte);border-radius:var(--r);padding:0 8px;background:var(--fondo, #fff);color:var(--inchiostro);font-size:14px;width:100%}
+.pf-r-campo .pf-num{position:relative;display:block}
+.pf-r-campo .pf-num input{text-align:right;font-variant-numeric:tabular-nums}
+.pf-r-campo .pf-num.con-suff input{padding-right:24px}
+.pf-r-campo .pf-num.con-suff span{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--testo-3);font-size:13px}
+.pf-r-chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--inchiostro);flex:1 1 100%}
+.pf-riga-ris{flex:1 1 100%;font-size:13px;color:var(--testo-2)}
+.pf-riga-ris:empty{display:none}
+.pf-riga-q > .btn-ico{margin-top:18px}
+.pf-vuoto{color:var(--testo-3);font-size:14px;margin:4px 0}
+.pf-fonti{margin:4px 0 6px;padding:10px 12px;border:1px solid var(--riga);border-radius:var(--r);background:var(--fondo-2);max-width:880px}
+.pf-fonti-t{font-weight:600;font-size:13.5px;margin-bottom:4px}
+.pf-fonte{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.pf-fonte .num{font-variant-numeric:tabular-nums}
+.pf-collega{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--verde);background:var(--verde-chiaro);font-size:13.5px;max-width:880px}
+.pf-collega.no{border-left-color:var(--rosso);background:var(--rosso-chiaro)}
+.pf-nota-q{font-size:13px;color:var(--testo-3);margin:6px 0}
+.pf-ris-q h3{font-size:14px;margin:12px 0 4px}
+@media (max-width:760px){.pf-schede{padding:2px 10px}.pf-schede button{padding:7px 6px;font-size:12px}.pf-schede button[data-v="riepilogo"]{margin-left:0;border-left:0;padding-left:6px}.pf-fonte{grid-template-columns:20px minmax(0,1fr) auto}.pf-fonte .btn-testo{display:none}}
+/* REDDITI PF sul modello ufficiale */
+.pfm-finestra{max-width:880px}
+.pfm-vista{max-height:calc(100vh - 270px);overflow:auto;background:var(--fondo-2);border:1px solid var(--riga);border-radius:var(--r);padding:8px 0}
+.pfm-scala{width:595.276pt;margin:0 auto}
+.pfm-pag{position:relative;width:595.276pt;height:841.89pt;background:#fff;margin:0 auto 12px;box-shadow:0 1px 4px rgba(0,0,0,.18);overflow:hidden}
+.pfm-pag img{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+.pfm-v{position:absolute;font:600 8.6pt/1 "Courier New",Courier,monospace;color:#0a2a8a;white-space:nowrap;letter-spacing:.2pt}
+.pfm-v.r{text-align:right}
+.pfm-v.c{text-align:center}
+#pfmStampa{display:none}
+@media print{
+  body.stampa-modello > *:not(#pfmStampa){display:none !important}
+  body.stampa-modello #pfmStampa{display:block;page:modello}
+  body.stampa-modello{background:#fff}
+  body.stampa-modello .pfm-pag{box-shadow:none;margin:0;page-break-after:always;break-after:page;width:210mm;height:297mm}
+  body.stampa-modello .pfm-pag:last-child{page-break-after:auto;break-after:auto}
+  body.stampa-modello .pfm-v{color:#000}
+}
+@page modello{size:A4 portrait;margin:0}
 </style>
 </head>
 <body>
@@ -1762,7 +1816,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.29.0';
+const VERSIONE_APP = '1.30.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4716,14 +4770,16 @@ function caricaEsempio(){
     rnAcconti: 2023, rnAccComF24: 37, rp21Versati: 5439, altCamerale: 53 });
   es.rp.righe.rp1.imp = 320;
   es.rp.righe.cod1 = { imp: 530, cod: 36 };
+  pfMigra(es);
   es.demo = true;
   st.corrente = es;
   const s2 = pfNuova();
   Object.assign(s2.dati, { contribuente: 'Ferraro Giuseppe', rcPens: 24800, rcGgPens: 365, rcRitIrpef: 4950, rcRitReg: 310, rcAccCom: 59, rcSaldoCom: 138, rbLibero: 7200, famConiuge: 'Sì' });
   s2.rp.righe.rp1.imp = 1850;
+  pfMigra(s2);
   const R2 = pfCalcola(s2);
   st.salvate.push({ id: uid(), nome: 'Ferraro Giuseppe, pensione e affitto', contribuente: 'Ferraro Giuseppe', clienteId: C.ferraro, anno: s2.dati.anno,
-    sim: { dati: s2.dati, rp: s2.rp }, totale: R2.tot.totale, giugno: R2.tot.giugno, novembre: R2.tot.novembre, creato: ora, modificato: ora, demo: true });
+    sim: { dati: s2.dati, rp: s2.rp, righe: s2.righe }, totale: R2.tot.totale, giugno: R2.tot.giugno, novembre: R2.tot.novembre, creato: ora, modificato: ora, demo: true });
 
   // BUSTE PAGA: un dipendente del bar sullo schermo e due simulazioni salvate
   const sp = pgStato(), mese = +T.slice(5, 7), anno = +T.slice(0, 4);
@@ -5149,7 +5205,7 @@ function cerca(q){
   const frs = db.fascicoli.filter(x => norm([nomeCliente(x.clienteId), x.prestazione].join(' ')).includes(nq)).slice(0, 4);
   if (frs.length) { h += '<div class="cerca-gruppo">Antiriciclaggio</div>'; frs.forEach(x => { risultatiRicerca.push({ tipo: 'fascicolo', id: x.id }); h += voceRicerca('Fascicolo di ' + nomeCliente(x.clienteId), arStato(x).etichetta); }); }
   const pcs = cpCercaParcelle(nq);
-  if (pcs.length) { h += '<div class="cerca-gruppo">Fatture</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca('Fattura n. ' + cpNumero(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
+  if (pcs.length) { h += '<div class="cerca-gruppo">Fatture</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca(cpNomeDoc(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
   if (avs.length) { h += '<div class="cerca-gruppo">Avvisi bonari</div>'; avs.forEach(a => { risultatiRicerca.push({ tipo: 'avviso', id: a.id }); h += voceRicerca('Avviso ' + (a.codiceAtto || ''), dittaAvviso(a) + ', ' + statoAvviso(a).etichetta.toLowerCase()); }); }
   if (dics.length) { h += '<div class="cerca-gruppo">Dichiarazioni dei redditi</div>'; dics.forEach(x => { risultatiRicerca.push({ tipo: 'dichiarazione', id: x.id }); h += voceRicerca(x.nome, dicTipo(x.tipo).nome + ' ' + x.anno + ', ' + (x.fatta ? 'fatta' : 'da fare') + (x.importo != null ? ', da pagare ' + fmtEuro(x.importo) : '')); }); }
   if (!h) h = '<div class="cerca-vuoto">Nessun risultato per «' + esc(q.trim()) + '».</div>';
@@ -7702,34 +7758,43 @@ const PF_DEDUCIBILI = [
   ['rp27', 'RP27-RP31 - Previdenza complementare (versata)', 'maxPrevCompl']
 ];
 
-/* ---------- foglio Dati: campi e valori iniziali ---------- */
+/* ---------- i quadri: campi e valori iniziali ----------
+   Ogni campo: [chiave, etichetta, tipo, valore iniziale, nota, opzioni]. I quadri con più righe (RB, RD, RH, RM, LM)
+   tengono le righe in sim.righe; i loro campi sono in PF_RIGHE. */
 const SINO = ['Sì', 'No'];
 const PF_DATI = [
-  { id: 'fronte', titolo: 'Frontespizio e impostazioni', campi: [
+  { id: 'fronte', q: 'dati', titolo: 'Contribuente e impostazioni', campi: [
     ['contribuente', 'Contribuente', 'testo', ''],
+    ['cf', 'Codice fiscale', 'cf', '', 'Serve per la stampa sul modello'],
     ['anno', "Anno d'imposta", 'anno', PF_ANNO_PARAMETRI, "La dichiarazione si presenta l'anno successivo"],
-    ['luglio', 'Versamento al 30 luglio con maggiorazione 0,40%', 'sino', 'No']] },
-  { id: 'rg', titolo: "Quadro RG / RF - Reddito d'impresa", campi: [
-    ['impReddito', "Reddito d'impresa (RG36 / RF101, prima dei contributi INPS)", 'euroNeg', 0, 'Ricavi meno costi. Se in perdita, scrivi il valore col meno davanti'],
-    ['impSempl', 'Contabilità semplificata (quadro RG)', 'sino', 'Sì', 'Sì = spetta la detrazione art. 13 c. 5 TUIR (impresa minore); No = ordinaria (quadro RF)'],
-    ['impIsa', 'Soggetto ISA', 'sino', 'Sì', 'Decide la ripartizione degli acconti (50/50 oppure 40/60)'],
-    ['impRit', "Ritenute d'acconto subite sui ricavi d'impresa", 'euro', 0, 'Confluiscono in RN33']] },
-  { id: 're', titolo: 'Quadro RE - Lavoro autonomo (professionisti)', campi: [
-    ['reCompensi', 'RE2 - Compensi percepiti', 'euro', 0, 'Principio di cassa'],
-    ['reSpese', 'Totale spese deducibili quadro RE', 'euro', 0, 'Esclusi i contributi previdenziali personali (vanno in RP21)'],
-    ['reRit', "Ritenute d'acconto subite (RE)", 'euro', 0, 'Confluiscono in RN33']] },
-  { id: 'rl', titolo: 'Quadro RL - Redditi diversi', campi: [
-    ['rlAltri', 'RL sez. I - Altri redditi diversi (imponibile netto)', 'euro', 0, 'Es. redditi di capitale non soggetti a ritenuta, altri redditi diversi'],
-    ['rlOccComp', 'RL sez. II-A - Lavoro autonomo occasionale: compensi', 'euro', 0],
-    ['rlOccSpese', 'RL sez. II-A - Lavoro autonomo occasionale: spese', 'euro', 0],
-    ['rlRit', "RL - Ritenute d'acconto subite", 'euro', 0, 'Confluiscono in RN33']] },
-  { id: 'rb', titolo: 'Quadro RB - Cedolare secca sugli affitti (canoni annui)', campi: [
-    ['rbLibero', 'Canoni a canone libero (cedolare 21%)', 'euro', 0, 'Canone intero, senza riduzione del 5%. Comprende la 1ª unità in locazione breve'],
-    ['rbConcordato', 'Canoni a canone concordato (cedolare 10%)', 'euro', 0],
-    ['rbBrevi', 'Canoni locazioni brevi dalla 2ª unità (cedolare 26%)', 'euro', 0],
-    ['rbRit', 'Ritenute cedolare subite da intermediari (locazioni brevi)', 'euro', 0],
-    ['rbAcconti', "Acconti cedolare secca già versati per l'anno", 'euro', 0, 'F24 cod. 1840 + 1841']] },
-  { id: 'rc', titolo: 'Quadro RC - Lavoro dipendente e pensione (dalla Certificazione Unica)', campi: [
+    ['luglio', 'Versamento al 30 luglio con maggiorazione 0,40%', 'sino', 'No'],
+    ['impIsa', 'Soggetto ISA o forfettario (acconti 50% + 50%)', 'sino', 'Sì', 'No = acconti 40% + 60%']] },
+  { id: 'fam', q: 'dati', titolo: 'Familiari a carico', campi: [
+    ['famConiuge', 'Coniuge a carico', 'sino', 'No', 'Reddito del coniuge non superiore a 2.840,51 €'],
+    ['famFigli', 'N. figli a carico 21-29 anni (con detrazione)', 'n', 0],
+    ['famPerc', 'Percentuale di carico figli', 'perc', 1, "100% oppure 50% se ripartita con l'altro genitore"],
+    ['famAltri', 'N. altri familiari a carico (ascendenti conviventi)', 'n', 0],
+    ['famFigliTot', 'N. totale figli fiscalmente a carico (anche sotto i 21 anni)', 'n', 0, 'Serve solo per il tetto oneri se il reddito supera 75.000 €'],
+    ['famDisab', 'Almeno un figlio con disabilità', 'sino', 'No']] },
+  { id: 'rv', q: 'dati', titolo: 'Quadro RV - Addizionali regionale e comunale', campi: [
+    ['regL1', 'Regionale: limite 1° scaglione', 'euro', 15000],
+    ['regL2', 'Regionale: limite 2° scaglione', 'euro', 28000],
+    ['regL3', 'Regionale: limite 3° scaglione', 'euro', 50000],
+    ['regA1', 'Regionale: aliquota 1° scaglione', 'perc', 0.0123, 'Aliquote deliberate dalla regione (1,23% = minimo nazionale)'],
+    ['regA2', 'Regionale: aliquota 2° scaglione', 'perc', 0.0123],
+    ['regA3', 'Regionale: aliquota 3° scaglione', 'perc', 0.0123],
+    ['regA4', 'Regionale: aliquota oltre il 3° scaglione', 'perc', 0.0123],
+    ['comAliq', 'Comunale: aliquota', 'perc', 0.008, 'Da delibera del Comune di residenza al 1° gennaio'],
+    ['comSoglia', 'Comunale: soglia di esenzione (0 se assente)', 'euro', 0, "Se il reddito imponibile non supera la soglia l'addizionale non è dovuta"]] },
+  { id: 'altri', q: 'dati', titolo: 'Altri redditi IRPEF (quadro RA terreni e altri)', campi: [
+    ['altReddito', 'Altri redditi soggetti a IRPEF ordinaria', 'euro', 0, 'Esclusi redditi a cedolare secca, a imposta sostitutiva o a tassazione separata'],
+    ['altRit', 'Ritenute su altri redditi', 'euro', 0]] },
+  { id: 'vers', q: 'dati', titolo: 'Altri versamenti da pianificare (facoltativi)', campi: [
+    ['altIva', 'Saldo IVA annuale a debito', 'euro', 0, 'Scadenza 16 marzo (cod. 6099)'],
+    ['altCamerale', 'Diritto annuale Camera di Commercio', 'euro', 0, 'Verifica importo (cod. 3850)'],
+    ['altInail', 'Premio INAIL (artigiani)', 'euro', 0, 'Autoliquidazione 16 febbraio'],
+    ['altImu', "IMU annua (immobili diversi dall'abitazione principale)", 'euro', 0, '50% a giugno, 50% a dicembre']] },
+  { id: 'rc', q: 'rc', titolo: 'Quadro RC - Lavoro dipendente e pensione (dalla Certificazione Unica)', campi: [
     ['rcDip', 'Reddito di lavoro dipendente (CU punti 1 + 2)', 'euro', 0, "Righi RC1-RC3 con tipologia 2. Lascia 0 se non c'è CU"],
     ['rcGgDip', 'Giorni di lavoro dipendente (CU punto 6)', 'gg', 0, 'Rigo RC5 col. 1'],
     ['rcPens', 'Reddito di pensione (CU punto 3)', 'euro', 0, 'Righi RC1-RC3 con tipologia 1'],
@@ -7741,75 +7806,189 @@ const PF_DATI = [
     ['rcAccComSucc', 'Acconto add. comunale anno successivo trattenuto (CU punto 29)', 'euro', 0, "Riduce l'acconto comunale da versare"],
     ['rcTI', 'Trattamento integrativo erogato dal datore di lavoro (CU)', 'euro', 0],
     ['rcCuneo', 'Somma riduzione cuneo fiscale erogata dal datore (CU)', 'euro', 0, 'Somma che non concorre al reddito già riconosciuta in busta paga']] },
-  { id: 'altri', titolo: 'Altri redditi IRPEF (quadri RA, RB non in cedolare, RH, RM…)', campi: [
-    ['altReddito', 'Altri redditi soggetti a IRPEF ordinaria', 'euro', 0, 'Esclusi redditi a cedolare secca o a tassazione separata'],
-    ['altRit', 'Ritenute su altri redditi', 'euro', 0]] },
-  { id: 'inps', titolo: "Quadro RR sez. I - INPS artigiani e commercianti (reddito d'impresa)", campi: [
-    ['inpsGestione', "Previdenza del reddito d'impresa", 'scelta', 'Nessuna', "Con «Nessuna» i contributi INPS IVS sono esclusi dal calcolo", ['Artigiano', 'Commerciante', 'Nessuna']],
+  { id: 're', q: 're', titolo: 'Quadro RE - Compensi', campi: [
+    ['reCompensi', "RE2 - Compensi derivanti dall'attività professionale o artistica", 'euro', 0, 'Al netto di IVA e contributo integrativo; esclusi i rimborsi spese addebitati analiticamente al cliente. Principio di cassa'],
+    ['reAltri', 'RE3 - Altre somme e valori a qualunque titolo percepiti', 'euro', 0],
+    ['rePlus', 'RE4 - Plusvalenze patrimoniali', 'euro', 0],
+    ['reNonAnn', 'RE5 - Compensi non annotati nelle scritture contabili', 'euro', 0]] },
+  { id: 're2', q: 're', titolo: 'Quadro RE - Spese', campi: [
+    ['re7', 'RE7 - Ammortamenti e beni strumentali fino a 516,46 €', 'euro', 0, 'Quota già deducibile: 50% se a uso promiscuo, 20% per un veicolo, 80% telefonia'],
+    ['re8', 'RE8 - Canoni di leasing di beni mobili', 'euro', 0],
+    ['re9', 'RE9 - Canoni di locazione non finanziaria e noleggio', 'euro', 0],
+    ['re10', 'RE10 - Spese relative agli immobili', 'euro', 0, 'Immobile promiscuo: 50% della rendita o del canone'],
+    ['re10a', 'RE10A - Spese relative a beni immateriali', 'euro', 0],
+    ['re11', 'RE11 - Spese per lavoro dipendente e assimilato', 'euro', 0],
+    ['re12', "RE12 - Compensi a terzi per prestazioni afferenti l'attività", 'euro', 0],
+    ['re13', 'RE13 - Interessi passivi', 'euro', 0],
+    ['re14', 'RE14 - Consumi (quota deducibile di telefono ed energia)', 'euro', 0],
+    ['re15', 'RE15 - Spese alberghiere e di ristorazione (importo pagato)', 'euro', 0, 'Deducibili al 75% e fino al 2% dei compensi: il calcolo è automatico'],
+    ['re16', 'RE16 - Spese di rappresentanza (importo pagato)', 'euro', 0, "Deducibili fino all'1% dei compensi"],
+    ['re17f', 'RE17 col. 2 - Master, corsi, convegni e formazione', 'euro', 0, 'Deducibili fino a 10.000 € l\'anno'],
+    ['re17c', 'RE17 col. 3 - Certificazione delle competenze e orientamento', 'euro', 0, 'Deducibili fino a 5.000 € l\'anno'],
+    ['re18', 'RE18 - Minusvalenze patrimoniali', 'euro', 0],
+    ['re19', 'RE19 - Altre spese documentate (quota deducibile)', 'euro', 0, 'Comprende carburanti e spese auto (20%), IRAP deducibile, IMU strumentale, premi assicurativi, altre spese']] },
+  { id: 're3', q: 're', titolo: 'Quadro RE - Perdite e ritenute', campi: [
+    ['rePerdite', 'RE24 - Perdite di lavoro autonomo degli esercizi precedenti', 'euro', 0],
+    ['reRit', "RE26 - Ritenute d'acconto subite", 'euro', 0, 'Confluiscono in RN33']] },
+  { id: 'rf', q: 'rf', titolo: "Quadro RF - Impresa in contabilità ordinaria", campi: [
+    ['rfUtile', 'RF4 / RF5 - Utile (o perdita, con il meno) del conto economico', 'euroNeg', 0],
+    ['rfAum', 'RF32 - Totale variazioni in aumento', 'euro', 0, 'Costi indeducibili: auto, telefoni, IMU, interessi, imposte…'],
+    ['rfDim', 'RF56 - Totale variazioni in diminuzione', 'euro', 0, 'Es. quota IRAP deducibile, plusvalenze rateizzate'],
+    ['rfPerdite', "RF100 - Perdite d'impresa degli anni precedenti", 'euro', 0, "Compensabili fino all'80% del reddito"],
+    ['rfPerditePiene', 'Perdite dei primi tre anni di attività (compensabili per intero)', 'sino', 'No'],
+    ['rfRit', "Ritenute d'acconto subite", 'euro', 0, 'Confluiscono in RN33']] },
+  { id: 'rg', q: 'rg', titolo: 'Quadro RG - Impresa in contabilità semplificata', campi: [
+    ['rgRicavi', 'RG2 - Ricavi', 'euro', 0],
+    ['rgAltriPos', 'RG3-RG10 - Altri componenti positivi (proventi, plusvalenze, sopravvenienze)', 'euro', 0],
+    ['rgEsistenze', 'RG13 - Esistenze iniziali', 'euro', 0, 'Solo per chi veniva dalla contabilità ordinaria'],
+    ['rgAcquisti', 'RG15 - Acquisto di materie prime, semilavorati e merci', 'euro', 0],
+    ['rgLavoro', 'RG16 - Spese per lavoro dipendente, assimilato e autonomo', 'euro', 0],
+    ['rgAmm', 'RG18 - Quote di ammortamento', 'euro', 0],
+    ['rgBeni', 'RG19 - Beni strumentali di costo unitario fino a 516,46 €', 'euro', 0],
+    ['rgLeasing', 'RG20 - Canoni di locazione finanziaria', 'euro', 0],
+    ['rgAltriNeg', 'RG22 - Altri componenti negativi', 'euro', 0, 'Affitti, utenze, carburanti, consulenze, interessi, IMU, quote IRAP…'],
+    ['rgPerdite', "RG35 - Perdite d'impresa degli anni precedenti", 'euro', 0, "Compensabili fino all'80% del reddito"],
+    ['rgPerditePiene', 'Perdite dei primi tre anni di attività (compensabili per intero)', 'sino', 'No'],
+    ['rgRit', "Ritenute d'acconto subite sui ricavi", 'euro', 0, 'Confluiscono in RN33']] },
+  { id: 'rl1', q: 'rl', titolo: 'Quadro RL sez. I - Redditi di capitale', campi: [
+    ['rlUtili', 'RL1 - Utili e proventi equiparati (importo lordo)', 'euro', 0, 'Solo quelli non tassati alla fonte'],
+    ['rlUtiliPerc', 'RL1 - Quota imponibile degli utili', 'scelta', '100%', '40%, 49,72% o 58,14% per partecipazioni qualificate secondo il periodo di formazione degli utili', ['40%', '49,72%', '58,14%', '100%']],
+    ['rlCapitale', 'RL2 - Altri redditi di capitale', 'euro', 0],
+    ['rlRitCap', 'RL3 - Ritenute sui redditi di capitale', 'euro', 0]] },
+  { id: 'rl2', q: 'rl', titolo: 'Quadro RL sez. II - Redditi diversi', campi: [
+    ['rlOccComp', 'RL14-RL16 - Attività occasionali: compensi', 'euro', 0, 'Lavoro autonomo e attività commerciali non abituali'],
+    ['rlOccSpese', 'RL14-RL16 - Attività occasionali: spese inerenti', 'euro', 0],
+    ['rlDiversi', 'RL5-RL13, RL17 - Altri redditi diversi (importo netto)', 'euro', 0, 'Lottizzazioni, cessioni entro 5 anni, affitto d\'azienda, redditi esteri di fabbricati…'],
+    ['rlRit', "RL20 - Ritenute d'acconto sui redditi diversi", 'euro', 0]] },
+  { id: 'rl3', q: 'rl', titolo: 'Quadro RL sez. III - Altri redditi di lavoro autonomo', campi: [
+    ['rlIngegno', "RL25 - Proventi dell'utilizzo di opere dell'ingegno e invenzioni", 'euro', 0, 'Deduzione forfettaria 25% (40% sotto i 35 anni)'],
+    ['rlU35', 'Contribuente con meno di 35 anni (deduzione 40%)', 'sino', 'No'],
+    ['rlAutAltri', 'RL26-RL27 - Altri redditi di lavoro autonomo (importo netto)', 'euro', 0, 'Levata protesti, giudici di pace, associati in partecipazione…'],
+    ['rlRitAut', "RL33 - Ritenute d'acconto", 'euro', 0]] },
+  { id: 'rm', q: 'rm', titolo: 'Quadro RM - Versamenti già fatti', campi: [
+    ['rmAccLez', 'Acconti imposta lezioni private già versati (cod. 1854 e 1855)', 'euro', 0]] },
+  { id: 'rn', q: 'rn', titolo: 'Quadro RN / RX - Acconti versati e crediti', campi: [
+    ['rnAcconti', "RN38 - Acconti IRPEF versati per l'anno", 'euro', 0, 'F24 cod. 4033 + 4034'],
+    ['rnCredito', 'RN36 - Credito IRPEF da precedente dichiarazione non compensato', 'euro', 0],
+    ['rnAccComF24', 'Acconto addizionale comunale versato con F24 (cod. 3843)', 'euro', 0, 'Confluisce in RV11 insieme alle trattenute da CU']] },
+  { id: 'inps', q: 'rr', titolo: 'Quadro RR sez. I - Artigiani e commercianti', campi: [
+    ['inpsGestione', 'Gestione INPS', 'scelta', 'Nessuna', 'Con «Nessuna» i contributi IVS non si calcolano', ['Artigiano', 'Commerciante', 'Nessuna']],
     ['inpsAnte96', 'Iscritto INPS con contributi prima del 1996', 'sino', 'No', 'Decide il massimale contributivo'],
     ['inpsRiduzione', 'Riduzione contributi INPS', 'perc', 0, 'Es. 50% per pensionati INPS over 65; lascia vuoto se non spetta'],
+    ['inpsForf35', 'Forfettario con riduzione contributiva del 35%', 'sino', 'No', 'Codice C o D in RR2 col. 7'],
     ['inpsFissiVersati', 'Contributi fissi sul minimale versati (4 rate, causale AF/CF)', 'euroAuto', null, 'LASCIA VUOTO se le 4 rate sono state pagate per intero; altrimenti scrivi il totale versato'],
-    ['inpsAcc1', '1° acconto contributi a percentuale versato a giugno', 'euro', 0, "Versato con la dichiarazione dell'anno precedente (causale AP / CP)"],
+    ['inpsAcc1', '1° acconto contributi a percentuale versato a giugno', 'euro', 0, "Causale AP / CP"],
     ['inpsAcc2', '2° acconto contributi a percentuale versato a novembre', 'euro', 0, 'Causale AP / CP'],
     ['inpsCredito', 'Credito INPS da precedente dichiarazione (non compensato)', 'euro', 0, 'Riduce il saldo da versare']] },
-  { id: 'rr2', titolo: 'Quadro RR sez. II - Previdenza del lavoro autonomo (quadro RE)', campi: [
-    ['prevRE', 'Previdenza lavoro autonomo', 'scelta', 'Nessuna', "Gestione separata INPS, Cassa professionale (esclude l'INPS) oppure Nessuna", ['Gestione separata', 'Cassa professionale', 'Nessuna']],
+  { id: 'rr2', q: 'rr', titolo: 'Quadro RR sez. II - Gestione separata (o cassa professionale)', campi: [
+    ['prevRE', 'Previdenza del lavoro autonomo', 'scelta', 'Nessuna', "Gestione separata INPS, Cassa professionale (esclude l'INPS) oppure Nessuna", ['Gestione separata', 'Cassa professionale', 'Nessuna']],
     ['gsAliq', 'Gestione separata: aliquota applicabile', 'percAuto', null, 'Vuoto = aliquota dei Parametri (26,07%); 24% se pensionato o iscritto ad altra forma obbligatoria'],
-    ['gsAcc1', 'Gestione separata: 1° acconto versato a giugno', 'euro', 0, 'F24 causale PXX'],
-    ['gsAcc2', 'Gestione separata: 2° acconto versato a novembre', 'euro', 0, 'F24 causale PXX'],
+    ['gsAcc1', 'Gestione separata: 1° acconto versato a giugno', 'euro', 0, 'RR5 col. 16, causale PXX'],
+    ['gsAcc2', 'Gestione separata: 2° acconto versato a novembre', 'euro', 0, 'RR5 col. 16, causale PXX'],
     ['cassaComp', 'Cassa professionale: contributo soggettivo + maternità di competenza', 'euro', 0, "Deducibile in RP21. L'integrativo addebitato ai clienti non è deducibile"],
     ['cassaDaVersare', "Cassa professionale: importo da versare nell'anno successivo", 'euro', 0, 'Saldo, acconti e rate dovuti alla cassa: compare nel riepilogo'],
     ['cassaScadenze', 'Cassa professionale: scadenza di versamento', 'testo', '', 'Testo libero (es. 31/07, 31/12 oppure rate MAV)']] },
-  { id: 'rp21', titolo: 'Quadro RP rigo RP21 - Contributi previdenziali deducibili', campi: [
-    ['rp21Versati', "Contributi previdenziali obbligatori effettivamente versati nell'anno (RP21)", 'euroAuto', null, 'LASCIA VUOTO per usare i contributi calcolati di competenza. Principio di cassa: scrivi quelli pagati nell\'anno']] },
-  { id: 'rn', titolo: 'Quadro RN / RX - Acconti versati e crediti', campi: [
-    ['rnAcconti', "Acconti IRPEF versati per l'anno (RN38)", 'euro', 0, 'F24 cod. 4033 + 4034'],
-    ['rnCredito', 'Credito IRPEF da precedente dichiarazione non compensato', 'euro', 0],
-    ['rnAccComF24', 'Acconto addizionale comunale versato con F24 (cod. 3843)', 'euro', 0, 'Confluisce in RV11 insieme alle trattenute da CU']] },
-  { id: 'rv', titolo: 'Quadro RV - Addizionali regionale e comunale', campi: [
-    ['regL1', 'Regionale: limite 1° scaglione', 'euro', 15000],
-    ['regL2', 'Regionale: limite 2° scaglione', 'euro', 28000],
-    ['regL3', 'Regionale: limite 3° scaglione', 'euro', 50000],
-    ['regA1', 'Regionale: aliquota 1° scaglione', 'perc', 0.0123, 'Aliquote deliberate dalla regione (1,23% = minimo nazionale)'],
-    ['regA2', 'Regionale: aliquota 2° scaglione', 'perc', 0.0123],
-    ['regA3', 'Regionale: aliquota 3° scaglione', 'perc', 0.0123],
-    ['regA4', 'Regionale: aliquota oltre il 3° scaglione', 'perc', 0.0123],
-    ['comAliq', 'Comunale: aliquota', 'perc', 0.008, 'Da delibera del Comune di residenza al 1° gennaio'],
-    ['comSoglia', 'Comunale: soglia di esenzione (0 se assente)', 'euro', 0, "Se il reddito imponibile non supera la soglia l'addizionale non è dovuta"]] },
-  { id: 'fam', titolo: 'Familiari a carico', campi: [
-    ['famConiuge', 'Coniuge a carico', 'sino', 'No', 'Reddito del coniuge non superiore a 2.840,51 €'],
-    ['famFigli', 'N. figli a carico 21-29 anni (con detrazione)', 'n', 0],
-    ['famPerc', 'Percentuale di carico figli', 'perc', 1, "100% oppure 50% se ripartita con l'altro genitore"],
-    ['famAltri', 'N. altri familiari a carico (ascendenti conviventi)', 'n', 0],
-    ['famFigliTot', 'N. totale figli fiscalmente a carico (anche sotto i 21 anni)', 'n', 0, 'Serve solo per il tetto oneri se il reddito supera 75.000 €'],
-    ['famDisab', 'Almeno un figlio con disabilità', 'sino', 'No']] },
-  { id: 'vers', titolo: 'Altri versamenti da pianificare (facoltativi)', campi: [
-    ['altIva', 'Saldo IVA annuale a debito', 'euro', 0, 'Scadenza 16 marzo (cod. 6099)'],
-    ['altCamerale', 'Diritto annuale Camera di Commercio', 'euro', 0, 'Verifica importo (cod. 3850)'],
-    ['altInail', 'Premio INAIL (artigiani)', 'euro', 0, 'Autoliquidazione 16 febbraio'],
-    ['altImu', "IMU annua (immobili diversi dall'abitazione principale)", 'euro', 0, '50% a giugno, 50% a dicembre']] }
+  { id: 'rp21', q: 'rr', titolo: 'Contributi deducibili (rigo RP21)', campi: [
+    ['rp21Versati', "Contributi previdenziali obbligatori effettivamente versati nell'anno (RP21)", 'euroAuto', null, "LASCIA VUOTO per usare i contributi calcolati (esclusi quelli dedotti nel quadro LM). Principio di cassa: scrivi quelli pagati nell'anno"]] },
+  { id: 'rs', q: 'rs', titolo: 'Quadro RS - Prospetti comuni', campi: [
+    ['rsFamPerc', "RS6-RS7 - Impresa familiare: quota del reddito ai collaboratori", 'perc', 0, "Al massimo 49%: riduce il reddito del titolare nei quadri RG e RF (RG33)"],
+    ['rsPerditeResidue', "RS12-RS13 - Perdite d'impresa non compensate da riportare", 'euro', 0, 'Solo promemoria: non cambia il calcolo'],
+    ['rsSpeseForf', 'Forfettari: ammontare delle spese sostenute nell\'anno', 'euro', 0, 'Dato informativo richiesto ai forfettari nel quadro RS: non cambia il calcolo']] },
+  { id: 'lc', q: 'lc', titolo: 'Quadro LC - Cedolare secca: versamenti e crediti', campi: [
+    ['lcRit', 'Ritenute subite dagli intermediari (locazioni brevi)', 'euro', 0, 'Ritenuta del 21% trattenuta dai portali'],
+    ['lcCredito', 'Eccedenza di cedolare secca dalla precedente dichiarazione', 'euro', 0],
+    ['lcAcconti', "Acconti cedolare secca già versati per l'anno", 'euro', 0, 'F24 cod. 1840 + 1841']] },
+  { id: 'lm', q: 'lm', titolo: 'Quadro LM - Imposta sostitutiva', campi: [
+    ['lmAliq', 'Aliquota imposta sostitutiva (LM39)', 'perc', 0.15, '5% per l\'anno di inizio e i quattro successivi se ci sono i requisiti, altrimenti 15%'],
+    ['lmContributi', "LM35 col. 1 - Contributi previdenziali versati nell'anno", 'euroAuto', null, 'LASCIA VUOTO per usare i contributi calcolati nel quadro RR per i redditi del forfettario'],
+    ['lmPerdite', 'LM37 - Perdite degli anni precedenti', 'euro', 0, "Compensabili fino all'80% (per intero quelle dei primi tre anni)"],
+    ['lmPerditePiene', 'Perdite dei primi tre anni di attività (compensabili per intero)', 'sino', 'No'],
+    ['lmRit', 'LM41 - Ritenute subite', 'euro', 0],
+    ['lmCrediti', 'LM43 - Eccedenza di imposta dalla precedente dichiarazione', 'euro', 0],
+    ['lmAcconti', 'LM45 - Acconti versati (cod. 1790 e 1791)', 'euro', 0]] }
 ];
-const PF_LM = [
-  ['lmRicavi', 'LM22 - Ricavi / compensi incassati', 'euro', 0],
-  ['lmCoeff', 'LM22 - Coefficiente di redditività', 'perc', 0.67, 'Es. 40% commercio, 86% costruzioni, 67% altre attività, 62% intermediari, 78% professionisti'],
-  ['lmAliq', 'Aliquota imposta sostitutiva', 'perc', 0.15, '5% per i primi 5 anni di nuova attività (se ci sono i requisiti), altrimenti 15%'],
-  ['lmRiduzione', 'Riduzione contributiva 35% richiesta', 'sino', 'No'],
-  ['lmContributi', "Contributi INPS versati nell'anno (deducibili)", 'euroAuto', null, 'LASCIA VUOTO per usare i contributi calcolati'],
-  ['lmAcconti', 'Acconti imposta sostitutiva già versati', 'euro', 0]
+/* i collegamenti al quadro RR: da quali quadri prende la base dei contributi (vuoto = automatico, cioè sì se il quadro è compilato) */
+const PF_FONTI_RR = [
+  ['rrI_rg', 'inps', 'RG', 'Reddito d\'impresa in contabilità semplificata (RG36)'],
+  ['rrI_rf', 'inps', 'RF', 'Reddito d\'impresa in contabilità ordinaria (RF101)'],
+  ['rrI_rh', 'inps', 'RH', 'Quote di società di persone segnate «iscritto INPS»'],
+  ['rrI_lm', 'inps', 'LM', 'Forfettario: attività d\'impresa (LM34, prima dei contributi)'],
+  ['rrII_re', 'gs', 'RE', 'Lavoro autonomo professionale (RE21)'],
+  ['rrII_rh', 'gs', 'RH', 'Quote di associazioni professionali segnate «iscritto»'],
+  ['rrII_lm', 'gs', 'LM', 'Forfettario: attività professionale (LM34, prima dei contributi)']
 ];
-const PF_TIPI = Object.fromEntries(PF_DATI.flatMap(s => s.campi.map(c => [c[0], c[2]])).concat(PF_LM.map(c => [c[0], c[2]])));
+/* quadri a più righe */
+const PF_RB_UTILIZZI = [['1', 'Abitazione principale'], ['2', 'A disposizione o in comodato'], ['9', 'Altri casi non locati'], ['3', 'Locato a canone libero'],
+  ['8', 'Locato a canone concordato'], ['11', 'Parte dell\'abitazione principale locata (libero)'], ['12', 'Parte dell\'abitazione principale locata (concordato)']];
+const PF_RB_TASSAZIONI = [['ord', 'IRPEF ordinaria'], ['c21', 'Cedolare 21%'], ['c10', 'Cedolare 10%'], ['c26', 'Cedolare 26% (brevi dalla 2ª unità)']];
+const PF_RD_TIPI = [['agri', 'Agriturismo (25% dei ricavi)', 0.25], ['eno', 'Enoturismo (25%)', 0.25], ['oleo', 'Oleoturismo (25%)', 0.25], ['c25', 'Altre attività connesse (25%)', 0.25],
+  ['c15', 'Altre attività connesse (15%)', 0.15], ['c5', 'Altre attività connesse (5%)', 0.05], ['red', 'Reddito già calcolato (allevamento o vegetali oltre i limiti)', 1]];
+const PF_RH_TIPI = [['1', 'Società di persone (snc, sas) o impresa'], ['2', 'Associazione tra professionisti'], ['3', 'Società semplice']];
+const PF_RM_TIPI = [
+  ['cap', 'RM31 - Redditi di capitale esteri (26%)', 0.26, '1242'],
+  ['lez', 'RM37 - Lezioni private e ripetizioni (15%)', 0.15, '1856'],
+  ['nol', 'RM35 - Noleggio occasionale di imbarcazioni (20%)', 0.20, ''],
+  ['sep', 'RM21 - Tassazione separata senza ritenuta: acconto 20%', 0.20, '4200'],
+  ['alt', 'Altra imposta sostitutiva (aliquota a mano)', 0, '']];
+const PF_RIGHE = {
+  rb: { nome: 'immobile', campi: [['desc', 'Immobile', 'testo', ''], ['rendita', 'Rendita catastale', 'euro', 0], ['uso', 'Utilizzo', 'scelta', '3', '', PF_RB_UTILIZZI],
+    ['gg', 'Giorni', 'gg', 365], ['poss', '% possesso', 'perc', 1], ['canone', 'Canone annuo', 'euro', 0], ['tass', 'Tassazione', 'scelta', 'ord', '', PF_RB_TASSAZIONI],
+    ['stessoComune', 'Non locato nello stesso comune dell\'abitazione principale (50%)', 'check', false]] },
+  rd: { nome: 'attività', campi: [['desc', 'Attività', 'testo', ''], ['tipo', 'Tipo', 'scelta', 'agri', '', PF_RD_TIPI.map(t => [t[0], t[1]])], ['importo', 'Ricavi (o reddito)', 'euro', 0]] },
+  rh: { nome: 'partecipazione', campi: [['desc', 'Società o associazione', 'testo', ''], ['tipo', 'Tipo', 'scelta', '1', '', PF_RH_TIPI], ['perc', '% di partecipazione', 'perc', 0],
+    ['reddito', 'Quota di reddito (perdita col meno)', 'euroNeg', 0], ['rit', 'Quota di ritenute', 'euro', 0], ['det13', 'Detrazione lavoro autonomo / impresa minore (col. 7)', 'check', false],
+    ['inps', 'Iscritto INPS su questa quota (quadro RR)', 'check', false]] },
+  rm: { nome: 'reddito', campi: [['desc', 'Descrizione', 'testo', ''], ['tipo', 'Tipo', 'scelta', 'cap', '', PF_RM_TIPI.map(t => [t[0], t[1]])], ['importo', 'Reddito', 'euro', 0], ['aliq', 'Aliquota', 'perc', 0]] },
+  lm: { nome: 'attività', campi: [['ateco', 'Codice ATECO', 'testo', ''], ['coeff', 'Coefficiente', 'perc', 0.78], ['ricavi', 'Ricavi o compensi incassati', 'euro', 0],
+    ['tipo', 'Impresa o lavoro autonomo', 'scelta', '2', '', [['1', 'Impresa'], ['2', 'Lavoro autonomo']]]] }
+};
+const PF_TIPI = Object.fromEntries(PF_DATI.flatMap(s => s.campi.map(c => [c[0], c[2]])));
+for (const f of PF_FONTI_RR) PF_TIPI[f[0]] = 'fonte';
+const pfRigaNuova = q => Object.fromEntries(PF_RIGHE[q].campi.map(c => [c[0], c[3]]));
 
 function pfNuova(){
   const dati = {};
   for (const s of PF_DATI) for (const c of s.campi) dati[c[0]] = c[3];
-  for (const c of PF_LM) dati[c[0]] = c[3];
+  for (const f of PF_FONTI_RR) dati[f[0]] = null;
   const righe = {};
   for (const id of PF_RP_IDS) righe[id] = { imp: 0 };
-  return { dati, rp: { righe, ded: Object.fromEntries(PF_DEDUCIBILI.map(d => [d[0], 0])) }, salvataId: null, modificata: false };
+  return { dati, righe: Object.fromEntries(Object.keys(PF_RIGHE).map(q => [q, []])), rp: { righe, ded: Object.fromEntries(PF_DEDUCIBILI.map(d => [d[0], 0])) }, salvataId: null, modificata: false };
+}
+/* le simulazioni salvate con le versioni di prima (un solo campo di reddito d'impresa, cedolare senza immobili, LM come confronto) */
+function pfMigra(sim){
+  const d = sim.dati || (sim.dati = {});
+  if (!sim.righe) sim.righe = {};
+  for (const q of Object.keys(PF_RIGHE)) if (!Array.isArray(sim.righe[q])) sim.righe[q] = [];
+  const n = k => +d[k] || 0;
+  if ('impReddito' in d) {
+    const r = n('impReddito'), rit = n('impRit');
+    if (r || rit) {
+      if (d.impSempl === 'No') { d.rfUtile = r; d.rfRit = rit; }
+      else { if (r > 0) d.rgRicavi = r; else d.rgAltriNeg = -r; d.rgRit = rit; }
+    }
+    delete d.impReddito; delete d.impSempl; delete d.impRit;
+  }
+  if ('reSpese' in d) { if (n('reSpese')) d.re19 = n('reSpese'); delete d.reSpese; }
+  if ('rlAltri' in d) { if (n('rlAltri')) d.rlDiversi = n('rlAltri'); delete d.rlAltri; }
+  for (const [k, uso, tass, desc] of [['rbLibero', '3', 'c21', 'Locazione a canone libero'], ['rbConcordato', '8', 'c10', 'Locazione a canone concordato'], ['rbBrevi', '3', 'c26', 'Locazioni brevi dalla 2ª unità']]) {
+    if (k in d) { if (n(k)) sim.righe.rb.push(Object.assign(pfRigaNuova('rb'), { desc, uso, tass, canone: n(k) })); delete d[k]; }
+  }
+  if ('rbRit' in d) { if (n('rbRit')) d.lcRit = n('rbRit'); delete d.rbRit; }
+  if ('rbAcconti' in d) { if (n('rbAcconti')) d.lcAcconti = n('rbAcconti'); delete d.rbAcconti; }
+  if ('lmRicavi' in d) {
+    // prima il quadro LM era solo un confronto: diventa un quadro vero se il contribuente non ha altri redditi d'impresa o di lavoro autonomo
+    const solo = !n('rfUtile') && !n('rgRicavi') && !n('rgAltriNeg') && !n('reCompensi');
+    if (n('lmRicavi') && solo) {
+      sim.righe.lm.push(Object.assign(pfRigaNuova('lm'), { coeff: d.lmCoeff == null ? 0.67 : +d.lmCoeff, ricavi: n('lmRicavi'), tipo: d.prevRE === 'Gestione separata' ? '2' : '1' }));
+      if (d.lmRiduzione === 'Sì') d.inpsForf35 = 'Sì';
+    }
+    delete d.lmRicavi; delete d.lmCoeff; delete d.lmRiduzione;
+  }
+  return sim;
 }
 function pfHaDati(sim){
   const base = pfNuova();
-  return JSON.stringify(sim.dati) !== JSON.stringify(base.dati) || JSON.stringify(sim.rp) !== JSON.stringify(base.rp);
+  return JSON.stringify(sim.dati) !== JSON.stringify(base.dati) || JSON.stringify(sim.rp) !== JSON.stringify(base.rp) || Object.values(sim.righe || {}).some(r => r.length);
 }
 function pfParametri(){ return Object.assign({}, PF_PARAMETRI_BASE, (db.pf && db.pf.parametri) || {}); }
 function pfCodici(){ return (db.pf && db.pf.codici) || PF_CODICI_BASE; }
@@ -7845,23 +8024,155 @@ function pfRigheRP(sim, P, codici){
   return out;
 }
 
+/* ===================== i quadri dei redditi ===================== */
+/* perdite degli anni prima: fino all'80% del reddito, per intero quelle dei primi tre anni */
+const pfPerdite = (reddito, perdite, piene) => reddito <= 0 ? 0 : _min(perdite, piene ? reddito : rndX(reddito * 0.8));
+const pfRBTassato = r => r.tass && r.tass !== 'ord';
+
+function pfQuadroRB(sim){
+  const B = { righe: [], col13: 0, ced21: 0, ced10: 0, ced26: 0, col17: 0, col18: 0, col19: 0 };
+  for (const x of sim.righe.rb) {
+    const poss = x.poss == null ? 1 : +x.poss, gg = _min(365, +x.gg || 0), rend = rndX((+x.rendita || 0) * 1.05 * gg / 365 * poss), can = rndX((+x.canone || 0) * poss);
+    const locato = ['3', '8', '11', '12'].includes(String(x.uso)), conc = ['8', '12'].includes(String(x.uso));
+    const r = { desc: x.desc || '', rendRiv: rend, canone: can, ord: 0, ced: 0, aliq: 0, nonImp: 0, nota: '' };
+    if (String(x.uso) === '1') { r.nonImp = rend; B.col19 += rend; r.nota = 'Abitazione principale: non tassata (deduzione RN2)'; }
+    else if (!locato) {
+      if (x.stessoComune) { r.ord = rndX(rend * 0.5); r.nota = 'Non locato nello stesso comune dell\'abitazione principale: IRPEF sul 50%'; }
+      else { r.nonImp = rend; B.col18 += rend; r.nota = 'Non locato: l\'IMU sostituisce l\'IRPEF'; }
+    } else if (pfRBTassato(x)) {
+      r.ced = _max(rend, can); r.aliq = { c21: 0.21, c10: 0.10, c26: 0.26 }[x.tass];
+      B[{ c21: 'ced21', c10: 'ced10', c26: 'ced26' }[x.tass]] += r.ced;
+      r.nota = 'Cedolare ' + Math.round(r.aliq * 100) + '% sul maggiore tra canone e rendita rivalutata';
+    } else {
+      r.ord = rndX(_max(rend, can * 0.95) * (conc ? 0.7 : 1));
+      r.nota = 'Maggiore tra rendita rivalutata e canone ridotto del 5%' + (conc ? ', poi ridotto del 30% (concordato)' : '');
+    }
+    B.col13 += r.ord; B.righe.push(r);
+  }
+  B.col13 = rndX(B.col13);
+  B.cedBase = B.ced21 + B.ced10 + B.ced26;
+  return B;
+}
+function pfQuadroRE(d){
+  const E = {};
+  E.re6 = d.reCompensi + d.reAltri + d.rePlus + d.reNonAnn;
+  E.re15 = rndX(_min(d.re15 * 0.75, E.re6 * 0.02));
+  E.re16 = rndX(_min(d.re16, E.re6 * 0.01));
+  E.re17 = _min(d.re17f, 10000) + _min(d.re17c, 5000);
+  E.re20 = rndX(d.re7 + d.re8 + d.re9 + d.re10 + d.re10a + d.re11 + d.re12 + d.re13 + d.re14 + E.re15 + E.re16 + E.re17 + d.re18 + d.re19);
+  E.re21 = rndX(E.re6 - E.re20);
+  E.re23 = E.re21;
+  E.re24 = pfPerdite(E.re23, d.rePerdite, true);
+  E.re25 = E.re23 - E.re24;
+  E.compilato = !!(E.re6 || E.re20);
+  return E;
+}
+function pfQuadroRF(d){
+  const F = {};
+  F.rf57 = rndX(d.rfUtile + d.rfAum - d.rfDim);
+  F.fam = F.rf57 > 0 ? rndX(F.rf57 * _min(d.rsFamPerc || 0, 0.49)) : 0;
+  F.rf63 = F.rf57 - F.fam;
+  F.rf100 = pfPerdite(F.rf63, d.rfPerdite, d.rfPerditePiene === 'Sì');
+  F.rf101 = F.rf63 - F.rf100;
+  F.compilato = !!(d.rfUtile || d.rfAum || d.rfDim);
+  return F;
+}
+function pfQuadroRG(d){
+  const G = {};
+  G.rg12 = d.rgRicavi + d.rgAltriPos;
+  G.rg24 = d.rgEsistenze + d.rgAcquisti + d.rgLavoro + d.rgAmm + d.rgBeni + d.rgLeasing + d.rgAltriNeg;
+  G.rg25 = rndX(G.rg12 - G.rg24);
+  G.rg31 = G.rg25;
+  G.rg33 = G.rg31 > 0 ? rndX(G.rg31 * _min(d.rsFamPerc || 0, 0.49)) : 0;
+  G.rg34 = G.rg31 - G.rg33;
+  G.rg35 = pfPerdite(G.rg34, d.rgPerdite, d.rgPerditePiene === 'Sì');
+  G.rg36 = G.rg34 - G.rg35;
+  G.compilato = !!(G.rg12 || G.rg24);
+  return G;
+}
+function pfQuadroRD(sim){
+  const D = { righe: sim.righe.rd.map(x => { const t = PF_RD_TIPI.find(y => y[0] === x.tipo) || PF_RD_TIPI[0]; return { desc: x.desc || t[1], perc: t[2], importo: +x.importo || 0, reddito: rndX((+x.importo || 0) * t[2]) }; }) };
+  D.rd18 = rndX(D.righe.reduce((s, x) => s + x.reddito, 0));
+  return D;
+}
+function pfQuadroRH(sim){
+  const H = { righe: sim.righe.rh.map(x => Object.assign({}, x, { reddito: +x.reddito || 0, rit: +x.rit || 0 })) };
+  const somma = f => rndX(H.righe.filter(f).reduce((s, x) => s + x.reddito, 0));
+  H.impresa = somma(x => x.tipo !== '2');
+  H.autonomo = somma(x => x.tipo === '2');
+  H.inpsBase = rndX(H.righe.filter(x => x.tipo === '1' && x.inps).reduce((s, x) => s + _max(0, x.reddito), 0));
+  H.gsBase = rndX(H.righe.filter(x => x.tipo === '2' && x.inps).reduce((s, x) => s + _max(0, x.reddito), 0));
+  H.rit = rndX(H.righe.reduce((s, x) => s + x.rit, 0));
+  H.det13 = H.righe.some(x => x.det13);
+  return H;
+}
+function pfQuadroRL(d){
+  const L = {};
+  L.perc = { '40%': 0.4, '49,72%': 0.4972, '58,14%': 0.5814, '100%': 1 }[d.rlUtiliPerc] || 1;
+  L.rl3 = rndX(d.rlUtili * L.perc + d.rlCapitale);
+  L.rl19 = rndX(_max(0, d.rlOccComp - d.rlOccSpese) + d.rlDiversi);
+  L.rl31 = rndX(d.rlIngegno * (d.rlU35 === 'Sì' ? 0.4 : 0.25));
+  L.rl32 = rndX(d.rlIngegno - L.rl31 + d.rlAutAltri);
+  L.tot = L.rl3 + L.rl19 + L.rl32;
+  L.rit = d.rlRitCap + d.rlRit + d.rlRitAut;
+  return L;
+}
+function pfQuadroRM(sim, d, P, percAcc1){
+  const M = { righe: sim.righe.rm.map(x => {
+    const t = PF_RM_TIPI.find(y => y[0] === x.tipo) || PF_RM_TIPI[0], aliq = x.tipo === 'alt' ? (+x.aliq || 0) : t[2];
+    return { desc: x.desc || t[1], tipo: t[0], aliq, importo: +x.importo || 0, imposta: rndX((+x.importo || 0) * aliq), codice: t[3] };
+  }) };
+  const somma = tipo => rndX(M.righe.filter(x => x.tipo === tipo).reduce((s, x) => s + x.imposta, 0));
+  M.cap = somma('cap'); M.lez = somma('lez'); M.nol = somma('nol'); M.sep = somma('sep'); M.alt = somma('alt');
+  M.imposta = M.cap + M.lez + M.nol + M.alt;          // l'acconto della tassazione separata non è un'imposta in più: si scomputa quando l'Agenzia la liquida
+  M.lezSaldo = M.lez - d.rmAccLez;
+  // lezioni private: acconti come l'IRPEF (metodo storico)
+  M.lezAccTot = M.lez > P.accSoglia ? M.lez : 0;
+  M.lezAcc1 = (M.lezAccTot * percAcc1 < P.acc1Soglia) ? 0 : rndX(M.lezAccTot * percAcc1);
+  M.lezAcc2 = M.lezAccTot - M.lezAcc1;
+  return M;
+}
+function pfLordoLM(sim){
+  const r = sim.righe.lm.map(x => ({ ateco: x.ateco || '', coeff: +x.coeff || 0, ricavi: +x.ricavi || 0, tipo: x.tipo === '1' ? '1' : '2', reddito: rndX((+x.ricavi || 0) * (+x.coeff || 0)) }));
+  return { righe: r, impresa: rndX(r.filter(x => x.tipo === '1').reduce((s, x) => s + x.reddito, 0)), autonomo: rndX(r.filter(x => x.tipo === '2').reduce((s, x) => s + x.reddito, 0)), ricavi: r.reduce((s, x) => s + x.ricavi, 0) };
+}
+/* il collegamento di un quadro al quadro RR: scelto a mano oppure automatico (sì se il quadro ha un reddito) */
+const pfFonte = (d, k, auto) => d[k] == null ? !!auto : !!d[k];
+
 /* ===================== il calcolo ===================== */
 function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
   const d = sim.dati, si = v => v === 'Sì';
+  if (!sim.righe) pfMigra(sim);
   const R = {};
+  const percAcc1 = si(d.impIsa) ? P.acc1Isa : P.acc1NonIsa;              // [C84]
+
+  /* --- i quadri dei redditi --- */
+  const B = R.rb = pfQuadroRB(sim);
+  const E = R.re = pfQuadroRE(d);
+  const Fq = R.rf = pfQuadroRF(d);
+  const Gq = R.rg = pfQuadroRG(d);
+  const D = R.rd = pfQuadroRD(sim);
+  const H = R.rh = pfQuadroRH(sim);
+  const Lq = R.rl = pfQuadroRL(d);
+  const Mq = R.rm = pfQuadroRM(sim, d, P, percAcc1);
+  const LL = pfLordoLM(sim);
 
   /* --- RR sez. I: INPS artigiani e commercianti [Calcolo C5-C22] --- */
   const iscr = (d.inpsGestione === 'Artigiano' || d.inpsGestione === 'Commerciante') ? 1 : 0;
   const I = {};
   I.iscr = iscr;
-  I.imponibile = iscr ? _max(0, d.impReddito) : 0;
+  I.fonti = { rg: pfFonte(d, 'rrI_rg', Gq.compilato), rf: pfFonte(d, 'rrI_rf', Fq.compilato), rh: pfFonte(d, 'rrI_rh', H.inpsBase > 0), lm: pfFonte(d, 'rrI_lm', LL.impresa > 0) };
+  I.basi = { rg: Gq.rg36, rf: Fq.rf101, rh: H.inpsBase, lm: LL.impresa };
+  I.baseLM = iscr && I.fonti.lm ? _max(0, LL.impresa) : 0;
+  I.imponibile = iscr ? _max(0, (I.fonti.rg ? Gq.rg36 : 0) + (I.fonti.rf ? Fq.rf101 : 0) + (I.fonti.rh ? H.inpsBase : 0) + (I.fonti.lm ? LL.impresa : 0)) : 0;
   I.aliq = d.inpsGestione === 'Artigiano' ? P.inpsAliqArt : P.inpsAliqComm;
   I.mass = si(d.inpsAnte96) ? P.inpsMassAnte96 : P.inpsMassPost96;
-  I.fissi = iscr ? rndX((P.inpsMinimale * I.aliq + P.inpsMaternita) * (1 - d.inpsRiduzione)) : 0;
+  I.rid = 1 - (1 - (d.inpsRiduzione || 0)) * (1 - (si(d.inpsForf35) ? P.inpsRidForf : 0));
+  I.fissi = iscr ? rndX((P.inpsMinimale * I.aliq + P.inpsMaternita) * (1 - I.rid)) : 0;
   I.eccedenza = _max(0, _min(I.imponibile, I.mass) - P.inpsMinimale);
   I.percEcc = I.eccedenza * I.aliq;
   I.agg = _max(0, _min(I.imponibile, I.mass) - P.inpsFascia1) * P.inpsAliqAgg;
-  I.totEcc = rndX((I.percEcc + I.agg) * (1 - d.inpsRiduzione));
+  I.totEcc = rndX((I.percEcc + I.agg) * (1 - I.rid));
   I.tot = I.fissi + I.totEcc;
   I.vFissi = iscr ? (d.inpsFissiVersati == null ? I.fissi : d.inpsFissiVersati) : 0;
   I.vAcc1 = iscr ? d.inpsAcc1 : 0;
@@ -7875,41 +8186,70 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
 
   /* --- RR sez. II: gestione separata e cassa [C25-C33] --- */
   const gsAliq = d.gsAliq == null ? P.gsAliq : d.gsAliq;
+  const gsAtt = d.prevRE === 'Gestione separata';
   const G = {};
   G.aliq = gsAliq;
-  G.imponibile = d.prevRE === 'Gestione separata' ? _max(0, d.reCompensi - d.reSpese) : 0;
+  G.fonti = { re: pfFonte(d, 'rrII_re', E.compilato), rh: pfFonte(d, 'rrII_rh', H.gsBase > 0), lm: pfFonte(d, 'rrII_lm', LL.autonomo > 0) };
+  G.basi = { re: E.re21, rh: H.gsBase, lm: LL.autonomo };
+  G.baseLM = gsAtt && G.fonti.lm ? _max(0, LL.autonomo) : 0;
+  G.imponibile = gsAtt ? _max(0, (G.fonti.re ? E.re21 : 0) + (G.fonti.rh ? H.gsBase : 0) + (G.fonti.lm ? LL.autonomo : 0)) : 0;
   G.dovuto = rndX(_min(G.imponibile, P.gsMassimale) * gsAliq);
-  G.saldo = G.dovuto - (d.prevRE === 'Gestione separata' ? d.gsAcc1 + d.gsAcc2 : 0);
+  G.saldo = G.dovuto - (gsAtt ? d.gsAcc1 + d.gsAcc2 : 0);
   G.acc1 = rndX(G.dovuto * P.gsAcconti / 2);
   G.acc2 = rndX(G.dovuto * P.gsAcconti) - G.acc1;
   R.gs = G;
   R.cassa = { comp: d.prevRE === 'Cassa professionale' ? d.cassaComp : 0, daVersare: d.prevRE === 'Cassa professionale' ? d.cassaDaVersare : 0 };
   R.prevTot = I.tot + G.dovuto + R.cassa.comp;                             // [C36]
-  R.rp21 = d.rp21Versati == null ? R.prevTot : d.rp21Versati;              // [C37]
 
-  /* --- RB: cedolare secca [C40-C47] --- */
+  /* --- quadro LM: regime forfettario --- */
+  const L = { righe: LL.righe, ricavi: LL.ricavi };
+  L.lordo = LL.impresa + LL.autonomo;                                       // LM34
+  L.compilato = L.righe.length > 0 && L.ricavi > 0;
+  // contributi dei redditi del forfettario: la parte dei contributi calcolati che viene da LM
+  const quota = (tot, base, imp) => imp > 0 ? rndX(tot * _min(1, base / imp)) : 0;
+  L.contributiCalc = quota(I.tot, I.baseLM, I.imponibile) + quota(G.dovuto, G.baseLM, G.imponibile);
+  L.contributi = d.lmContributi == null ? L.contributiCalc : d.lmContributi;         // LM35 col. 1
+  L.dedotti = _min(L.contributi, _max(0, L.lordo));                                   // LM35 col. 2
+  L.eccedenza = _max(0, L.contributi - L.dedotti);                                    // LM49: va in RP21
+  L.lm36 = L.lordo - L.dedotti;
+  L.perdite = pfPerdite(L.lm36, d.lmPerdite, d.lmPerditePiene === 'Sì');             // LM37
+  L.imponibile = _max(0, L.lm36 - L.perdite);                                         // LM38
+  L.aliq = d.lmAliq;
+  L.imposta = L.compilato ? rndX(L.imponibile * L.aliq) : 0;                          // LM39
+  L.lm42 = _max(0, L.imposta - d.lmRit);
+  L.saldo = L.compilato ? L.lm42 - d.lmCrediti - d.lmAcconti : 0;                     // LM46 / LM47
+  L.acc1 = L.lm42 <= P.accSoglia ? 0 : (L.lm42 * P.acc1Isa < P.acc1Soglia ? 0 : rndX(L.lm42 * P.acc1Isa));
+  L.acc2 = L.lm42 <= P.accSoglia ? 0 : L.lm42 - L.acc1;
+  L.oltreLimite = L.ricavi > P.forfLimite;
+  R.lm = L;
+  // contributi deducibili in RP21: tutti, meno quelli già dedotti nel quadro LM
+  R.prevLM = L.compilato ? L.dedotti : 0;
+  R.rp21 = d.rp21Versati == null ? _max(0, R.prevTot - R.prevLM) : d.rp21Versati;     // [C37]
+
+  /* --- LC: cedolare secca [C40-C47] --- */
   const C = {};
-  C.canoni = d.rbLibero + d.rbConcordato + d.rbBrevi;
-  C.imposta = rndX(d.rbLibero * P.ced21 + d.rbConcordato * P.ced10 + d.rbBrevi * P.ced26);
-  C.rit = d.rbRit;
-  C.acconti = d.rbAcconti;
-  C.saldo = C.imposta - C.rit - C.acconti;
+  C.canoni = B.cedBase;
+  C.imposta = rndX(B.ced21 * P.ced21 + B.ced10 * P.ced10 + B.ced26 * P.ced26);
+  C.rit = d.lcRit;
+  C.credito = d.lcCredito;
+  C.acconti = d.lcAcconti;
+  C.saldo = C.imposta - C.rit - C.credito - C.acconti;
   C.accTot = (C.imposta - C.rit > P.accSoglia) ? rndX(C.imposta - C.rit) : 0;
-  const percAcc1 = si(d.impIsa) ? P.acc1Isa : P.acc1NonIsa;              // [C84]
   C.acc1 = (C.accTot * percAcc1 < P.acc1Soglia) ? 0 : rndX(C.accTot * percAcc1);
   C.acc2 = C.accTot - C.acc1;
   R.ced = C;
 
   /* --- RN: reddito [C50-C59] --- */
   const N = {};
-  N.impresa = d.impReddito;
-  N.autonomo = d.reCompensi - d.reSpese;
-  N.diversi = d.rlAltri + _max(0, d.rlOccComp - d.rlOccSpese);
+  N.fabbricati = B.col13;
+  N.impresa = Fq.rf101 + Gq.rg36 + D.rd18 + H.impresa;
+  N.autonomo = E.re25 + H.autonomo;
+  N.diversi = Lq.tot;
   N.dip = d.rcDip;
   N.pens = d.rcPens;
   N.altri = d.altReddito;
-  N.rn1 = N.impresa + N.autonomo + N.diversi + N.dip + N.pens + N.altri;
-  N.rif = N.rn1 + C.canoni;                                                 // [C57]
+  N.rn1 = rndX(N.fabbricati + N.impresa + N.autonomo + N.diversi + N.dip + N.pens + N.altri);
+  N.rif = N.rn1 + C.canoni + (L.compilato ? L.imponibile : 0);              // [C57]: anche i redditi a cedolare e del forfettario
   const r = N.rif;
 
   /* --- quadro RP: detrazioni e oneri deducibili [Quadro RP] --- */
@@ -7960,8 +8300,10 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
     (r <= P.penL1 ? _max(P.penMin, P.penPiena * gp / 365)
       : r <= P.penL2 ? (P.penFissa + P.penVar * (P.penL2 - r) / (P.penL2 - P.penL1)) * gp / 365
       : r <= P.penL3 ? P.penFissa * (P.penL3 - r) / (P.penL3 - P.penL2) * gp / 365 : 0)
-    + (r > 25000 && r <= 29000 ? P.penMagg : 0));
-  N.detAut = ((si(d.impSempl) && d.impReddito !== 0) || d.reCompensi > 0 || d.rlOccComp > 0) ? rndX(        // [C66]
+    + (r > 25000 && r <= 35000 ? P.penMagg : 0));
+  // detrazione art. 13 c. 5: impresa minore (RG), lavoro autonomo (RE), attività occasionali (RL), quote RH con la casella barrata
+  N.spettaAut = (Gq.compilato && Gq.rg36 !== 0) || d.reCompensi > 0 || d.rlOccComp > 0 || H.det13;
+  N.detAut = N.spettaAut ? rndX(                                                                               // [C66]
     (r <= P.autL1 ? P.autPiena
       : r <= P.autL2 ? P.autFissa + P.autVar * (P.autL2 - r) / (P.autL2 - P.autL1)
       : r <= P.autL3 ? P.autFissa * (P.autL3 - r) / (P.autL3 - P.autL2) : 0)
@@ -7981,7 +8323,7 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
   N.congSE = N.sommaEsente - d.rcCuneo;
   N.ti = (d.rcDip > 0 && r <= P.tiLimite && N.rn5 > N.detDip) ? rndX(P.tiImporto * gd / 365) : 0;           // [C76]
   N.congTI = N.ti - d.rcTI;
-  N.rn33 = d.rcRitIrpef + d.reRit + d.rlRit + d.impRit + d.altRit;
+  N.rn33 = rndX(d.rcRitIrpef + d.reRit + Lq.rit + d.rgRit + d.rfRit + H.rit + d.altRit);
   N.rn34 = N.rn26 - N.rn33;
   N.credito = d.rnCredito;
   N.rn38 = d.rnAcconti;
@@ -8009,11 +8351,13 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
   K.irpef = N.rn26;
   K.addiz = V.reg + V.com;
   K.ced = C.imposta;
+  K.sost = L.imposta + Mq.imposta;
   K.prev = R.prevTot;
   K.bonus = -(N.sommaEsente + N.ti);
-  K.tot = K.irpef + K.addiz + K.ced + K.prev + K.bonus;
-  K.incidenza = r > 0 ? K.tot / r : 0;
-  K.netto = r - K.tot;
+  K.tot = K.irpef + K.addiz + K.ced + K.sost + K.prev + K.bonus;
+  K.redditi = r + Mq.righe.filter(x => x.tipo !== 'sep').reduce((s, x) => s + x.importo, 0);
+  K.incidenza = K.redditi > 0 ? K.tot / K.redditi : 0;
+  K.netto = K.redditi - K.tot;
   R.carico = K;
 
   /* --- scadenzario F24 [Scadenze] --- */
@@ -8041,10 +8385,17 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
   riga('e15', dDich, 'Acconto addizionale comunale ' + an, '3843', rndX(V.comAccVersare * m), 'giugno');
   riga('e16', dDich, 'INPS saldo contributi (dovuti - versati) ' + anno, cAP, piu(I.saldo), 'giugno');
   riga('e17', dDich, 'INPS 1° acconto eccedenza ' + an, cAP, rndX(I.acc1 * m), 'giugno');
-  riga('e18', dDich, 'Gestione separata - saldo ' + anno, 'PXX', piu(G.saldo), 'giugno', 'Solo professionisti iscritti alla gestione separata');
+  riga('e18', dDich, 'Gestione separata - saldo ' + anno, 'PXX', piu(G.saldo), 'giugno', 'Professionisti e forfettari iscritti alla gestione separata');
   riga('e19', dDich, 'Gestione separata - 1° acconto ' + an, 'PXX', rndX(G.acc1 * m), 'giugno');
   riga('e20', dDich, 'Saldo cedolare secca ' + anno, '1842', piu(C.saldo), 'giugno');
   riga('e21', dDich, '1° acconto cedolare secca ' + an, '1840', rndX(C.acc1 * m), 'giugno');
+  riga('e31', dDich, 'Saldo imposta sostitutiva forfettario ' + anno, '1792', piu(L.saldo), 'giugno');
+  riga('e32', dDich, '1° acconto imposta sostitutiva forfettario ' + an, '1790', rndX(L.acc1 * m), 'giugno');
+  riga('e34', dDich, 'Imposta sostitutiva redditi di capitale esteri ' + anno, '1242', piu(Mq.cap), 'giugno');
+  riga('e35', dDich, 'Saldo imposta lezioni private ' + anno, '1856', piu(Mq.lezSaldo), 'giugno');
+  riga('e36', dDich, '1° acconto imposta lezioni private ' + an, '1854', rndX(Mq.lezAcc1 * m), 'giugno');
+  riga('e38', dDich, 'Acconto 20% redditi a tassazione separata', '4200', piu(Mq.sep), 'giugno');
+  riga('e39', dDich, 'Altre imposte sostitutive quadro RM', 'da verificare', piu(Mq.nol + Mq.alt), 'giugno', 'Controlla il codice tributo per il tipo di reddito');
   riga('e22', dDich, 'Diritto annuale Camera di Commercio', '3850', rndX(d.altCamerale * m), 'giugno');
   riga('e23', '08-20', 'INPS contributi fissi - 2ª rata anno ' + an, cAF, rataFissa, 'fissi');
   riga('e24', '11-16', 'INPS contributi fissi - 3ª rata anno ' + an, cAF, rataFissa, 'fissi');
@@ -8052,59 +8403,47 @@ function pfCalcola(sim, P = pfParametri(), codici = pfCodici()){
   riga('e26', '11-30', 'INPS 2° acconto eccedenza ' + an, cAP, I.acc2, 'novembre');
   riga('e27', '11-30', 'Gestione separata - 2° acconto ' + an, 'PXX', G.acc2, 'novembre');
   riga('e28', '11-30', '2° acconto cedolare secca ' + an, '1841', C.acc2, 'novembre');
+  riga('e33', '11-30', '2° acconto imposta sostitutiva forfettario ' + an, '1791', L.acc2, 'novembre');
+  riga('e37', '11-30', '2° acconto imposta lezioni private ' + an, '1855', Mq.lezAcc2, 'novembre');
   riga('e29', '12-16', 'IMU - saldo', '3912-3918', d.altImu - rndX(d.altImu / 2), 'altri');
   riga('e30', null, 'Contributi cassa professionale', 'Cassa', R.cassa.daVersare, 'altri', 'Versamento con MAV o con le modalità della cassa, non con F24');
   R.f24 = F;
-  const E = Object.fromEntries(F.map(x => [x.id, x.importo]));
-  const sommaGiugno = ['e10', 'e11', 'e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20', 'e21', 'e22'].reduce((s, k) => s + E[k], 0);
+  const E2 = Object.fromEntries(F.map(x => [x.id, x.importo]));
+  const somma = ids => ids.reduce((s, k) => s + E2[k], 0);
+  const sommaGiugno = somma(F.filter(x => x.gruppo === 'giugno').map(x => x.id));
   const T = {};
   T.giugno = _max(0, sommaGiugno);                                     // [E32]
   T.credito = _min(0, sommaGiugno);                                    // [E33]
-  T.novembre = E.e25 + E.e26 + E.e27 + E.e28;                          // [E34]
-  T.fissi = E.e5 + E.e8 + E.e23 + E.e24;                               // [E35]
-  T.altri = E.e6 + E.e7 + E.e9 + E.e29 + E.e30;                        // [E36]
+  T.novembre = somma(F.filter(x => x.gruppo === 'novembre').map(x => x.id));     // [E34]
+  T.fissi = somma(['e5', 'e8', 'e23', 'e24']);                         // [E35]
+  T.altri = somma(['e6', 'e7', 'e9', 'e29', 'e30']);                   // [E36]
   T.totale = T.giugno + T.novembre + T.fissi + T.altri;                // [E37]
   T.mensile = T.totale / 12;
   T.dataGiugno = primoLavorativo(an + '-' + dDich);
   T.dataNovembre = primoLavorativo(an + '-11-30');
   R.tot = T;
   R.comp = {                                                           // [RIEPILOGO E60-E64]
-    irpef: E.e10 + E.e11 + E.e12 + E.e25,
-    addiz: E.e13 + E.e14 + E.e15,
-    ced: E.e20 + E.e21 + E.e28,
-    prev: T.fissi + E.e16 + E.e17 + E.e26 + E.e18 + E.e19 + E.e27 + E.e30,
-    altri: T.altri - E.e30 + E.e22
+    irpef: somma(['e10', 'e11', 'e12', 'e25']),
+    addiz: somma(['e13', 'e14', 'e15']),
+    ced: somma(['e20', 'e21', 'e28']),
+    sost: somma(['e31', 'e32', 'e33', 'e34', 'e35', 'e36', 'e37', 'e38', 'e39']),
+    prev: T.fissi + somma(['e16', 'e17', 'e26', 'e18', 'e19', 'e27', 'e30']),
+    altri: T.altri - E2.e30 + E2.e22
   };
-
-  /* --- quadro LM: confronto con il forfettario [Quadro LM] --- */
-  const L = {};
-  L.lordo = rndX(d.lmRicavi * d.lmCoeff);
-  L.rid = si(d.lmRiduzione) ? P.inpsRidForf : 0;
-  L.fissi = iscr ? rndX((P.inpsMinimale * I.aliq + P.inpsMaternita) * (1 - L.rid)) : 0;
-  L.perc = iscr
-    ? rndX((_max(0, _min(L.lordo, I.mass) - P.inpsMinimale) * I.aliq + _max(0, _min(L.lordo, I.mass) - P.inpsFascia1) * P.inpsAliqAgg) * (1 - L.rid))
-    : (d.prevRE === 'Gestione separata' ? rndX(_min(L.lordo, P.gsMassimale) * gsAliq) : 0);
-  L.contributi = L.fissi + L.perc;
-  L.dedotti = d.lmContributi == null ? L.contributi : d.lmContributi;
-  L.imponibile = _max(0, L.lordo - L.dedotti);
-  L.imposta = rndX(L.imponibile * d.lmAliq);
-  L.saldo = L.imposta - d.lmAcconti;
-  L.acc1 = L.imposta <= P.accSoglia ? 0 : (L.imposta * P.acc1Isa < P.acc1Soglia ? 0 : rndX(L.imposta * P.acc1Isa));
-  L.acc2 = L.imposta <= P.accSoglia ? 0 : L.imposta - L.acc1;
-  L.carico = L.imposta + L.contributi;
-  L.caricoOrdinario = K.tot;
-  L.risparmio = L.caricoOrdinario - L.carico;
-  L.oltreLimite = d.lmRicavi > P.forfLimite;
-  R.lm = L;
   return R;
 }
-
 /* =====================================================================
    REDDITI PF — pagina: dati, quadro RP, riepilogo, calcolo, F24,
    forfettario, parametri; azzeramento, salvataggio, stampa del prospetto
    ===================================================================== */
 
-const PF_SCHEDE = [['dati', 'Dati'], ['rp', 'Quadro RP'], ['riepilogo', 'Riepilogo'], ['calcolo', 'Calcolo'], ['f24', 'Scadenze F24'], ['lm', 'Forfettario (LM)'], ['parametri', 'Parametri']];
+/* le schede: i quadri nell'ordine del modello, poi i risultati */
+const PF_QUADRI = [['dati', 'DATI', 'Dati generali del contribuente'], ['rb', 'RB', 'Redditi dei fabbricati'], ['rc', 'RC', 'Lavoro dipendente e pensione'],
+  ['rd', 'RD', 'Allevamento, produzione di vegetali e attività connesse'], ['re', 'RE', 'Lavoro autonomo (arti e professioni)'], ['rf', 'RF', 'Impresa in contabilità ordinaria'],
+  ['rg', 'RG', 'Impresa in contabilità semplificata'], ['rh', 'RH', 'Partecipazioni in società di persone e associazioni'], ['rl', 'RL', 'Altri redditi'],
+  ['rm', 'RM', 'Tassazione separata e imposte sostitutive'], ['rn', 'RN', 'Determinazione dell\'IRPEF'], ['rp', 'RP', 'Oneri e spese'],
+  ['rr', 'RR', 'Contributi previdenziali'], ['rs', 'RS', 'Prospetti comuni'], ['lc', 'LC', 'Cedolare secca (dal quadro RB)'], ['lm', 'LM', 'Regime forfettario']];
+const PF_SCHEDE = PF_QUADRI.map(q => [q[0], q[0] === 'dati' ? 'DATI' : 'QUADRO ' + q[1]]).concat([['riepilogo', 'RIEPILOGO'], ['calcolo', 'CALCOLO'], ['f24', 'SCADENZE F24'], ['parametri', 'Parametri']]);
 
 function pfStato(){
   if (!db.pf) db.pf = { corrente: pfNuova(), salvate: [], parametri: null, codici: null };
@@ -8115,6 +8454,7 @@ function pfStato(){
 /* completa una simulazione salvata con una versione precedente */
 function pfCompleta(sim){
   const base = pfNuova();
+  pfMigra(sim);
   sim.dati = Object.assign(base.dati, sim.dati || {});
   sim.rp = sim.rp || {};
   sim.rp.righe = Object.assign(base.rp.righe, sim.rp.righe || {});
@@ -8174,6 +8514,7 @@ function pfControllo(attr, k, tipo, valore, opz, etichetta){
     SINO.map(o => '<label><input type="radio" name="' + id + '" ' + attr + '="' + k + '" value="' + o + '"' + (valore === o ? ' checked' : '') + '>' + o + '</label>').join('') + '</div>';
   if (tipo === 'scelta') return '<select id="' + id + '" ' + attr + '="' + k + '">' + opz.map(o => '<option' + (valore === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
   if (tipo === 'testo') return '<input id="' + id + '" ' + attr + '="' + k + '" value="' + esc(valore) + '" autocomplete="off"' + (k === 'contribuente' ? ' list="pfClienti" placeholder="Nome e cognome o ditta"' : '') + '>';
+  if (tipo === 'cf') return '<input id="' + id + '" ' + attr + '="' + k + '" value="' + esc(valore) + '" autocomplete="off" maxlength="16" spellcheck="false" style="text-transform:uppercase" placeholder="RSSMRA80A01D810X">';
   const suff = tipo.startsWith('perc') ? '%' : (tipo.startsWith('euro') ? '€' : '');
   return '<span class="pf-num' + (suff ? ' con-suff' : '') + '"><input id="' + id + '" ' + attr + '="' + k + '" data-tipo="' + tipo + '" inputmode="' + (['gg', 'n', 'anno'].includes(tipo) ? 'numeric' : 'decimal') + '" value="' + esc(pfMostraNumero(valore, tipo)) + '" placeholder="' + pfSegnaposto(k, tipo) + '" autocomplete="off">' + (suff ? '<span>' + suff + '</span>' : '') + '</span>';
 }
@@ -8183,6 +8524,18 @@ function pfCampo(c, valore, attr = 'data-pf'){
 }
 
 /* ---------- pagina ---------- */
+/* un quadro ha dati? (per il pallino sulla scheda) */
+function pfQuadroUsato(sim, q){
+  if (PF_RIGHE[q] && sim.righe[q].length) return true;
+  if (q === 'rp') return Object.values(sim.rp.righe).some(r => +r.imp) || Object.values(sim.rp.ded).some(v => +v);
+  const base = pfNuova().dati;
+  return PF_DATI.filter(s => s.q === q && q !== 'dati').some(s => s.campi.some(c => JSON.stringify(sim.dati[c[0]]) !== JSON.stringify(base[c[0]])));
+}
+function pfHtmlSchede(){
+  const sim = pfCorrente();
+  return PF_SCHEDE.map(([k, n]) => '<button role="tab" data-az="pf-scheda" data-v="' + k + '" aria-selected="' + (ui.pfScheda === k) + '" class="' + (ui.pfScheda === k ? 'on' : '') + (PF_QUADRI.some(q => q[0] === k) ? ' q' : ' ris') + '"' +
+    ((PF_QUADRI.find(q => q[0] === k) || [])[2] ? ' title="' + esc(PF_QUADRI.find(q => q[0] === k)[2]) + '"' : '') + '>' + n + (k !== 'dati' && PF_QUADRI.some(q => q[0] === k) && pfQuadroUsato(sim, k) ? '<i class="pf-usato" aria-label="compilato"></i>' : '') + '</button>').join('');
+}
 function renderRedditiPF(pag){
   const st = pfStato();
   if (!PF_SCHEDE.some(s => s[0] === ui.pfScheda)) ui.pfScheda = 'dati';
@@ -8190,9 +8543,10 @@ function renderRedditiPF(pag){
     '<div class="pag-testa pf-testa"><div class="pf-titolo"><h1>Redditi PF</h1><span class="pf-stato" id="pfStato"></span></div>' +
       '<button class="btn" data-az="pf-salvate">Simulazioni salvate' + (st.salvate.length ? ' <span class="pf-conta">' + st.salvate.length + '</span>' : '') + '</button>' +
       '<button class="btn pericolo" data-az="pf-azzera" title="Cancella tutti i dati inseriti e ricomincia">Azzera tutto</button>' +
+      '<button class="btn" data-az="pf-modello" title="Vedi la simulazione scritta sul modello Redditi PF ufficiale' + (PROVA ? '' : ' e stampala') + '">' + (PROVA ? 'Vedi sul modello' : 'Stampa sul modello') + '</button>' +
       (PROVA ? '' : '<button class="btn" data-az="pf-stampa" title="Stampa il prospetto o salvalo in PDF">Stampa prospetto</button>') +
       '<button class="btn primario" data-az="pf-salva">Salva simulazione</button></div>' +
-    '<div class="pf-schede" role="tablist" aria-label="Fogli della simulazione">' + PF_SCHEDE.map(([k, n]) => '<button role="tab" data-az="pf-scheda" data-v="' + k + '" aria-selected="' + (ui.pfScheda === k) + '" class="' + (ui.pfScheda === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="pf-schede" role="tablist" aria-label="Quadri della dichiarazione" id="pfSchede">' + pfHtmlSchede() + '</div>' +
     '<div class="pf-corpo"><div class="pf-main" id="pfMain"></div><aside class="pf-lato" id="pfLato" aria-live="polite"></aside></div>' +
     '<datalist id="pfClienti">' + db.clienti.map(c => '<option value="' + esc(c.nome) + '">').join('') + '</datalist></div>';
   const root = $('#pfRoot', pag);
@@ -8206,12 +8560,11 @@ function pfRenderScheda(){
   if (!main) return;
   const sim = pfCorrente(), R = pfCalcola(sim);
   const s = ui.pfScheda;
-  if (s === 'dati') main.innerHTML = pfHtmlDati(sim);
-  else if (s === 'rp') main.innerHTML = pfHtmlRP(sim, R);
+  if (s === 'rp') main.innerHTML = pfHtmlRP(sim, R);
+  else if (PF_QUADRI.some(q => q[0] === s)) main.innerHTML = pfHtmlQuadro(s, sim, R);
   else if (s === 'riepilogo') main.innerHTML = pfHtmlProspetto(sim, R);
   else if (s === 'calcolo') main.innerHTML = pfHtmlCalcolo(sim, R);
   else if (s === 'f24') main.innerHTML = pfHtmlF24(sim, R);
-  else if (s === 'lm') main.innerHTML = pfHtmlLM(sim, R);
   else if (s === 'parametri') main.innerHTML = pfHtmlParametri();
   main.scrollTop = 0;
 }
@@ -8235,16 +8588,127 @@ function pfAggiorna(modificata = true){
     stato.className = 'pf-stato' + (sim.modificata && pfHaDati(sim) ? ' da-salvare' : '');
   }
   if (ui.pfScheda === 'rp') pfAggiornaRP(R);
-  if (ui.pfScheda === 'lm') { const el = $('#lmRis'); if (el) el.innerHTML = pfHtmlLMRisultati(R); }
+  // si ridisegna solo se cambia qualcosa: un clic su un pulsante del riquadro non va perso quando un campo, uscendo, aggiorna i conti
+  const metti = (el, h) => { if (el._h !== h) { el.innerHTML = h; el._h = h; } };
+  const ris = $('#pfRisQ');
+  if (ris) metti(ris, pfHtmlRisQuadro(ui.pfScheda, sim, R));
+  for (const el of $$('[data-fonte-imp]')) { const [sz, k] = el.dataset.fonteImp.split('|'); el.textContent = pfEuro((sz === 'inps' ? R.inps : R.gs).basi[k]); }
+  for (const el of $$('[data-riga-ris]')) { const [q, i] = el.dataset.rigaRis.split('|'); metti(el, pfHtmlRisRiga(q, +i, R)); }
+  if (modificata) { const sc = $('#pfSchede'); if (sc) for (const b of $$('button[data-v]', sc)) { const u = b.querySelector('.pf-usato'), vuole = b.dataset.v !== 'dati' && PF_QUADRI.some(q => q[0] === b.dataset.v) && pfQuadroUsato(sim, b.dataset.v); if (vuole && !u) b.insertAdjacentHTML('beforeend', '<i class="pf-usato" aria-label="compilato"></i>'); else if (!vuole && u) u.remove(); } }
   return R;
 }
 
-/* ---------- scheda Dati ---------- */
-function pfHtmlDati(sim){
-  const chiuse = ui.pfChiuse || [];
-  return '<p class="pf-intro">Compila solo quello che serve: i campi vuoti valgono zero. I risultati si aggiornano mentre scrivi.</p>' +
-    PF_DATI.map(s => '<details class="pf-sez" data-sez="' + s.id + '"' + (chiuse.includes(s.id) ? '' : ' open') + '><summary>' + esc(s.titolo) + '</summary><div class="pf-campi">' +
-      s.campi.map(c => pfCampo(c, sim.dati[c[0]])).join('') + '</div></details>').join('');
+/* ---------- le schede dei quadri ---------- */
+const PF_INTRO = {
+  dati: 'Compila solo quello che serve: i campi vuoti valgono zero. I risultati si aggiornano mentre scrivi.',
+  rb: 'Un rigo per immobile. La rendita si scrive non rivalutata (la rivalutazione del 5% la fa il programma). Per gli immobili a cedolare secca l\'imposta va nel quadro LC.',
+  rc: 'I dati della Certificazione Unica.',
+  rd: 'Attività agricole connesse (agriturismo, enoturismo…): il reddito è una percentuale dei ricavi. Per allevamento e produzione di vegetali oltre i limiti scrivi il reddito già calcolato. Il reddito va in RN1.',
+  re: 'Compensi e spese del professionista (principio di cassa). Il reddito va in RN1; i contributi si calcolano nel quadro RR, sezione II.',
+  rf: 'Reddito d\'impresa in contabilità ordinaria, dall\'utile del conto economico. Il reddito va in RN1; i contributi INPS si calcolano nel quadro RR, sezione I.',
+  rg: 'Reddito d\'impresa in contabilità semplificata. Il reddito va in RN1; i contributi INPS si calcolano nel quadro RR, sezione I.',
+  rh: 'Un rigo per ogni società di persone o associazione professionale: la quota di reddito che ti spetta. Per i soci che lavorano nell\'impresa segna «iscritto INPS»: la quota entra nella base dei contributi del quadro RR.',
+  rl: 'Redditi di capitale non tassati alla fonte, redditi diversi e altri redditi di lavoro autonomo. Vanno in RN1.',
+  rm: 'Redditi che non entrano nell\'IRPEF: imposta sostitutiva o tassazione separata, con i codici tributo per l\'F24.',
+  rn: 'Gli acconti già versati e i crediti dell\'anno prima. Qui sotto il calcolo dell\'IRPEF quadro per quadro.',
+  rr: 'I contributi previdenziali. Scegli la gestione e segna da quali quadri prendere il reddito: RG, RF, RH e LM (impresa) per artigiani e commercianti; RE, RH e LM (professionisti) per la gestione separata.',
+  rs: 'Prospetti comuni ai quadri d\'impresa e di lavoro autonomo.',
+  lc: 'La cedolare secca si calcola dagli immobili del quadro RB con tassazione «Cedolare». Qui scrivi ritenute, crediti e acconti già versati.',
+  lm: 'Regime forfettario: un rigo per attività (codice ATECO, coefficiente di redditività, ricavi incassati). I contributi si calcolano nel quadro RR e si deducono qui (LM35).'
+};
+function pfHtmlQuadro(q, sim, R){
+  const info = PF_QUADRI.find(x => x[0] === q), chiuse = ui.pfChiuse || [];
+  let h = '<p class="pf-intro"><b>' + (q === 'dati' ? 'Dati generali' : 'Quadro ' + info[1] + ' - ' + esc(info[2])) + '.</b> ' + esc(PF_INTRO[q] || '') + '</p>';
+  if (PF_RIGHE[q]) h += pfHtmlRighe(q, sim);
+  for (const s of PF_DATI.filter(x => x.q === q)) {
+    h += '<details class="pf-sez" data-sez="' + s.id + '"' + (chiuse.includes(s.id) ? '' : ' open') + '><summary>' + esc(s.titolo) + '</summary><div class="pf-campi">' +
+      s.campi.map(c => pfCampo(c, sim.dati[c[0]])).join('') + '</div>' + (q === 'rr' && (s.id === 'inps' || s.id === 'rr2') ? pfHtmlFonti(s.id === 'inps' ? 'inps' : 'gs', sim, R) : '') + '</details>';
+  }
+  return h + '<section class="pf-blocco pf-ris-q" id="pfRisQ" aria-live="polite">' + pfHtmlRisQuadro(q, sim, R) + '</section>';
+}
+/* quadri a più righe: una scheda per rigo */
+function pfCtrlRiga(q, i, c, val){
+  const [k, label, tipo, , , opz] = c, id = 'pfr-' + q + '-' + i + '-' + k, a = ' id="' + id + '" data-riga="' + q + '" data-i="' + i + '" data-k="' + k + '"';
+  if (tipo === 'check') return '<label class="pf-r-chk" for="' + id + '"><input type="checkbox"' + a + (val ? ' checked' : '') + '>' + esc(label) + '</label>';
+  let ctrl;
+  if (tipo === 'scelta') ctrl = '<select' + a + '>' + opz.map(o => '<option value="' + esc(o[0]) + '"' + (String(val) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+  else if (tipo === 'testo') ctrl = '<input' + a + ' value="' + esc(val || '') + '" autocomplete="off">';
+  else {
+    const suff = tipo.startsWith('perc') ? '%' : tipo.startsWith('euro') ? '€' : '';
+    ctrl = '<span class="pf-num' + (suff ? ' con-suff' : '') + '"><input' + a + ' data-tipo="' + tipo + '" inputmode="' + (tipo === 'gg' ? 'numeric' : 'decimal') + '" value="' + esc(pfMostraNumero(val, tipo)) + '" placeholder="' + (tipo === 'gg' ? '365' : '0') + '" autocomplete="off">' + (suff ? '<span>' + suff + '</span>' : '') + '</span>';
+  }
+  return '<label class="pf-r-campo pf-r-' + k + '" for="' + id + '"><span>' + esc(label) + '</span>' + ctrl + '</label>';
+}
+function pfHtmlRighe(q, sim){
+  const D = PF_RIGHE[q], L = sim.righe[q];
+  const visibile = (x, c) => !(q === 'rm' && c[0] === 'aliq' && x.tipo !== 'alt') && !(q === 'rb' && c[0] === 'stessoComune' && !['2', '9'].includes(String(x.uso)));
+  return '<section class="pf-blocco pf-righe-q"><div class="pf-righe-el">' + (L.length ? L.map((x, i) => '<div class="pf-riga-q" data-q="' + q + '" data-i="' + i + '"><div class="pf-riga-n">' + (i + 1) + '</div><div class="pf-riga-campi">' +
+      D.campi.filter(c => visibile(x, c)).map(c => pfCtrlRiga(q, i, c, x[c[0]])).join('') + '<div class="pf-riga-ris" data-riga-ris="' + q + '|' + i + '"></div></div>' +
+      '<button type="button" class="btn-ico piccolo" data-az="pf-riga-togli" data-q="' + q + '" data-i="' + i + '" title="Togli questo rigo" aria-label="Togli il rigo ' + (i + 1) + '">×</button></div>').join('')
+    : '<p class="pf-vuoto">Nessun ' + D.nome + ' inserito.</p>') +
+    '</div><button type="button" class="btn-testo" data-az="pf-riga-agg" data-q="' + q + '">Aggiungi ' + (D.nome === 'attività' ? 'un\'' : D.nome === 'immobile' ? 'un ' : 'una ') + D.nome + '</button></section>';
+}
+function pfHtmlRisRiga(q, i, R){
+  const E = v => pfEuro(v);
+  if (q === 'rb') { const x = R.rb.righe[i]; if (!x) return ''; return x.ced ? 'Cedolare ' + Math.round(x.aliq * 100) + '% su <b class="num">' + E(x.ced) + '</b>: imposta ' + E(rndX(x.ced * x.aliq)) + '. ' + esc(x.nota) : x.ord ? 'Reddito IRPEF <b class="num">' + E(x.ord) + '</b>. ' + esc(x.nota) : esc(x.nota || 'Nessun reddito'); }
+  if (q === 'rd') { const x = R.rd.righe[i]; return x ? 'Reddito <b class="num">' + E(x.reddito) + '</b>' + (x.perc < 1 ? ' (' + pfPerc(x.perc) + ' dei ricavi)' : '') : ''; }
+  if (q === 'rm') { const x = R.rm.righe[i]; return x ? (x.tipo === 'sep' ? 'Acconto 20% da versare (cod. 4200): ' : 'Imposta ' + pfPerc(x.aliq) + ': ') + '<b class="num">' + E(x.imposta) + '</b>' + (x.codice ? ' · F24 cod. ' + esc(x.codice) : ' · codice tributo da verificare') : ''; }
+  if (q === 'lm') { const x = R.lm.righe[i]; return x ? 'Reddito <b class="num">' + E(x.reddito) + '</b> (' + pfPerc(x.coeff) + ' dei ricavi) · ' + (x.tipo === '1' ? 'impresa: contributi INPS artigiani o commercianti' : 'lavoro autonomo: gestione separata') : ''; }
+  if (q === 'rh') { const x = R.rh.righe[i]; return x ? (x.tipo === '2' ? 'Lavoro autonomo' : 'Reddito d\'impresa') + ': <b class="num">' + E(x.reddito) + '</b>' + (x.inps ? (x.tipo === '1' ? ' · base contributi INPS' : x.tipo === '2' ? ' · base gestione separata' : '') : '') : ''; }
+  return '';
+}
+/* i collegamenti al quadro RR */
+function pfHtmlFonti(sez, sim, R){
+  const S = sez === 'inps' ? R.inps : R.gs;
+  return '<div class="pf-fonti"><div class="pf-fonti-t">Redditi su cui si calcolano i contributi</div>' + PF_FONTI_RR.filter(f => f[1] === sez).map(f => {
+    const k = f[0], chiave = k.split('_')[1];
+    return '<label class="pf-fonte"><input type="checkbox" data-pf="' + k + '"' + (S.fonti[chiave] ? ' checked' : '') + '><span><b>Quadro ' + f[2] + '</b> ' + esc(f[3]) + '</span><span class="num" data-fonte-imp="' + sez + '|' + chiave + '">' + pfEuro(S.basi[chiave]) + '</span>' +
+      '<button type="button" class="btn-testo" data-az="pf-scheda" data-v="' + f[2].toLowerCase() + '">apri</button></label>';
+  }).join('') + '</div>';
+}
+function pfHtmlCollegamentoRR(tipo, R){
+  const d = pfCorrente().dati, gs = tipo === 'gs', S = gs ? R.gs : R.inps;
+  const attiva = gs ? d.prevRE === 'Gestione separata' : R.inps.iscr, cassa = gs && d.prevRE === 'Cassa professionale';
+  const testo = cassa ? 'Previdenza: cassa professionale (contributi scritti nel quadro RR).'
+    : !attiva ? (gs ? 'Nel quadro RR la gestione separata non è attiva: i contributi di questo reddito non si calcolano.' : 'Nel quadro RR non è scelta la gestione INPS artigiani o commercianti: i contributi non si calcolano.')
+    : 'Collegato al quadro RR, sezione ' + (gs ? 'II (gestione separata)' : 'I (' + esc(d.inpsGestione.toLowerCase()) + ')') + ': base ' + pfEuro(S.imponibile) + ', contributi ' + pfEuro(gs ? S.dovuto : S.tot) + '.';
+  return '<p class="pf-collega' + (attiva || cassa ? '' : ' no') + '">' + testo + ' <button type="button" class="btn-testo" data-az="pf-scheda" data-v="rr">Apri il quadro RR</button></p>';
+}
+function pfDl(righe){
+  return '<dl class="pf-righe">' + righe.filter(Boolean).map(([l, v, f]) => '<div class="' + (f === 'f' ? 'forte' : '') + '"><dt>' + esc(l) + '</dt><dd class="num' + (typeof v === 'number' && v < 0 ? ' neg' : '') + '">' + (f === 't' ? esc(v) : f === 'p' ? pfPerc(v) : pfEuro(v)) + '</dd></div>').join('') + '</dl>';
+}
+function pfHtmlRisQuadro(q, sim, R){
+  const d = sim.dati, N = R.rn, t = '<h2>Risultato del quadro</h2>';
+  if (q === 'dati') return '<h2>In sintesi</h2>' + pfDl([['Reddito complessivo (RN1)', N.rn1], ['IRPEF netta (RN26)', N.rn26], ['Totale da versare nell\'anno successivo', R.tot.totale, 'f']]);
+  if (q === 'rb') { const B = R.rb; return t + pfDl([['RB10 col. 13 - Reddito a tassazione ordinaria (va in RN1)', B.col13, 'f'], ['Canoni e rendite a cedolare 21%', B.ced21], ['Canoni a cedolare 10%', B.ced10], ['Canoni a cedolare 26%', B.ced26],
+    B.col18 ? ['Immobili non locati soggetti a IMU (non tassati)', B.col18] : null, B.col19 ? ['Abitazione principale (non tassata)', B.col19] : null]) + (B.cedBase ? '<p class="pf-collega">La cedolare secca si calcola nel quadro LC: imposta ' + pfEuro(R.ced.imposta) + '. <button type="button" class="btn-testo" data-az="pf-scheda" data-v="lc">Apri il quadro LC</button></p>' : ''); }
+  if (q === 'rc') return t + pfDl([['Reddito di lavoro dipendente', d.rcDip], ['Reddito di pensione', d.rcPens], ['Detrazione lavoro dipendente', N.detDip], ['Detrazione pensione', N.detPens], ['Ritenute IRPEF', d.rcRitIrpef]]);
+  if (q === 'rd') return t + pfDl([['RD18 - Reddito (va in RN1)', R.rd.rd18, 'f']]);
+  if (q === 're') { const E = R.re; return t + pfDl([['RE6 - Totale compensi', E.re6], ['RE15 - Alberghi e ristoranti deducibili (75%, max 2% dei compensi)', E.re15], ['RE16 - Rappresentanza deducibile (max 1% dei compensi)', E.re16],
+    ['RE17 - Formazione deducibile', E.re17], ['RE20 - Totale spese', E.re20], ['RE21 - Differenza', E.re21, 'f'], ['RE24 - Perdite compensate', E.re24], ['RE25 - Reddito (va in RN1)', E.re25, 'f'], ['RE26 - Ritenute (vanno in RN33)', d.reRit]]) + pfHtmlCollegamentoRR('gs', R); }
+  if (q === 'rf') { const F = R.rf; return t + pfDl([['RF57 - Reddito (utile + variazioni)', F.rf57], F.fam ? ['Quota ai collaboratori dell\'impresa familiare', -F.fam] : null, ['RF100 - Perdite compensate', F.rf100], ['RF101 - Reddito (va in RN1)', F.rf101, 'f']]) + pfHtmlCollegamentoRR('inps', R); }
+  if (q === 'rg') { const G = R.rg; return t + pfDl([['RG12 - Totale componenti positivi', G.rg12], ['RG24 - Totale componenti negativi', G.rg24], ['RG25 - Differenza', G.rg25], G.rg33 ? ['RG33 - Quote ai collaboratori dell\'impresa familiare', G.rg33] : null,
+    ['RG35 - Perdite compensate', G.rg35], ['RG36 - Reddito (va in RN1)', G.rg36, 'f'], ['Detrazione impresa minore (art. 13 c. 5)', N.detAut]]) + pfHtmlCollegamentoRR('inps', R); }
+  if (q === 'rh') { const H = R.rh; return t + pfDl([['Quote di reddito d\'impresa (va in RN1)', H.impresa, 'f'], ['Quote di lavoro autonomo (va in RN1)', H.autonomo, 'f'], ['RH19 - Ritenute (vanno in RN33)', H.rit]]) +
+    (H.inpsBase ? pfHtmlCollegamentoRR('inps', R) : '') + (H.gsBase ? pfHtmlCollegamentoRR('gs', R) : ''); }
+  if (q === 'rl') { const L = R.rl; return t + pfDl([['RL3 - Redditi di capitale (quota imponibile)', L.rl3], ['RL19 - Redditi diversi', L.rl19], ['RL31 - Deduzione forfettaria opere dell\'ingegno', L.rl31], ['RL32 - Altri redditi di lavoro autonomo', L.rl32], ['Totale in RN1', L.tot, 'f'], ['Ritenute (vanno in RN33)', L.rit]]); }
+  if (q === 'rm') { const M = R.rm; return t + pfDl([['Imposta redditi di capitale esteri (cod. 1242)', M.cap], ['Imposta lezioni private', M.lez], ['  saldo (cod. 1856)', M.lezSaldo], ['  1° acconto (cod. 1854)', M.lezAcc1], ['  2° acconto (cod. 1855)', M.lezAcc2],
+    ['Noleggio imbarcazioni e altre imposte sostitutive', M.nol + M.alt], ['Acconto 20% sulla tassazione separata (cod. 4200)', M.sep], ['Totale imposte sostitutive', M.imposta, 'f']]) + '<p class="pf-nota-q">La tassazione separata la calcola l\'Agenzia delle Entrate: qui c\'è solo l\'acconto del 20% sui redditi senza ritenuta.</p>'; }
+  if (q === 'rn') return t + pfDl([['RN1 - Reddito complessivo', N.rn1, 'f'], ['RN3 - Oneri deducibili', N.rn3], ['RN4 - Reddito imponibile', N.rn4, 'f'], ['RN5 - Imposta lorda', N.rn5], ['Totale detrazioni', N.totDet], ['RN26 - Imposta netta', N.rn26, 'f'],
+    ['RN33 - Ritenute', N.rn33], ['RN34 - Differenza', N.rn34], ['RN36 - Credito anno precedente', N.credito], ['RN38 - Acconti versati', N.rn38], ['RX1 - Saldo IRPEF (negativo = credito)', N.rx1, 'f'], ['1° acconto', N.acc1], ['2° acconto', N.acc2]]);
+  if (q === 'rr') { const I = R.inps, G = R.gs; return t + '<h3>Sezione I - Artigiani e commercianti</h3>' + (I.iscr ? pfDl([['Reddito imponibile', I.imponibile], ['Contributi fissi sul minimale', I.fissi], ['Contributi a percentuale', I.totEcc], ['Totale dovuto', I.tot, 'f'], ['Saldo (negativo = credito)', I.saldo, 'f'], ['1° acconto (giugno)', I.acc1], ['2° acconto (novembre)', I.acc2]]) : '<p class="pf-nota-q">Nessuna gestione scelta.</p>') +
+    '<h3>Sezione II - ' + (d.prevRE === 'Cassa professionale' ? 'Cassa professionale' : 'Gestione separata') + '</h3>' + (d.prevRE === 'Gestione separata' ? pfDl([['RR5 col. 11 - Imponibile previdenziale', G.imponibile], ['Aliquota', G.aliq, 'p'], ['RR5 col. 15 - Contributo dovuto', G.dovuto, 'f'], ['RR7 / RR8 - Saldo (negativo = credito)', G.saldo, 'f'], ['1° acconto (40%)', G.acc1], ['2° acconto (40%)', G.acc2]])
+      : d.prevRE === 'Cassa professionale' ? pfDl([['Contributi di competenza', R.cassa.comp], ['Da versare alla cassa', R.cassa.daVersare]]) : '<p class="pf-nota-q">Nessuna gestione scelta.</p>') +
+    '<h3>Deduzione</h3>' + pfDl([R.prevLM ? ['Contributi dedotti nel quadro LM (LM35)', R.prevLM] : null, ['RP21 - Contributi deducibili dal reddito', R.rp21, 'f']]); }
+  if (q === 'rs') return t + pfDl([['Quota ai collaboratori nel quadro RG', R.rg.rg33], ['Quota ai collaboratori nel quadro RF', R.rf.fam]]);
+  if (q === 'lc') { const C = R.ced; return t + pfDl([['Cedolare 21% (sul ' + pfEuro(R.rb.ced21) + ')', rndX(R.rb.ced21 * pfParametri().ced21)], ['Cedolare 10% (sul ' + pfEuro(R.rb.ced10) + ')', rndX(R.rb.ced10 * pfParametri().ced10)], ['Cedolare 26% (sul ' + pfEuro(R.rb.ced26) + ')', rndX(R.rb.ced26 * pfParametri().ced26)],
+    ['LC1 - Imposta cedolare secca', C.imposta, 'f'], ['Ritenute, crediti e acconti', C.rit + C.credito + C.acconti], ['Saldo (cod. 1842, negativo = credito)', C.saldo, 'f'], ['LC2 - 1° acconto (cod. 1840)', C.acc1], ['LC2 - 2° acconto (cod. 1841)', C.acc2]]); }
+  if (q === 'lm') { const L = R.lm; return t + (L.oltreLimite ? '<p class="pf-allerta">Ricavi oltre il limite di ' + pfEuro(pfParametri().forfLimite) + ' per il regime forfettario.</p>' : '') + pfDl([['LM34 - Reddito lordo (ricavi × coefficiente)', L.lordo, 'f'],
+    ['LM35 col. 1 - Contributi previdenziali' + (d.lmContributi == null ? ' (calcolati nel quadro RR)' : ''), L.contributi], ['LM35 col. 2 - Contributi dedotti', L.dedotti], L.eccedenza ? ['Eccedenza dei contributi: si deduce in RP21', L.eccedenza] : null,
+    ['LM36 - Reddito netto', L.lm36], ['LM37 - Perdite compensate', L.perdite], ['LM38 - Reddito imponibile', L.imponibile, 'f'], ['LM39 - Imposta sostitutiva (' + pfPerc(L.aliq) + ')', L.imposta, 'f'],
+    ['LM46 / LM47 - Saldo (cod. 1792, negativo = credito)', L.saldo, 'f'], ['1° acconto (cod. 1790)', L.acc1], ['2° acconto (cod. 1791)', L.acc2]]) +
+    (R.lm.righe.some(x => x.tipo === '2') ? pfHtmlCollegamentoRR('gs', R) : '') + (R.lm.righe.some(x => x.tipo === '1') ? pfHtmlCollegamentoRR('inps', R) : ''); }
+  return '';
 }
 
 /* ---------- scheda Quadro RP ---------- */
@@ -8368,6 +8832,7 @@ function pfHtmlProspetto(sim, R){
       voce('IRPEF (saldo e acconti, al netto dei crediti)', R.comp.irpef) +
       voce('Addizionali regionale e comunale', R.comp.addiz) +
       voce('Cedolare secca (saldo e acconti)', R.comp.ced) +
+      (R.comp.sost ? voce('Imposte sostitutive (forfettario, quadro RM)', R.comp.sost) : '') +
       voce('Contributi previdenziali (INPS, gestione separata, cassa)', R.comp.prev) +
       voce('IVA, INAIL, IMU, diritto camerale', R.comp.altri) +
     '</dl></section>' +
@@ -8377,8 +8842,14 @@ function pfHtmlProspetto(sim, R){
 
 /* ---------- scheda Calcolo ---------- */
 function pfHtmlCalcolo(sim, R){
-  const I = R.inps, G = R.gs, C = R.ced, N = R.rn, V = R.rv, K = R.carico;
+  const I = R.inps, G = R.gs, C = R.ced, N = R.rn, V = R.rv, K = R.carico, B = R.rb, E = R.re, Fq = R.rf, Gq = R.rg, L = R.lm, M = R.rm;
   const sez = [
+    ['Quadri dei redditi', [
+      ['RB10 col. 13 - Fabbricati a tassazione ordinaria', B.col13], ['RD18 - Attività agricole connesse', R.rd.rd18], ['RE25 - Lavoro autonomo', E.re25], ['RF101 - Impresa in contabilità ordinaria', Fq.rf101],
+      ['RG36 - Impresa in contabilità semplificata', Gq.rg36], ['RH - Quote di società e associazioni', R.rh.impresa + R.rh.autonomo], ['RL - Altri redditi', R.rl.tot]]],
+    ['Quadro LM - Regime forfettario', [
+      ['LM34 - Reddito lordo', L.lordo], ['LM35 - Contributi dedotti', L.dedotti], ['LM38 - Reddito imponibile', L.imponibile], ['LM39 - Imposta sostitutiva', L.imposta, 'f'], ['Saldo (cod. 1792)', L.saldo], ['1° acconto (cod. 1790)', L.acc1], ['2° acconto (cod. 1791)', L.acc2]]],
+    ['Quadro RM - Imposte sostitutive', [['Redditi di capitale esteri (cod. 1242)', M.cap], ['Lezioni private', M.lez], ['Altre imposte sostitutive', M.nol + M.alt], ['Acconto tassazione separata (cod. 4200)', M.sep]]],
     ["Quadro RR sez. I - Contributi INPS artigiani e commercianti (reddito d'impresa)", [
       ['Iscritto alla gestione artigiani o commercianti', I.iscr ? 'Sì' : 'No', 't'],
       ["Reddito d'impresa imponibile INPS", I.imponibile], ['Aliquota contributiva', I.aliq, 'p'], ['Massimale applicabile', I.mass],
@@ -8395,15 +8866,15 @@ function pfHtmlCalcolo(sim, R){
     ["Cassa professionale (al posto dell'INPS)", [
       ['Contributi cassa di competenza (soggettivo + maternità)', R.cassa.comp], ["Contributi cassa da versare nell'anno successivo", R.cassa.daVersare]]],
     ['Contributi previdenziali deducibili (RP21)', [
-      ['Totale contributi previdenziali di competenza', R.prevTot, 'f'], ['RP21 - Contributi deducibili', R.rp21]]],
-    ['Quadro RB - Cedolare secca', [
+      ['Totale contributi previdenziali di competenza', R.prevTot, 'f'], ['Dedotti nel quadro LM', R.prevLM], ['RP21 - Contributi deducibili', R.rp21]]],
+    ['Quadro LC - Cedolare secca', [
       ['Totale canoni assoggettati a cedolare secca', C.canoni], ['Imposta cedolare secca dovuta', C.imposta, 'f'], ['Ritenute cedolare subite', C.rit],
       ['Acconti cedolare già versati', C.acconti], ['SALDO CEDOLARE SECCA (cod. 1842, negativo = credito)', C.saldo, 'f'],
       ['Acconto cedolare anno successivo, totale', C.accTot], ['1° acconto (cod. 1840)', C.acc1], ['2° acconto (cod. 1841)', C.acc2]]],
     ["Quadro RN - Determinazione dell'IRPEF", [
-      ["Reddito d'impresa (RG / RF)", N.impresa], ['Reddito di lavoro autonomo (RE)', N.autonomo], ['Redditi diversi (RL)', N.diversi],
+      ['Redditi dei fabbricati (RB)', N.fabbricati], ["Reddito d'impresa (RF, RG, RD, RH)", N.impresa], ['Reddito di lavoro autonomo (RE, RH)', N.autonomo], ['Altri redditi (RL)', N.diversi],
       ['Reddito di lavoro dipendente (RC)', N.dip], ['Reddito di pensione (RC)', N.pens], ['Altri redditi', N.altri],
-      ['RN1 - Reddito complessivo', N.rn1, 'f'], ['Reddito di riferimento per le detrazioni (RN1 + cedolare)', N.rif],
+      ['RN1 - Reddito complessivo', N.rn1, 'f'], ['Reddito di riferimento per le detrazioni (RN1 + cedolare + forfettario)', N.rif],
       ['RN3 - Oneri deducibili (con i contributi previdenziali)', N.rn3], ['RN4 - REDDITO IMPONIBILE', N.rn4, 'f'], ['RN5 - Imposta lorda', N.rn5],
       ['RN6 col. 1 - Detrazione coniuge a carico', N.coniuge], ['RN6 col. 2 - Detrazione figli a carico 21-29 anni', N.figli], ['RN6 col. 3 - Detrazione altri familiari', N.altriFam],
       ['Detrazione teorica lavoro dipendente (art. 13 c. 1)', N.detDip], ['Detrazione teorica pensione (art. 13 c. 3)', N.detPens],
@@ -8421,9 +8892,9 @@ function pfHtmlCalcolo(sim, R){
       ['RV10 - Addizionale comunale dovuta', V.com], ['RV11 - Addizionale comunale trattenuta e versata', V.comTratt], ['Saldo addizionale comunale (negativo = credito)', V.comSaldo, 'f'],
       ['RV17 - Acconto addizionale comunale anno successivo', V.comAcc], ['Acconto comunale da versare (al netto del trattenuto in CU)', V.comAccVersare]]],
     ["Carico fiscale e contributivo dell'anno", [
-      ['IRPEF netta (RN26)', K.irpef], ['Addizionali regionale e comunale', K.addiz], ['Cedolare secca', K.ced], ['Contributi previdenziali', K.prev],
+      ['IRPEF netta (RN26)', K.irpef], ['Addizionali regionale e comunale', K.addiz], ['Cedolare secca', K.ced], ['Imposte sostitutive (LM, RM)', K.sost], ['Contributi previdenziali', K.prev],
       ['Meno: trattamento integrativo e somma cuneo spettanti', K.bonus], ["CARICO TOTALE IMPOSTE E CONTRIBUTI DELL'ANNO", K.tot, 'f'],
-      ['Incidenza sul reddito (RN1 + canoni in cedolare)', K.incidenza, 'p'], ['Reddito netto disponibile (al lordo di IVA, IMU, camerale)', K.netto, 'f']]]
+      ['Incidenza sul reddito (anche cedolare, forfettario e RM)', K.incidenza, 'p'], ['Reddito netto disponibile (al lordo di IVA, IMU, camerale)', K.netto, 'f']]]
   ];
   return '<p class="pf-intro">Tutti i passaggi del calcolo, quadro per quadro. I numeri dei righi sono indicativi: verificali con il modello dell\'anno.</p>' +
     sez.map(([t, righe]) => '<section class="pf-blocco"><h2>' + esc(t) + '</h2><dl class="pf-righe">' +
@@ -8444,30 +8915,6 @@ function pfHtmlF24(sim, R){
        ['Totale F24 del ' + fmtGiornoMeseAnno(T.dataNovembre) + ' (secondi acconti)', T.novembre], ['Totale contributi INPS fissi (4 rate)', T.fissi],
        ['Totale altri versamenti (IVA, INAIL, IMU, cassa)', T.altri], ['TOTALE DA VERSARE NEL ' + ((+sim.dati.anno || PF_ANNO_PARAMETRI) + 1), T.totale, 'f']]
         .map(([l, v, f]) => '<div class="' + (f ? 'forte' : '') + '"><dt>' + esc(l) + '</dt><dd class="num">' + pfEuro(v) + '</dd></div>').join('') + '</dl>';
-}
-
-/* ---------- scheda Forfettario (LM) ---------- */
-function pfHtmlLM(sim, R){
-  return '<p class="pf-intro">Simulazione alternativa con il regime forfettario. Usa la gestione INPS, il massimale e il minimale indicati nei Dati.</p>' +
-    '<section class="pf-blocco"><h2>Dati forfettario</h2><div class="pf-campi">' + PF_LM.map(c => pfCampo(c, sim.dati[c[0]])).join('') + '</div></section>' +
-    '<div id="lmRis">' + pfHtmlLMRisultati(R) + '</div>';
-}
-function pfHtmlLMRisultati(R){
-  const L = R.lm;
-  const r = (l, v, f) => '<div class="' + (f || '') + '"><dt>' + esc(l) + '</dt><dd class="num' + (v < 0 ? ' neg' : '') + '">' + pfEuro(v) + '</dd></div>';
-  return (L.oltreLimite ? '<p class="pf-allerta">Attenzione: ricavi oltre il limite di ' + pfEuro(pfParametri().forfLimite) + ' per il regime forfettario.</p>' : '') +
-    '<section class="pf-blocco"><h2>Calcolo</h2><dl class="pf-righe">' +
-      r('LM34 - Reddito lordo (ricavi x coefficiente)', L.lordo) +
-      '<div><dt>Riduzione contributiva</dt><dd class="num">' + pfPerc(L.rid) + '</dd></div>' +
-      r('INPS contributi fissi (artigiani e commercianti)', L.fissi) + r('Contributi a percentuale (eccedenza IVS o gestione separata)', L.perc) +
-      r('Totale contributi previdenziali', L.contributi, 'forte') + r('LM35 - Contributi previdenziali dedotti', L.dedotti) +
-      r('Reddito netto imponibile', L.imponibile) + r('LM39 - IMPOSTA SOSTITUTIVA (niente IRPEF, addizionali e IVA)', L.imposta, 'forte') +
-      r('Saldo imposta sostitutiva (cod. 1792)', L.saldo) + r('1° acconto (cod. 1790)', L.acc1) + r('2° acconto (cod. 1791)', L.acc2) +
-      r('CARICO TOTALE FORFETTARIO', L.carico, 'forte') + '</dl></section>' +
-    '<section class="pf-blocco"><h2>Confronto</h2><dl class="pf-righe">' +
-      r('Carico totale regime ordinario o semplificato (dal Calcolo)', L.caricoOrdinario) + r('Carico totale regime forfettario', L.carico) +
-      r(L.risparmio >= 0 ? 'Risparmio con il forfettario' : 'Conviene il regime ordinario: costo in più del forfettario', Math.abs(L.risparmio), 'forte') +
-    '</dl></section>';
 }
 
 /* ---------- scheda Parametri ---------- */
@@ -8502,6 +8949,8 @@ function attivaEventiPF(root){
       const k = t.dataset.pf, tipo = PF_TIPI[k];
       let v;
       if (['testo', 'sino', 'scelta'].includes(tipo)) v = t.value;
+      else if (tipo === 'cf') v = t.value.toUpperCase().replace(/\s+/g, '');
+      else if (tipo === 'fonte') v = t.checked;
       else {
         v = pfLeggiNumero(t.value, tipo);
         segna(t, !isNaN(v));
@@ -8509,6 +8958,23 @@ function attivaEventiPF(root){
         if (finale) t.value = pfMostraNumero(v, tipo);
       }
       sim().dati[k] = v;
+      pfAggiorna();
+    } else if (t.dataset.riga) {
+      const q = t.dataset.riga, i = +t.dataset.i, k = t.dataset.k, c = PF_RIGHE[q].campi.find(x => x[0] === k), x = sim().righe[q][i];
+      if (!x || !c) return;
+      let v;
+      if (c[2] === 'check') v = t.checked;
+      else if (c[2] === 'scelta' || c[2] === 'testo') v = t.value;
+      else {
+        v = pfLeggiNumero(t.value, c[2]);
+        if (c[2] === 'gg' && t.value.trim() === '') v = 365;
+        segna(t, !isNaN(v));
+        if (isNaN(v)) return;
+        if (finale) t.value = pfMostraNumero(v, c[2]);
+      }
+      x[k] = v;
+      // cambiano i campi che si vedono (aliquota a mano, immobile non locato): si ridisegna il rigo
+      if (finale && ((q === 'rm' && k === 'tipo') || (q === 'rb' && k === 'uso'))) { pfAggiorna(); pfRenderScheda(); const el = document.getElementById(t.id); if (el) el.focus(); return; }
       pfAggiorna();
     } else if (t.dataset.rp) {
       const id = t.dataset.rp, campo = t.dataset.campo, st = sim().rp.righe[id] || (sim().rp.righe[id] = { imp: 0 });
@@ -8554,6 +9020,7 @@ function attivaEventiPF(root){
     }
   };
   root.addEventListener('input', e => { if (e.target.matches('input:not([type=radio]):not([type=checkbox])')) gestisci(e.target, false); });
+  root.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.pf === 'cf') e.target.value = e.target.value.toUpperCase().replace(/\s+/g, ''); });
   root.addEventListener('change', e => gestisci(e.target, true));
   root.addEventListener('toggle', e => {
     const s = e.target.closest && e.target.closest('details[data-sez]');
@@ -8566,7 +9033,15 @@ function attivaEventiPF(root){
     const b = e.target.closest('[data-az]');
     if (!b) return;
     const az = b.dataset.az;
-    if (az === 'pf-scheda') { ui.pfScheda = b.dataset.v; salvaVista(); $$('.pf-schede button', root).forEach(x => { x.classList.toggle('on', x.dataset.v === ui.pfScheda); x.setAttribute('aria-selected', x.dataset.v === ui.pfScheda); }); pfRenderScheda(); pfAggiorna(false); }
+    if (az === 'pf-scheda') { ui.pfScheda = b.dataset.v; salvaVista(); $$('.pf-schede button', root).forEach(x => { x.classList.toggle('on', x.dataset.v === ui.pfScheda); x.setAttribute('aria-selected', x.dataset.v === ui.pfScheda); }); pfRenderScheda(); pfAggiorna(false);
+      const sb = $('.pf-schede button.on', root); if (sb && sb.scrollIntoView) sb.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    else if (az === 'pf-riga-agg') {
+      const q = b.dataset.q; sim().righe[q].push(pfRigaNuova(q)); pfAggiorna(); pfRenderScheda();
+      const r = $$('.pf-riga-q[data-q="' + q + '"]', root).pop(); if (r) { const f = $('input,select', r); if (f) f.focus(); r.scrollIntoView({ block: 'nearest' }); }
+    } else if (az === 'pf-riga-togli') {
+      const q = b.dataset.q, i = +b.dataset.i, annulla = istantanea();
+      sim().righe[q].splice(i, 1); pfAggiorna(); pfRenderScheda(); annulla('Rigo tolto');
+    } else if (az === 'pf-modello') pfApriModello();
     else if (az === 'pf-azzera') pfAzzera();
     else if (az === 'pf-salva') pfFinestraSalva();
     else if (az === 'pf-salvate') pfFinestraSalvate();
@@ -8616,7 +9091,7 @@ function pfFinestraSalva(){
     const fd = new FormData(e.target), nome = String(fd.get('nome') || '').trim();
     if (!nome) { const x = $('#errore', box); x.textContent = 'Dai un nome alla simulazione.'; x.hidden = false; return; }
     const R = pfCalcola(sim), annulla = istantanea();
-    const record = { nome, contribuente: pfNomeContribuente(d), clienteId: cl ? cl.id : '', anno: d.anno, sim: JSON.parse(JSON.stringify({ dati: sim.dati, rp: sim.rp })),
+    const record = { nome, contribuente: pfNomeContribuente(d), clienteId: cl ? cl.id : '', anno: d.anno, sim: JSON.parse(JSON.stringify({ dati: sim.dati, rp: sim.rp, righe: sim.righe })),
       totale: R.tot.totale, giugno: R.tot.giugno, novembre: R.tot.novembre, modificato: adessoIso() };
     if (esistente && fd.get('modo') !== 'nuova') Object.assign(esistente, record);
     else { record.id = uid(); record.creato = adessoIso(); st.salvate.push(record); sim.salvataId = record.id; }
@@ -8673,6 +9148,242 @@ function pfStampa(){
   setTimeout(() => { window.print(); setTimeout(fine, 500); }, 60);
 }
 
+/* =====================================================================
+   REDDITI PF — la simulazione scritta sul modello ufficiale
+   Le pagine del fac-simile dell'Agenzia delle Entrate (Redditi PF 2026, fascicoli 1, 2 e 3)
+   e le posizioni dei campi stanno nel file «modello-redditi-pf.js», accanto al programma:
+   si carica solo quando serve.
+   ===================================================================== */
+
+function pfCaricaModello(){
+  if (window.MODELLO_PF) return Promise.resolve(window.MODELLO_PF);
+  if (pfCaricaModello.attesa) return pfCaricaModello.attesa;
+  pfCaricaModello.attesa = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'modello-redditi-pf.js';
+    s.onload = () => window.MODELLO_PF ? ok(window.MODELLO_PF) : no(new Error('vuoto'));
+    s.onerror = () => { pfCaricaModello.attesa = null; s.remove(); no(new Error('manca')); };
+    document.head.appendChild(s);
+  });
+  return pfCaricaModello.attesa;
+}
+
+/* importi in euro interi, come nel modello (arrotondati al più vicino), con il punto delle migliaia */
+function pfIntero(v){
+  const n = Math.round(rndX(+v || 0, 0));
+  if (!n) return '';
+  const s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (n < 0 ? '-' : '') + s;
+}
+const pfPercTesto = p => String(rndX(p * 100, 2)).replace('.', ',');
+
+/* i valori pagina per pagina: { '1-5': { 'RB1.1': '1.000', … }, … } e le pagine da stampare */
+function pfValoriModello(sim, R){
+  const d = sim.dati, P = pfParametri(), V = {}, usa = new Set(['1-1', '1-10', '1-11', '1-12', '1-14']);
+  const metti = (pag, k, v, testo) => { const t = testo ? String(v ?? '') : pfIntero(v); if (t === '') return; (V[pag] = V[pag] || {})[k] = t; usa.add(pag); };
+  const N = R.rn, B = R.rb, C = R.ced, I = R.inps, G = R.gs, L = R.lm, M = R.rm, E = R.re, Fq = R.rf, Gq = R.rg, H = R.rh, Lq = R.rl, RV = R.rv;
+  const parti = (d.contribuente || '').trim().split(/\s+/);
+  metti('1-1', 'cognome', (parti[0] || '').toUpperCase(), true);
+  metti('1-1', 'nome', parti.slice(1).join(' ').toUpperCase(), true);
+
+  /* RB */
+  sim.righe.rb.slice(0, 9).forEach((x, i) => {
+    const r = 'RB' + (i + 1) + '.', o = B.righe[i], p = '1-5', loc = ['3', '8', '11', '12'].includes(String(x.uso)), ced = pfRBTassato(x);
+    metti(p, r + '1', x.rendita); metti(p, r + '2', x.uso, true); metti(p, r + '3', x.gg, true); metti(p, r + '4', pfPercTesto(x.poss == null ? 1 : x.poss), true);
+    if (loc) { metti(p, r + '5', ced ? '3' : '1', true); metti(p, r + '6', x.canone); }
+    if (ced) metti(p, r + '11', 'X', true);
+    if (x.stessoComune && !loc) metti(p, r + '12', '3', true);
+    metti(p, r + '13', o.ord);
+    if (ced) metti(p, r + { c21: '14', c10: '15', c26: '16' }[x.tass], o.ced);
+    if (String(x.uso) === '1') metti(p, r + '19', o.nonImp); else if (!loc) metti(p, r + '18', o.nonImp);
+  });
+  if (sim.righe.rb.length) {
+    for (const [k, v] of [['13', B.col13], ['14', B.ced21], ['15', B.ced10], ['16', B.ced26], ['18', B.col18], ['19', B.col19]]) metti('1-5', 'RB10.' + k, v);
+    metti('1-5', 'RB11.1', B.ced21 * P.ced21); metti('1-5', 'RB11.2', B.ced10 * P.ced10); metti('1-5', 'RB11.3', B.ced26 * P.ced26); metti('1-5', 'RB11.4', C.imposta);
+  }
+  /* RC */
+  if (d.rcDip || d.rcPens) {
+    const p = '1-6';
+    let n = 1;
+    if (d.rcDip) { metti(p, 'RC1.1', '2', true); metti(p, 'RC1.3', d.rcDip); n = 2; }
+    if (d.rcPens) { metti(p, 'RC' + n + '.1', '1', true); metti(p, 'RC' + n + '.3', d.rcPens); }
+    metti(p, 'RC5.6', d.rcDip + d.rcPens); metti(p, 'RC6.1', d.rcGgDip || '', true); metti(p, 'RC6.2', d.rcGgPens || '', true);
+    [d.rcRitIrpef, d.rcRitReg, d.rcAccCom, d.rcSaldoCom, d.rcAccComSucc].forEach((v, i) => metti(p, 'RC10.' + (i + 1), v));
+    metti(p, 'RC14.2', d.rcTI); metti(p, 'RC14.10', d.rcCuneo);
+  }
+  /* RP */
+  const rr = id => R.rp.righe.find(x => x.id === id) || {};
+  [['rp1', 'RP1.2'], ['rp2', 'RP2.2'], ['rp3', 'RP3.2'], ['rp4', 'RP4.2'], ['rp7', 'RP7.2']].forEach(([id, k]) => metti('1-8', k, rr(id).imp));
+  R.rp.righe.filter(x => x.id.startsWith('cod') && x.imp && x.codice).slice(0, 6).forEach((x, i) => { metti('1-8', 'RP' + (8 + i) + '.1', x.codice, true); metti('1-8', 'RP' + (8 + i) + '.2', x.imp); });
+  const ded = R.rp.ded;
+  metti('1-8', 'RP21', R.rp21); metti('1-8', 'RP22.2', ded.rp22); metti('1-8', 'RP23', ded.rp23d); metti('1-8', 'RP24', ded.rp24d); metti('1-8', 'RP25', ded.rp25);
+  metti('1-8', 'RP26.2', ded.rp26e + ded.rp26a); metti('1-8', 'RP27.2', ded.rp27d); metti('1-8', 'RP39', R.rp.totDed);
+  const perc = x => Math.round(x.perc * 100);
+  ['ed1', 'ed2', 'ed3'].forEach((id, i) => metti('1-8', 'RP' + (41 + i) + '.10', rr(id).imp));
+  const somme = (ids, campo) => { const s = {}; for (const id of ids) { const x = rr(id); if (x.imp) s[perc(x)] = (s[perc(x)] || 0) + x[campo]; } return s; };
+  for (const [pc, v] of Object.entries(somme(['ed1', 'ed2', 'ed3'], 'imp'))) metti('1-8', 'RP48.' + pc, v);
+  for (const [pc, v] of Object.entries(somme(['ed1', 'ed2', 'ed3'], 'spettante'))) metti('1-8', 'RP49.' + pc, v);
+  if (rr('mob').imp) { metti('1-9', 'RP57.3', rr('mob').imp); metti('1-9', 'RP60.50', rr('mob').imp); }
+  if (rr('ene').imp) { metti('1-9', 'RP61.10', rr('ene').imp); metti('1-9', 'RP65.' + perc(rr('ene')), rr('ene').imp); metti('1-9', 'RP66.' + perc(rr('ene')), rr('ene').spettante); }
+  metti('1-9', 'RP83.2', rr('alt').spettante);
+  if (C.imposta || C.rit || C.acconti || C.credito) {
+    metti('1-9', 'LC1.1', C.imposta); metti('1-9', 'LC1.3', C.imposta); metti('1-9', 'LC1.4', C.rit); metti('1-9', 'LC1.5', Math.max(0, C.imposta - C.rit)); metti('1-9', 'LC1.6', C.credito);
+    metti('1-9', 'LC1.8', C.acconti); metti('1-9', C.saldo >= 0 ? 'LC1.12' : 'LC1.13', Math.abs(C.saldo)); metti('1-9', 'LC2.1', C.acc1); metti('1-9', 'LC2.2', C.acc2);
+  }
+  /* RN */
+  metti('1-10', 'RN1.1', N.rif); metti('1-10', 'RN1.5', N.rn1 + B.col19); metti('1-10', 'RN2', B.col19); metti('1-10', 'RN3', N.rn3); metti('1-10', 'RN4', N.rn4); metti('1-10', 'RN5', N.rn5);
+  metti('1-10', 'RN6.1', N.coniuge); metti('1-10', 'RN6.2', N.figli); metti('1-10', 'RN6.4', N.altriFam);
+  if (N.detDip + N.detPens >= N.detAut) { metti('1-10', 'RN7.1', N.detDip); metti('1-10', 'RN7.2', N.detPens); } else metti('1-10', 'RN7.4', N.detAut);
+  metti('1-10', 'RN7.5', N.cuneoDet); metti('1-10', 'RN8', N.coniuge + N.figli + N.altriFam + N.rn7 + N.cuneoDet);
+  metti('1-10', 'RN12.3', rr('inq').spettante); metti('1-10', 'RN13', N.rn13); metti('1-10', 'RN14', ['ed1', 'ed2', 'ed3'].reduce((s, id) => s + (rr(id).spettante || 0), 0));
+  metti('1-10', 'RN15', rr('mob').spettante); metti('1-10', 'RN16', rr('ene').spettante); metti('1-10', 'RN17.2', rr('alt').spettante);
+  metti('1-10', 'RN22', N.totDet); metti('1-10', 'RN26', N.rn26);
+  metti('1-11', 'RN33.4', N.rn33); metti('1-11', 'RN34', N.rn34); metti('1-11', 'RN36.2', N.credito); metti('1-11', 'RN38.6', N.rn38);
+  metti('1-11', 'RN43.1', N.ti); metti('1-11', 'RN43.2', Math.max(0, N.congTI)); metti('1-11', 'RN43.3', Math.max(0, -N.congTI));
+  metti('1-11', 'RN44.1', N.sommaEsente); metti('1-11', 'RN44.2', Math.max(0, N.congSE)); metti('1-11', 'RN44.3', Math.max(0, -N.congSE));
+  metti('1-11', N.rx1 >= 0 ? 'RN45.2' : 'RN46', Math.abs(N.rx1)); metti('1-11', 'RN50.2', B.col18); metti('1-11', 'RN62.1', N.acc1); metti('1-11', 'RN62.2', N.acc2);
+  /* RV */
+  metti('1-12', 'RV1', N.rn4); metti('1-12', 'RV2.2', RV.reg); metti('1-12', 'RV3.3', RV.regTratt); metti('1-12', RV.regSaldo >= 0 ? 'RV7' : 'RV8', Math.abs(RV.regSaldo));
+  if (d.comAliq) metti('1-12', 'RV9.2', pfPercTesto(d.comAliq), true);
+  metti('1-12', 'RV10.2', RV.com); metti('1-12', 'RV11.1', d.rcAccCom + d.rcSaldoCom); metti('1-12', 'RV11.2', d.rnAccComF24); metti('1-12', 'RV11.6', RV.comTratt);
+  metti('1-12', RV.comSaldo >= 0 ? 'RV15' : 'RV16', Math.abs(RV.comSaldo));
+  if (RV.comAcc) { metti('1-12', 'RV17.2', N.rn4); metti('1-12', 'RV17.5', RV.comAcc); metti('1-12', 'RV17.6', d.rcAccComSucc); metti('1-12', 'RV17.8', RV.comAccVersare); }
+  /* RX */
+  const rx = (n, v) => metti('1-14', 'RX' + n + (v >= 0 ? '.1' : '.2'), Math.abs(v));
+  rx(1, N.rx1); rx(2, RV.regSaldo); rx(3, RV.comSaldo); rx(4, C.saldo); rx(7, M.cap); rx(12, M.sep); rx(17, M.nol); rx(18, M.lezSaldo);
+  /* RH */
+  sim.righe.rh.slice(0, 4).forEach((x, i) => {
+    const r = 'RH' + (i + 1) + '.';
+    metti('2-1', r + '1', (x.desc || '').toUpperCase(), true); metti('2-1', r + '2', x.tipo, true); if (x.perc) metti('2-1', r + '3', pfPercTesto(x.perc), true);
+    metti('2-1', r + '4', x.reddito); if (x.det13) metti('2-1', r + '7', 'X', true); metti('2-1', r + '9', x.rit);
+  });
+  if (sim.righe.rh.length) {
+    const t1 = H.righe.filter(x => x.tipo === '1'), pos = t1.reduce((s, x) => s + Math.max(0, x.reddito), 0), neg = t1.reduce((s, x) => s + Math.max(0, -x.reddito), 0);
+    metti('2-1', 'RH7.2', pos); metti('2-1', 'RH8', neg); metti('2-1', 'RH14', pos - neg);
+    metti('2-1', 'RH15', H.autonomo); metti('2-1', 'RH17', H.autonomo); metti('2-1', 'RH18.1', H.righe.filter(x => x.tipo === '3').reduce((s, x) => s + x.reddito, 0));
+  }
+  /* RL */
+  metti('2-3', 'RL1.2', d.rlUtili * Lq.perc); metti('2-3', 'RL2.2', d.rlCapitale); metti('2-3', 'RL3.2', Lq.rl3); metti('2-3', 'RL3.3', d.rlRitCap);
+  metti('2-3', 'RL15.2', d.rlOccComp); metti('2-3', 'RL15.3', d.rlOccSpese);
+  if (Lq.rl19 || d.rlOccComp) { metti('2-3', 'RL18.1', d.rlOccComp + d.rlDiversi); metti('2-3', 'RL18.2', d.rlOccSpese); metti('2-3', 'RL19', Lq.rl19); }
+  metti('2-3', 'RL20', d.rlRit);
+  if (d.rlIngegno || d.rlAutAltri) {
+    metti('2-4', 'RL25.2', d.rlIngegno); metti('2-4', 'RL27.2', d.rlAutAltri); metti('2-4', 'RL30', d.rlIngegno + d.rlAutAltri); metti('2-4', 'RL31', Lq.rl31); metti('2-4', 'RL32', Lq.rl32);
+  }
+  metti('2-4', 'RL33', d.rlRitAut);
+  /* RM */
+  const imp = t => M.righe.filter(x => x.tipo === t).reduce((s, x) => s + x.importo, 0);
+  if (imp('sep')) { metti('2-5', 'RM21.1', imp('sep')); metti('2-5', 'RM21.3', M.sep); }
+  if (imp('cap')) { metti('2-5', 'RM31.3', imp('cap')); metti('2-5', 'RM31.4', '26', true); metti('2-5', 'RM31.8', M.cap); }
+  if (imp('nol')) { metti('2-5', 'RM35.1', imp('nol')); metti('2-5', 'RM35.3', M.nol); }
+  if (imp('lez')) {
+    metti('2-5', 'RM37.1', imp('lez')); metti('2-5', 'RM37.4', d.rmAccLez); metti('2-5', 'RM37.7', M.lez); metti('2-5', M.lezSaldo >= 0 ? 'RM37.8' : 'RM37.9', Math.abs(M.lezSaldo));
+    metti('2-5', 'RM37.10', M.lezAcc1); metti('2-5', 'RM37.11', M.lezAcc2);
+  }
+  /* RR */
+  if (I.iscr) {
+    const mat = rndX(P.inpsMaternita * (1 - I.rid)), vEcc = I.vAcc1 + I.vAcc2, salEcc = I.totEcc - vEcc - I.vCred;
+    metti('2-9', 'RR2.3', I.imponibile); metti('2-9', 'RR2.10', P.inpsMinimale); metti('2-9', 'RR2.11', I.fissi - mat); metti('2-9', 'RR2.12', mat); metti('2-9', 'RR2.14', I.vFissi);
+    metti('2-9', I.fissi - I.vFissi >= 0 ? 'RR2.16' : 'RR2.17', Math.abs(I.fissi - I.vFissi));
+    metti('2-9', 'RR2.24', I.eccedenza); metti('2-9', 'RR2.25', I.totEcc); metti('2-9', 'RR2.27', vEcc); metti('2-9', salEcc >= 0 ? 'RR2.29' : 'RR2.30', Math.abs(salEcc));
+  }
+  if (d.prevRE === 'Gestione separata' && G.imponibile) {
+    metti('2-9', 'RR5.1', '1', true); metti('2-9', 'RR5.2', G.imponibile); metti('2-9', 'RR5.11', Math.min(G.imponibile, P.gsMassimale));
+    metti('2-9', 'RR5.14', Math.abs(G.aliq - 0.24) < 1e-6 ? 'A' : Math.abs(G.aliq - 0.2572) < 1e-6 ? 'B' : 'C', true);
+    metti('2-9', 'RR5.15', G.dovuto); metti('2-9', 'RR5.16', d.gsAcc1 + d.gsAcc2); metti('2-9', 'RR6.1', G.dovuto); metti('2-9', 'RR6.2', d.gsAcc1 + d.gsAcc2);
+    metti('2-9', G.saldo >= 0 ? 'RR7' : 'RR8.1', Math.abs(G.saldo));
+  }
+  /* RE */
+  if (E.compilato) {
+    const p = '3-1';
+    [['RE2.2', d.reCompensi], ['RE3', d.reAltri], ['RE4', d.rePlus], ['RE5.2', d.reNonAnn], ['RE6', E.re6], ['RE7.2', d.re7], ['RE8.2', d.re8], ['RE9', d.re9], ['RE10', d.re10], ['RE10A', d.re10a],
+     ['RE11.3', d.re11], ['RE12', d.re12], ['RE13', d.re13], ['RE14', d.re14], ['RE15', E.re15], ['RE16.2', d.re16], ['RE16.3', E.re16], ['RE17.2', d.re17f], ['RE17.3', d.re17c], ['RE17.4', E.re17],
+     ['RE18', d.re18], ['RE19.4', d.re19], ['RE20', E.re20], ['RE21.5', E.re21], ['RE23', E.re23], ['RE24', E.re24], ['RE25', E.re25], ['RE26', d.reRit]].forEach(([k, v]) => metti(p, k, v));
+  }
+  /* RF */
+  if (Fq.compilato) {
+    metti('3-2', d.rfUtile >= 0 ? 'RF4' : 'RF5', Math.abs(d.rfUtile)); metti('3-2', 'RF32', d.rfAum);
+    [['RF56', d.rfDim], ['RF57', Fq.rf57], ['RF60.2', Fq.rf57], ['RF63', Fq.rf57], ['RF98.4', Fq.fam], ['RF99.3', Fq.rf63], [d.rfPerditePiene === 'Sì' ? 'RF100.2' : 'RF100.1', Fq.rf100], ['RF100.3', Fq.rf100], ['RF101', Fq.rf101], ['RF102.6', d.rfRit]].forEach(([k, v]) => metti('3-3', k, v));
+  }
+  /* RG */
+  if (Gq.compilato) {
+    [['RG2.2', d.rgRicavi], ['RG10.39', d.rgAltriPos], ['RG12', Gq.rg12], ['RG13.4', d.rgEsistenze], ['RG15', d.rgAcquisti], ['RG16', d.rgLavoro], ['RG18', d.rgAmm], ['RG19', d.rgBeni], ['RG20', d.rgLeasing],
+     ['RG22.65', d.rgAltriNeg], ['RG24', Gq.rg24], ['RG25', Gq.rg25], ['RG28.2', Gq.rg25], ['RG31', Gq.rg31], ['RG33.4', Gq.rg33], ['RG34.3', Gq.rg34]].forEach(([k, v]) => metti('3-4', k, v));
+    metti('3-5', d.rgPerditePiene === 'Sì' ? 'RG35.2' : 'RG35.1', Gq.rg35); metti('3-5', 'RG35.3', Gq.rg35); metti('3-5', 'RG36', Gq.rg36); metti('3-5', 'RG37.6', d.rgRit);
+  }
+  /* LM */
+  if (L.compilato) {
+    const p = '3-6';
+    if (Math.abs(L.aliq - 0.05) < 1e-6) metti(p, 'LM21.3', 'X', true);
+    L.righe.slice(0, 6).forEach((x, i) => { const r = 'LM' + (22 + i) + '.'; metti(p, r + '1', x.ateco, true); metti(p, r + '2', pfPercTesto(x.coeff), true); metti(p, r + '3', x.ricavi); metti(p, r + '5', x.reddito); metti(p, r + '6', x.tipo, true); });
+    [['LM34.1', R.inps.iscr ? I.baseLM : 0], ['LM34.2', d.prevRE === 'Gestione separata' ? G.baseLM : 0], ['LM34.3', L.lordo], ['LM35.1', L.contributi], ['LM35.2', L.dedotti], ['LM36', L.lm36],
+     [d.lmPerditePiene === 'Sì' ? 'LM37.4' : 'LM37.3', L.perdite], ['LM37.5', L.perdite], ['LM38', L.imponibile], ['LM39', L.imposta]].forEach(([k, v]) => metti(p, k, v));
+    [['LM41', d.lmRit], ['LM42', L.lm42], ['LM43', d.lmCrediti], ['LM45.2', d.lmAcconti], [L.saldo >= 0 ? 'LM46' : 'LM47', Math.abs(L.saldo)], ['LM49', L.eccedenza]].forEach(([k, v]) => metti('3-7', k, v));
+  }
+  /* RD */
+  if (sim.righe.rd.length) {
+    const s = t => sim.righe.rd.filter(x => t.includes(x.tipo)).reduce((a, x) => a + (+x.importo || 0), 0);
+    metti('3-8', 'RD5', s(['red'])); metti('3-8', 'RD10.1', s(['agri'])); metti('3-8', 'RD10.2', s(['c15'])); metti('3-8', 'RD10.3', s(['c25'])); metti('3-8', 'RD10.4', s(['c5'])); metti('3-8', 'RD10.6', s(['eno', 'oleo']));
+    metti('3-8', 'RD10.7', R.rd.righe.filter((x, i) => sim.righe.rd[i].tipo !== 'red').reduce((a, x) => a + x.reddito, 0));
+    for (const k of ['RD11', 'RD14', 'RD16', 'RD18']) metti('3-8', k, R.rd.rd18);
+  }
+  /* RS */
+  if (d.rsFamPerc) { metti('3-9', 'RS6.2', pfPercTesto(d.rsFamPerc), true); metti('3-9', 'RS6.3', Gq.rg33 + Fq.fam); }
+  metti('3-9', 'RS12.2', d.rsPerditeResidue);
+  return { V, usa };
+}
+
+/* le pagine, con i valori sopra: in pt, come il PDF (595 × 842) */
+function pfHtmlPagineModello(Mod, sim, R){
+  const { V, usa } = pfValoriModello(sim, R), cf = (sim.dati.cf || '').toUpperCase().slice(0, 16), ALT = 7.3;
+  return Mod.pagine.filter(p => usa.has(p.id)).map(p => {
+    let h = '<div class="pfm-pag" data-pag="' + p.id + '"><img src="' + p.img + '" alt="">';
+    const vals = V[p.id] || {};
+    for (const [k, t] of Object.entries(vals)) {
+      const c = p.campi[k];
+      if (!c) continue;
+      const [x, y, a] = c;
+      h += '<span class="pfm-v' + (a === 'r' ? ' r' : '') + '" style="' + (a === 'r' ? 'right:' + rndX(Mod.w - x, 1) : 'left:' + x) + 'pt;top:' + rndX(y - ALT, 1) + 'pt">' + esc(t) + '</span>';
+    }
+    if (cf && p.cf) {
+      if (p.cf.testo) h += '<span class="pfm-v" style="left:' + p.cf.testo[0] + 'pt;top:' + rndX(p.cf.testo[1] - ALT, 1) + 'pt">' + esc(cf) + '</span>';
+      else for (let i = 0; i < cf.length; i++) h += '<span class="pfm-v c" style="left:' + rndX(p.cf.x0 + i * p.cf.passo, 1) + 'pt;width:' + p.cf.passo + 'pt;top:' + rndX(p.cf.y - ALT, 1) + 'pt">' + esc(cf[i]) + '</span>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+
+async function pfApriModello(){
+  const sim = pfCorrente();
+  let Mod;
+  try { Mod = await pfCaricaModello(); }
+  catch (e) {
+    apriFinestra('<div class="frm"><div class="frm-testa"><h2>Manca il modello</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+      '<p>Per scrivere la simulazione sul modello Redditi PF serve il file <b>modello-redditi-pf.js</b> nella cartella del programma, accanto a «gestionale-studio.html». Lo trovi nel pacchetto «Programma gestionale.zip».</p>' +
+      '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn primario" data-az="chiudi">Ho capito</button></div></div>', { classe: 'stretta' });
+    return;
+  }
+  const R = pfCalcola(sim), pagine = pfHtmlPagineModello(Mod, sim, R);
+  const box = apriFinestra('<div class="frm pfm"><div class="frm-testa"><h2>Simulazione sul modello Redditi PF ' + Mod.anno + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Le pagine dei quadri compilati, dal fac-simile dell\'Agenzia delle Entrate, con gli importi in euro senza decimali. È una simulazione: per la dichiarazione vera usa il software di trasmissione.' +
+      (sim.dati.cf ? '' : ' Scrivi il codice fiscale nei DATI per averlo in testa a ogni pagina.') + '</p>' +
+    '<div class="pfm-vista" id="pfmVista"><div class="pfm-scala" id="pfmScala">' + pagine + '</div></div>' +
+    '<div class="frm-piede"><span class="sotto">' + (pagine.match(/class="pfm-pag"/g) || []).length + ' pagine</span><span class="spazio"></span>' +
+      '<button type="button" class="btn" data-az="chiudi">Chiudi</button>' + (PROVA ? '' : '<button type="button" class="btn primario" data-az="pfm-stampa">Stampa</button>') + '</div></div>', { classe: 'larga pfm-finestra' });
+  // sullo schermo stretto (telefono) le pagine si rimpiccioliscono per stare nella finestra
+  const adatta = () => { const v = $('#pfmVista', box), s = $('#pfmScala', box); if (!v || !s) return; s.style.zoom = Math.min(1, (v.clientWidth - 4) / (Mod.w * 4 / 3)); };
+  adatta(); window.addEventListener('resize', adatta);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-az="pfm-stampa"]');
+    if (!b) return;
+    const st = document.createElement('div');
+    st.id = 'pfmStampa'; st.innerHTML = pagine;
+    document.body.appendChild(st); document.body.classList.add('stampa-modello');
+    const fine = () => { document.body.classList.remove('stampa-modello'); st.remove(); };
+    window.addEventListener('afterprint', fine, { once: true });
+    setTimeout(() => { window.print(); setTimeout(() => { if (document.getElementById('pfmStampa')) fine(); }, 1500); }, 80);
+  });
+}
 /* =====================================================================
    BUSTE PAGA — dati: parametri 2026, profili contributivi INPS,
    archivio dei contratti (CCNL) e campi della simulazione
@@ -14755,7 +15466,10 @@ const CP_FILTRI = [['aperte', 'Da incassare'], ['scadute', 'Scadute'], ['incassa
 const parcella = id => db.parcelle.find(p => p.id === id);
 const onorario = id => db.onorari.find(o => o.id === id);
 const cpPerc = (x, p) => (x < 0 ? -1 : 1) * Math.floor((Math.abs(x) * p + 50) / 100);
-const cpNumero = p => p.numero + '/' + p.anno;
+const cpNC = p => !!p && p.tipo === 'nc';                       // nota di credito: storna in tutto o in parte una fattura
+const cpNumero = p => (cpNC(p) ? 'NC ' : '') + p.numero + '/' + p.anno;
+const cpNomeDoc = p => (cpNC(p) ? 'Nota di credito n. ' : 'Fattura n. ') + cpNumero(p);
+const cpNoteDi = f => f && f.id ? db.parcelle.filter(x => cpNC(x) && x.rif === f.id && !x.annullata) : [];
 const cpAnnoOggi = () => +oggi().slice(0, 4);
 function cpImpostazioni(){
   const s = db.settings;
@@ -14776,14 +15490,20 @@ function cpLeggiImporto(s){
 
 /* ---------- conti di una parcella ---------- */
 function cpCalcola(p){
-  const imponibile = (p.voci || []).reduce((t, v) => t + (v.importo || 0), 0);
-  const iva = cpPerc(imponibile, +p.iva || 0), totale = imponibile + iva;   // società: imponibile più IVA, niente cassa né ritenuta
-  const incassato = (p.incassi || []).reduce((t, x) => t + (x.importo || 0), 0);
-  return { imponibile, iva, totale, incassato, residuo: Math.max(0, totale - incassato), inPiu: Math.max(0, incassato - totale) };
+  const imp = (p.voci || []).reduce((t, v) => t + (v.importo || 0), 0);
+  const iv = cpPerc(imp, +p.iva || 0);   // società: imponibile più IVA, niente cassa né ritenuta
+  // la nota di credito vale in meno: nei totali imponibile, IVA e totale sono negativi, e non ha niente da incassare
+  if (cpNC(p)) return { imponibile: -imp, iva: -iv, totale: -(imp + iv), incassato: 0, residuo: 0, inPiu: 0, stornato: 0, nc: true };
+  const totale = imp + iv, incassato = (p.incassi || []).reduce((t, x) => t + (x.importo || 0), 0);
+  const stornato = cpNoteDi(p).reduce((t, x) => t - cpCalcola(x).totale, 0);   // le note di credito che la stornano
+  const dovuto = Math.max(0, totale - stornato);
+  return { imponibile: imp, iva: iv, totale, incassato, stornato, residuo: Math.max(0, dovuto - incassato), inPiu: Math.max(0, incassato - dovuto) };
 }
 function cpStato(p, T = oggi()){
   const C = cpCalcola(p);
   if (p.annullata) return { chiave: 'annullato', etichetta: 'Annullata', chiuso: true, scaduta: false, C };
+  if (cpNC(p)) { const f = parcella(p.rif); return { chiave: 'nc', etichetta: f ? 'Storna la fattura n. ' + cpNumero(f) : 'Nota di credito', chiuso: true, scaduta: false, C }; }
+  if (C.stornato && C.stornato >= C.totale) return { chiave: 'annullato', etichetta: 'Stornata con nota di credito', chiuso: true, scaduta: false, C };
   if (C.residuo <= 0) {
     const u = (p.incassi || []).map(x => x.data).filter(Boolean).sort().pop();
     return { chiave: 'fatta', etichetta: u ? 'Incassata il ' + fmtBreve(u) : 'Incassata', chiuso: true, scaduta: false, C };
@@ -14791,13 +15511,13 @@ function cpStato(p, T = oggi()){
   const scaduta = !!(p.scadenza && p.scadenza < T), parz = C.incassato > 0;
   return { chiave: scaduta ? 'ritardo' : parz ? 'in_corso' : 'da_fare', etichetta: scaduta ? (parz ? 'Scaduta, incassata in parte' : 'Scaduta') : parz ? 'Incassata in parte' : 'Da incassare', chiuso: false, scaduta, C };
 }
-function cpProssimoNumero(anno, prese = []){
+function cpProssimoNumero(anno, prese = [], tipo = ''){
   let n = 0;
-  for (const p of db.parcelle) if (+p.anno === +anno && +p.numero > n) n = +p.numero;
+  for (const p of db.parcelle) if (cpNC(p) === (tipo === 'nc') && +p.anno === +anno && +p.numero > n) n = +p.numero;
   for (const x of prese) if (x > n) n = x;
   return n + 1;
 }
-const cpDoppia = (anno, numero, idTranne) => db.parcelle.find(p => p.id !== idTranne && +p.anno === +anno && +p.numero === +numero);
+const cpDoppia = (anno, numero, idTranne, tipo = '') => db.parcelle.find(p => p.id !== idTranne && cpNC(p) === (tipo === 'nc') && +p.anno === +anno && +p.numero === +numero);
 function cpDescrizione(p){
   const v = (p.voci || []).filter(x => x.descrizione);
   return v.length ? v[0].descrizione + (v.length > 1 ? ' e ' + (v.length === 2 ? 'un\'altra voce' : 'altre ' + (v.length - 1) + ' voci') : '') : '';
@@ -14885,7 +15605,7 @@ function renderCompensi(pag){
   const conAnno = !['aperte', 'scadute'].includes(ui.cpFiltro);
   pag.innerHTML = '<div class="pag-testa cp-testa"><h1>Compensi e incassi</h1>' +
     '<div class="seg">' + CP_FILTRI.map(([k, n]) => '<button data-az="cp-filtro" data-v="' + k + '" class="' + (ui.cpFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
-    '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
+    '<button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button><button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
       (conAnno ? '<label class="cp-anno">Anno<select id="cpAnno"><option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti</option>' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></label>' : '') +
       '<span class="cp-filtri-az"><button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
@@ -14933,7 +15653,7 @@ function renderCpCorpo(){
   lista.sort(conAnno ? (a, b) => (b.p.data || '').localeCompare(a.p.data || '') || b.p.numero - a.p.numero
     : (a, b) => (a.p.scadenza || '9999').localeCompare(b.p.scadenza || '9999') || a.p.numero - b.p.numero);
   const doppie = new Set();
-  for (const p of db.parcelle) if (cpDoppia(p.anno, p.numero, p.id)) doppie.add(p.id);
+  for (const p of db.parcelle) if (cpDoppia(p.anno, p.numero, p.id, p.tipo)) doppie.add(p.id);
   const righe = lista.map(({ p, st }) => {
     let sc = '';
     if (p.scadenza) {
@@ -14941,7 +15661,7 @@ function renderCpCorpo(){
       const quando = st.chiuso ? '' : n < 0 ? et.testo : n === 0 ? 'oggi' : n === 1 ? 'domani' : n <= 30 ? 'tra ' + n + ' giorni' : '';
       sc = '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(p.scadenza) + (quando ? ', ' + quando : '') + '</span>';
     }
-    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura con lo stesso numero">numero doppio</span>' : '') + '</td>' +
+    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + (cpNC(p) ? ' cp-nc' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura con lo stesso numero">numero doppio</span>' : '') + '</td>' +
       '<td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td><td class="tt">' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</td><td class="cp-descr">' + esc(cpDescrizione(p)) + (cpMesiCoperti(p).length ? '<span class="sotto cp-periodo">' + esc(cpEtichettaPeriodi(cpMesiCoperti(p))) + '</span>' : '') + '</td>' +
       '<td class="num dx">' + fmtEuro(st.C.totale) + '</td>' +
       '<td class="num dx">' + (st.chiuso ? '' : fmtEuro(st.C.residuo)) + '</td><td>' + sc + '</td>' +
@@ -14971,7 +15691,7 @@ function cpHtmlRiepilogo(L){
   const scTot = A.filter(x => x.st.scaduta).reduce((t, x) => t + x.st.C.residuo, 0);
   // per servizio (imponibile delle voci)
   const perSv = new Map();
-  for (const x of A) for (const v of x.p.voci || []) perSv.set(v.servizio || '', (perSv.get(v.servizio || '') || 0) + (v.importo || 0));
+  for (const x of A) for (const v of x.p.voci || []) perSv.set(v.servizio || '', (perSv.get(v.servizio || '') || 0) + (cpNC(x.p) ? -1 : 1) * (v.importo || 0));
   const svR = [...perSv].sort((a, b) => b[1] - a[1]).map(([s, imp]) => '<tr><td class="tt">' + esc(s || 'Servizio non indicato') + '</td><td class="num dx">' + fmtEuro(imp) + '</td></tr>');
   // per mese (o per anno): fatturato per data della parcella, incassi per data dell'incasso
   const perT = new Map(), chiave = d => anno === 'tutti' ? d.slice(0, 4) : d.slice(0, 7);
@@ -14984,7 +15704,7 @@ function cpHtmlRiepilogo(L){
     tab('Per cliente', ['Cliente', 'Fatture', 'Fatturato', 'Incassato', 'Da incassare', 'Scaduto'], clR, ['Totale', String(A.length), fmtEuro(tot('totale')), fmtEuro(tot('incassato')), fmtEuro(tot('residuo')), scTot ? fmtEuro(scTot) : '']) +
     '<div class="cp-rie-due">' + tab('Per servizio (imponibile)', ['Servizio', 'Imponibile'], svR, ['Totale', fmtEuro(tot('imponibile'))]) +
     tab(anno === 'tutti' ? 'Anno per anno' : 'Mese per mese', [anno === 'tutti' ? 'Anno' : 'Mese', 'Fatturato', 'Incassi entrati'], tR, ['Totale', fmtEuro(tot('totale')), fmtEuro(iTot)]) + '</div>' +
-    '<p class="frm-nota">Fatturato: totale delle fatture (IVA compresa) con data nel periodo. «Incassi entrati»: soldi arrivati nel periodo, anche per fatture degli anni prima. ' +
+    '<p class="frm-nota">Fatturato: totale delle fatture (IVA compresa) con data nel periodo, meno le note di credito. «Incassi entrati»: soldi arrivati nel periodo, anche per fatture degli anni prima. ' +
     'Le fatture annullate non si contano.</p></div>';
 }
 
@@ -14998,7 +15718,7 @@ function cpIncassaTutto(id){
   (p.incassi = p.incassi || []).push({ id: uid(), data: oggi(), importo: imp, modo: cpImpostazioni().modo || 'Bonifico', note: '' });
   p.modificato = adessoIso();
   salva(); render();
-  annulla('Fattura n. ' + cpNumero(p) + ' incassata: ' + fmtEuro(imp));
+  annulla(cpNomeDoc(p) + ' incassata: ' + fmtEuro(imp));
 }
 
 /* ---------- finestra della parcella ---------- */
@@ -15008,9 +15728,11 @@ function apriParcella(id, preset, opz = {}){
   const S = cpImpostazioni();
   const v = opz.bozza ? JSON.parse(JSON.stringify(opz.bozza)) : p ? JSON.parse(JSON.stringify(p)) :
     Object.assign({ clienteId: '', data: oggi(), scadenza: '', voci: [], iva: S.iva, incassi: [], annullata: false, note: '' }, preset || {});
+  const nc = cpNC(v), tipoDoc = nc ? 'nc' : '', nomeDoc = nc ? 'nota di credito' : 'fattura';
   if (!v.anno) v.anno = +(v.data || oggi()).slice(0, 4);
-  if (!v.numero) v.numero = cpProssimoNumero(v.anno);
-  if (!v.scadenza && !p && !opz.bozza) v.scadenza = addDaysYmd(v.data, S.giorni);
+  if (!v.numero) v.numero = cpProssimoNumero(v.anno, [], tipoDoc);
+  if (!v.scadenza && !p && !opz.bozza && !nc) v.scadenza = addDaysYmd(v.data, S.giorni);
+  if (nc) v.voci = (v.voci || []).map(x => Object.assign({}, x, { onorarioId: '', periodo: '' }));
   const nuova = !p;
   let numeroToccato = !nuova || !!opz.bozza, scadToccata = !nuova || !!opz.bozza;
   let voci = (v.voci || []).map(x => ({ id: x.id || uid(), descrizione: x.descrizione || '', servizio: x.servizio || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), onorarioId: x.onorarioId || '', periodo: x.periodo || '' }));
@@ -15020,29 +15742,30 @@ function apriParcella(id, preset, opz = {}){
   let calDa = (periodi.size ? +[...periodi].sort().pop().slice(0, 4) : +(v.data || oggi()).slice(0, 4)) - 1;
   const comune = studio.utente && (!p || voceComune(p));
   const box = apriFinestra('<form class="frm cp-frm" id="frmCp" autocomplete="off" novalidate>' +
-    '<div class="frm-testa"><h2>' + (p ? 'Fattura n. ' + esc(cpNumero(p)) : 'Nuova fattura') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<div class="frm-testa"><h2>' + (p ? esc(cpNomeDoc(p)) : nc ? 'Nuova nota di credito' : 'Nuova fattura') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
     (comune ? '<div class="frm-avviso cond-info">' + ICONE.condiviso + '<span>' + (p && diAltri(p) ? 'Registrata da <b>' + esc(nomeUtente(p.proprietario)) + '</b>. ' : '') +
       'Fatture e incassi sono comuni a tutto lo studio: li vedono e li possono aggiornare anche ' + esc(elencoNomi(altriUtenti(studio.utente).map(nomeUtente))) + '.</span></div>' : '') +
     '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
+    (nc ? '<label>Fattura stornata<select name="rif" id="cpRif"></select></label><div class="nota-calcolo" id="cpRifNota"></div>' : '') +
     '<div class="riga tre"><label>Numero<span class="cp-num"><input name="numero" inputmode="numeric" value="' + esc(String(v.numero)) + '"><span id="cpAnnoN">/' + esc(String(v.anno)) + '</span></span></label>' +
-      '<label>Data<input type="date" name="data" value="' + esc(v.data || '') + '"></label><label>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
+      '<label>Data<input type="date" name="data" value="' + esc(v.data || '') + '"></label><label' + (nc ? ' hidden' : '') + '>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
     '<div class="nota-calcolo" id="cpNota"></div>' +
-    '<div class="campo-gruppo"><span class="campo-lbl">Periodo fatturato <small>clic sul trimestre (o sul mese) per segnarlo in verde</small></span><div id="cpCal"></div><div class="nota-calcolo" id="cpCalNota"></div></div>' +
+    '<div class="campo-gruppo"' + (nc ? ' hidden' : '') + '><span class="campo-lbl">Periodo fatturato <small>clic sul trimestre (o sul mese) per segnarlo in verde</small></span><div id="cpCal"></div><div class="nota-calcolo" id="cpCalNota"></div></div>' +
     '<div class="campo-gruppo"><span class="campo-lbl">Voci</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-voci"><colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Descrizione</th><th>Servizio</th><th>Importo</th><th></th></tr></thead><tbody id="cpVoci"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-voce">Aggiungi una voce</button><button type="button" class="btn-testo" data-az="cp-usa-onorari" id="cpUsaOn" hidden></button></span><span id="cpImponibile"></span></div></div></div>' +
     '<div class="riga"><label>IVA<select name="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (+v.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select></label><span></span></div>' +
     '<div class="cp-totali" id="cpTotali"></div>' +
-    '<div class="campo-gruppo"><span class="campo-lbl">Incassi</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-inc"><colgroup><col style="width:170px"><col style="width:150px"><col style="width:160px"><col><col style="width:40px"></colgroup>' +
+    '<div class="campo-gruppo"' + (nc ? ' hidden' : '') + '><span class="campo-lbl">Incassi</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-inc"><colgroup><col style="width:170px"><col style="width:150px"><col style="width:160px"><col><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Data</th><th>Importo</th><th>Modo</th><th>Note</th><th></th></tr></thead><tbody id="cpIncassi"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-inc">Aggiungi un incasso</button><button type="button" class="btn-testo" data-az="cp-tutto">Incassata tutta oggi</button></span><span id="cpResiduo"></span></div></div></div>' +
     '<label>Note<textarea name="note" rows="2" placeholder="Accordi con il cliente, riferimento della fattura elettronica…">' + esc(v.note || '') + '</textarea></label>' +
     (p && (p.messaggi || []).length ? '<p class="frm-nota msg-log">' + htmlUltimoMessaggio(p, true) + '</p>' : '') +
-    '<label class="chk"><input type="checkbox" name="annullata"' + (v.annullata ? ' checked' : '') + '> Fattura annullata (resta nell\'elenco ma non si conta nei totali)</label>' +
+    '<label class="chk"><input type="checkbox" name="annullata"' + (v.annullata ? ' checked' : '') + '> ' + (nc ? 'Nota di credito annullata' : 'Fattura annullata') + ' (resta nell\'elenco ma non si conta nei totali)</label>' +
     '<div class="frm-avviso rosso" id="cpErrore" hidden></div>' +
-    '<div class="frm-piede">' + (p ? '<button type="button" class="btn-testo pericolo" data-az="cp-elimina">Elimina</button><button type="button" class="btn-testo" data-az="cp-messaggio">Scrivi al cliente</button>' +
+    '<div class="frm-piede">' + (p ? '<button type="button" class="btn-testo pericolo" data-az="cp-elimina">Elimina</button>' + (nc ? '' : '<button type="button" class="btn-testo" data-az="cp-messaggio">Scrivi al cliente</button><button type="button" class="btn-testo" data-az="cp-fa-nc" title="Storna questa fattura, in tutto o in parte">Nota di credito</button>') +
       (PROVA ? '' : '<button type="button" class="btn-testo" data-az="cp-pdf">Salva in PDF</button>') : '') +
-      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (p ? 'Salva modifiche' : 'Registra fattura') + '</button></div></form>', { classe: 'larga' });
+      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">' + (p ? 'Salva modifiche' : nc ? 'Registra nota di credito' : 'Registra fattura') + '</button></div></form>', { classe: 'larga' });
   const f = $('#frmCp', box);
   attivaCombo(box);
   const segnaModificata = () => { box.dataset.modificata = '1'; };
@@ -15052,7 +15775,7 @@ function apriParcella(id, preset, opz = {}){
     return { id: tr.dataset.id, descrizione: $('.v-descr', tr).value, servizio: $('.v-serv', tr).value, imp: $('.v-imp', tr).value.trim(), onorarioId: o.onorarioId || '', periodo: o.periodo || '' };
   });
   const leggiIncassi = () => $$('#cpIncassi tr[data-id]', box).map(tr => ({ id: tr.dataset.id, data: $('.i-data', tr).value, imp: $('.i-imp', tr).value.trim(), modo: $('.i-modo', tr).value, note: $('.i-note', tr).value }));
-  const statoForm = () => ({
+  const statoForm = () => ({ id: !nc && p ? p.id : undefined,
     voci: leggiVoci().map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: cpLeggiImporto(x.imp) || 0 })),
     incassi: leggiIncassi().map(x => ({ importo: parseEuro(x.imp) || 0 })), iva: +f.iva.value
   });
@@ -15077,16 +15800,18 @@ function apriParcella(id, preset, opz = {}){
     const C = cpCalcola(statoForm());
     const r = (et, val, cls) => '<div class="' + (cls || '') + '"><span>' + et + '</span><b>' + fmtEuro(val) + '</b></div>';
     $('#cpImponibile', box).textContent = 'Imponibile ' + fmtEuro(C.imponibile);
-    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + r(+f.iva.value ? 'IVA ' + f.iva.value + '%' : 'IVA', C.iva) + r('Totale fattura', C.totale, 'forte');
-    $('#cpResiduo', box).innerHTML = C.incassato ? 'Incassato ' + fmtEuro(C.incassato) + (C.residuo ? ', <b>da incassare ' + fmtEuro(C.residuo) + '</b>' : C.inPiu ? ', <b>' + fmtEuro(C.inPiu) + ' in più del dovuto</b>' : ', tutto incassato') : C.totale > 0 ? 'Da incassare ' + fmtEuro(C.totale) : '';
+    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + r(+f.iva.value ? 'IVA ' + f.iva.value + '%' : 'IVA', C.iva) + r(nc ? 'Totale nota di credito' : 'Totale fattura', C.totale, 'forte') +
+      (C.stornato ? r('Stornato con ' + cpNoteDi(p).map(x => 'NC ' + x.numero + '/' + x.anno).join(', '), -C.stornato) + r('Dovuto dal cliente', Math.max(0, C.totale - C.stornato), 'forte') : '');
+    $('#cpResiduo', box).innerHTML = C.incassato ? 'Incassato ' + fmtEuro(C.incassato) + (C.residuo ? ', <b>da incassare ' + fmtEuro(C.residuo) + '</b>' : C.inPiu ? ', <b>' + fmtEuro(C.inPiu) + ' in più del dovuto</b>' : ', tutto incassato') : C.residuo > 0 ? 'Da incassare ' + fmtEuro(C.residuo) : '';
+    if (nc) aggiornaRifNota(C);
     $('[data-az="cp-tutto"]', box).hidden = !(C.residuo > 0);
     aggiornaNota();
   };
   const aggiornaNota = () => {
-    const anno = +(f.data.value || oggi()).slice(0, 4), n = +f.numero.value, el = $('#cpNota', box), d = n ? cpDoppia(anno, n, p && p.id) : null, parti = [];
+    const anno = +(f.data.value || oggi()).slice(0, 4), n = +f.numero.value, el = $('#cpNota', box), d = n ? cpDoppia(anno, n, p && p.id, tipoDoc) : null, parti = [];
     $('#cpAnnoN', box).textContent = '/' + anno;
-    if (d) parti.push('<span class="cp-rosso">C\'è già la fattura n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
-    if (f.data.value && f.scadenza.value) {
+    if (d) parti.push('<span class="cp-rosso">C\'è già la ' + nomeDoc + ' n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
+    if (!nc && f.data.value && f.scadenza.value) {
       const g = giorniTra(f.data.value, f.scadenza.value);
       parti.push(g < 0 ? '<span class="cp-rosso">La scadenza è prima della data della fattura.</span>' : g === 0 ? 'Da pagare a vista.' : 'Da pagare entro ' + g + ' giorni.');
     }
@@ -15101,8 +15826,29 @@ function apriParcella(id, preset, opz = {}){
       (doppi.length ? ' <span class="cp-rosso">Attenzione: ' + esc(cpEtichettaPeriodi(doppi)) + (doppi.length === 1 ? ' è' : ' sono') + ' già nella fattura ' + esc(nums.join(', ')) + '.</span>' : '') +
       ((pr => pr ? ' Prima di ' + esc(cpNomeMese(pr)) + ' è tutto già fatturato (il periodo prima della prima fattura registrata).' : '')(cid ? cpPrimoMese(cid, p && p.id, periodi) : ''));
   };
+  /* nota di credito: le fatture del cliente da stornare */
+  const fattureCliente = () => db.parcelle.filter(x => !cpNC(x) && !x.annullata && x.clienteId && x.clienteId === f.clienteId.value).sort((a, b) => (b.data || '').localeCompare(a.data || '') || b.numero - a.numero);
+  const riempiRif = () => {
+    const s = $('#cpRif', box);
+    if (!s) return;
+    const cur = s.value || v.rif || '', L = fattureCliente();
+    s.innerHTML = '<option value="">' + (f.clienteId.value ? (L.length ? '— scegli la fattura —' : 'Nessuna fattura registrata per il cliente') : 'Scegli prima il cliente') + '</option>' +
+      L.map(x => '<option value="' + esc(x.id) + '"' + (x.id === cur ? ' selected' : '') + '>n. ' + esc(cpNumero(x)) + ' del ' + fmtBreve(x.data) + ' — ' + esc(fmtEuro(cpCalcola(x).totale)) + (cpDescrizione(x) ? ' — ' + esc(cpDescrizione(x)) : '') + '</option>').join('');
+  };
+  const aggiornaRifNota = C => {
+    const el = $('#cpRifNota', box), s = $('#cpRif', box);
+    if (!el || !s) return;
+    const fa = s.value ? parcella(s.value) : null;
+    if (!fa) { el.innerHTML = 'Scegli la fattura che la nota di credito storna: il suo «da incassare» si riduce da solo.'; return; }
+    const CF = cpCalcola(fa), altre = cpNoteDi(fa).filter(x => !p || x.id !== p.id).reduce((t, x) => t - cpCalcola(x).totale, 0), resta = CF.totale - altre;
+    const qui = Math.abs(C.totale);   // nella finestra gli importi della nota di credito sono scritti senza il meno
+    el.innerHTML = 'Fattura n. ' + esc(cpNumero(fa)) + ': totale ' + fmtEuro(CF.totale) + (altre ? ', già stornati ' + fmtEuro(altre) : '') + '. ' +
+      (qui > resta ? '<span class="cp-rosso">La nota di credito (' + fmtEuro(qui) + ') supera quanto resta della fattura (' + fmtEuro(resta) + ').</span>' :
+        qui === resta ? '<b>Storno totale</b>: la fattura risulterà stornata.' : 'Storno parziale: della fattura resteranno ' + fmtEuro(resta - qui) + '.');
+  };
   const aggiornaOnorari = () => {
     const b = $('#cpUsaOn', box), cid = f.clienteId.value, m = (f.data.value || oggi()).slice(0, 7);
+    if (nc) { b.hidden = true; return []; }
     const giaQui = new Set(leggiVoci().filter(x => x.onorarioId).map(x => x.onorarioId + '|' + x.periodo));
     const dov = cid ? cpDaFatturare(m, cid).filter(x => x.ultimo && !giaQui.has(x.chiave)) : [];
     b.hidden = !dov.length;
@@ -15110,7 +15856,16 @@ function apriParcella(id, preset, opz = {}){
     b.textContent = (dov.length === 1 ? 'Aggiungi il compenso pattuito' : 'Aggiungi i ' + dov.length + ' compensi pattuiti') + (et ? ' (' + et + ')' : '');
     return dov;
   };
-  box.addEventListener('cambiocliente', () => { aggiornaOnorari(); disegnaCal(); segnaModificata(); });
+  box.addEventListener('cambiocliente', () => { aggiornaOnorari(); disegnaCal(); riempiRif(); aggiorna(); segnaModificata(); });
+  if (nc) $('#cpRif', box).addEventListener('change', e => {
+    const fa = parcella(e.target.value);
+    // se le voci sono ancora vuote, la nota di credito parte uguale alla fattura (storno totale): si possono cambiare
+    if (fa && leggiVoci().every(x => !x.descrizione.trim() && !x.imp)) {
+      voci = (fa.voci || []).map(x => ({ id: uid(), descrizione: x.descrizione, servizio: x.servizio || '', imp: fmtImportoCampo(x.importo), onorarioId: '', periodo: '' }));
+      f.iva.value = String(fa.iva); disegnaVoci();
+    }
+    aggiorna(); segnaModificata();
+  });
   f.addEventListener('keydown', e => {   // Invio non registra la parcella per sbaglio: si salva solo con il pulsante
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.classList.contains('combo-in')) e.preventDefault();
   });
@@ -15120,8 +15875,8 @@ function apriParcella(id, preset, opz = {}){
     if (t.name === 'scadenza') scadToccata = true;
     if (t.name === 'data' && nuova) {
       const anno = +(t.value || oggi()).slice(0, 4);
-      if (!numeroToccato) f.numero.value = cpProssimoNumero(anno);
-      if (!scadToccata && ymdValida(t.value)) f.scadenza.value = addDaysYmd(t.value, S.giorni);
+      if (!numeroToccato) f.numero.value = cpProssimoNumero(anno, [], tipoDoc);
+      if (!scadToccata && !nc && ymdValida(t.value)) f.scadenza.value = addDaysYmd(t.value, S.giorni);
       aggiornaOnorari();
     }
     aggiorna();
@@ -15156,13 +15911,18 @@ function apriParcella(id, preset, opz = {}){
       disegnaIncassi(); segnaModificata();
     }
     else if (az === 'cp-messaggio') { if (box.dataset.modificata) toast('Salva prima le modifiche della fattura: il messaggio usa i dati salvati.'); else apriMessaggio('parcella', p.id); }
+    else if (az === 'cp-fa-nc') {
+      if (box.dataset.modificata) return toast('Salva prima le modifiche della fattura.');
+      await chiudiFinestra(true);
+      apriParcella(null, { tipo: 'nc', rif: p.id, clienteId: p.clienteId, iva: p.iva, voci: (p.voci || []).map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: x.importo })) });
+    }
     else if (az === 'cp-pdf') { if (box.dataset.modificata) toast('Salva prima le modifiche: il PDF usa i dati salvati.'); else cpSalvaPdf(p); }
     else if (az === 'cp-elimina') {
       const colleghi = studio.utente && voceComune(p) ? elencoNomi(altriUtenti(studio.utente).map(nomeUtente)) : '';
-      if (!await conferma('Eliminare la fattura n. ' + cpNumero(p) + '?', 'Si eliminano anche gli incassi registrati.' + (colleghi ? ' Sparisce anche per ' + colleghi + '.' : '') + ' Se è stata emessa e poi stornata, invece, segnala come annullata.', 'Elimina', true)) return;
+      if (!await conferma('Eliminare la ' + cpNomeDoc(p).replace(/^./, c => c.toLowerCase()) + '?', (nc ? 'La fattura stornata torna con il suo importo pieno.' : 'Si eliminano anche gli incassi registrati.') + (colleghi ? ' Sparisce anche per ' + colleghi + '.' : '') + (nc ? '' : ' Se è stata emessa e poi stornata, invece, registra una nota di credito o segnala come annullata.'), 'Elimina', true)) return;
       const annulla = istantanea();
       db.parcelle = db.parcelle.filter(x => x.id !== p.id);
-      salva(); chiudiFinestra(true); render(); annulla('Fattura n. ' + cpNumero(p) + ' eliminata');
+      salva(); chiudiFinestra(true); render(); annulla(cpNomeDoc(p) + ' eliminata');
     }
   });
   f.addEventListener('submit', async e => {
@@ -15171,12 +15931,12 @@ function apriParcella(id, preset, opz = {}){
     const fd = new FormData(f);
     if (!String(fd.get('clienteNome') || '').trim()) return errore('Scegli il cliente.');
     const numero = +String(fd.get('numero') || '').trim();
-    if (!Number.isInteger(numero) || numero < 1) return errore('Scrivi il numero della fattura (1, 2, 3…).');
+    if (!Number.isInteger(numero) || numero < 1) return errore('Scrivi il numero della ' + nomeDoc + ' (1, 2, 3…).');
     const data = String(fd.get('data') || '');
-    if (!ymdValida(data)) return errore('Scrivi la data della fattura.');
-    let scadenza = String(fd.get('scadenza') || '');
+    if (!ymdValida(data)) return errore('Scrivi la data della ' + nomeDoc + '.');
+    let scadenza = nc ? '' : String(fd.get('scadenza') || '');
     if (scadenza && !ymdValida(scadenza)) return errore('La scadenza non è una data valida.');
-    if (!scadenza) scadenza = data;
+    if (!scadenza && !nc) scadenza = data;
     const vociOut = [];
     for (const [i, r] of leggiVoci().entries()) {
       if (!r.descrizione.trim() && !r.imp) continue;
@@ -15189,9 +15949,19 @@ function apriParcella(id, preset, opz = {}){
       vociOut.push(o);
     }
     if (!vociOut.length) return errore('Scrivi almeno una voce, con descrizione e importo.');
-    if (vociOut.reduce((t, x) => t + x.importo, 0) <= 0) return errore('L\'imponibile della fattura deve essere più di zero.');
+    if (vociOut.reduce((t, x) => t + x.importo, 0) <= 0) return errore('L\'imponibile della ' + nomeDoc + ' deve essere più di zero' + (nc ? ': scrivi gli importi stornati senza il meno.' : '.'));
+    const rif = nc ? String(fd.get('rif') || '') : '';
+    if (nc) {
+      const fa = parcella(rif);
+      if (!fa) { if (!await conferma('Nessuna fattura scelta', 'La nota di credito non è collegata a una fattura: il «da incassare» delle fatture non cambia. Registrarla lo stesso?', 'Registra lo stesso')) return; }
+      else {
+        const altre = cpNoteDi(fa).filter(x => !p || x.id !== p.id).reduce((t, x) => t - cpCalcola(x).totale, 0), resta = cpCalcola(fa).totale - altre;
+        const qui = -cpCalcola({ tipo: 'nc', voci: vociOut, iva: +f.iva.value }).totale;
+        if (qui > resta && !await conferma('Importo più alto della fattura', 'La nota di credito (' + fmtEuro(qui) + ') supera quanto resta della fattura n. ' + cpNumero(fa) + ' (' + fmtEuro(resta) + '). Registrarla lo stesso?', 'Registra lo stesso')) return;
+      }
+    }
     const incOut = [];
-    for (const [i, r] of leggiIncassi().entries()) {
+    for (const [i, r] of (nc ? [] : leggiIncassi()).entries()) {
       if (!r.data && !r.imp) continue;
       const x = parseEuro(r.imp);
       if (!ymdValida(r.data)) return errore('Scrivi la data dell\'incasso ' + (i + 1) + '.');
@@ -15199,13 +15969,13 @@ function apriParcella(id, preset, opz = {}){
       incOut.push({ id: r.id, data: r.data, importo: x, modo: r.modo, note: r.note.trim() });
     }
     incOut.sort((a, b) => a.data.localeCompare(b.data));
-    const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id);
-    if (d && !await conferma('Numero già usato', 'C\'è già la fattura n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
-    const bozza = { clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value,
+    const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id, tipoDoc);
+    if (d && !await conferma('Numero già usato', 'C\'è già la ' + nomeDoc + ' n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
+    const bozza = { tipo: tipoDoc || undefined, rif: rif || undefined, clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value,
       voci: leggiVoci(), incassi: leggiIncassi(), annullata: f.annullata.checked, note: String(fd.get('note') || ''), periodi: [...periodi].sort() };
     const nomeCl = String(fd.get('clienteNome') || ''), idP = p ? p.id : null;
     const riprendi = () => {
-      if (idP && !parcella(idP)) return toast('La fattura non c\'è più: non si può riprendere.');
+      if (idP && !parcella(idP)) return toast('La ' + nomeDoc + ' non c\'è più: non si può riprendere.');
       apriParcella(idP, null, { bozza });
       const inp = $('#frmCp .combo-in'); if (inp) inp.value = nomeCl;
       $('#finestra .finestra').dataset.modificata = '1';
@@ -15213,17 +15983,19 @@ function apriParcella(id, preset, opz = {}){
     };
     const annulla = istantanea(), nuovi = [];
     const dati = { clienteId: risolviCliente(fd, nuovi), anno, numero, data, scadenza, voci: vociOut, iva: +f.iva.value,
-      incassi: incOut, annullata: f.annullata.checked, note: String(fd.get('note') || '').trim(), periodi: [...periodi].sort() };
+      incassi: incOut, annullata: f.annullata.checked, note: String(fd.get('note') || '').trim(), periodi: nc ? [] : [...periodi].sort() };
+    if (nc) { dati.tipo = 'nc'; dati.rif = rif; }
     let x = p;
     if (p) Object.assign(p, dati, { modificato: adessoIso() });
     else { x = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.parcelle.push(x); }
     salva(); chiudiFinestra(true); render();
     const st = cpStato(x);
-    let msg = (p ? 'Fattura n. ' : 'Registrata la fattura n. ') + cpNumero(x) + (p ? ' salvata' : '') + (x.annullata ? ', annullata' : st.chiuso ? ', incassata' : ', da incassare ' + fmtEuro(st.C.residuo));
+    let msg = nc ? (p ? '' : 'Registrata la ') + (p ? cpNomeDoc(x) + ' salvata' : 'nota di credito ' + cpNumero(x)) + (x.annullata ? ', annullata' : parcella(x.rif) ? ': la fattura n. ' + cpNumero(parcella(x.rif)) + ' ' + (cpStato(parcella(x.rif)).etichetta === 'Stornata con nota di credito' ? 'è stornata' : 'ora ha da incassare ' + fmtEuro(cpStato(parcella(x.rif)).C.residuo)) : '')
+      : (p ? 'Fattura n. ' : 'Registrata la fattura n. ') + cpNumero(x) + (p ? ' salvata' : '') + (x.annullata ? ', annullata' : st.chiuso ? ', incassata' : ', da incassare ' + fmtEuro(st.C.residuo));
     if (nuovi.length) msg += '. Nuovo cliente in anagrafica: ' + nuovi.join(', ');
     annulla(msg, riprendi);
   });
-  disegnaVoci(); disegnaIncassi(); aggiornaOnorari(); disegnaCal();
+  riempiRif(); disegnaVoci(); disegnaIncassi(); aggiornaOnorari(); disegnaCal();
 }
 
 /* ---------- prepara le parcelle del mese ---------- */
@@ -15310,26 +16082,30 @@ function cpHtmlSchedaCliente(c){
 
 /* ---------- PDF della parcella ---------- */
 function cpPdf(p){
-  const C = cpCalcola(p), I = new ProspettoPdf(v => fmtEuro(v)), S = cpImpostazioni(), cl = cliente(p.clienteId), titolo = 'Fattura n. ' + cpNumero(p);
-  I.intestazione(db.settings.studio || '', titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
+  const nc = cpNC(p), C0 = cpCalcola(p), C = nc ? { imponibile: -C0.imponibile, iva: -C0.iva, totale: -C0.totale, residuo: 0 } : C0, fa = nc ? parcella(p.rif) : null;
+  const I = new ProspettoPdf(v => fmtEuro(v)), S = cpImpostazioni(), cl = cliente(p.clienteId), titolo = cpNomeDoc(p);
+  I.intestazione(db.settings.studio || '', titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (fa ? ', a storno della fattura n. ' + cpNumero(fa) + ' del ' + fmtGiornoMeseAnno(fa.data) : '') + (!nc && p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
   const g = [['Cliente', cl ? cl.nome : '—']];
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
   if (indirizzoCompleto(cl)) g.push(['Indirizzo', indirizzoCompleto(cl)]);
-  g.push(['Numero', cpNumero(p)], ['Data', msgData(p.data)], ['Scadenza', p.scadenza ? msgData(p.scadenza) : '—']);
+  g.push(['Numero', cpNumero(p)], ['Data', msgData(p.data)]);
+  if (nc) g.push(['Fattura stornata', fa ? 'n. ' + cpNumero(fa) + ' del ' + msgData(fa.data) : '—']); else g.push(['Scadenza', p.scadenza ? msgData(p.scadenza) : '—']);
   if (cpMesiCoperti(p).length) g.push(['Periodo', cpEtichettaPeriodi(cpMesiCoperti(p))]);
   I.griglia(g);
   I.sezione({ titolo: 'Voci', tabella: { colonne: ['Descrizione', '', '', '', 'Importo'], righe: (p.voci || []).map(v => [v.descrizione, '', '', '', fmtEuro(v.importo)]), piede: ['Imponibile', '', '', '', fmtEuro(C.imponibile)] } });
   const r = [['Imponibile', fmtEuro(C.imponibile)]];
-  r.push([+p.iva ? 'IVA ' + p.iva + '%' : 'IVA', fmtEuro(C.iva)], ['Totale fattura', fmtEuro(C.totale), true]);
+  r.push([+p.iva ? 'IVA ' + p.iva + '%' : 'IVA', fmtEuro(C.iva)], [nc ? 'Totale nota di credito' : 'Totale fattura', fmtEuro(C.totale), true]);
+  if (C.stornato) r.push(['Stornato con nota di credito', fmtEuro(-C.stornato)], ['Dovuto', fmtEuro(Math.max(0, C.totale - C.stornato)), true]);
   I.sezione({ titolo: 'Totale', righe: r });
   if ((p.incassi || []).length) I.sezione({ titolo: 'Pagamenti ricevuti', tabella: { colonne: ['Data', 'Modo', '', '', 'Importo'], righe: p.incassi.map(x => [msgData(x.data), x.modo || '', '', '', fmtEuro(x.importo)]), piede: ['Da pagare ancora', '', '', '', fmtEuro(C.residuo)] } });
-  I.evidenza(C.residuo ? 'Da pagare' + (p.scadenza ? ' entro il ' + msgData(p.scadenza) : '') : 'Pagata', fmtEuro(C.residuo ? C.residuo : C.totale));
+  if (nc) I.evidenza('Importo stornato', fmtEuro(C.totale));
+  else I.evidenza(C.residuo ? 'Da pagare' + (p.scadenza ? ' entro il ' + msgData(p.scadenza) : '') : C.stornato >= C.totale ? 'Stornata' : 'Pagata', fmtEuro(C.residuo ? C.residuo : Math.max(0, C.totale - (C.stornato || 0))));
   const note = [];
   if (S.iban && C.residuo) note.push('Pagamento con bonifico sull\'IBAN ' + S.iban + ', indicando il numero della fattura.');
   if (p.note) note.push(p.note);
-  note.push('Copia di cortesia: la fattura valida è quella elettronica trasmessa con il Sistema di Interscambio.');
+  note.push('Copia di cortesia: ' + (nc ? 'la nota di credito valida' : 'la fattura valida') + ' è quella elettronica trasmessa con il Sistema di Interscambio.');
   I.note(note);
-  return { byte: I.chiudi(titolo + ' - ' + (cl ? cl.nome : '')), nome: 'Fattura ' + p.anno + '-' + pad(p.numero) + ' - ' + (cl ? cl.nome : 'cliente') };
+  return { byte: I.chiudi(titolo + ' - ' + (cl ? cl.nome : '')), nome: (nc ? 'Nota di credito ' : 'Fattura ') + p.anno + '-' + pad(p.numero) + ' - ' + (cl ? cl.nome : 'cliente') };
 }
 async function cpSalvaPdf(p){
   const { byte, nome } = cpPdf(p);
@@ -15363,13 +16139,14 @@ document.addEventListener('change', e => {
 
 /* ---------- ricerca generale ---------- */
 function cpCercaParcelle(nq){
-  return db.parcelle.filter(p => norm([cpNumero(p), 'fattura ' + cpNumero(p), nomeCliente(p.clienteId), p.note].concat((p.voci || []).map(v => v.descrizione)).join(' ')).includes(nq))
+  return db.parcelle.filter(p => norm([cpNumero(p), cpNomeDoc(p), nomeCliente(p.clienteId), p.note].concat((p.voci || []).map(v => v.descrizione)).join(' ')).includes(nq))
     .sort((a, b) => (b.data || '').localeCompare(a.data || '')).slice(0, 6);
 }
 
 Object.assign(AZIONI, {
   'cp-filtro': b => { ui.cpFiltro = b.dataset.v; salvaVista(); render(); },
   'cp-nuova': b => apriParcella(null, b && b.dataset.cliente ? { clienteId: b.dataset.cliente } : null),
+  'cp-nuova-nc': () => apriParcella(null, { tipo: 'nc' }),
   'cp-prepara': () => cpFinestraPrepara(),
   'cp-incassa': b => cpIncassaTutto(b.dataset.id),
   'msg-parcella': b => apriMessaggio('parcella', b.dataset.id),
@@ -15710,7 +16487,7 @@ function cpMesiDaVoci(voci){
   return [...out].sort();
 }
 /* le fatture registrate prima del calendario: il periodo si ricava dai compensi pattuiti delle voci */
-const cpMesiCoperti = p => Array.isArray(p.periodi) ? p.periodi.filter(cpMeseValido) : cpMesiDaVoci(p.voci);
+const cpMesiCoperti = p => cpNC(p) ? [] : Array.isArray(p.periodi) ? p.periodi.filter(cpMeseValido) : cpMesiDaVoci(p.voci);
 function cpEtichettaPeriodi(mesi){
   const L = [...new Set(mesi || [])].filter(cpMeseValido).sort();
   if (!L.length) return '';
