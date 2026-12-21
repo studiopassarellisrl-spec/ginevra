@@ -84,6 +84,15 @@ nav.menu button:hover{background:var(--fondo-2);color:var(--inchiostro)}
 nav.menu button.on{background:var(--carta);color:var(--inchiostro);box-shadow:0 0 0 1px var(--riga)}
 nav.menu .conta{margin-left:auto;font-family:var(--font-num);font-size:12.5px;color:var(--testo-3)}
 nav.menu .conta.rosso{color:var(--carta);background:var(--rosso);border-radius:10px;padding:0 7px}
+/* la voce «Strumenti»: si apre e mostra le sue sei voci, un po' rientrate */
+nav.menu button.gruppo svg.freccia{width:14px;height:14px;margin-left:auto;color:var(--testo-3);transition:transform .18s ease}
+nav.menu button.gruppo[aria-expanded="true"] svg.freccia{transform:rotate(90deg)}
+nav.menu button.gruppo[aria-expanded="true"]{color:var(--inchiostro)}
+.menu-gruppo{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .18s ease,visibility 0s .18s}
+.menu-gruppo.aperto{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .18s ease}
+.menu-gruppo>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:1px;margin-left:18px;padding:1px 1px 1px 8px;border-left:1px solid var(--riga)}
+.menu-gruppo.aperto>div{margin-bottom:3px}
+nav.menu .menu-gruppo button{padding-left:8px}
 
 /* mini calendario */
 .mini{padding:4px 4px 10px;border-top:1px solid var(--riga)}
@@ -1753,7 +1762,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.28.2';
+const VERSIONE_APP = '1.29.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4809,6 +4818,8 @@ const ICONE = {
   contabilita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M7 8h2.5M7 11.5h2.5M14.5 8H17M14.5 11.5H17M14.5 15H17M7 15h2.5"/></svg>',
   buste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h9l4 4v14.4H6z"/><path d="M15 2.8v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/><path d="M9 7.2h3"/></svg>',
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
+  strumenti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="1.8"/><path d="M9 7.5V5.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v1.9"/><path d="M3.5 12.5h17"/><path d="M10.5 11v3h3v-3"/></svg>',
+  freccia: '<svg class="freccia" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
   impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
   cerca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
   allegato: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9.5l-5.6 5.6a3.6 3.6 0 01-5.1-5.1l6.2-6.2a2.4 2.4 0 013.4 3.4l-6.1 6.1a1.2 1.2 0 01-1.7-1.7l5.5-5.5"/></svg>',
@@ -5011,13 +5022,50 @@ function renderBarra(){
     ['contabilita', 'CONTABILITÀ', ''],
     ['impostazioni', 'Impostazioni', '']
   ];
-  const attiva = ui.pagina === 'imu' && ui.imuScheda === 'aliquote' ? 'aliquote' : ui.pagina;
-  $('#menu').innerHTML = voci.map(([k, nome, extra]) => '<button data-pagina="' + k + '" class="' + (attiva === k ? 'on' : '') + '"' + (attiva === k ? ' aria-current="page"' : '') + '>' + ICONE[k] + '<span>' + nome + '</span>' + extra + '</button>').join('');
+  const attiva = paginaMenu();
+  const voce = ([k, nome, extra]) => '<button data-pagina="' + k + '" class="' + (attiva === k ? 'on' : '') + '"' + (attiva === k ? ' aria-current="page"' : '') + '>' + ICONE[k] + '<span>' + nome + '</span>' + extra + '</button>';
+  // le sei voci degli strumenti stanno dentro una sola voce, «Strumenti», che si apre e si chiude
+  const aperto = strumentiAperti(attiva), dentro = STRUMENTI.includes(attiva);
+  const gruppo = '<button type="button" data-az="menu-strumenti" id="btnStrumenti" class="gruppo' + (dentro && !aperto ? ' on' : '') + '" aria-expanded="' + aperto + '" aria-controls="menuStrumenti">' +
+    ICONE.strumenti + '<span>Strumenti</span>' + ICONE.freccia + '</button>' +
+    '<div class="menu-gruppo' + (aperto ? ' aperto' : '') + '" id="menuStrumenti" role="group" aria-label="Strumenti"><div>' + voci.filter(v => STRUMENTI.includes(v[0])).map(voce).join('') + '</div></div>';
+  let h = '';
+  voci.forEach(v => { if (v[0] === STRUMENTI[0]) h += gruppo; if (!STRUMENTI.includes(v[0])) h += voce(v); });
+  $('#menu').innerHTML = h;
   renderTelefono(voci);
   renderMini();
   renderFiltroPersone();
   aggiornaStatoSalvataggio();
 }
+
+/* ---------- la voce «Strumenti» del menu ---------- */
+const STRUMENTI = ['redditi', 'buste', 'imu', 'aliquote', 'ravvedimento', 'contabilita'];
+function paginaMenu(){ return ui.pagina === 'imu' && ui.imuScheda === 'aliquote' ? 'aliquote' : ui.pagina; }
+/* aperta quando si è dentro uno strumento, chiusa altrove; se la si apre o chiude a mano, la scelta vale finché non si cambia pagina */
+function strumentiAperti(attiva){
+  const s = ui.menuStrumenti;
+  if (s && s.pagina === attiva) return s.aperto;
+  ui.menuStrumenti = null;
+  return STRUMENTI.includes(attiva);
+}
+const MENU_AZIONI = {
+  'menu-strumenti': el => {
+    const g = $('#menuStrumenti'), attiva = paginaMenu();
+    if (!g) return;
+    const ora = !g.classList.contains('aperto');
+    ui.menuStrumenti = { aperto: ora, pagina: attiva };
+    g.classList.toggle('aperto', ora);
+    el.setAttribute('aria-expanded', String(ora));
+    el.classList.toggle('on', !ora && STRUMENTI.includes(attiva));
+    // aperta in fondo al menu (sul telefono succede): si scorre quanto basta per vedere tutte e sei le voci
+    if (ora) {
+      let fatto = false;
+      const vai = () => { if (fatto) return; fatto = true; const ultima = g.querySelector('button:last-child'); if (ultima && ultima.scrollIntoView) ultima.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+      g.addEventListener('transitionend', vai, { once: true });   // a voce aperta del tutto
+      setTimeout(vai, 450);
+    }
+  }
+};
 
 function renderMini(){
   const el = $('#mini');
@@ -14270,7 +14318,7 @@ const AZIONI = {
   }
 };
 
-Object.assign(AZIONI, DIC_AZIONI, STUDIO_AZIONI, PROGRAMMA_AZIONI, COPIE_AZIONI, ALLEGATI_AZIONI, TELEFONO_AZIONI);
+Object.assign(AZIONI, DIC_AZIONI, STUDIO_AZIONI, PROGRAMMA_AZIONI, COPIE_AZIONI, ALLEGATI_AZIONI, TELEFONO_AZIONI, MENU_AZIONI);
 function attivaEventi(){
   attivaEventiDichiarazioni();
   document.addEventListener('click', e => {
