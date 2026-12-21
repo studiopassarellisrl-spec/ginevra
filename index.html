@@ -1769,6 +1769,9 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
   body.stampa-modello .pfm-v{color:#000}
 }
 @page modello{size:A4 portrait;margin:0}
+/* compensi: IVA voce per voce */
+.cp-voci .v-iva{width:100%}
+.cp-iva-nota{display:block;font-size:12px;color:var(--testo-3);font-weight:400;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1816,7 +1819,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.30.2';
+const VERSIONE_APP = '1.30.3';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -15270,7 +15273,7 @@ function msgContesto(tipo, id){
     c.pc = p; c.cliente = cliente(p.clienteId);
     Object.assign(c.valori, { numero: cpNumero(p), periodo: cpEtichettaPeriodi(cpMesiCoperti(p)), relativa: cpPerIlPeriodo(cpEtichettaPeriodi(cpMesiCoperti(p))), dataFattura: msgData(p.data), dataParcella: msgData(p.data), scadenza: msgData(p.scadenza || p.data), totale: msgEuro(C.totale), residuo: msgEuro(C.residuo),
       pagamento: S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '', iban: S.iban,
-      voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo)).join('\n') + '\nIVA' + (+p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
+      voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo) + (cpAliqVoce(p, v) !== (+p.iva || 0) ? (cpAliqVoce(p, v) ? ' (IVA ' + cpAliqVoce(p, v) + '%)' : ' (senza IVA)') : '')).join('\n') + '\nIVA' + (cpRiepilogoIva(p).filter(x => x.imponibile).length > 1 ? '' : +p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
         '\nTotale: ' + msgEuro(C.totale) });
   } else if (tipo === 'ravvedimento') {
     const sim = ravvCorrente(), R = ravvCalcola(sim);
@@ -15505,9 +15508,18 @@ function cpLeggiImporto(s){
 }
 
 /* ---------- conti di una parcella ---------- */
+/* l'aliquota della voce: la sua, oppure quella della fattura (le fatture di prima hanno una sola aliquota) */
+const cpAliqVoce = (p, v) => v.iva != null && v.iva !== '' && !isNaN(+v.iva) ? +v.iva : (+p.iva || 0);
+/* il riepilogo IVA per aliquota, come in fattura: [{ aliq, imponibile, iva }] */
+function cpRiepilogoIva(p){
+  const m = new Map();
+  for (const v of p.voci || []) { const a = cpAliqVoce(p, v); m.set(a, (m.get(a) || 0) + (v.importo || 0)); }
+  if (!m.size) m.set(+p.iva || 0, 0);
+  return [...m].sort((a, b) => b[0] - a[0]).map(([aliq, imponibile]) => ({ aliq, imponibile, iva: cpPerc(imponibile, aliq) }));
+}
 function cpCalcola(p){
   const imp = (p.voci || []).reduce((t, v) => t + (v.importo || 0), 0);
-  const iv = cpPerc(imp, +p.iva || 0);   // società: imponibile più IVA, niente cassa né ritenuta
+  const iv = cpRiepilogoIva(p).reduce((t, x) => t + x.iva, 0);   // società: imponibile più IVA, niente cassa né ritenuta
   // la nota di credito vale in meno: nei totali imponibile, IVA e totale sono negativi, e non ha niente da incassare
   if (cpNC(p)) return { imponibile: -imp, iva: -iv, totale: -(imp + iv), incassato: 0, residuo: 0, inPiu: 0, stornato: 0, nc: true };
   const totale = imp + iv, incassato = (p.incassi || []).reduce((t, x) => t + (x.importo || 0), 0);
@@ -15751,11 +15763,11 @@ function apriParcella(id, preset, opz = {}){
   if (nc) v.voci = (v.voci || []).map(x => Object.assign({}, x, { onorarioId: '', periodo: '' }));
   const nuova = !p;
   let numeroToccato = !nuova || !!opz.bozza, scadToccata = !nuova || !!opz.bozza;
-  let voci = (v.voci || []).map(x => ({ id: x.id || uid(), descrizione: x.descrizione || '', servizio: x.servizio || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), onorarioId: x.onorarioId || '', periodo: x.periodo || '' }));
+  let voci = (v.voci || []).map(x => ({ id: x.id || uid(), descrizione: x.descrizione || '', servizio: x.servizio || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), onorarioId: x.onorarioId || '', periodo: x.periodo || '', iva: cpAliqVoce(v, x), solita: !!x.solita }));
   let incassi = (v.incassi || []).map(x => ({ id: x.id || uid(), data: x.data || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), modo: x.modo || 'Bonifico', note: x.note || '' }));
   // fattura nuova: le tre voci di sempre, senza importo (quelle lasciate senza importo non si registrano)
-  if (!voci.length && nuova && !nc && !opz.bozza) CP_VOCI_SOLITE.forEach(([descrizione, servizio]) => voci.push({ id: uid(), descrizione, servizio, imp: '', onorarioId: '', periodo: '', solita: true }));
-  if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' });
+  if (!voci.length && nuova && !nc && !opz.bozza) CP_VOCI_SOLITE.forEach(([descrizione, servizio]) => voci.push({ id: uid(), descrizione, servizio, imp: '', onorarioId: '', periodo: '', solita: true, iva: +v.iva || 0 }));
+  if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '', iva: +v.iva || 0 });
   const periodi = new Set(opz.bozza ? (v.periodi || []) : p ? cpMesiCoperti(p) : (v.periodi || []));
   let calDa = (periodi.size ? +[...periodi].sort().pop().slice(0, 4) : +(v.data || oggi()).slice(0, 4)) - 1;
   const comune = studio.utente && (!p || voceComune(p));
@@ -15769,10 +15781,10 @@ function apriParcella(id, preset, opz = {}){
       '<label>Data<input type="date" name="data" value="' + esc(v.data || '') + '"></label><label' + (nc ? ' hidden' : '') + '>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label></div>' +
     '<div class="nota-calcolo" id="cpNota"></div>' +
     '<div class="campo-gruppo"' + (nc ? ' hidden' : '') + '><span class="campo-lbl">Periodo fatturato <small>clic sul trimestre (o sul mese) per segnarlo in verde</small></span><div id="cpCal"></div><div class="nota-calcolo" id="cpCalNota"></div></div>' +
-    '<div class="campo-gruppo"><span class="campo-lbl">Voci</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-voci"><colgroup><col><col style="width:150px"><col style="width:150px"><col style="width:40px"></colgroup>' +
-      '<thead><tr><th>Descrizione</th><th>Servizio</th><th>Importo</th><th></th></tr></thead><tbody id="cpVoci"></tbody></table></div>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Voci</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-voci"><colgroup><col><col style="width:136px"><col style="width:136px"><col style="width:108px"><col style="width:40px"></colgroup>' +
+      '<thead><tr><th>Descrizione</th><th>Servizio</th><th>Importo</th><th>IVA</th><th></th></tr></thead><tbody id="cpVoci"></tbody></table></div>' +
       '<div class="rate-piede"><span class="cp-piede-az"><button type="button" class="btn-testo" data-az="cp-agg-voce">Aggiungi una voce</button><button type="button" class="btn-testo" data-az="cp-usa-onorari" id="cpUsaOn" hidden></button></span><span id="cpImponibile"></span></div></div></div>' +
-    '<div class="riga"><label>IVA<select name="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (+v.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select></label><span></span></div>' +
+    '<div class="riga"><label>IVA di tutte le voci<select name="iva">' + CP_IVA.map(x => '<option value="' + x + '"' + (+v.iva === x ? ' selected' : '') + '>' + (x ? x + '%' : 'Senza IVA') + '</option>').join('') + '</select><small class="cp-iva-nota">Cambiandola si cambia in tutte le voci; nella colonna IVA si cambia voce per voce</small></label><span></span></div>' +
     '<div class="cp-totali" id="cpTotali"></div>' +
     '<div class="campo-gruppo"' + (nc ? ' hidden' : '') + '><span class="campo-lbl">Incassi</span><div class="rate-box cp-box"><div class="rate-scroll"><table class="rate-tab cp-inc"><colgroup><col style="width:170px"><col style="width:150px"><col style="width:160px"><col><col style="width:40px"></colgroup>' +
       '<thead><tr><th>Data</th><th>Importo</th><th>Modo</th><th>Note</th><th></th></tr></thead><tbody id="cpIncassi"></tbody></table></div>' +
@@ -15790,11 +15802,11 @@ function apriParcella(id, preset, opz = {}){
   const errore = m => { const e = $('#cpErrore', box); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); return false; };
   const leggiVoci = () => $$('#cpVoci tr[data-id]', box).map(tr => {
     const o = voci.find(x => x.id === tr.dataset.id) || {};
-    return { id: tr.dataset.id, descrizione: $('.v-descr', tr).value, servizio: $('.v-serv', tr).value, imp: $('.v-imp', tr).value.trim(), onorarioId: o.onorarioId || '', periodo: o.periodo || '', solita: !!o.solita };
+    return { id: tr.dataset.id, descrizione: $('.v-descr', tr).value, servizio: $('.v-serv', tr).value, imp: $('.v-imp', tr).value.trim(), iva: +$('.v-iva', tr).value, onorarioId: o.onorarioId || '', periodo: o.periodo || '', solita: !!o.solita };
   });
   const leggiIncassi = () => $$('#cpIncassi tr[data-id]', box).map(tr => ({ id: tr.dataset.id, data: $('.i-data', tr).value, imp: $('.i-imp', tr).value.trim(), modo: $('.i-modo', tr).value, note: $('.i-note', tr).value }));
   const statoForm = () => ({ id: !nc && p ? p.id : undefined,
-    voci: leggiVoci().map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: cpLeggiImporto(x.imp) || 0 })),
+    voci: leggiVoci().map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: cpLeggiImporto(x.imp) || 0, iva: x.iva })),
     incassi: leggiIncassi().map(x => ({ importo: parseEuro(x.imp) || 0 })), iva: +f.iva.value
   });
   const disegnaVoci = () => {
@@ -15802,6 +15814,7 @@ function apriParcella(id, preset, opz = {}){
       '<td><select class="v-serv" aria-label="Servizio della voce ' + (i + 1) + '"><option value="">—</option>' + CP_SERVIZI.map(s => '<option' + (s === r.servizio ? ' selected' : '') + '>' + esc(s) + '</option>').join('') +
         (r.servizio && !CP_SERVIZI.includes(r.servizio) ? '<option selected>' + esc(r.servizio) + '</option>' : '') + '</select></td>' +
       '<td><span class="campo-euro"><input class="v-imp" inputmode="decimal" value="' + esc(r.imp) + '" placeholder="0,00" aria-label="Importo della voce ' + (i + 1) + '"><span>€</span></span></td>' +
+      ((a => '<td><select class="v-iva" aria-label="IVA della voce ' + (i + 1) + '">' + CP_IVA.concat(CP_IVA.includes(a) ? [] : [a]).map(x => '<option value="' + x + '"' + (a === x ? ' selected' : '') + '>' + (x ? x + '%' : 'No IVA') + '</option>').join('') + '</select></td>')(r.iva == null || r.iva === '' || isNaN(+r.iva) ? +f.iva.value : +r.iva)) +
       '<td><button type="button" class="btn-ico piccolo" data-az="cp-togli-voce" title="Togli questa voce" aria-label="Togli la voce ' + (i + 1) + '">×</button></td></tr>').join('');
     aggiorna();
   };
@@ -15818,7 +15831,11 @@ function apriParcella(id, preset, opz = {}){
     const C = cpCalcola(statoForm());
     const r = (et, val, cls) => '<div class="' + (cls || '') + '"><span>' + et + '</span><b>' + fmtEuro(val) + '</b></div>';
     $('#cpImponibile', box).textContent = 'Imponibile ' + fmtEuro(C.imponibile);
-    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + r(+f.iva.value ? 'IVA ' + f.iva.value + '%' : 'IVA', C.iva) + r(nc ? 'Totale nota di credito' : 'Totale fattura', C.totale, 'forte') +
+    // una sola aliquota: «IVA 22%»; più aliquote: una riga per aliquota
+    const RI = cpRiepilogoIva(statoForm()).filter(x => x.imponibile);
+    const ivaH = RI.length > 1 ? RI.map(x => r(x.aliq ? 'IVA ' + x.aliq + '% su ' + fmtEuro(x.imponibile) : 'Senza IVA: ' + fmtEuro(x.imponibile), x.iva)).join('')
+      : r((RI.length ? RI[0].aliq : +f.iva.value) ? 'IVA ' + (RI.length ? RI[0].aliq : f.iva.value) + '%' : 'IVA', C.iva);
+    $('#cpTotali', box).innerHTML = r('Imponibile', C.imponibile) + ivaH + r(nc ? 'Totale nota di credito' : 'Totale fattura', C.totale, 'forte') +
       (C.stornato ? r('Stornato con ' + cpNoteDi(p).map(x => 'NC ' + x.numero + '/' + x.anno).join(', '), -C.stornato) + r('Dovuto dal cliente', Math.max(0, C.totale - C.stornato), 'forte') : '');
     $('#cpResiduo', box).innerHTML = C.incassato ? 'Incassato ' + fmtEuro(C.incassato) + (C.residuo ? ', <b>da incassare ' + fmtEuro(C.residuo) + '</b>' : C.inPiu ? ', <b>' + fmtEuro(C.inPiu) + ' in più del dovuto</b>' : ', tutto incassato') : C.residuo > 0 ? 'Da incassare ' + fmtEuro(C.residuo) : '';
     if (nc) aggiornaRifNota(C);
@@ -15879,7 +15896,7 @@ function apriParcella(id, preset, opz = {}){
     const fa = parcella(e.target.value);
     // se le voci sono ancora vuote, la nota di credito parte uguale alla fattura (storno totale): si possono cambiare
     if (fa && leggiVoci().every(x => !x.descrizione.trim() && !x.imp)) {
-      voci = (fa.voci || []).map(x => ({ id: uid(), descrizione: x.descrizione, servizio: x.servizio || '', imp: fmtImportoCampo(x.importo), onorarioId: '', periodo: '' }));
+      voci = (fa.voci || []).map(x => ({ id: uid(), descrizione: x.descrizione, servizio: x.servizio || '', imp: fmtImportoCampo(x.importo), onorarioId: '', periodo: '', iva: cpAliqVoce(fa, x) }));
       f.iva.value = String(fa.iva); disegnaVoci();
     }
     aggiorna(); segnaModificata();
@@ -15899,7 +15916,10 @@ function apriParcella(id, preset, opz = {}){
     }
     aggiorna();
   });
-  f.addEventListener('change', e => { if (e.target.name === 'iva') aggiorna(); });
+  f.addEventListener('change', e => {
+    if (e.target.name === 'iva') { $$('#cpVoci .v-iva', box).forEach(s => { s.value = e.target.value; }); aggiorna(); }   // l'IVA di tutte le voci
+    else if (e.target.classList.contains('v-iva')) { aggiorna(); segnaModificata(); }
+  });
   box.addEventListener('click', async e => {
     const b = e.target.closest('[data-az]');
     if (!b || !box.contains(b)) return;
@@ -15932,7 +15952,7 @@ function apriParcella(id, preset, opz = {}){
     else if (az === 'cp-fa-nc') {
       if (box.dataset.modificata) return toast('Salva prima le modifiche della fattura.');
       await chiudiFinestra(true);
-      apriParcella(null, { tipo: 'nc', rif: p.id, clienteId: p.clienteId, iva: p.iva, voci: (p.voci || []).map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: x.importo })) });
+      apriParcella(null, { tipo: 'nc', rif: p.id, clienteId: p.clienteId, iva: p.iva, voci: (p.voci || []).map(x => ({ descrizione: x.descrizione, servizio: x.servizio, importo: x.importo, iva: cpAliqVoce(p, x) })) });
     }
     else if (az === 'cp-pdf') { if (box.dataset.modificata) toast('Salva prima le modifiche: il PDF usa i dati salvati.'); else cpSalvaPdf(p); }
     else if (az === 'cp-elimina') {
@@ -15963,7 +15983,7 @@ function apriParcella(id, preset, opz = {}){
       if (x == null) return errore('Manca l\'importo della voce ' + (i + 1) + '.');
       if (isNaN(x)) return errore('L\'importo della voce ' + (i + 1) + ' non è valido: scrivilo così, 1.234,56 (con il meno davanti per uno sconto).');
       if (!r.descrizione.trim()) return errore('Scrivi la descrizione della voce ' + (i + 1) + '.');
-      const o = { id: r.id, descrizione: r.descrizione.trim(), servizio: r.servizio, importo: x };
+      const o = { id: r.id, descrizione: r.descrizione.trim(), servizio: r.servizio, importo: x, iva: r.iva };
       if (r.onorarioId) { o.onorarioId = r.onorarioId; o.periodo = r.periodo; }
       vociOut.push(o);
     }
@@ -16111,9 +16131,12 @@ function cpPdf(p){
   if (nc) g.push(['Fattura stornata', fa ? 'n. ' + cpNumero(fa) + ' del ' + msgData(fa.data) : '—']); else g.push(['Scadenza', p.scadenza ? msgData(p.scadenza) : '—']);
   if (cpMesiCoperti(p).length) g.push(['Periodo', cpEtichettaPeriodi(cpMesiCoperti(p))]);
   I.griglia(g);
-  I.sezione({ titolo: 'Voci', tabella: { colonne: ['Descrizione', '', '', '', 'Importo'], righe: (p.voci || []).map(v => [v.descrizione, '', '', '', fmtEuro(v.importo)]), piede: ['Imponibile', '', '', '', fmtEuro(C.imponibile)] } });
+  I.sezione({ titolo: 'Voci', tabella: { colonne: ['Descrizione', '', '', 'IVA', 'Importo'], righe: (p.voci || []).map(v => [v.descrizione, '', '', cpAliqVoce(p, v) ? cpAliqVoce(p, v) + '%' : 'no IVA', fmtEuro(v.importo)]), piede: ['Imponibile', '', '', '', fmtEuro(C.imponibile)] } });
   const r = [['Imponibile', fmtEuro(C.imponibile)]];
-  r.push([+p.iva ? 'IVA ' + p.iva + '%' : 'IVA', fmtEuro(C.iva)], [nc ? 'Totale nota di credito' : 'Totale fattura', fmtEuro(C.totale), true]);
+  const RI = cpRiepilogoIva(p).filter(x => x.imponibile);
+  if (RI.length > 1) RI.forEach(x => r.push([x.aliq ? 'IVA ' + x.aliq + '% su ' + fmtEuro(x.imponibile) : 'Senza IVA: ' + fmtEuro(x.imponibile), fmtEuro(nc ? x.iva : x.iva)]));
+  else r.push([RI.length && RI[0].aliq ? 'IVA ' + RI[0].aliq + '%' : (+p.iva ? 'IVA ' + p.iva + '%' : 'IVA'), fmtEuro(C.iva)]);
+  r.push([nc ? 'Totale nota di credito' : 'Totale fattura', fmtEuro(C.totale), true]);
   if (C.stornato) r.push(['Stornato con nota di credito', fmtEuro(-C.stornato)], ['Dovuto', fmtEuro(Math.max(0, C.totale - C.stornato)), true]);
   I.sezione({ titolo: 'Totale', righe: r });
   if ((p.incassi || []).length) I.sezione({ titolo: 'Pagamenti ricevuti', tabella: { colonne: ['Data', 'Modo', '', '', 'Importo'], righe: p.incassi.map(x => [msgData(x.data), x.modo || '', '', '', fmtEuro(x.importo)]), piede: ['Da pagare ancora', '', '', '', fmtEuro(C.residuo)] } });
