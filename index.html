@@ -1816,7 +1816,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.30.1';
+const VERSIONE_APP = '1.30.2';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -15474,6 +15474,9 @@ const CP_PERIODI = [[1, 'Ogni mese'], [3, 'Ogni 3 mesi'], [6, 'Ogni 6 mesi'], [1
 const CP_IVA = [22, 10, 5, 4, 0];
 const CP_MODI = ['Bonifico', 'Contanti', 'Assegno', 'POS o carta', 'Addebito diretto', 'Altro'];
 const CP_SERVIZI = SERVIZI.concat(['Altro']);
+const CP_VOCI_SOLITE = [['CONTABILITA\'', 'Contabilità'], ['BUSTE PAGA', 'Paghe'], ['INVIO MODELLI EMENS', 'Paghe']];
+/* una voce di quelle di sempre, lasciata così com'era e senza importo */
+const cpVoceSolitaVuota = r => !r.imp && CP_VOCI_SOLITE.some(([d, s]) => d === r.descrizione.trim() && s === r.servizio);
 const CP_FILTRI = [['aperte', 'Da incassare'], ['scadute', 'Scadute'], ['incassate', 'Incassate'], ['tutte', 'Tutte'], ['riepilogo', 'Riepilogo']];
 
 const parcella = id => db.parcelle.find(p => p.id === id);
@@ -15750,6 +15753,8 @@ function apriParcella(id, preset, opz = {}){
   let numeroToccato = !nuova || !!opz.bozza, scadToccata = !nuova || !!opz.bozza;
   let voci = (v.voci || []).map(x => ({ id: x.id || uid(), descrizione: x.descrizione || '', servizio: x.servizio || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), onorarioId: x.onorarioId || '', periodo: x.periodo || '' }));
   let incassi = (v.incassi || []).map(x => ({ id: x.id || uid(), data: x.data || '', imp: x.imp != null ? x.imp : fmtImportoCampo(x.importo), modo: x.modo || 'Bonifico', note: x.note || '' }));
+  // fattura nuova: le tre voci di sempre, senza importo (quelle lasciate senza importo non si registrano)
+  if (!voci.length && nuova && !nc && !opz.bozza) CP_VOCI_SOLITE.forEach(([descrizione, servizio]) => voci.push({ id: uid(), descrizione, servizio, imp: '', onorarioId: '', periodo: '', solita: true }));
   if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' });
   const periodi = new Set(opz.bozza ? (v.periodi || []) : p ? cpMesiCoperti(p) : (v.periodi || []));
   let calDa = (periodi.size ? +[...periodi].sort().pop().slice(0, 4) : +(v.data || oggi()).slice(0, 4)) - 1;
@@ -15785,7 +15790,7 @@ function apriParcella(id, preset, opz = {}){
   const errore = m => { const e = $('#cpErrore', box); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); return false; };
   const leggiVoci = () => $$('#cpVoci tr[data-id]', box).map(tr => {
     const o = voci.find(x => x.id === tr.dataset.id) || {};
-    return { id: tr.dataset.id, descrizione: $('.v-descr', tr).value, servizio: $('.v-serv', tr).value, imp: $('.v-imp', tr).value.trim(), onorarioId: o.onorarioId || '', periodo: o.periodo || '' };
+    return { id: tr.dataset.id, descrizione: $('.v-descr', tr).value, servizio: $('.v-serv', tr).value, imp: $('.v-imp', tr).value.trim(), onorarioId: o.onorarioId || '', periodo: o.periodo || '', solita: !!o.solita };
   });
   const leggiIncassi = () => $$('#cpIncassi tr[data-id]', box).map(tr => ({ id: tr.dataset.id, data: $('.i-data', tr).value, imp: $('.i-imp', tr).value.trim(), modo: $('.i-modo', tr).value, note: $('.i-note', tr).value }));
   const statoForm = () => ({ id: !nc && p ? p.id : undefined,
@@ -15910,7 +15915,7 @@ function apriParcella(id, preset, opz = {}){
     else if (az === 'cp-togli-voce') { voci = leggiVoci().filter(x => x.id !== b.closest('tr').dataset.id); if (!voci.length) voci.push({ id: uid(), descrizione: '', servizio: '', imp: '', onorarioId: '', periodo: '' }); disegnaVoci(); aggiornaOnorari(); segnaModificata(); }
     else if (az === 'cp-usa-onorari') {
       const dov = aggiornaOnorari();
-      voci = leggiVoci().filter(x => x.descrizione.trim() || x.imp);
+      voci = leggiVoci().filter(x => (x.descrizione.trim() || x.imp) && !(x.solita && cpVoceSolitaVuota(x)));
       for (const d of dov) voci.push({ id: uid(), descrizione: d.descrizione, servizio: d.servizio, imp: fmtImportoCampo(d.importo), onorarioId: d.o.id, periodo: d.periodo });
       for (const m of cpMesiDaVoci(dov.map(d => ({ onorarioId: d.o.id, periodo: d.periodo })))) periodi.add(m);
       disegnaVoci(); aggiornaOnorari(); disegnaCal(); segnaModificata();
@@ -15953,6 +15958,7 @@ function apriParcella(id, preset, opz = {}){
     const vociOut = [];
     for (const [i, r] of leggiVoci().entries()) {
       if (!r.descrizione.trim() && !r.imp) continue;
+      if (r.solita && cpVoceSolitaVuota(r)) continue;   // voce di sempre senza importo: non serve in questa fattura
       const x = cpLeggiImporto(r.imp);
       if (x == null) return errore('Manca l\'importo della voce ' + (i + 1) + '.');
       if (isNaN(x)) return errore('L\'importo della voce ' + (i + 1) + ' non è valido: scrivilo così, 1.234,56 (con il meno davanti per uno sconto).');
