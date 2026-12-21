@@ -1816,7 +1816,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.30.0';
+const VERSIONE_APP = '1.30.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -7898,6 +7898,16 @@ const PF_DATI = [
     ['lcRit', 'Ritenute subite dagli intermediari (locazioni brevi)', 'euro', 0, 'Ritenuta del 21% trattenuta dai portali'],
     ['lcCredito', 'Eccedenza di cedolare secca dalla precedente dichiarazione', 'euro', 0],
     ['lcAcconti', "Acconti cedolare secca già versati per l'anno", 'euro', 0, 'F24 cod. 1840 + 1841']] },
+  { id: 'lmprev', q: 'lm', titolo: 'Contributi previdenziali del forfettario', campi: [
+    ['prevRE', 'Professionista: previdenza', 'scelta', 'Nessuna', 'Per le attività di lavoro autonomo: «Gestione separata» se non c\'è una cassa', ['Gestione separata', 'Cassa professionale', 'Nessuna']],
+    ['gsAliq', 'Gestione separata: aliquota applicabile', 'percAuto', null, 'Vuoto = 26,07%; 24% se pensionato o iscritto ad altra forma obbligatoria'],
+    ['gsAcc1', 'Gestione separata: 1° acconto versato a giugno', 'euro', 0],
+    ['gsAcc2', 'Gestione separata: 2° acconto versato a novembre', 'euro', 0],
+    ['inpsGestione', 'Impresa: gestione INPS', 'scelta', 'Nessuna', 'Per le attività d\'impresa: artigiani o commercianti', ['Artigiano', 'Commerciante', 'Nessuna']],
+    ['inpsForf35', 'Riduzione contributiva del 35% per i forfettari', 'sino', 'No'],
+    ['inpsFissiVersati', 'Contributi fissi versati (4 rate)', 'euroAuto', null, 'LASCIA VUOTO se le 4 rate sono state pagate per intero'],
+    ['inpsAcc1', '1° acconto contributi a percentuale versato a giugno', 'euro', 0],
+    ['inpsAcc2', '2° acconto contributi a percentuale versato a novembre', 'euro', 0]] },
   { id: 'lm', q: 'lm', titolo: 'Quadro LM - Imposta sostitutiva', campi: [
     ['lmAliq', 'Aliquota imposta sostitutiva (LM39)', 'perc', 0.15, '5% per l\'anno di inizio e i quattro successivi se ci sono i requisiti, altrimenti 15%'],
     ['lmContributi', "LM35 col. 1 - Contributi previdenziali versati nell'anno", 'euroAuto', null, 'LASCIA VUOTO per usare i contributi calcolati nel quadro RR per i redditi del forfettario'],
@@ -7948,7 +7958,7 @@ const pfRigaNuova = q => Object.fromEntries(PF_RIGHE[q].campi.map(c => [c[0], c[
 
 function pfNuova(){
   const dati = {};
-  for (const s of PF_DATI) for (const c of s.campi) dati[c[0]] = c[3];
+  for (const s of PF_DATI) for (const c of s.campi) if (!(c[0] in dati)) dati[c[0]] = c[3];
   for (const f of PF_FONTI_RR) dati[f[0]] = null;
   const righe = {};
   for (const id of PF_RP_IDS) righe[id] = { imp: 0 };
@@ -7986,9 +7996,10 @@ function pfMigra(sim){
   }
   return sim;
 }
+const pfRigaPiena = (q, x) => JSON.stringify(x) !== JSON.stringify(pfRigaNuova(q));
 function pfHaDati(sim){
   const base = pfNuova();
-  return JSON.stringify(sim.dati) !== JSON.stringify(base.dati) || JSON.stringify(sim.rp) !== JSON.stringify(base.rp) || Object.values(sim.righe || {}).some(r => r.length);
+  return JSON.stringify(sim.dati) !== JSON.stringify(base.dati) || JSON.stringify(sim.rp) !== JSON.stringify(base.rp) || Object.entries(sim.righe || {}).some(([q, r]) => r.some(x => pfRigaPiena(q, x)));
 }
 function pfParametri(){ return Object.assign({}, PF_PARAMETRI_BASE, (db.pf && db.pf.parametri) || {}); }
 function pfCodici(){ return (db.pf && db.pf.codici) || PF_CODICI_BASE; }
@@ -8443,7 +8454,7 @@ const PF_QUADRI = [['dati', 'DATI', 'Dati generali del contribuente'], ['rb', 'R
   ['rg', 'RG', 'Impresa in contabilità semplificata'], ['rh', 'RH', 'Partecipazioni in società di persone e associazioni'], ['rl', 'RL', 'Altri redditi'],
   ['rm', 'RM', 'Tassazione separata e imposte sostitutive'], ['rn', 'RN', 'Determinazione dell\'IRPEF'], ['rp', 'RP', 'Oneri e spese'],
   ['rr', 'RR', 'Contributi previdenziali'], ['rs', 'RS', 'Prospetti comuni'], ['lc', 'LC', 'Cedolare secca (dal quadro RB)'], ['lm', 'LM', 'Regime forfettario']];
-const PF_SCHEDE = PF_QUADRI.map(q => [q[0], q[0] === 'dati' ? 'DATI' : 'QUADRO ' + q[1]]).concat([['riepilogo', 'RIEPILOGO'], ['calcolo', 'CALCOLO'], ['f24', 'SCADENZE F24'], ['parametri', 'Parametri']]);
+const PF_SCHEDE = PF_QUADRI.map(q => [q[0], q[1]]).concat([['riepilogo', 'RIEPILOGO'], ['calcolo', 'CALCOLO'], ['f24', 'SCADENZE F24'], ['parametri', 'Parametri']]);
 
 function pfStato(){
   if (!db.pf) db.pf = { corrente: pfNuova(), salvate: [], parametri: null, codici: null };
@@ -8526,10 +8537,10 @@ function pfCampo(c, valore, attr = 'data-pf'){
 /* ---------- pagina ---------- */
 /* un quadro ha dati? (per il pallino sulla scheda) */
 function pfQuadroUsato(sim, q){
-  if (PF_RIGHE[q] && sim.righe[q].length) return true;
+  if (PF_RIGHE[q] && sim.righe[q].some(x => pfRigaPiena(q, x))) return true;
   if (q === 'rp') return Object.values(sim.rp.righe).some(r => +r.imp) || Object.values(sim.rp.ded).some(v => +v);
   const base = pfNuova().dati;
-  return PF_DATI.filter(s => s.q === q && q !== 'dati').some(s => s.campi.some(c => JSON.stringify(sim.dati[c[0]]) !== JSON.stringify(base[c[0]])));
+  return PF_DATI.filter(s => s.q === q && q !== 'dati' && s.id !== 'lmprev').some(s => s.campi.some(c => JSON.stringify(sim.dati[c[0]]) !== JSON.stringify(base[c[0]])));
 }
 function pfHtmlSchede(){
   const sim = pfCorrente();
@@ -8614,11 +8625,12 @@ const PF_INTRO = {
   rr: 'I contributi previdenziali. Scegli la gestione e segna da quali quadri prendere il reddito: RG, RF, RH e LM (impresa) per artigiani e commercianti; RE, RH e LM (professionisti) per la gestione separata.',
   rs: 'Prospetti comuni ai quadri d\'impresa e di lavoro autonomo.',
   lc: 'La cedolare secca si calcola dagli immobili del quadro RB con tassazione «Cedolare». Qui scrivi ritenute, crediti e acconti già versati.',
-  lm: 'Regime forfettario: un rigo per attività (codice ATECO, coefficiente di redditività, ricavi incassati). I contributi si calcolano nel quadro RR e si deducono qui (LM35).'
+  lm: 'Regime forfettario: scrivi i ricavi incassati e il coefficiente di redditività (un rigo per attività), poi i contributi qui sotto. Il quadro calcola da solo reddito, contributi, imposta sostitutiva, saldo e acconti; i contributi si vedono anche nel quadro RR.'
 };
 function pfHtmlQuadro(q, sim, R){
   const info = PF_QUADRI.find(x => x[0] === q), chiuse = ui.pfChiuse || [];
   let h = '<p class="pf-intro"><b>' + (q === 'dati' ? 'Dati generali' : 'Quadro ' + info[1] + ' - ' + esc(info[2])) + '.</b> ' + esc(PF_INTRO[q] || '') + '</p>';
+  if (q === 'lm' && !sim.righe.lm.length) sim.righe.lm.push(pfRigaNuova('lm'));   // il quadro LM parte con un rigo pronto per i ricavi
   if (PF_RIGHE[q]) h += pfHtmlRighe(q, sim);
   for (const s of PF_DATI.filter(x => x.q === q)) {
     h += '<details class="pf-sez" data-sez="' + s.id + '"' + (chiuse.includes(s.id) ? '' : ' open') + '><summary>' + esc(s.titolo) + '</summary><div class="pf-campi">' +
@@ -8666,13 +8678,14 @@ function pfHtmlFonti(sez, sim, R){
       '<button type="button" class="btn-testo" data-az="pf-scheda" data-v="' + f[2].toLowerCase() + '">apri</button></label>';
   }).join('') + '</div>';
 }
-function pfHtmlCollegamentoRR(tipo, R){
+function pfHtmlCollegamentoRR(tipo, R, quiSopra){
   const d = pfCorrente().dati, gs = tipo === 'gs', S = gs ? R.gs : R.inps;
   const attiva = gs ? d.prevRE === 'Gestione separata' : R.inps.iscr, cassa = gs && d.prevRE === 'Cassa professionale';
   const testo = cassa ? 'Previdenza: cassa professionale (contributi scritti nel quadro RR).'
-    : !attiva ? (gs ? 'Nel quadro RR la gestione separata non è attiva: i contributi di questo reddito non si calcolano.' : 'Nel quadro RR non è scelta la gestione INPS artigiani o commercianti: i contributi non si calcolano.')
+    : !attiva ? (gs ? 'Gestione separata non scelta' + (quiSopra ? ' (qui sopra, «Professionista: previdenza»)' : ' nel quadro RR') + ': i contributi di questo reddito non si calcolano.'
+      : 'Gestione INPS artigiani o commercianti non scelta' + (quiSopra ? ' (qui sopra, «Impresa: gestione INPS»)' : ' nel quadro RR') + ': i contributi non si calcolano.')
     : 'Collegato al quadro RR, sezione ' + (gs ? 'II (gestione separata)' : 'I (' + esc(d.inpsGestione.toLowerCase()) + ')') + ': base ' + pfEuro(S.imponibile) + ', contributi ' + pfEuro(gs ? S.dovuto : S.tot) + '.';
-  return '<p class="pf-collega' + (attiva || cassa ? '' : ' no') + '">' + testo + ' <button type="button" class="btn-testo" data-az="pf-scheda" data-v="rr">Apri il quadro RR</button></p>';
+  return '<p class="pf-collega' + (attiva || cassa ? '' : ' no') + '">' + testo + (quiSopra ? '' : ' <button type="button" class="btn-testo" data-az="pf-scheda" data-v="rr">Apri il quadro RR</button>') + '</p>';
 }
 function pfDl(righe){
   return '<dl class="pf-righe">' + righe.filter(Boolean).map(([l, v, f]) => '<div class="' + (f === 'f' ? 'forte' : '') + '"><dt>' + esc(l) + '</dt><dd class="num' + (typeof v === 'number' && v < 0 ? ' neg' : '') + '">' + (f === 't' ? esc(v) : f === 'p' ? pfPerc(v) : pfEuro(v)) + '</dd></div>').join('') + '</dl>';
@@ -8707,7 +8720,7 @@ function pfHtmlRisQuadro(q, sim, R){
     ['LM35 col. 1 - Contributi previdenziali' + (d.lmContributi == null ? ' (calcolati nel quadro RR)' : ''), L.contributi], ['LM35 col. 2 - Contributi dedotti', L.dedotti], L.eccedenza ? ['Eccedenza dei contributi: si deduce in RP21', L.eccedenza] : null,
     ['LM36 - Reddito netto', L.lm36], ['LM37 - Perdite compensate', L.perdite], ['LM38 - Reddito imponibile', L.imponibile, 'f'], ['LM39 - Imposta sostitutiva (' + pfPerc(L.aliq) + ')', L.imposta, 'f'],
     ['LM46 / LM47 - Saldo (cod. 1792, negativo = credito)', L.saldo, 'f'], ['1° acconto (cod. 1790)', L.acc1], ['2° acconto (cod. 1791)', L.acc2]]) +
-    (R.lm.righe.some(x => x.tipo === '2') ? pfHtmlCollegamentoRR('gs', R) : '') + (R.lm.righe.some(x => x.tipo === '1') ? pfHtmlCollegamentoRR('inps', R) : ''); }
+    (R.lm.righe.some(x => x.tipo === '2' && x.ricavi) ? pfHtmlCollegamentoRR('gs', R, true) : '') + (R.lm.righe.some(x => x.tipo === '1' && x.ricavi) ? pfHtmlCollegamentoRR('inps', R, true) : ''); }
   return '';
 }
 
