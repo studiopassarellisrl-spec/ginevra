@@ -1772,6 +1772,16 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 /* compensi: IVA voce per voce */
 .cp-voci .v-iva{width:100%}
 .cp-iva-nota{display:block;font-size:12px;color:var(--testo-3);font-weight:400;margin-top:2px}
+/* compensi: l'anno in alto e i riepiloghi da saldare */
+.cp-anno-barra{display:flex;align-items:center;gap:4px;margin:0 6px 0 14px}
+.cp-testa .cp-anno-barra select{width:auto;min-width:92px}
+.cp-anno-barra select{height:36px;border:1px solid var(--riga-forte);border-radius:var(--r);background:var(--carta);padding:0 10px;font:600 17px/1 inherit;color:var(--inchiostro);font-variant-numeric:tabular-nums}
+.cp-anno-barra .btn-ico{width:32px;height:32px;font-size:20px;line-height:1}
+.cp-saldare{width:100%;border-collapse:collapse;margin:6px 0 4px}
+.cp-saldare th,.cp-saldare td{padding:7px 8px;border-bottom:1px solid var(--riga);font-size:14px;text-align:left}
+.cp-saldare th{font-size:12px;color:var(--testo-3);font-weight:600}
+.cp-saldare .dx{text-align:right}
+@media (max-width:760px){.cp-anno-barra{margin-left:0;order:2}}
 </style>
 </head>
 <body>
@@ -1819,7 +1829,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.30.3';
+const VERSIONE_APP = '1.30.4';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -15621,22 +15631,24 @@ function contaCompensiMenu(){
   return '<span class="conta' + (sc ? ' rosso' : '') + '" title="' + aperte.length + (aperte.length === 1 ? ' fattura da incassare' : ' fatture da incassare') + (sc ? ', ' + sc + (sc === 1 ? ' scaduta' : ' scadute') : '') + '">' + aperte.length + '</span>';
 }
 function cpAnni(){
-  const s = new Set([cpAnnoOggi()]);
+  const s = new Set([cpAnnoOggi(), cpAnnoOggi() - 1]);   // sempre anche l'anno prima, per registrare le fatture vecchie
   for (const p of db.parcelle) if (+p.anno) s.add(+p.anno);
   return [...s].sort((a, b) => b - a);
 }
 function renderCompensi(pag){
   if (!CP_FILTRI.some(f => f[0] === ui.cpFiltro)) ui.cpFiltro = 'aperte';
   const anni = cpAnni();
-  if (ui.cpAnno !== 'tutti' && !anni.includes(+ui.cpAnno)) ui.cpAnno = String(cpAnnoOggi());
-  const stati = db.parcelle.map(p => cpStato(p)), conta = { aperte: stati.filter(s => !s.chiuso).length, scadute: stati.filter(s => s.scaduta).length };
-  const conAnno = !['aperte', 'scadute'].includes(ui.cpFiltro);
+  if (ui.cpAnno !== 'tutti' && !(+ui.cpAnno > 1990 && +ui.cpAnno <= cpAnnoOggi() + 1)) ui.cpAnno = String(cpAnnoOggi());
+  if (ui.cpAnno !== 'tutti' && !anni.includes(+ui.cpAnno)) { anni.push(+ui.cpAnno); anni.sort((a, b) => b - a); }
+  const stati = db.parcelle.filter(p => ui.cpAnno === 'tutti' || String(p.anno) === String(ui.cpAnno)).map(p => cpStato(p)), conta = { aperte: stati.filter(s => !s.chiuso).length, scadute: stati.filter(s => s.scaduta).length };
   pag.innerHTML = '<div class="pag-testa cp-testa"><h1>Compensi e incassi</h1>' +
+    '<div class="cp-anno-barra" role="group" aria-label="Anno delle fatture"><button type="button" class="btn-ico" data-az="cp-anno-sposta" data-v="-1" title="Anno prima" aria-label="Anno prima">‹</button>' +
+      '<select id="cpAnno" aria-label="Anno">' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '<option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti gli anni</option></select>' +
+      '<button type="button" class="btn-ico" data-az="cp-anno-sposta" data-v="1" title="Anno dopo" aria-label="Anno dopo">›</button></div>' +
     '<div class="seg">' + CP_FILTRI.map(([k, n]) => '<button data-az="cp-filtro" data-v="' + k + '" class="' + (ui.cpFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
-    '<button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button><button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
+    '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
-      (conAnno ? '<label class="cp-anno">Anno<select id="cpAnno"><option value="tutti"' + (ui.cpAnno === 'tutti' ? ' selected' : '') + '>Tutti</option>' + anni.map(a => '<option' + (String(a) === String(ui.cpAnno) ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></label>' : '') +
-      '<span class="cp-filtri-az"><button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
+      '<span class="cp-filtri-az"><button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button>' + (PROVA ? '' : '<button class="btn" data-az="cp-da-saldare" title="PDF per cliente con le fatture scadute e da saldare, da allegare alla mail">Riepiloghi da saldare</button>') + '<button class="btn" data-az="cp-prepara" title="Crea le fatture del mese dai compensi pattuiti">Prepara le fatture</button></span></div>' +
     '<div class="cp-somme" id="cpSomme" aria-live="polite"></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
@@ -15672,11 +15684,12 @@ function renderCpCorpo(){
     el.innerHTML = cpHtmlRiepilogo(A); return;
   }
   const q = norm((ui.cpCerca || '').trim());
-  let lista = tutte.filter(x => ui.cpFiltro === 'aperte' ? !x.st.chiuso : ui.cpFiltro === 'scadute' ? x.st.scaduta : ui.cpFiltro === 'incassate' ? x.st.chiave === 'fatta' && nellAnno(x) : nellAnno(x));
+  let lista = tutte.filter(x => nellAnno(x) && (ui.cpFiltro === 'aperte' ? !x.st.chiuso : ui.cpFiltro === 'scadute' ? x.st.scaduta : ui.cpFiltro === 'incassate' ? x.st.chiave === 'fatta' : true));
   if (q) lista = lista.filter(x => norm([cpNumero(x.p), nomeCliente(x.p.clienteId), x.p.note].concat((x.p.voci || []).map(v => v.descrizione)).join(' ')).includes(q));
   if (som) {
     const n = lista.filter(x => !x.p.annullata).length;
-    som.innerHTML = cpHtmlSomme(lista, nF(n) + ({ aperte: ' da incassare', scadute: ' scadute', incassate: ' incassate' + anno, tutte: anno || ' in tutto' })[ui.cpFiltro] + (q ? ', con la ricerca' : ''));
+    const uno = n === 1;
+    som.innerHTML = cpHtmlSomme(lista, nF(n) + ({ aperte: ' da incassare' + anno, scadute: (uno ? ' scaduta' : ' scadute') + anno, incassate: (uno ? ' incassata' : ' incassate') + anno, tutte: anno || ' in tutto' })[ui.cpFiltro] + (q ? ', con la ricerca' : ''));
   }
   lista.sort(conAnno ? (a, b) => (b.p.data || '').localeCompare(a.p.data || '') || b.p.numero - a.p.numero
     : (a, b) => (a.p.scadenza || '9999').localeCompare(b.p.scadenza || '9999') || a.p.numero - b.p.numero);
@@ -16116,7 +16129,8 @@ function cpHtmlSchedaCliente(c){
     (aperte.length ? '<div class="compiti">' + aperte.map(x => '<div class="compito" data-apri="parcella" data-id="' + esc(x.p.id) + '"><span class="etichetta-data ' + (x.st.scaduta ? 'rosso' : '') + '" style="min-width:64px;white-space:nowrap;margin-right:8px">' + fmtBreve(x.p.scadenza || x.p.data) + '</span><div class="compito-testo"><b>Fattura n. ' + esc(cpNumero(x.p)) + ': ' + fmtEuro(x.st.C.residuo) + ' da incassare</b><span>' + esc(x.st.etichetta) + (cpMesiCoperti(x.p).length ? ', ' + esc(cpEtichettaPeriodi(cpMesiCoperti(x.p))) : '') + '</span></div></div>').join('') + '</div>' : '') +
     (pc.length ? '<p class="sotto cp-cl-tot">' + (res ? 'Da incassare ' + fmtEuro(res) + '. ' : '') + 'Fatturato nel ' + anno + ': ' + fmtEuro(fattAnno) + '.</p>' : '') +
     '<div class="cp-cl-az"><button class="btn-testo" data-az="cp-nuova" data-cliente="' + esc(c.id) + '">Nuova fattura</button><button class="btn-testo" data-az="cl-compensi" data-id="' + esc(c.id) + '">' + (on.length ? 'Modifica i compensi pattuiti' : 'Aggiungi i compensi pattuiti') + '</button>' +
-      (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue fatture</button>' : '') + '</div></section>';
+      (pc.length ? '<button class="btn-testo" data-az="cp-del-cliente" data-nome="' + esc(c.nome) + '">Tutte le sue fatture</button>' : '') +
+      (aperte.length && !PROVA ? '<button class="btn-testo" data-az="cp-pdf-saldare" data-cliente="' + esc(c.id) + '" title="PDF con le fatture scadute e da saldare, da allegare alla mail">PDF fatture da saldare</button>' : '') + '</div></section>';
 }
 
 /* ---------- PDF della parcella ---------- */
@@ -16148,6 +16162,65 @@ function cpPdf(p){
   note.push('Copia di cortesia: ' + (nc ? 'la nota di credito valida' : 'la fattura valida') + ' è quella elettronica trasmessa con il Sistema di Interscambio.');
   I.note(note);
   return { byte: I.chiudi(titolo + ' - ' + (cl ? cl.nome : '')), nome: (nc ? 'Nota di credito ' : 'Fattura ') + p.anno + '-' + pad(p.numero) + ' - ' + (cl ? cl.nome : 'cliente') };
+}
+/* l'anno scelto in alto: la fattura nuova prende la data di oggi in quell'anno */
+function cpDataAnno(){
+  const a = +ui.cpAnno, oggiA = cpAnnoOggi();
+  if (!a || a === oggiA) return {};
+  let d = a + oggi().slice(4);
+  if (!ymdValida(d)) d = a + '-02-28';
+  return { data: d };
+}
+
+/* ---------- fatture da saldare: PDF per cliente, da allegare alla mail ---------- */
+function cpDaSaldare(clienteId, T = oggi()){
+  return db.parcelle.filter(p => p.clienteId === clienteId).map(p => ({ p, st: cpStato(p, T) })).filter(x => !x.st.chiuso && x.st.C.residuo > 0)
+    .sort((a, b) => (a.p.scadenza || a.p.data || '').localeCompare(b.p.scadenza || b.p.data || '') || a.p.anno - b.p.anno || a.p.numero - b.p.numero);
+}
+function cpPdfDaSaldare(clienteId){
+  const T = oggi(), L = cpDaSaldare(clienteId, T), cl = cliente(clienteId), S = cpImpostazioni();
+  const sc = L.filter(x => x.st.scaduta), nonSc = L.filter(x => !x.st.scaduta), somma = A => A.reduce((t, x) => t + x.st.C.residuo, 0);
+  const I = new ProspettoPdf(v => fmtEuro(v));
+  I.intestazione(db.settings.studio || '', 'Fatture da saldare', (cl ? cl.nome : 'Cliente') + '. Situazione al ' + fmtGiornoMeseAnno(T) + ': ' + L.length + (L.length === 1 ? ' fattura' : ' fatture') + ' da saldare' + (sc.length ? ', di cui ' + sc.length + (sc.length === 1 ? ' scaduta' : ' scadute') : '') + '.');
+  const g = [['Cliente', cl ? cl.nome : '—']];
+  if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
+  if (indirizzoCompleto(cl)) g.push(['Indirizzo', indirizzoCompleto(cl)]);
+  g.push(['Data del riepilogo', msgData(T)]);
+  I.griglia(g);
+  I.evidenza('Totale da saldare' + (sc.length ? ' (scaduto ' + fmtEuro(somma(sc)) + ')' : ''), fmtEuro(somma(L)));
+  const riga = x => {
+    const n = giorniTra(x.p.scadenza || x.p.data, T), descr = cpDescrizione(x.p) || (cpMesiCoperti(x.p).length ? cpEtichettaPeriodi(cpMesiCoperti(x.p)) : '');
+    return ['n. ' + cpNumero(x.p) + (descr ? ' - ' + descr : '') + (x.st.scaduta ? ' (scaduta da ' + n + (n === 1 ? ' giorno)' : ' giorni)') : ''),
+      msgData(x.p.data), x.p.scadenza ? msgData(x.p.scadenza) : '—', fmtEuro(x.st.C.totale - (x.st.C.stornato || 0)), x.st.C.incassato ? fmtEuro(x.st.C.incassato) : '—', fmtEuro(x.st.C.residuo)];
+  };
+  const tab = (titolo, A, nota) => I.sezione({ titolo, tabella: { colonne: ['Fattura', 'Data', 'Scadenza', 'Importo', 'Pagato', 'Da saldare'], righe: A.map(riga), piede: ['Totale', '', '', '', '', fmtEuro(somma(A))] }, nota });
+  if (sc.length) tab('Fatture scadute', sc);
+  if (nonSc.length) tab(sc.length ? 'Fatture da saldare non ancora scadute' : 'Fatture da saldare', nonSc);
+  if (sc.length && nonSc.length) I.sezione({ titolo: 'Riepilogo', righe: [['Scaduto', fmtEuro(somma(sc))], ['Non ancora scaduto', fmtEuro(somma(nonSc))], ['Totale da saldare', fmtEuro(somma(L)), true]] });
+  const note = [];
+  if (S.iban) note.push('Pagamento con bonifico sull\'IBAN ' + S.iban + ', indicando i numeri delle fatture.');
+  note.push('«Importo» è il totale della fattura IVA compresa, al netto di eventuali note di credito; «Pagato» sono i pagamenti già ricevuti.');
+  note.push('Se avete già provveduto al pagamento, non considerate questo promemoria.');
+  I.note(note);
+  const nomeFile = 'Fatture da saldare - ' + (cl ? cl.nome : 'cliente').replace(/[\\/:*?"<>|]+/g, ' ').trim() + ' - ' + T + '.pdf';
+  return { byte: I.chiudi('Fatture da saldare - ' + (cl ? cl.nome : '')), nome: nomeFile, n: L.length };
+}
+async function cpSalvaPdfDaSaldare(clienteId){
+  if (!cpDaSaldare(clienteId).length) return toast('Questo cliente non ha fatture da saldare.');
+  const { byte, nome } = cpPdfDaSaldare(clienteId);
+  return pgEsitoPdf(await salvaPdf(nome, byte));
+}
+function cpFinestraDaSaldare(){
+  const T = oggi(), ids = [...new Set(db.parcelle.filter(p => p.clienteId).map(p => p.clienteId))];
+  const L = ids.map(id => { const A = cpDaSaldare(id, T); return { id, nome: nomeCliente(id) || 'Cliente', n: A.length, tot: A.reduce((t, x) => t + x.st.C.residuo, 0), sc: A.filter(x => x.st.scaduta).reduce((t, x) => t + x.st.C.residuo, 0) }; })
+    .filter(x => x.n).sort((a, b) => b.sc - a.sc || b.tot - a.tot || a.nome.localeCompare(b.nome));
+  apriFinestra('<div class="frm"><div class="frm-testa"><h2>Riepiloghi da saldare</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Per ogni cliente con fatture non ancora incassate (di tutti gli anni) un PDF con le fatture scadute e quelle da saldare, da allegare alla mail. Prima i clienti con più scaduto.</p>' +
+    (L.length ? '<table class="tab cp-saldare"><thead><tr><th>Cliente</th><th class="dx">Fatture</th><th class="dx">Scaduto</th><th class="dx">Da saldare</th><th></th></tr></thead><tbody>' +
+      L.map(x => '<tr><td>' + esc(x.nome) + '</td><td class="num dx">' + x.n + '</td><td class="num dx' + (x.sc ? ' cp-rosso' : '') + '">' + (x.sc ? fmtEuro(x.sc) : '—') + '</td><td class="num dx"><b>' + fmtEuro(x.tot) + '</b></td>' +
+        '<td class="dx"><button type="button" class="btn piccolo" data-az="cp-pdf-saldare" data-cliente="' + esc(x.id) + '" aria-label="PDF fatture da saldare di ' + esc(x.nome) + '">PDF</button></td></tr>').join('') + '</tbody></table>'
+      : '<p class="vuoto">Nessun cliente ha fatture da saldare.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn primario" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
 }
 async function cpSalvaPdf(p){
   const { byte, nome } = cpPdf(p);
@@ -16187,8 +16260,18 @@ function cpCercaParcelle(nq){
 
 Object.assign(AZIONI, {
   'cp-filtro': b => { ui.cpFiltro = b.dataset.v; salvaVista(); render(); },
-  'cp-nuova': b => apriParcella(null, b && b.dataset.cliente ? { clienteId: b.dataset.cliente } : null),
-  'cp-nuova-nc': () => apriParcella(null, { tipo: 'nc' }),
+  'cp-nuova': b => apriParcella(null, Object.assign(cpDataAnno(), b && b.dataset.cliente ? { clienteId: b.dataset.cliente } : {})),
+  'cp-anno-sposta': b => {
+    const anni = [...new Set(cpAnni().concat(+ui.cpAnno > 1990 ? [+ui.cpAnno] : []))].sort((a, b) => b - a), i = anni.indexOf(+ui.cpAnno), dopo = +b.dataset.v > 0;
+    if (ui.cpAnno === 'tutti') ui.cpAnno = String(cpAnnoOggi());
+    else if (dopo ? i > 0 : i < anni.length - 1) ui.cpAnno = String(anni[i + (dopo ? -1 : 1)]);
+    else if (!dopo) ui.cpAnno = String(+ui.cpAnno - 1);     // si può andare anche più indietro, a un anno ancora vuoto
+    else return;
+    salvaVista(); render();
+  },
+  'cp-da-saldare': () => cpFinestraDaSaldare(),
+  'cp-pdf-saldare': b => cpSalvaPdfDaSaldare(b.dataset.cliente),
+  'cp-nuova-nc': () => apriParcella(null, Object.assign(cpDataAnno(), { tipo: 'nc' })),
   'cp-prepara': () => cpFinestraPrepara(),
   'cp-incassa': b => cpIncassaTutto(b.dataset.id),
   'msg-parcella': b => apriMessaggio('parcella', b.dataset.id),
