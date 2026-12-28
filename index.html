@@ -1782,6 +1782,13 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .cp-saldare th{font-size:12px;color:var(--testo-3);font-weight:600}
 .cp-saldare .dx{text-align:right}
 @media (max-width:760px){.cp-anno-barra{margin-left:0;order:2}}
+/* PDF allegati a impegni e richieste */
+.segno-pdf{display:inline-flex;vertical-align:-2px;margin-left:4px;color:var(--blu);flex:none}
+.segno-pdf svg{width:12px;height:12px}
+.chip .segno-pdf svg,.g-ev-t .segno-pdf svg{width:11px;height:11px}
+.pdf-scheda{margin-left:6px;vertical-align:middle;flex:none}
+.scheda .t .pdf-scheda{float:right;margin:-2px -4px 0 6px}
+.linea-voce .pdf-scheda{align-self:center;margin-left:auto}
 </style>
 </head>
 <body>
@@ -1829,7 +1836,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.30.4';
+const VERSIONE_APP = '1.31.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4137,8 +4144,9 @@ const TESTO_LEGGIMI_COPIE = () => [
   '«Copia aaaa-mm-gg\\' + CARTELLA_CONT + '» nella cartella «' + CARTELLA_CONT + '» dello studio.',
   'Le copie più vecchie si cancellano da sole (in GINEVRA scegli quante tenerne:',
   'Impostazioni, «Copia di sicurezza automatica»).',
-  'I PDF allegati agli avvisi bonari sono nella cartella «' + CARTELLA_ALLEGATI + '» qui accanto:',
-  'una sola cartella, a cui ogni giorno si aggiungono i PDF nuovi (non si cancellano).',
+  'I PDF allegati agli avvisi bonari sono nella cartella «' + CARTELLA_ALLEGATI + '» qui accanto,',
+  'quelli di impegni e richieste nella cartella «' + CARTELLA_ALLEGATI_AGENDA + '»: ogni giorno',
+  'si aggiungono i PDF nuovi (non si cancellano).',
   '',
   'PER TORNARE AI DATI DI UN GIORNO',
   '1. Entra in GINEVRA con il tuo profilo.',
@@ -4148,7 +4156,7 @@ const TESTO_LEGGIMI_COPIE = () => [
   '',
   'SE SI PERDE LA CARTELLA DELLO STUDIO INTERA',
   'Crea di nuovo la cartella «Gestionale studio» su OneDrive, copiaci dentro tutti',
-  'i file della copia più recente, la cartella «' + CARTELLA_ALLEGATI + '» e, se serve, la cartella «Programma gestionale»',
+  'i file della copia più recente, le cartelle «' + CARTELLA_ALLEGATI + '» e «' + CARTELLA_ALLEGATI_AGENDA + '» e, se serve, la cartella «Programma gestionale»',
   'dallo zip del programma; poi apri GINEVRA e collega la cartella.',
   ''
 ].join('\r\n');
@@ -5327,6 +5335,7 @@ function apriEvento(id, preset, occ){
     '<div class="riga"><label>Ripetizione<select name="ripeti">' + opzioniRipeti(k, v.data) + '</select></label>' +
     '<label class="fino"' + (k ? '' : ' hidden') + '>Fino al (facoltativo)<input type="date" name="fino" value="' + esc((v.ricorrenza && v.ricorrenza.fino) || '') + '"></label></div>' +
     '<label>Note<textarea name="note" rows="3" placeholder="Documenti da portare, cose da ricordare…">' + esc(v.note) + '</textarea></label>' +
+    htmlBloccoAllegati(false, { pre: 'ev', etichetta: 'PDF allegati' }) +
     htmlCondividi(v, 'impegno') +
     '<div class="frm-avviso rosso" id="errore" hidden></div>' +
     '<div class="frm-piede">' +
@@ -5338,6 +5347,9 @@ function apriEvento(id, preset, occ){
   );
   attivaCombo(box);
   const f = $('#frmEv', box);
+  const errEv = msg => { const x = $('#errore', box); x.textContent = msg; x.hidden = false; x.scrollIntoView({ block: 'nearest' }); };
+  const pdf = gestoreAllegati(box, v.allegati, { errore: errEv, segnaModificata: () => { box.dataset.modificata = '1'; }, pre: 'ev', cosa: 'impegno', cartella: CARTELLA_ALLEGATI_AGENDA,
+    aiuto: 'oppure trascina qui il file (una convocazione, un documento da portare…): resta nella cartella dello studio' });
   let durata = Math.max(15, minuti(f.fine.value) - minuti(f.inizio.value));
   const aggiorna = () => {
     const d = minuti(f.fine.value) - minuti(f.inizio.value);
@@ -5379,10 +5391,11 @@ function apriEvento(id, preset, occ){
     }
   });
 
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (box.dataset.salvo) return;
     const fd = new FormData(f);
-    const err = msg => { const x = $('#errore', box); x.textContent = msg; x.hidden = false; };
+    const err = errEv;
     const titolo = String(fd.get('titolo') || '').trim();
     if (!titolo) { f.titolo.focus(); return err('Scrivi il titolo dell\'impegno.'); }
     const data = fd.get('data');
@@ -5392,6 +5405,8 @@ function apriEvento(id, preset, occ){
     if (!tuttoGiorno && minuti(fine) <= minuti(inizio)) return err('L\'orario di fine deve venire dopo quello di inizio.');
     const chiave = fd.get('ripeti'), fino = fd.get('fino') || null;
     if (chiave && fino && fino < data) return err('La ripetizione finisce prima del primo giorno: controlla la data «Fino al».');
+    const allegati = await salvaPdfFinestra(box, f, pdf, data + ' ' + titolo, err, 'L\'impegno');
+    if (!allegati) return;
     const annulla = istantanea(), nuovi = [];
     const dati = {
       titolo, data, tuttoGiorno, inizio, fine,
@@ -5399,11 +5414,12 @@ function apriEvento(id, preset, occ){
       luogo: String(fd.get('luogo') || '').trim(), note: String(fd.get('note') || '').trim(),
       ricorrenza: ricorrenzaDaChiave(chiave, fino, ev && ev.ricorrenza ? ev.ricorrenza.eccezioni : [])
     };
+    if (allegati.length || (ev && ev.allegati)) dati.allegati = allegati;
     Object.assign(dati, condivisioneDaForm(fd, ev));
     if (ev) Object.assign(ev, dati, { modificato: adessoIso() });
     else db.eventi.push(Object.assign({ id: uid(), creato: adessoIso() }, dati));
     salva(); chiudiFinestra(true); render();
-    annulla((ev ? 'Impegno salvato' : 'Impegno aggiunto per ' + fmtMedia(data)) + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
+    annulla((ev ? 'Impegno salvato' : 'Impegno aggiunto per ' + fmtMedia(data)) + testoPdfNuovi(allegati.nuovi) + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
   });
 }
 
@@ -5427,6 +5443,7 @@ function apriRichiesta(id, preset){
     '<label>Se ne occupa<select name="personaId">' + opzioniPersone(v.personaId) + '</select></label></div>' +
     '<label>Stato<select name="stato">' + opzioni(STATI, v.stato) + '</select></label>' +
     '<label>Dettagli<textarea name="descrizione" rows="3" placeholder="Cosa serve, documenti mancanti, accordi presi…">' + esc(v.descrizione) + '</textarea></label>' +
+    htmlBloccoAllegati(false, { pre: 'rq', etichetta: 'PDF allegati' }) +
     '<label>Aggiornamenti<div class="storico" id="storico">' + htmlStorico() + '</div></label>' +
     '<div class="storico-agg"><input name="nuovoAgg" placeholder="Annota cosa è successo (es. «chiamato, porta i documenti lunedì»)"><button type="button" class="btn" data-az="agg-storico">Annota</button></div>' +
     htmlCondividi(v, 'richiesta') +
@@ -5442,6 +5459,9 @@ function apriRichiesta(id, preset){
   attivaCombo(box);
   const f = $('#frmRq', box);
   let dopo = null;
+  const errRq = msg => { const x = $('#errore', box); x.textContent = msg; x.hidden = false; x.scrollIntoView({ block: 'nearest' }); dopo = null; };
+  const pdf = gestoreAllegati(box, v.allegati, { errore: errRq, segnaModificata: () => { box.dataset.modificata = '1'; }, pre: 'rq', cosa: 'richiesta', cartella: CARTELLA_ALLEGATI_AGENDA,
+    aiuto: 'oppure trascina qui il file (la mail del cliente, un documento ricevuto…): resta nella cartella dello studio' });
   const annota = () => {
     const t = f.nuovoAgg.value.trim();
     if (!t) return;
@@ -5463,12 +5483,15 @@ function apriRichiesta(id, preset){
       salva(); chiudiFinestra(true); render(); annulla('Richiesta eliminata');
     }
   });
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (box.dataset.salvo) return;
     const fd = new FormData(f);
-    const err = msg => { const x = $('#errore', box); x.textContent = msg; x.hidden = false; dopo = null; };
+    const err = errRq;
     const titolo = String(fd.get('titolo') || '').trim();
     if (!titolo) { f.titolo.focus(); return err('Scrivi in breve che cosa chiede il cliente.'); }
+    const allegati = await salvaPdfFinestra(box, f, pdf, 'Richiesta ' + titolo, err, 'La richiesta');
+    if (!allegati) return;
     annota();
     const annulla = istantanea(), nuovi = [];
     const stato = fd.get('stato');
@@ -5478,6 +5501,7 @@ function apriRichiesta(id, preset){
       scadenza: fd.get('scadenza') || null, priorita: fd.get('priorita'), personaId: fd.get('personaId') || '', stato,
       descrizione: String(fd.get('descrizione') || '').trim(), storico
     };
+    if (allegati.length || (r && r.allegati)) dati.allegati = allegati;
     Object.assign(dati, condivisioneDaForm(fd, r));
     if (stato === 'fatta' && (!r || r.stato !== 'fatta')) dati.completata = adessoIso();
     if (stato !== 'fatta') dati.completata = null;
@@ -5485,7 +5509,7 @@ function apriRichiesta(id, preset){
     if (r) Object.assign(r, dati, { modificato: adessoIso() });
     else { rec = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.richieste.push(rec); }
     salva(); chiudiFinestra(true); render();
-    annulla((r ? 'Richiesta salvata' : 'Richiesta aggiunta') + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
+    annulla((r ? 'Richiesta salvata' : 'Richiesta aggiunta') + testoPdfNuovi(allegati.nuovi) + (nuovi.length ? '. Nuovo cliente in anagrafica: ' + nuovi.join(', ') : ''));
     if (dopo === 'appuntamento') apriEvento(null, { titolo: rec.titolo, clienteId: rec.clienteId, personaId: rec.personaId || (db.settings.persone[0] || {}).id || '', data: rec.scadenza && rec.scadenza >= oggi() ? rec.scadenza : oggi() });
   });
 }
@@ -5796,7 +5820,7 @@ function chipEvento(ev, conOra = true){
   const drag = !ev.serie;
   return '<div class="chip ev' + (tutto ? ' tutto' : '') + (ev.serie ? ' serie' : '') + (testoCond(ev) ? ' cond-chip' : '') + '" style="--c:' + esc(coloreEvento(ev)) + '" data-apri="evento" data-id="' + esc(ev.id) + '" data-occ="' + ev.data + '"' +
     (drag ? ' draggable="true" data-drag="evento:' + esc(ev.id) + '"' : '') + ' title="' + esc(titoloAttr(ev)) + '">' +
-    (!tutto && conOra ? '<span class="ora">' + oraBreve(ev.inizio) + '</span>' : '') + '<span class="t">' + esc(ev.titolo) + '</span>' + htmlCond(ev, true) + '</div>';
+    (!tutto && conOra ? '<span class="ora">' + oraBreve(ev.inizio) + '</span>' : '') + '<span class="t">' + esc(ev.titolo) + '</span>' + segnoPdf(ev) + htmlCond(ev, true) + '</div>';
 }
 function titoloAttr(ev){
   return ev.titolo + (ev.tuttoGiorno ? '' : ' (' + oraBreve(ev.inizio) + '–' + oraBreve(ev.fine) + ')') + (ev.clienteId ? '\nCliente: ' + nomeCliente(ev.clienteId) : '') + (persona(ev.personaId) ? '\n' + persona(ev.personaId).nome : '') + (ev.luogo ? '\n' + ev.luogo : '') + (testoCond(ev) ? '\nCondiviso ' + testoCond(ev) : '');
@@ -5805,7 +5829,7 @@ function chipRichiesta(r){
   const cls = (r.stato === 'fatta' ? ' fatta' : '') + (inRitardo(r) ? ' ritardo' : '');
   const cl = nomeCliente(r.clienteId);
   return '<div class="chip rq' + cls + '" style="--c:' + esc(colorePersona(r.personaId)) + '" data-apri="richiesta" data-id="' + esc(r.id) + '" draggable="true" data-drag="richiesta:' + esc(r.id) + '" title="Richiesta: ' + esc(r.titolo) + (cl ? '\nCliente: ' + esc(cl) : '') + '\n' + STATI[r.stato] + (testoCond(r) ? '\nCondivisa ' + esc(testoCond(r)) : '') + '">' +
-    '<span class="box"></span><span class="t">' + esc(r.titolo) + '</span>' + htmlCond(r, true) + '</div>';
+    '<span class="box"></span><span class="t">' + esc(r.titolo) + '</span>' + segnoPdf(r) + htmlCond(r, true) + '</div>';
 }
 function chipScadenza(sc){
   return '<div class="chip sc' + (sc.fatta ? ' fatta' : '') + '" data-apri="scadenza" data-id="' + esc(sc.chiave) + '" title="Scadenza: ' + esc(sc.titolo) + '"><span class="t">' + esc(sc.titolo) + '</span></div>';
@@ -5895,7 +5919,7 @@ function htmlEventoGriglia(v){
   const breve = alt < 38;
   const cl = nomeCliente(e.clienteId);
   return '<div class="g-ev' + (e.serie ? ' serie' : '') + (breve ? ' breve' : '') + '" data-ev="' + esc(e.id) + '" data-occ="' + e.data + '" title="' + esc(titoloAttr(e)) + '" style="--c:' + esc(coloreEvento(e)) + ';top:' + top + 'px;height:' + alt + 'px;left:calc(' + (v.col / v.ncol * 100) + '% + 2px);width:calc(' + (100 / v.ncol) + '% - 4px)">' +
-    '<div class="g-ev-t">' + htmlCond(e, true) + esc(e.titolo) + '</div><div class="g-ev-o">' + (breve ? oraBreve(e.inizio) : oraBreve(e.inizio) + '–' + oraBreve(e.fine) + (cl && alt <= 56 ? ', ' + esc(cl) : '')) + '</div>' +
+    '<div class="g-ev-t">' + htmlCond(e, true) + esc(e.titolo) + segnoPdf(e) + '</div><div class="g-ev-o">' + (breve ? oraBreve(e.inizio) : oraBreve(e.inizio) + '–' + oraBreve(e.fine) + (cl && alt <= 56 ? ', ' + esc(cl) : '')) + '</div>' +
     (!breve && cl && alt > 56 ? '<div class="g-ev-c">' + esc(cl) + '</div>' : '') +
     (!e.serie ? '<div class="g-ev-resize" title="Trascina per cambiare la durata"></div>' : '') + '</div>';
 }
@@ -6041,11 +6065,11 @@ function renderAgenda(corpo){
     for (const sc of x.scadenze) h += '<button class="ag-voce sc' + (sc.fatta ? ' fatta' : '') + '" data-apri="scadenza" data-id="' + esc(sc.chiave) + '"><span class="o">Scadenza</span><span class="barra"></span><span><span class="t">' + esc(sc.titolo) + '</span></span></button>';
     for (const e of x.eventi) {
       const sotto = [nomeCliente(e.clienteId), e.luogo, (persona(e.personaId) || {}).nome].filter(Boolean).join(', ');
-      h += '<button class="ag-voce" style="--c:' + esc(coloreEvento(e)) + '" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + s + '"><span class="o">' + (e.tuttoGiorno ? 'Tutto il giorno' : oraBreve(e.inizio) + '–' + oraBreve(e.fine)) + '</span><span class="barra"></span><span><span class="t">' + esc(e.titolo) + (e.serie ? ' ↻' : '') + htmlCond(e) + '</span>' + (sotto ? '<span class="s">' + esc(sotto) + '</span>' : '') + '</span></button>';
+      h += '<button class="ag-voce" style="--c:' + esc(coloreEvento(e)) + '" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + s + '"><span class="o">' + (e.tuttoGiorno ? 'Tutto il giorno' : oraBreve(e.inizio) + '–' + oraBreve(e.fine)) + '</span><span class="barra"></span><span><span class="t">' + esc(e.titolo) + (e.serie ? ' ↻' : '') + segnoPdf(e) + htmlCond(e) + '</span>' + (sotto ? '<span class="s">' + esc(sotto) + '</span>' : '') + '</span></button>';
     }
     for (const r of x.richieste) {
       const sotto = [nomeCliente(r.clienteId), STATI[r.stato], (persona(r.personaId) || {}).nome].filter(Boolean).join(', ');
-      h += '<button class="ag-voce' + (r.stato === 'fatta' ? ' fatta' : '') + '" style="--c:' + (inRitardo(r) ? 'var(--rosso)' : esc(colorePersona(r.personaId))) + '" data-apri="richiesta" data-id="' + esc(r.id) + '"><span class="o">Da evadere</span><span class="barra"></span><span><span class="t">' + esc(r.titolo) + htmlCond(r) + '</span><span class="s">' + esc(sotto) + '</span></span></button>';
+      h += '<button class="ag-voce' + (r.stato === 'fatta' ? ' fatta' : '') + '" style="--c:' + (inRitardo(r) ? 'var(--rosso)' : esc(colorePersona(r.personaId))) + '" data-apri="richiesta" data-id="' + esc(r.id) + '"><span class="o">Da evadere</span><span class="barra"></span><span><span class="t">' + esc(r.titolo) + segnoPdf(r) + htmlCond(r) + '</span><span class="s">' + esc(sotto) + '</span></span></button>';
     }
     if (s === T && !x.eventi.length && !x.richieste.length && !x.scadenze.length && !x.avvisi.length) h += '<div class="vuoto" style="padding:5px 8px">Nessun impegno oggi.</div>';
     h += '</div></div>';
@@ -6467,7 +6491,7 @@ function htmlCompitoRichiesta(r, { conCliente = true } = {}){
   return '<div class="compito' + (r.stato === 'fatta' ? ' fatto' : '') + '" data-apri="richiesta" data-id="' + esc(r.id) + '">' +
     '<button class="spunta' + (r.stato === 'fatta' ? ' on' : '') + '" data-az="spunta-rq" data-id="' + esc(r.id) + '" title="' + (r.stato === 'fatta' ? 'Riapri la richiesta' : 'Segna come completata') + '" aria-label="' + (r.stato === 'fatta' ? 'Riapri' : 'Completa') + ': ' + esc(r.titolo) + '"></button>' +
     '<div class="compito-testo"><b>' + esc(r.titolo) + htmlCond(r) + '</b>' + (sotto ? '<span>' + esc(sotto) + '</span>' : '') + '</div>' +
-    (et.testo ? '<span class="etichetta-data ' + et.cls + '">' + et.testo + '</span>' : '') + '</div>';
+    htmlPdfScheda(r, 'rq') + (et.testo ? '<span class="etichetta-data ' + et.cls + '">' + et.testo + '</span>' : '') + '</div>';
 }
 function htmlCompitoScadenza(sc){
   const n = giorniTra(oggi(), sc.data);
@@ -6510,12 +6534,12 @@ function renderOggi(pag){
       if (inCorso) badge = '<span class="badge">in corso</span>';
       else if (!e.tuttoGiorno && !passato && !prossimoTrovato) { prossimoTrovato = true; const tra = minuti(e.inizio) - adesso; if (tra <= 120) badge = '<span class="badge">tra ' + fmtDurata(tra) + '</span>'; }
       const sotto = [nomeCliente(e.clienteId), e.luogo, (persona(e.personaId) || {}).nome].filter(Boolean).join(', ');
-      linea += '<div class="linea-voce' + (passato ? ' passato' : '') + '" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + T + '" style="--c:' + esc(coloreEvento(e)) + '"><span class="o">' + (e.tuttoGiorno ? 'giorno' : oraBreve(e.inizio)) + '</span><div class="c"><b>' + esc(e.titolo) + badge + htmlCond(e) + '</b>' + (sotto ? '<span>' + esc(sotto) + '</span>' : '') + '</div></div>';
+      linea += '<div class="linea-voce' + (passato ? ' passato' : '') + '" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + T + '" style="--c:' + esc(coloreEvento(e)) + '"><span class="o">' + (e.tuttoGiorno ? 'giorno' : oraBreve(e.inizio)) + '</span><div class="c"><b>' + esc(e.titolo) + badge + htmlCond(e) + '</b>' + (sotto ? '<span>' + esc(sotto) + '</span>' : '') + '</div>' + htmlPdfScheda(e, 'ev') + '</div>';
     }
     if (!segnato && evOggi.some(e => !e.tuttoGiorno)) linea += '<div class="linea-adesso">' + hhmm(adesso) + '</div>';
     linea += '</div>';
   }
-  const domani = evDomani.length ? '<div class="compiti">' + evDomani.map(e => '<div class="compito" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + D + '"><span class="etichetta-data" style="width:44px;text-align:right">' + (e.tuttoGiorno ? 'giorno' : oraBreve(e.inizio)) + '</span><div class="compito-testo"><b>' + esc(e.titolo) + htmlCond(e) + '</b>' + (e.clienteId ? '<span>' + esc(nomeCliente(e.clienteId)) + '</span>' : '') + '</div></div>').join('') + '</div>' : '<div class="vuoto">Niente in agenda.</div>';
+  const domani = evDomani.length ? '<div class="compiti">' + evDomani.map(e => '<div class="compito" data-apri="evento" data-id="' + esc(e.id) + '" data-occ="' + D + '"><span class="etichetta-data" style="width:44px;text-align:right">' + (e.tuttoGiorno ? 'giorno' : oraBreve(e.inizio)) + '</span><div class="compito-testo"><b>' + esc(e.titolo) + htmlCond(e) + '</b>' + (e.clienteId ? '<span>' + esc(nomeCliente(e.clienteId)) + '</span>' : '') + '</div>' + htmlPdfScheda(e, 'ev') + '</div>').join('') + '</div>' : '<div class="vuoto">Niente in agenda.</div>';
 
   const gruppo = (titolo, lista, cls = '') => lista.length ? '<div class="gruppo-titolo ' + cls + '">' + titolo + '</div><div class="compiti">' + lista.map(r => htmlCompitoRichiesta(r)).join('') + '</div>' : '';
   const nessunaRq = !ritardo.length && !diOggi.length && !prossime.length && !oltre.length && !senza.length;
@@ -6608,14 +6632,14 @@ function renderRqCorpo(){
     el.innerHTML = '<div class="pag-corpo" style="padding-top:0"><table class="tab"><thead><tr>' + th('stato', 'Stato') + th('titolo', 'Richiesta') + th('cliente', 'Cliente') + th('ricevuta', 'Arrivata') + th('scadenza', 'Entro') + th('priorita', 'Priorità') + th('persona', 'Se ne occupa') + th('area', 'Area') + '</tr></thead><tbody>' +
       lista.map(r => {
         const et = etichettaScadenzaRq(r);
-        return '<tr class="' + (r.stato === 'fatta' ? 'fatta' : '') + '" data-apri="richiesta" data-id="' + esc(r.id) + '"><td><span class="pill ' + r.stato + '">' + STATI[r.stato] + '</span></td><td class="tt">' + esc(r.titolo) + htmlCond(r) + '</td><td>' + esc(nomeCliente(r.clienteId)) + '</td><td class="num">' + (r.ricevuta ? fmtBreve(r.ricevuta) : '') + '</td><td>' + (r.scadenza ? '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(r.scadenza) + '</span>' : '') + '</td><td><span class="prio ' + r.priorita + '">' + PRIORITA[r.priorita] + '</span></td><td>' + esc((persona(r.personaId) || {}).nome || '') + '</td><td>' + esc(AREE[r.area] || '') + '</td></tr>';
+        return '<tr class="' + (r.stato === 'fatta' ? 'fatta' : '') + '" data-apri="richiesta" data-id="' + esc(r.id) + '"><td><span class="pill ' + r.stato + '">' + STATI[r.stato] + '</span></td><td class="tt">' + esc(r.titolo) + htmlCond(r) + htmlPdfScheda(r, 'rq') + '</td><td>' + esc(nomeCliente(r.clienteId)) + '</td><td class="num">' + (r.ricevuta ? fmtBreve(r.ricevuta) : '') + '</td><td>' + (r.scadenza ? '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(r.scadenza) + '</span>' : '') + '</td><td><span class="prio ' + r.priorita + '">' + PRIORITA[r.priorita] + '</span></td><td>' + esc((persona(r.personaId) || {}).nome || '') + '</td><td>' + esc(AREE[r.area] || '') + '</td></tr>';
       }).join('') + '</tbody></table>' + (lista.length ? '' : '<div class="vuoto" style="padding:20px 10px">Nessuna richiesta corrisponde ai filtri.</div>') + '</div>';
   }
 }
 function schedaRichiesta(r){
   const et = etichettaScadenzaRq(r), p = persona(r.personaId), cl = nomeCliente(r.clienteId);
   return '<article class="scheda ' + r.priorita + (inRitardo(r) ? ' ritardo' : '') + (r.stato === 'fatta' ? ' fatta' : '') + '" draggable="true" data-drag="richiesta:' + esc(r.id) + '" data-apri="richiesta" data-id="' + esc(r.id) + '" title="Priorità ' + PRIORITA[r.priorita].toLowerCase() + '">' +
-    '<div class="t">' + esc(r.titolo) + '</div>' + (cl ? '<div class="cl">' + esc(cl) + '</div>' : '') + htmlCond(r) +
+    '<div class="t">' + esc(r.titolo) + htmlPdfScheda(r, 'rq') + '</div>' + (cl ? '<div class="cl">' + esc(cl) + '</div>' : '') + htmlCond(r) +
     '<div class="piede"><span class="area">' + esc((AREE[r.area] || '').split(' ')[0]) + '</span>' + (et.testo ? '<span class="etichetta-data ' + et.cls + '">' + et.testo + '</span>' : '') +
     (p ? '<span class="sigla" style="--c:' + esc(p.colore) + '" title="' + esc(p.nome) + '">' + esc(sigla(p.nome)) + '</span>' : '') + '</div></article>';
 }
@@ -7258,6 +7282,13 @@ function apriAvviso(id, preset, opz = {}){
    funziona e non si perde nulla); la copia di sicurezza del giorno copia anche questa cartella.
    ===================================================================== */
 const CARTELLA_ALLEGATI = 'Allegati avvisi bonari';
+/* i PDF di impegni e richieste stanno in una cartella a parte; nell'elenco il file è «cartella/nome.pdf» */
+const CARTELLA_ALLEGATI_AGENDA = 'Allegati impegni e richieste';
+const CARTELLE_ALLEGATI = [CARTELLA_ALLEGATI, CARTELLA_ALLEGATI_AGENDA];
+function percorsoAllegato(file){
+  const s = String(file || ''), i = s.indexOf('/');
+  return i > 0 ? { cartella: s.slice(0, i), nome: s.slice(i + 1) } : { cartella: CARTELLA_ALLEGATI, nome: s };
+}
 const MAX_ALLEGATO = 20 * 1024 * 1024;
 const CHIAVE_PROVA_ALL = 'gestionale-studio:prova:allegato:';
 const provaAllegati = new Map();
@@ -7279,16 +7310,18 @@ function baseNomeAllegato(codice, nome){
 }
 async function esisteAllegato(nomeFile){
   if (PROVA) { try { return provaAllegati.has(nomeFile) || !!localStorage.getItem(CHIAVE_PROVA_ALL + nomeFile); } catch (e) { return provaAllegati.has(nomeFile); } }
-  try { await (await studio.cartella.getDirectoryHandle(CARTELLA_ALLEGATI)).getFileHandle(nomeFile); return true; }
+  const p = percorsoAllegato(nomeFile);
+  try { await (await studio.cartella.getDirectoryHandle(p.cartella)).getFileHandle(p.nome); return true; }
   catch (e) { return false; }
 }
-async function nomeLiberoAllegato(codice, nome){
-  const base = baseNomeAllegato(codice, nome);
+/* cartella: quella degli avvisi (predefinita) oppure CARTELLA_ALLEGATI_AGENDA */
+async function nomeLiberoAllegato(codice, nome, cartella){
+  const base = baseNomeAllegato(codice, nome), pre = cartella && cartella !== CARTELLA_ALLEGATI ? cartella + '/' : '';
   for (let i = 0; i < 20; i++) {
-    const n = base + ' - ' + uid().slice(-6) + '.pdf';
+    const n = pre + base + ' - ' + uid().slice(-6) + '.pdf';
     if (!(await esisteAllegato(n))) return n;
   }
-  return base + ' - ' + uid() + '.pdf';
+  return pre + base + ' - ' + uid() + '.pdf';
 }
 
 /* ---------- scrivere e leggere i file ---------- */
@@ -7304,8 +7337,9 @@ async function salvaFileAllegato(nomeFile, blob){
     return;
   }
   await permessoAllegati();
-  const dir = await studio.cartella.getDirectoryHandle(CARTELLA_ALLEGATI, { create: true });
-  const fh = await dir.getFileHandle(nomeFile, { create: true });
+  const p = percorsoAllegato(nomeFile);
+  const dir = await studio.cartella.getDirectoryHandle(p.cartella, { create: true });
+  const fh = await dir.getFileHandle(p.nome, { create: true });
   const w = await fh.createWritable();
   try { await w.write(blob); await w.close(); }
   catch (e) { try { await w.abort(); } catch (x) {} throw e; }
@@ -7323,7 +7357,8 @@ async function leggiFileAllegato(nomeFile){
     return new Blob([u], { type: 'application/pdf' });
   }
   await permessoAllegati();
-  try { return await (await (await studio.cartella.getDirectoryHandle(CARTELLA_ALLEGATI)).getFileHandle(nomeFile)).getFile(); }
+  const p = percorsoAllegato(nomeFile);
+  try { return await (await (await studio.cartella.getDirectoryHandle(p.cartella)).getFileHandle(p.nome)).getFile(); }
   catch (e) { if (e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError')) throw erroreAllegato('manca'); throw e; }
 }
 async function inBase64(blob){
@@ -7481,28 +7516,34 @@ function htmlPdfRiga(av){
 }
 
 /* ---------- la parte della finestra dell'avviso ---------- */
-function htmlBloccoAllegati(rate){
-  return '<div class="campo-gruppo' + (rate ? ' av-blocco-rate' : '') + '"><span class="campo-lbl">' + (rate ? 'PDF rateizzazione' : 'PDF dell\'avviso') + '</span>' +
-    '<div class="av-allegati" id="' + (rate ? 'avAllegatiRate' : 'avAllegati') + '"></div>' +
-    '<input type="file" id="' + (rate ? 'avFileRate' : 'avFile') + '" accept="application/pdf,.pdf" multiple hidden></div>';
+function htmlBloccoAllegati(rate, opz = {}){
+  const pre = opz.pre || (rate ? 'avRate' : 'av');
+  return '<div class="campo-gruppo blocco-pdf' + (rate ? ' av-blocco-rate' : '') + '" data-pdf="' + pre + '"><span class="campo-lbl">' + esc(opz.etichetta || (rate ? 'PDF rateizzazione' : 'PDF dell\'avviso')) + '</span>' +
+    '<div class="av-allegati" id="' + idsAllegati(pre).zona + '"></div>' +
+    '<input type="file" id="' + idsAllegati(pre).file + '" accept="application/pdf,.pdf" multiple hidden></div>';
 }
+const idsAllegati = pre => pre === 'av' ? { zona: 'avAllegati', file: 'avFile' } : pre === 'avRate' ? { zona: 'avAllegatiRate', file: 'avFileRate' } : { zona: pre + 'Allegati', file: pre + 'File' };
 /* collega elenco, pulsanti e trascinamento; restituisce le funzioni che servono al salvataggio */
 /* due elenchi nella stessa finestra: il PDF dell'avviso e quello della rateizzazione (rate: true).
    Ognuno risponde solo ai pulsanti e al trascinamento nel proprio riquadro. */
-function gestoreAllegati(box, iniziali, { errore, segnaModificata, rate }){
-  const idZona = rate ? 'avAllegatiRate' : 'avAllegati', idFile = rate ? 'avFileRate' : 'avFile';
-  const nelRate = el => !!(el && el.closest && el.closest('.av-blocco-rate'));
-  const mio = el => rate ? nelRate(el) : !nelRate(el);
+/* opzioni per impegni e richieste: pre (prefisso degli id), cosa ('impegno', 'richiesta'), cartella, aiuto */
+function gestoreAllegati(box, iniziali, { errore, segnaModificata, rate, pre, cosa, cartella, aiuto }){
+  pre = pre || (rate ? 'avRate' : 'av');
+  cosa = cosa || 'avviso';
+  const { zona: idZona, file: idFile } = idsAllegati(pre);
+  const mio = el => { const g = el && el.closest && el.closest('.blocco-pdf'); return g ? g.dataset.pdf === pre : !rate; };
+  const conArt = { avviso: 'con l\'avviso', impegno: 'con l\'impegno', richiesta: 'con la richiesta' }[cosa] || 'con la scheda';
+  const daQui = { avviso: 'da questo avviso', impegno: 'da questo impegno', richiesta: 'da questa richiesta' }[cosa] || 'da qui';
   let allegati = (iniziali || []).map(a => Object.assign({}, a));
-  const info = a => a.nuovo ? fmtByte(a.byte) + ' · si salva con l\'avviso'
+  const info = a => a.nuovo ? fmtByte(a.byte) + ' · si salva ' + conArt
     : [fmtByte(a.byte), 'allegato' + (a.da ? ' da ' + (nomeUtente(a.da) || a.da) : '') + (a.caricato ? ' il ' + fmtBreve(String(a.caricato).slice(0, 10)) : '')].filter(Boolean).join(' · ');
   const disegna = () => {
     $('#' + idZona, box).innerHTML = allegati.map(a => '<div class="av-all' + (a.nuovo ? ' nuovo' : '') + '" data-all="' + esc(a.id) + '">' + ICONE.pdf +
       '<button type="button" class="btn-testo av-all-nome" data-az="av-apri-all" title="Apri il PDF">' + esc(a.nome) + '</button>' +
       '<span class="sotto">' + esc(info(a)) + '</span>' +
-      '<button type="button" class="btn-ico piccolo" data-az="av-togli-all" title="Togli il PDF da questo avviso" aria-label="Togli ' + esc(a.nome) + '">×</button></div>').join('') +
+      '<button type="button" class="btn-ico piccolo" data-az="av-togli-all" title="Togli il PDF ' + daQui + '" aria-label="Togli ' + esc(a.nome) + '">×</button></div>').join('') +
       '<div class="av-all-agg"><button type="button" class="btn piccolo" data-az="av-allega">' + (allegati.length ? 'Allega un altro PDF' : rate ? 'Allega il PDF della rateizzazione' : 'Allega il PDF') + '</button>' +
-      '<span class="sotto">' + (allegati.length ? 'oppure trascinalo qui' : rate ? 'il riepilogo del piano di rateazione scaricato dal sito dell\'Agenzia delle Entrate, oppure trascinalo qui' : 'oppure trascina qui il file: resta nella cartella dello studio e lo aprono tutti') + '</span></div>';
+      '<span class="sotto">' + (allegati.length ? 'oppure trascinalo qui' : aiuto ? aiuto : rate ? 'il riepilogo del piano di rateazione scaricato dal sito dell\'Agenzia delle Entrate, oppure trascinalo qui' : 'oppure trascina qui il file: resta nella cartella dello studio e lo aprono tutti') + '</span></div>';
   };
   const aggiungi = async files => {
     const msg = [];
@@ -7544,7 +7585,7 @@ function gestoreAllegati(box, iniziali, { errore, segnaModificata, rate }){
     /* scrive nella cartella i PDF nuovi; poi l'elenco da mettere nell'avviso */
     async salva(codice){
       for (const a of allegati.filter(x => x.nuovo && !x.file)) {
-        const nome = await nomeLiberoAllegato(codice, a.nome);
+        const nome = await nomeLiberoAllegato(codice, a.nome, cartella);
         await salvaFileAllegato(nome, a.blob);
         a.file = nome;
       }
@@ -7581,9 +7622,14 @@ function attivaTrascinaPdf(){
 
 /* ---------- copia di sicurezza: anche i PDF, in un'unica cartella (si aggiungono solo i nuovi) ---------- */
 async function copiaAllegati(dest){
+  let n = 0;
+  for (const c of CARTELLE_ALLEGATI) n += await copiaCartellaAllegati(dest, c);
+  return n;
+}
+async function copiaCartellaAllegati(dest, nomeCartella){
   let sorgente;
-  try { sorgente = await studio.cartella.getDirectoryHandle(CARTELLA_ALLEGATI); } catch (e) { return 0; }
-  const dir = await dest.getDirectoryHandle(CARTELLA_ALLEGATI, { create: true });
+  try { sorgente = await studio.cartella.getDirectoryHandle(nomeCartella); } catch (e) { return 0; }
+  const dir = await dest.getDirectoryHandle(nomeCartella, { create: true });
   const presenti = new Map();
   for await (const [n, h] of dir.entries()) if (h.kind === 'file') presenti.set(n, h);
   let copiati = 0;
@@ -7598,6 +7644,37 @@ async function copiaAllegati(dest){
   return copiati;
 }
 
+
+/* ---------- impegni e richieste: prima i PDF nella cartella, poi la scheda ----------
+   restituisce l'elenco da mettere nella scheda (con .nuovi = quanti PDF nuovi), oppure null se non si è riusciti */
+async function salvaPdfFinestra(box, f, gestore, codice, errore, chi){
+  const bt = f.querySelector('[type=submit]'), testoBt = bt.textContent, n = gestore.nuovi();
+  box.dataset.salvo = '1'; bt.disabled = true;
+  if (n) bt.textContent = n === 1 ? 'Salvo il PDF…' : 'Salvo i PDF…';
+  try {
+    const lista = await gestore.salva(codice);
+    lista.nuovi = n;
+    return lista;
+  } catch (x) {
+    errore(testoErroreAllegato(x, 'il PDF') + ' ' + chi + ' non è stat' + (chi.startsWith('La') ? 'a' : 'o') + ' salvat' + (chi.startsWith('La') ? 'a' : 'o') + ': riprova.');
+    return null;
+  } finally { delete box.dataset.salvo; bt.disabled = false; bt.textContent = testoBt; }
+}
+const testoPdfNuovi = n => n ? (n === 1 ? '. PDF allegato' : '. ' + n + ' PDF allegati') : '';
+/* pulsante per aprire il PDF di un impegno o di una richiesta dagli elenchi */
+function htmlPdfScheda(x, tipo){
+  const l = (x && x.allegati) || [];
+  if (!l.length) return '';
+  const t = l.length === 1 ? 'Apri il PDF allegato (' + l[0].nome + ')' : 'Apri il PDF allegato (' + l.length + ' PDF: apre il primo)';
+  return '<button type="button" class="btn-ico piccolo av-pdf pdf-scheda" data-az="scheda-pdf" data-tipo="' + tipo + '" data-id="' + esc(x.id) + '" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + ICONE.pdf + (l.length > 1 ? '<small>' + l.length + '</small>' : '') + '</button>';
+}
+ALLEGATI_AZIONI['scheda-pdf'] = b => {
+  const x = b.dataset.tipo === 'ev' ? evento(b.dataset.id) : richiesta(b.dataset.id);
+  const a = x && (x.allegati || [])[0];
+  if (a) apriPdf(a.file, a.nome);
+};
+/* segno (non cliccabile) per chip e voci che sono già pulsanti: il PDF si apre dalla finestra */
+const segnoPdf = x => x && (x.allegati || []).length ? '<span class="segno-pdf" title="' + ((x.allegati.length === 1 ? 'PDF allegato: ' + esc(x.allegati[0].nome) : x.allegati.length + ' PDF allegati')) + '">' + ICONE.pdf + '</span>' : '';
 /* =====================================================================
    REDDITI PF — motore di calcolo
    Stesse formule del file Excel "Simulazione_Dichiarazione_Redditi"
