@@ -1836,7 +1836,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.31.0';
+const VERSIONE_APP = '1.31.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -4905,7 +4905,7 @@ const ICONE = {
 };
 
 /* ---------- toast ---------- */
-function toast(msg, azione){
+function toast(msg, azione, durataMs){
   const t = document.createElement('div');
   t.className = 'toast';
   t.setAttribute('role', 'status');
@@ -4916,7 +4916,7 @@ function toast(msg, azione){
     t.querySelector('button').onclick = () => { t.remove(); azione.fn(); };
   }
   $('#toasts').appendChild(t);
-  const durata = azione ? 7000 : 3800;
+  const durata = durataMs || (azione ? 7000 : 3800);
   setTimeout(() => t.classList.add('via'), durata);
   setTimeout(() => t.remove(), durata + 350);
 }
@@ -15626,13 +15626,49 @@ function cpStato(p, T = oggi()){
   const scaduta = !!(p.scadenza && p.scadenza < T), parz = C.incassato > 0;
   return { chiave: scaduta ? 'ritardo' : parz ? 'in_corso' : 'da_fare', etichetta: scaduta ? (parz ? 'Scaduta, incassata in parte' : 'Scaduta') : parz ? 'Incassata in parte' : 'Da incassare', chiuso: false, scaduta, C };
 }
+/* fatture e note di credito hanno un'unica numerazione per anno (tipo resta solo per compatibilità) */
 function cpProssimoNumero(anno, prese = [], tipo = ''){
   let n = 0;
-  for (const p of db.parcelle) if (cpNC(p) === (tipo === 'nc') && +p.anno === +anno && +p.numero > n) n = +p.numero;
+  for (const p of db.parcelle) if (+p.anno === +anno && +p.numero > n) n = +p.numero;
   for (const x of prese) if (x > n) n = x;
   return n + 1;
 }
-const cpDoppia = (anno, numero, idTranne, tipo = '') => db.parcelle.find(p => p.id !== idTranne && cpNC(p) === (tipo === 'nc') && +p.anno === +anno && +p.numero === +numero);
+const cpDoppia = (anno, numero, idTranne) => db.parcelle.find(p => p.id !== idTranne && +p.anno === +anno && +p.numero === +numero);
+const cpArticoloDoc = d => cpNC(d) ? 'la nota di credito' : 'la fattura';
+/* fino alla 1.31.0 le note di credito avevano una numerazione a parte (NC 1, NC 2…): una volta sola le porta
+   nei buchi della numerazione delle fatture, in ordine di data, se ogni posto è coerente con le date;
+   restituisce l'elenco dei cambi fatti */
+function cpUnificaNumeri(){
+  const cambi = [];
+  const anni = [...new Set(db.parcelle.map(p => +p.anno))];
+  for (const anno of anni) {
+    const doc = db.parcelle.filter(p => +p.anno === anno), fatt = doc.filter(p => !cpNC(p)), nc = doc.filter(cpNC);
+    if (!nc.length) continue;
+    const numF = new Map(fatt.map(p => [+p.numero, p]));
+    const daSpostare = nc.filter(p => numF.has(+p.numero)).sort((a, b) => (a.data || '').localeCompare(b.data || '') || a.numero - b.numero);
+    if (!daSpostare.length) continue;
+    const occupati = new Set(doc.filter(p => !daSpostare.includes(p)).map(p => +p.numero));
+    const max = Math.max(0, ...fatt.map(p => +p.numero));
+    const buchi = [];
+    for (let i = 1; i <= max; i++) if (!occupati.has(i)) buchi.push(i);
+    const dataVicina = (n, passo) => { for (let i = n + passo; i >= 1 && i <= max; i += passo) if (numF.has(i)) return numF.get(i).data || ''; return ''; };
+    const piano = [];
+    let j = 0, valido = true;
+    for (const p of daSpostare) {
+      let n = null;
+      while (j < buchi.length) {
+        const h = buchi[j++], prima = dataVicina(h, -1), dopo = dataVicina(h, 1), d = p.data || '';
+        if ((!prima || prima <= d) && (!dopo || d <= dopo)) { n = h; break; }
+        if (prima && prima > d) { valido = false; break; }   // i buchi seguenti sono ancora più avanti nel tempo
+      }
+      if (n === null || !valido) { valido = false; break; }
+      piano.push([p, n]);
+    }
+    if (!valido) continue;   // non è chiaro dove vanno: si lascia com'è (in elenco compare «numero doppio»)
+    for (const [p, n] of piano) { cambi.push({ id: p.id, anno, da: p.numero, a: n }); p.numero = n; p.modificato = adessoIso(); }
+  }
+  return cambi;
+}
 function cpDescrizione(p){
   const v = (p.voci || []).filter(x => x.descrizione);
   return v.length ? v[0].descrizione + (v.length > 1 ? ' e ' + (v.length === 2 ? 'un\'altra voce' : 'altre ' + (v.length - 1) + ' voci') : '') : '';
@@ -15713,6 +15749,15 @@ function cpAnni(){
   return [...s].sort((a, b) => b - a);
 }
 function renderCompensi(pag){
+  const S = db.settings && (db.settings.compensi || (db.settings.compensi = {}));
+  // si guarda una volta sola, quando ci sono note di credito (non su un dispositivo ancora vuoto)
+  const daGuardare = S && !S.numeriUnici && db.parcelle.some(cpNC);
+  const cambi = daGuardare ? cpUnificaNumeri() : [];
+  if (daGuardare) { S.numeriUnici = 1; salva(); }
+  if (cambi.length) {
+    toast((cambi.length === 1 ? 'Nota di credito messa' : 'Note di credito messe') + ' nella numerazione delle fatture: ' +
+      cambi.map(c => 'NC ' + c.da + '/' + c.anno + ' → NC ' + c.a + '/' + c.anno).join(', ') + '.', null, 15000);
+  }
   if (!CP_FILTRI.some(f => f[0] === ui.cpFiltro)) ui.cpFiltro = 'aperte';
   const anni = cpAnni();
   if (ui.cpAnno !== 'tutti' && !(+ui.cpAnno > 1990 && +ui.cpAnno <= cpAnnoOggi() + 1)) ui.cpAnno = String(cpAnnoOggi());
@@ -15771,7 +15816,7 @@ function renderCpCorpo(){
   lista.sort(conAnno ? (a, b) => (b.p.data || '').localeCompare(a.p.data || '') || b.p.numero - a.p.numero
     : (a, b) => (a.p.scadenza || '9999').localeCompare(b.p.scadenza || '9999') || a.p.numero - b.p.numero);
   const doppie = new Set();
-  for (const p of db.parcelle) if (cpDoppia(p.anno, p.numero, p.id, p.tipo)) doppie.add(p.id);
+  for (const p of db.parcelle) if (cpDoppia(p.anno, p.numero, p.id)) doppie.add(p.id);
   const righe = lista.map(({ p, st }) => {
     let sc = '';
     if (p.scadenza) {
@@ -15779,7 +15824,7 @@ function renderCpCorpo(){
       const quando = st.chiuso ? '' : n < 0 ? et.testo : n === 0 ? 'oggi' : n === 1 ? 'domani' : n <= 30 ? 'tra ' + n + ' giorni' : '';
       sc = '<span class="etichetta-data ' + et.cls + '">' + fmtBreve(p.scadenza) + (quando ? ', ' + quando : '') + '</span>';
     }
-    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + (cpNC(p) ? ' cp-nc' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura con lo stesso numero">numero doppio</span>' : '') + '</td>' +
+    return '<tr class="' + (st.chiuso ? 'chiuso' : '') + (cpNC(p) ? ' cp-nc' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + (doppie.has(p.id) ? '<span class="sotto cp-doppia" title="C\'è un\'altra fattura o nota di credito con lo stesso numero">numero doppio</span>' : '') + '</td>' +
       '<td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td><td class="tt">' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</td><td class="cp-descr">' + esc(cpDescrizione(p)) + (cpMesiCoperti(p).length ? '<span class="sotto cp-periodo">' + esc(cpEtichettaPeriodi(cpMesiCoperti(p))) + '</span>' : '') + '</td>' +
       '<td class="num dx">' + fmtEuro(st.C.totale) + '</td>' +
       '<td class="num dx">' + (st.chiuso ? '' : fmtEuro(st.C.residuo)) + '</td><td>' + sc + '</td>' +
@@ -15933,9 +15978,9 @@ function apriParcella(id, preset, opz = {}){
     aggiornaNota();
   };
   const aggiornaNota = () => {
-    const anno = +(f.data.value || oggi()).slice(0, 4), n = +f.numero.value, el = $('#cpNota', box), d = n ? cpDoppia(anno, n, p && p.id, tipoDoc) : null, parti = [];
+    const anno = +(f.data.value || oggi()).slice(0, 4), n = +f.numero.value, el = $('#cpNota', box), d = n ? cpDoppia(anno, n, p && p.id) : null, parti = [];
     $('#cpAnnoN', box).textContent = '/' + anno;
-    if (d) parti.push('<span class="cp-rosso">C\'è già la ' + nomeDoc + ' n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
+    if (d) parti.push('<span class="cp-rosso">C\'è già ' + cpArticoloDoc(d) + ' n. ' + esc(cpNumero(d)) + ' di ' + esc(nomeCliente(d.clienteId) || 'cliente non indicato') + '.</span>');
     if (!nc && f.data.value && f.scadenza.value) {
       const g = giorniTra(f.data.value, f.scadenza.value);
       parti.push(g < 0 ? '<span class="cp-rosso">La scadenza è prima della data della fattura.</span>' : g === 0 ? 'Da pagare a vista.' : 'Da pagare entro ' + g + ' giorni.');
@@ -16098,8 +16143,8 @@ function apriParcella(id, preset, opz = {}){
       incOut.push({ id: r.id, data: r.data, importo: x, modo: r.modo, note: r.note.trim() });
     }
     incOut.sort((a, b) => a.data.localeCompare(b.data));
-    const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id, tipoDoc);
-    if (d && !await conferma('Numero già usato', 'C\'è già la ' + nomeDoc + ' n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
+    const anno = +data.slice(0, 4), d = cpDoppia(anno, numero, p && p.id);
+    if (d && !await conferma('Numero già usato', 'C\'è già ' + cpArticoloDoc(d) + ' n. ' + cpNumero(d) + ' di ' + (nomeCliente(d.clienteId) || 'cliente non indicato') + '. Salvare lo stesso con questo numero?', 'Salva lo stesso')) return;
     const bozza = { tipo: tipoDoc || undefined, rif: rif || undefined, clienteId: String(fd.get('clienteId') || ''), anno, numero, data, scadenza: String(fd.get('scadenza') || ''), iva: +f.iva.value,
       voci: leggiVoci(), incassi: leggiIncassi(), annullata: f.annullata.checked, note: String(fd.get('note') || ''), periodi: [...periodi].sort() };
     const nomeCl = String(fd.get('clienteNome') || ''), idP = p ? p.id : null;
