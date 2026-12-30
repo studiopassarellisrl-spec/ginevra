@@ -1834,6 +1834,16 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .cp-testa .seg button{padding-left:11px;padding-right:11px}
 .cp-testa .cp-anno-barra select{width:auto;min-width:0;padding-right:26px}
 .cp-testa h1{white-space:nowrap}
+/* ---------- Compensi: import delle fatture elettroniche ---------- */
+.fx-zona{display:flex;align-items:center;gap:14px;padding:22px;border:2px dashed var(--riga-forte);border-radius:12px;background:var(--carta);color:var(--testo-2)}
+.fx-zona.su{border-color:var(--blu);background:var(--blu-chiaro)}
+.fx-riassunto{margin:14px 0 8px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.fx-riassunto .sotto{margin-left:auto;color:var(--testo-3)}
+.fx-tab{max-height:46vh;overflow:auto;border:1px solid var(--riga);border-radius:10px}
+.fx-tab .tab{margin:0}
+.fx-tab td .sotto{display:block;font-size:12px;color:var(--testo-3)}
+.fx-frm .frm-piede{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:14px}
+.fx-frm .frm-piede .sotto{margin-right:auto;color:var(--testo-2)}
 </style>
 </head>
 <body>
@@ -1881,7 +1891,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.32.3';
+const VERSIONE_APP = '1.33.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -15821,7 +15831,7 @@ function renderCompensi(pag){
     '<div class="seg">' + CP_FILTRI.map(([k, n]) => '<button data-az="cp-filtro" data-v="' + k + '" class="' + (ui.cpFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
     '</div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
-      '<span class="cp-filtri-az"><button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button>' + (PROVA ? '' : '<button class="btn" data-az="cp-da-saldare" title="PDF per cliente con le fatture scadute e da saldare, da allegare alla mail">Riepiloghi da saldare</button>') + '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></span></div>' +
+      '<span class="cp-filtri-az"><button class="btn" data-az="cp-importa-xml" title="Importa le fatture elettroniche emesse (XML, P7M o ZIP)">Importa XML</button><button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button>' + (PROVA ? '' : '<button class="btn" data-az="cp-da-saldare" title="PDF per cliente con le fatture scadute e da saldare, da allegare alla mail">Riepiloghi da saldare</button>') + '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></span></div>' +
     '<div class="cp-somme" id="cpSomme" aria-live="polite"' + (perCl ? ' hidden' : '') + '></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
@@ -16992,6 +17002,253 @@ function cpPerIlPeriodo(et){
   if (!et) return '';
   return ' relativa ' + (/^\d/.test(et) ? 'al ' : /^anno/.test(et) ? 'all\'' : /^a/i.test(et) ? 'ad ' : 'a ') + et;
 }
+/* ===================== Compensi: importare le fatture elettroniche (FatturaPA) =====================
+   Si trascinano o si scelgono i file delle fatture emesse dallo studio: XML, XML firmati (.p7m) o archivi ZIP.
+   GINEVRA legge numero, data, cliente, voci e IVA, abbina il cliente (P.IVA, codice fiscale o nome) o lo crea,
+   mostra l'anteprima e importa solo quello che non c'è già. Le fatture ricevute dai fornitori si riconoscono
+   (il cedente non è lo studio) e si lasciano fuori. */
+
+/* ---------- lettura dei file ---------- */
+async function fxLeggiFile(file){
+  const nome = file.name || 'fattura.xml', byte = new Uint8Array(await file.arrayBuffer());
+  if (/\.zip$/i.test(nome) || (byte[0] === 0x50 && byte[1] === 0x4b)) return fxLeggiZip(byte, nome);
+  return [{ nome, xml: fxTestoXml(byte) }];
+}
+/* da XML semplice o firmato (CAdES .p7m): il testo XML è dentro i byte della busta */
+function fxTestoXml(byte){
+  let s = new TextDecoder('utf-8', { fatal: false }).decode(byte);
+  if (s.includes('FatturaElettronica') && s.trimStart().startsWith('<')) return s;
+  // p7m in DER: il contenuto XML è quasi sempre in chiaro fra i byte; a volte è in base64 (file .p7m «testuali»)
+  let i = s.indexOf('<?xml'); if (i < 0) i = s.search(/<([A-Za-z0-9_]+:)?FatturaElettronica[\s>]/);
+  if (i < 0 && /^[A-Za-z0-9+/=\s]+$/.test(s.slice(0, 200))) {
+    try { const b = atob(s.replace(/\s+/g, '')); const u = Uint8Array.from(b, c => c.charCodeAt(0)); return fxTestoXml(u); } catch (e) { /* non è base64 */ }
+  }
+  if (i < 0) return '';
+  const m = s.slice(i).match(/<\/([A-Za-z0-9_]+:)?FatturaElettronica>/);
+  let x = m ? s.slice(i, i + m.index + m[0].length) : s.slice(i);
+  // nelle buste DER i blocchi lunghi possono essere spezzati da byte di lunghezza: si tolgono i caratteri di controllo
+  return x.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffd]+/g, '');
+}
+/* ZIP minimo: legge l'indice centrale e scompatta (stored o deflate) con DecompressionStream */
+async function fxLeggiZip(byte, nomeZip){
+  const dv = new DataView(byte.buffer, byte.byteOffset, byte.byteLength), out = [];
+  let e = byte.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Archivio ZIP non leggibile: ' + nomeZip);
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const metodo = dv.getUint16(p + 10, true), dimC = dv.getUint32(p + 20, true), ln = dv.getUint16(p + 28, true), le = dv.getUint16(p + 30, true), lc = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const nome = new TextDecoder().decode(byte.subarray(p + 46, p + 46 + ln));
+    p += 46 + ln + le + lc;
+    if (/\/$/.test(nome) || !/\.(xml|p7m|zip)$/i.test(nome) || /(^|\/)(__MACOSX|\._)/.test(nome)) continue;
+    const lnL = dv.getUint16(off + 26, true), leL = dv.getUint16(off + 28, true), ini = off + 30 + lnL + leL;
+    let dati = byte.subarray(ini, ini + dimC);
+    if (metodo === 8) dati = new Uint8Array(await new Response(new Blob([dati]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if (metodo !== 0) continue;
+    const corto = nome.split('/').pop();
+    if (/\.zip$/i.test(corto)) out.push(...await fxLeggiZip(dati, corto));
+    else out.push({ nome: corto, xml: fxTestoXml(dati) });
+  }
+  return out;
+}
+
+/* ---------- lettura del tracciato ---------- */
+const fxFigli = (el, nome) => el ? [...el.children].filter(c => c.localName === nome) : [];
+const fxUno = (el, ...per) => { let x = el; for (const n of per) { x = fxFigli(x, n)[0]; if (!x) return null; } return x; };
+const fxTesto = (el, ...per) => { const x = fxUno(el, ...per); return x ? x.textContent.trim() : ''; };
+const fxCent = s => { const v = parseFloat(String(s || '').replace(',', '.')); return isNaN(v) ? 0 : Math.round(v * 100); };
+const fxSoloCifre = s => String(s || '').toUpperCase().replace(/^IT/, '').replace(/[^0-9A-Z]/g, '');
+function fxNumero(s, anno){
+  const g = String(s || '').match(/\d+/g) || [];
+  const resto = g.filter(x => !(x === String(anno) || (x.length === 2 && +x === anno % 100 && g.length > 1)));
+  const v = resto.length ? +resto[resto.length - 1] : g.length ? +g[g.length - 1] : 0;
+  return v > 0 && v < 1e7 ? v : 0;
+}
+function fxServizio(d){
+  const t = norm(d);
+  if (/paghe|busta|cedolin|emens|uniemens|lul|f24 dipend|consulenza del lavoro/.test(t)) return 'Paghe';
+  if (/\b730\b/.test(t)) return '730';
+  if (/isee/.test(t)) return 'ISEE';
+  if (/\bimu\b/.test(t)) return 'IMU';
+  if (/dichiaraz|redditi|unico|irap|770|modello iva/.test(t)) return 'Dichiarativi';
+  if (/contabil|bilancio|registrazion|liquidazion|tenuta/.test(t)) return 'Contabilità';
+  if (/consulen/.test(t)) return 'Consulenza';
+  return '';
+}
+/* un file può contenere più fatture (lotto): restituisce un elenco */
+function fxAnalizza(xml, nomeFile){
+  if (!xml) return [{ nomeFile, errore: 'Il file non contiene una fattura elettronica leggibile.' }];
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) return [{ nomeFile, errore: 'Il file XML è danneggiato o non è una fattura elettronica.' }];
+  const radice = doc.documentElement;
+  if (radice.localName !== 'FatturaElettronica') return [{ nomeFile, errore: 'Non è una fattura elettronica (FatturaPA).' }];
+  const testa = fxUno(radice, 'FatturaElettronicaHeader');
+  const ced = fxUno(testa, 'CedentePrestatore', 'DatiAnagrafici'), ces = fxUno(testa, 'CessionarioCommittente');
+  const cedPiva = fxSoloCifre(fxTesto(ced, 'IdFiscaleIVA', 'IdCodice')) || fxSoloCifre(fxTesto(ced, 'CodiceFiscale'));
+  const cedNome = fxTesto(ced, 'Anagrafica', 'Denominazione') || [fxTesto(ced, 'Anagrafica', 'Nome'), fxTesto(ced, 'Anagrafica', 'Cognome')].join(' ').trim();
+  const da = fxUno(ces, 'DatiAnagrafici'), sede = fxUno(ces, 'Sede');
+  const cl = {
+    nome: (fxTesto(da, 'Anagrafica', 'Denominazione') || [fxTesto(da, 'Anagrafica', 'Cognome'), fxTesto(da, 'Anagrafica', 'Nome')].join(' ')).trim().toUpperCase(),
+    piva: fxSoloCifre(fxTesto(da, 'IdFiscaleIVA', 'IdCodice')), cf: fxSoloCifre(fxTesto(da, 'CodiceFiscale')),
+    indirizzo: [fxTesto(sede, 'Indirizzo'), fxTesto(sede, 'NumeroCivico')].filter(Boolean).join(' '),
+    citta: [fxTesto(sede, 'Comune').toUpperCase(), fxTesto(sede, 'Provincia').toUpperCase()].filter(Boolean).join(' - '), cap: fxTesto(sede, 'CAP')
+  };
+  if (cl.piva && cl.piva === cl.cf) cl.cf = cl.piva;
+  return fxFigli(radice, 'FatturaElettronicaBody').map((corpo, ib) => {
+    const g = fxUno(corpo, 'DatiGenerali', 'DatiGeneraliDocumento');
+    const tipoDoc = fxTesto(g, 'TipoDocumento'), data = fxTesto(g, 'Data'), numeroSdi = fxTesto(g, 'Numero');
+    const anno = +data.slice(0, 4) || cpAnnoOggi();
+    const r = { nomeFile, indice: ib, tipoDoc, nc: tipoDoc === 'TD04', data, anno, numeroSdi, numero: fxNumero(numeroSdi, anno), cedPiva, cedNome, cliente: cl, voci: [], avvisi: [] };
+    if (!ymdValida(data)) r.errore = 'Data della fattura mancante o non valida.';
+    if (!r.numero) r.errore = 'Numero della fattura non riconosciuto («' + numeroSdi + '»).';
+    for (const l of fxFigli(fxUno(corpo, 'DatiBeniServizi'), 'DettaglioLinee')) {
+      const imp = fxCent(fxTesto(l, 'PrezzoTotale')); if (!imp) continue;
+      const al = parseFloat(fxTesto(l, 'AliquotaIVA')) || 0, desc = fxTesto(l, 'Descrizione').replace(/\s+/g, ' ').slice(0, 300);
+      r.voci.push({ descrizione: desc, servizio: fxServizio(desc), importo: Math.abs(imp) * (r.nc && imp < 0 ? 1 : Math.sign(imp)), iva: CP_IVA.includes(al) ? al : al });
+      if (!CP_IVA.includes(al)) r.avvisi.push('aliquota IVA ' + al + '% non prevista in GINEVRA');
+    }
+    const cassa = fxUno(corpo, 'DatiGenerali', 'DatiGeneraliDocumento', 'DatiCassaPrevidenziale');
+    if (cassa) { const ic = fxCent(fxTesto(cassa, 'ImportoContributoCassa')); if (ic) r.voci.push({ descrizione: 'Contributo cassa previdenziale', servizio: '', importo: ic, iva: parseFloat(fxTesto(cassa, 'AliquotaIVA')) || 0 }); }
+    const bollo = fxCent(fxTesto(g, 'DatiBollo', 'ImportoBollo'));
+    if (fxUno(g, 'DatiRitenuta')) r.avvisi.push('ha la ritenuta d\'acconto, che GINEVRA non calcola');
+    r.totaleXml = fxTesto(g, 'ImportoTotaleDocumento') !== '' ? Math.abs(fxCent(fxTesto(g, 'ImportoTotaleDocumento'))) : null;
+    const pag = fxUno(corpo, 'DatiPagamento', 'DettaglioPagamento');
+    r.scadenza = fxTesto(pag, 'DataScadenzaPagamento');
+    if (!ymdValida(r.scadenza)) r.scadenza = r.nc || !ymdValida(data) ? '' : addDaysYmd(data, cpImpostazioni().giorni || 30);
+    const coll = fxUno(corpo, 'DatiGenerali', 'DatiFattureCollegate');
+    if (coll) r.collegata = { numeroSdi: fxTesto(coll, 'IdDocumento'), data: fxTesto(coll, 'Data') };
+    // totale come lo calcola GINEVRA, per confrontarlo con quello del file
+    const prova = { voci: r.voci.map(v => Object.assign({}, v)), iva: 22, tipo: '' }, C = cpCalcola(prova);
+    r.totale = C.totale;
+    if (r.totaleXml !== null && Math.abs(r.totaleXml - r.totale) > 1) {
+      r.avvisi.push('il totale del file è ' + fmtEuro(r.totaleXml) + (bollo && Math.abs(r.totaleXml - r.totale - bollo) <= 1 ? ' (con ' + fmtEuro(bollo) + ' di bollo)' : '') + ', GINEVRA calcola ' + fmtEuro(r.totale));
+    }
+    if (!r.voci.length && !r.errore) r.errore = 'La fattura non ha righe con un importo.';
+    return r;
+  });
+}
+
+/* ---------- abbinamenti ---------- */
+function fxTrovaCliente(c){
+  if (c.piva) { const x = db.clienti.find(k => fxSoloCifre(k.piva) === c.piva); if (x) return x; }
+  if (c.cf) { const x = db.clienti.find(k => fxSoloCifre(k.cf) === c.cf || fxSoloCifre(k.piva) === c.cf); if (x) return x; }
+  if (c.nome) { const n = norm(c.nome); return db.clienti.find(k => norm(k.nome) === n) || null; }
+  return null;
+}
+/* decide cosa fare di ogni fattura letta: 'nuova', 'presente' (già registrata), 'doppia' (numero usato da un'altra), 'ricevuta', 'errore' */
+function fxValuta(lista){
+  const S = cpImpostazioni();
+  let studio = S.pivaStudio || '';
+  if (!studio) {   // la P.IVA che emette più fatture del gruppo è quella dello studio
+    const conta = {}; for (const r of lista) if (r.cedPiva) conta[r.cedPiva] = (conta[r.cedPiva] || 0) + 1;
+    studio = Object.keys(conta).sort((a, b) => conta[b] - conta[a])[0] || '';
+  }
+  const visti = new Map();
+  for (const r of lista) {
+    r.clienteEsistente = r.errore ? null : fxTrovaCliente(r.cliente);
+    if (r.errore) { r.esito = 'errore'; continue; }
+    if (studio && r.cedPiva && r.cedPiva !== studio) { r.esito = 'ricevuta'; continue; }
+    const chiave = r.anno + '/' + r.numero;
+    const gia = db.parcelle.find(p => +p.anno === r.anno && +p.numero === r.numero);
+    if (gia) {
+      const stesso = r.clienteEsistente && gia.clienteId === r.clienteEsistente.id && Math.abs(Math.abs(cpCalcola(gia).totale) - r.totale) <= 1;
+      r.esito = stesso ? 'presente' : 'doppia'; r.gia = gia; continue;
+    }
+    if (visti.has(chiave)) {   // lo stesso numero due volte nei file scelti: se è la stessa fattura è un doppione
+      const o = visti.get(chiave); r.esito = o.cliente.nome === r.cliente.nome && o.totale === r.totale ? 'presente' : 'doppia'; r.doppione = true; continue;
+    }
+    visti.set(chiave, r); r.esito = 'nuova';
+  }
+  return studio;
+}
+const FX_ESITI = { nuova: ['Da importare', 'da_fare'], presente: ['Già in GINEVRA', 'fatta'], doppia: ['Numero già usato', 'ritardo'], ricevuta: ['Fattura ricevuta: non è dello studio', 'annullato'], errore: ['Non leggibile', 'ritardo'] };
+
+/* ---------- la finestra ---------- */
+function cpFinestraImportaXml(){
+  let lista = [], studio = '';
+  const box = apriFinestra('<div class="frm fx-frm" style="max-width:1100px"><div class="frm-testa"><h2>Importa le fatture elettroniche</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Scegli o trascina qui i file delle fatture <b>emesse</b> dallo studio: XML, XML firmati (.p7m) o un archivio ZIP scaricato dal programma di fatturazione o dal Cassetto fiscale. ' +
+    'GINEVRA legge numero, data, cliente, voci e IVA; se il cliente non c\'è lo crea con P.IVA e indirizzo. Le fatture già registrate e quelle ricevute dai fornitori si lasciano fuori.</p>' +
+    '<div class="fx-zona" id="fxZona"><button type="button" class="btn primario" data-az="fx-scegli">Scegli i file</button><span>oppure trascinali qui</span>' +
+    '<input type="file" id="fxFile" accept=".xml,.p7m,.zip,application/xml,text/xml,application/zip" multiple hidden></div>' +
+    '<div id="fxEsito" aria-live="polite"></div>' +
+    '<div class="frm-piede"><span id="fxConta" class="sotto"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="button" class="btn primario" id="fxImporta" disabled>Importa</button></div></div>');
+  const fileIn = $('#fxFile', box), esito = $('#fxEsito', box), bt = $('#fxImporta', box);
+  async function carica(files){
+    esito.innerHTML = '<div class="sotto">Leggo ' + files.length + (files.length === 1 ? ' file…' : ' file…') + '</div>';
+    const nuove = [];
+    for (const f of files) {
+      try { for (const x of await fxLeggiFile(f)) nuove.push(...fxAnalizza(x.xml, x.nome)); }
+      catch (e) { nuove.push({ nomeFile: f.name, errore: e.message || 'File non leggibile.' }); }
+    }
+    lista = lista.concat(nuove);
+    studio = fxValuta(lista);
+    disegna();
+  }
+  function disegna(){
+    const ord = { nuova: 0, doppia: 1, errore: 2, presente: 3, ricevuta: 4 };
+    lista.sort((a, b) => ord[a.esito] - ord[b.esito] || (a.anno || 0) - (b.anno || 0) || (a.numero || 0) - (b.numero || 0));
+    const nuove = lista.filter(r => r.esito === 'nuova' && r.scelta !== false), clNuovi = new Set(nuove.filter(r => !r.clienteEsistente).map(r => r.cliente.piva || r.cliente.cf || norm(r.cliente.nome)));
+    const righe = lista.map((r, i) => {
+      const [et, cls] = FX_ESITI[r.esito];
+      const cl = r.errore ? '' : r.clienteEsistente ? esc(r.clienteEsistente.nome) : esc(r.cliente.nome || '—') + ' <span class="pill da_fare">cliente nuovo</span>';
+      const det = r.doppione ? (r.esito === 'presente' ? 'è due volte fra i file scelti' : 'un altro file ha lo stesso numero') : r.esito === 'doppia' && r.gia ? 'c\'è già la ' + (cpNC(r.gia) ? 'nota di credito' : 'fattura') + ' n. ' + esc(cpNumero(r.gia)) + ' di ' + esc(nomeCliente(r.gia.clienteId) || '—') : r.esito === 'ricevuta' ? 'emessa da ' + esc(r.cedNome || r.cedPiva) : r.errore ? esc(r.errore) : '';
+      return '<tr class="' + (r.esito === 'nuova' ? '' : 'chiuso') + '"><td>' + (r.esito === 'nuova' ? '<input type="checkbox" data-fx="' + i + '"' + (r.scelta === false ? '' : ' checked') + ' aria-label="Importa questa fattura">' : '') + '</td>' +
+        '<td class="num">' + (r.numero ? (r.nc ? 'NC ' : '') + r.numero + '/' + r.anno : '') + '<span class="sotto">' + esc(r.numeroSdi || r.nomeFile || '') + '</span></td>' +
+        '<td class="num">' + (r.data && ymdValida(r.data) ? fmtBreve(r.data) + ' ' + r.data.slice(0, 4) : '') + '</td><td class="tt">' + cl + '<span class="sotto">' + esc((r.voci || []).map(v => v.descrizione).filter(Boolean).slice(0, 2).join(' · ')) + '</span></td>' +
+        '<td class="num dx">' + (r.totale != null ? fmtEuro(r.nc ? -r.totale : r.totale) : '') + '</td>' +
+        '<td><span class="pill ' + cls + '">' + et + '</span>' + (det ? '<span class="sotto">' + det + '</span>' : '') + ((r.avvisi || []).length ? '<span class="sotto cp-ambra">Attenzione: ' + esc(r.avvisi.join('; ')) + '</span>' : '') + '</td></tr>';
+    }).join('');
+    const conta = k => lista.filter(r => r.esito === k).length;
+    esito.innerHTML = lista.length ? '<div class="fx-riassunto">' + [['nuova', 'da importare'], ['presente', 'già in GINEVRA'], ['doppia', 'con il numero già usato'], ['ricevuta', 'ricevute dai fornitori'], ['errore', 'non leggibili']].filter(([k]) => conta(k)).map(([k, t]) => '<b>' + conta(k) + '</b> ' + t).join(' · ') +
+      (studio ? '<span class="sotto">P.IVA dello studio: ' + esc(studio) + '</span>' : '') + '</div>' +
+      '<div class="fx-tab"><table class="tab tab-cp"><thead><tr><th></th><th>Numero</th><th>Data</th><th>Cliente</th><th class="dx">Totale</th><th>Situazione</th></tr></thead><tbody>' + righe + '</tbody></table></div>' : '';
+    $('#fxConta', box).textContent = nuove.length ? nuove.length + (nuove.length === 1 ? ' fattura' : ' fatture') + ' da importare' + (clNuovi.size ? ', ' + clNuovi.size + (clNuovi.size === 1 ? ' cliente nuovo' : ' clienti nuovi') : '') : '';
+    bt.disabled = !nuove.length;
+    bt.textContent = nuove.length ? 'Importa ' + nuove.length + (nuove.length === 1 ? ' fattura' : ' fatture') : 'Importa';
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-az="fx-scegli"]'); if (b) fileIn.click();
+  });
+  box.addEventListener('change', e => {
+    if (e.target === fileIn) { carica([...fileIn.files]); fileIn.value = ''; }
+    else if (e.target.dataset.fx != null) { lista[+e.target.dataset.fx].scelta = e.target.checked; disegna(); }
+  });
+  box.addEventListener('dragover', e => { e.preventDefault(); $('#fxZona', box).classList.add('su'); });
+  box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) $('#fxZona', box).classList.remove('su'); });
+  box.addEventListener('drop', e => { e.preventDefault(); $('#fxZona', box).classList.remove('su'); if (e.dataTransfer.files.length) carica([...e.dataTransfer.files]); });
+  bt.addEventListener('click', () => {
+    const da = lista.filter(r => r.esito === 'nuova' && r.scelta !== false);
+    if (!da.length) return;
+    const annulla = istantanea(), creati = new Map(); let nCl = 0;
+    const S = cpImpostazioni(); if (studio && !S.pivaStudio) S.pivaStudio = studio;
+    for (const r of da.filter(x => !x.nc).concat(da.filter(x => x.nc))) {   // prima le fatture, poi le note che le stornano
+      let c = r.clienteEsistente || fxTrovaCliente(r.cliente);
+      const k = r.cliente.piva || r.cliente.cf || norm(r.cliente.nome);
+      if (!c) c = creati.get(k);
+      if (!c) {
+        c = { id: uid(), nome: r.cliente.nome || 'Cliente senza nome', tipo: r.cliente.piva ? '' : 'Persona fisica', cf: r.cliente.cf || '', piva: r.cliente.piva || '', telefono: '', email: '', pec: '', indirizzo: r.cliente.indirizzo, citta: r.cliente.citta, cap: r.cliente.cap, servizi: [], note: 'Creato dall\'import della fattura elettronica n. ' + r.numeroSdi + '.', creato: adessoIso() };
+        db.clienti.push(c); creati.set(k, c); nCl++;
+      }
+      const p = { id: uid(), creato: adessoIso(), clienteId: c.id, anno: r.anno, numero: r.numero, data: r.data, scadenza: r.scadenza || '', iva: r.voci[0] ? r.voci[0].iva : S.iva,
+        voci: r.voci.map(v => ({ id: uid(), descrizione: v.descrizione, servizio: v.servizio, importo: v.importo, iva: v.iva })), incassi: [], annullata: false,
+        note: 'Importata dalla fattura elettronica n. ' + r.numeroSdi + (r.avvisi.length ? ' (' + r.avvisi.join('; ') + ')' : '') + '.', periodi: [], importata: { file: r.nomeFile, numeroSdi: r.numeroSdi, tipo: r.tipoDoc } };
+      if (r.nc) {
+        p.tipo = 'nc'; p.scadenza = '';
+        if (r.collegata) {
+          const ac = +(r.collegata.data || '').slice(0, 4) || r.anno, nc_ = fxNumero(r.collegata.numeroSdi, ac);
+          const f = db.parcelle.find(x => !cpNC(x) && +x.anno === ac && +x.numero === nc_ && x.clienteId === c.id);
+          if (f) p.rif = f.id;
+        }
+      }
+      db.parcelle.push(p);
+    }
+    salva(); chiudiFinestra(true); render();
+    annulla('Importate ' + da.length + (da.length === 1 ? ' fattura' : ' fatture') + (nCl ? ', ' + nCl + (nCl === 1 ? ' cliente nuovo' : ' clienti nuovi') : ''));
+  });
+}
+Object.assign(AZIONI, { 'cp-importa-xml': () => cpFinestraImportaXml() });
 </script>
 </body>
 </html>
