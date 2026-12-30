@@ -1881,7 +1881,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.32.1';
+const VERSIONE_APP = '1.32.2';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -1899,6 +1899,9 @@ const BLU_VECCHIO = '#2f4fb5';   // colore principale fino alla versione 1.4.0
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function pad(n){ return String(n).padStart(2, '0'); }
+/* la sezione Antiriciclaggio è tolta dal programma (dicembre 2026); i fascicoli già inseriti restano nei dati.
+   Per rimetterla basta mettere true. */
+const ANTIRICICLAGGIO_ATTIVO = false;
 function capit(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
 function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 function adessoIso(){ return new Date().toISOString(); }
@@ -3242,7 +3245,7 @@ async function controllaDatiPropri(){
   return true;
 }
 function avvisaNovita(lista){
-  const n = lista.filter(x => x.da && x.da !== studio.utente);
+  const n = lista.filter(x => x.da && x.da !== studio.utente && (ANTIRICICLAGGIO_ATTIVO || x.tipo !== 'fascicolo'));
   if (!n.length) return;
   const chi = elencoNomi([...new Set(n.map(x => nomeUtente(x.da)))]);
   if (n.length === 1) {
@@ -5135,7 +5138,7 @@ function renderBarra(){
     ['scadenze', 'Scadenze', ''],
     ['dichiarazioni', 'Dichiarazioni', contaDichiarazioniMenu()],
     ['compensi', 'Compensi', contaCompensiMenu()],
-    ['antiriciclaggio', 'Antiriciclaggio', contaAntiriciclaggioMenu()],
+    ...(ANTIRICICLAGGIO_ATTIVO ? [['antiriciclaggio', 'Antiriciclaggio', contaAntiriciclaggioMenu()]] : []),
     ['redditi', 'REDDITI PF', ''],
     ['buste', 'BUSTE PAGA', ''],
     ['imu', 'CALCOLO IMU', ''],
@@ -5268,7 +5271,7 @@ function cerca(q){
   if (ravvs.length) { h += '<div class="cerca-gruppo">Ravvedimenti</div>'; ravvs.forEach(s => { risultatiRicerca.push({ tipo: 'ravv', id: s.id }); h += voceRicerca(s.nome, 'Versamento del ' + (s.data ? ravvData(s.data) : '—') + ': ' + fmtEuro(s.tot || 0)); }); }
   const dics = (db.dichiarazioni || []).filter(x => norm(x.nome).includes(nq)).sort((a, b) => b.anno - a.anno).slice(0, 6);
   const avs = db.avvisi.filter(a => norm([a.codiceAtto, dittaAvviso(a), a.note].join(' ')).includes(nq)).slice(0, 6);
-  const frs = db.fascicoli.filter(x => norm([nomeCliente(x.clienteId), x.prestazione].join(' ')).includes(nq)).slice(0, 4);
+  const frs = !ANTIRICICLAGGIO_ATTIVO ? [] : db.fascicoli.filter(x => norm([nomeCliente(x.clienteId), x.prestazione].join(' ')).includes(nq)).slice(0, 4);
   if (frs.length) { h += '<div class="cerca-gruppo">Antiriciclaggio</div>'; frs.forEach(x => { risultatiRicerca.push({ tipo: 'fascicolo', id: x.id }); h += voceRicerca('Fascicolo di ' + nomeCliente(x.clienteId), arStato(x).etichetta); }); }
   const pcs = cpCercaParcelle(nq);
   if (pcs.length) { h += '<div class="cerca-gruppo">Fatture</div>'; pcs.forEach(p => { risultatiRicerca.push({ tipo: 'parcella', id: p.id }); h += voceRicerca(cpNomeDoc(p), [nomeCliente(p.clienteId), fmtEuro(cpCalcola(p).totale), cpStato(p).etichetta.toLowerCase()].filter(Boolean).join(', ')); }); }
@@ -6752,7 +6755,7 @@ function renderClDett(){
       (simCl.length ? '<section><h3>Simulazioni Redditi PF</h3><div class="compiti">' + simCl.map(s => '<div class="compito" data-az="pf-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Anno d\'imposta ' + esc(s.anno) + ', salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data">' + fmtEuro(Math.round(s.totale * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (busteCl.length ? '<section><h3>Simulazioni buste paga</h3><div class="compiti">' + busteCl.map(s => '<div class="compito" data-az="pg-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Costo azienda ' + fmtEuro(Math.round(s.costo * 100)) + ' al mese, salvata il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="Netto in busta">' + fmtEuro(Math.round(s.netto * 100)) + '</span></div>').join('') + '</div></section>' : '') +
       (imuCl.length ? '<section><h3>Calcoli IMU</h3><div class="compiti">' + imuCl.map(s => '<div class="compito" data-az="imu-apri" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>IMU ' + esc(s.anno) + ', acconto ' + fmtEuro(s.acconto * 100) + ', saldo ' + fmtEuro(s.saldo * 100) + ', salvato il ' + fmtDataOraIso(s.modificato) + '</span></div><span class="etichetta-data" title="IMU dell\'anno">' + fmtEuro(Math.round(s.annuo * 100)) + '</span></div>').join('') + '</div></section>' : '') +
-      cpHtmlSchedaCliente(c) + arHtmlSchedaCliente(c) +
+      cpHtmlSchedaCliente(c) + (ANTIRICICLAGGIO_ATTIVO ? arHtmlSchedaCliente(c) : '') +
       (ravvCl.length ? '<section><h3>Ravvedimenti</h3><div class="compiti">' + ravvCl.map(s => '<div class="compito" data-az="ravv-apri-cl" data-id="' + esc(s.id) + '"><div class="compito-testo"><b>' + esc(s.nome) + '</b><span>Versamento del ' + (s.data ? ravvData(s.data) : '—') + ', totale ' + fmtEuro(s.tot || 0) + '</span></div></div>').join('') + '</div></section>' : '') +
       '<section><h3>Storico</h3>' + (storico.length ? '<div class="compiti">' + storico.map(x => x.html).join('') + '</div>' : '<div class="vuoto">Ancora niente in archivio.</div>') + '</section>' +
       (c.note ? '<section><h3>Note</h3><div class="cl-note">' + esc(c.note) + '</div></section>' : '') +
@@ -15081,7 +15084,7 @@ function render(){
     case 'imu': renderImu(pag); break;
     case 'ravvedimento': renderRavvedimento(pag); break;
     case 'compensi': renderCompensi(pag); break;
-    case 'antiriciclaggio': renderAntiriciclaggio(pag); break;
+    case 'antiriciclaggio': if (ANTIRICICLAGGIO_ATTIVO) renderAntiriciclaggio(pag); else { ui.pagina = 'oggi'; render(); } break;
     case 'contabilita': renderContabilita(pag); break;
     case 'scadenze': renderScadenze(pag); break;
     case 'dichiarazioni': renderDichiarazioni(pag); break;
@@ -15533,7 +15536,7 @@ function msgFinestraModelli(scelto){
   let id = scelto && msgModello(scelto) ? scelto : MSG_MODELLI[1].id;
   const box = apriFinestra('<form class="frm msg-frm" id="frmMsgModelli" novalidate>' +
     '<div class="frm-testa"><h2>Testi dei messaggi</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
-    '<label>Messaggio<select name="mod">' + MSG_MODELLI.map(x => '<option value="' + x.id + '"' + (x.id === id ? ' selected' : '') + '>' + esc(x.nome) + (m.modelli[x.id] ? ' (cambiato)' : '') + '</option>').join('') + '</select></label>' +
+    '<label>Messaggio<select name="mod">' + MSG_MODELLI.filter(x => ANTIRICICLAGGIO_ATTIVO || x.id !== 'antiriciclaggio').map(x => '<option value="' + x.id + '"' + (x.id === id ? ' selected' : '') + '>' + esc(x.nome) + (m.modelli[x.id] ? ' (cambiato)' : '') + '</option>').join('') + '</select></label>' +
     '<label>Oggetto<input name="oggetto"></label><label>Testo<textarea name="testo" rows="12"></textarea></label>' +
     '<p class="frm-nota" id="msgSegnaposto"></p>' +
     '<div class="frm-piede"><button type="button" class="btn-testo" data-az="msg-ripristina">Torna al testo originale</button><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="submit" class="btn primario">Salva questo testo</button></div></form>', { classe: 'larga' });
