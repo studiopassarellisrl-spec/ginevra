@@ -2010,7 +2010,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '2.0.0';
+const VERSIONE_APP = '2.0.1';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2274,7 +2274,11 @@ class ProspettoPdf {
   valore(v){ return typeof v === 'string' ? v : this.fmt(v); }
   intestazione(studio, titolo, sottotitolo){
     const { pdf, M, L, C } = this;
-    pdf.testo(M, this.y, studio, { corpo: 8.5, grassetto: true, colore: C.GRIGIO }); this.y += 21;
+    // lo studio: una o più righe (nome, indirizzo, recapiti), che vanno a capo invece di uscire dalla pagina
+    const righeStudio = String(studio || '').split('\n').filter(Boolean).flatMap((r, i) => pdfDividi(r, L, i ? 7.8 : 8.5, !i).map(t => [t, i]));
+    if (!righeStudio.length) righeStudio.push(['', 0]);
+    righeStudio.forEach(([t, i], k) => { pdf.testo(M, this.y, t, { corpo: i ? 7.8 : 8.5, grassetto: !i, colore: C.GRIGIO }); this.y += k < righeStudio.length - 1 ? 10.5 : 0; });
+    this.y += 21;
     pdf.testo(M, this.y, titolo, { corpo: 17, grassetto: true, colore: C.SCURO }); this.y += 15;
     for (const r of pdfDividi(sottotitolo, L, 9)) { pdf.testo(M, this.y, r, { corpo: 9, colore: C.GRIGIO }); this.y += 11.5; }
     this.y += 2; pdf.linea(M, this.y, M + L, this.y, { spessore: 1.3, colore: C.SCURO }); this.y += 16;
@@ -2298,8 +2302,12 @@ class ProspettoPdf {
     const { pdf, M, L, C } = this;
     this.posto(52);
     pdf.rettangolo(M, this.y, L, 32, { riempi: [0.91, 0.95, 0.92] });
-    pdf.testo(M + 12, this.y + 20, etichetta, { corpo: 11, grassetto: true, colore: C.SCURO });
-    pdf.testo(M + L - 12, this.y + 22, valore, { corpo: 17, grassetto: true, colore: C.VERDE, allinea: 'dx' });
+    // valore ed etichetta non si sovrappongono: se l'etichetta è lunga si rimpicciolisce
+    let cv = 17; while (cv > 11 && pdfLarghezza(valore, cv, true) > L * 0.55) cv -= 0.5;
+    const spazio = L - 36 - pdfLarghezza(valore, cv, true);
+    let ce = 11; while (ce > 7.5 && pdfLarghezza(etichetta, ce, true) > spazio) ce -= 0.5;
+    pdf.testo(M + 12, this.y + 20, etichetta, { corpo: ce, grassetto: true, colore: C.SCURO });
+    pdf.testo(M + L - 12, this.y + 22, valore, { corpo: cv, grassetto: true, colore: C.VERDE, allinea: 'dx' });
     this.y += 52;
   }
   sezione(s){
@@ -18724,7 +18732,17 @@ function studioDati(){
   for (const k of Object.keys(d)) if (d[k] === '' || d[k] == null) delete d[k];
   return Object.assign({ ragione: '', piva: '', cf: '', indirizzo: '', citta: '', cap: '', telefono: '', email: '', pec: '', iban: cpImpostazioni().iban || '' }, d, { ragione: d.ragione || studioNome() });
 }
-const studioRiga = () => { const d = studioDati(); return [d.ragione, [d.indirizzo, [d.cap, d.citta].filter(Boolean).join(' ')].filter(Boolean).join(', '), d.piva ? 'P.IVA ' + d.piva : '', d.telefono ? 'tel. ' + d.telefono : '', d.email, d.pec ? 'PEC ' + d.pec : ''].filter(Boolean).join(' · '); };
+/* l'intestazione dei documenti: ragione sociale, poi indirizzo e P.IVA, poi i recapiti (una riga ciascuno) */
+const studioRiga = () => { const d = studioDati(); return [d.ragione, [[d.indirizzo, [d.cap, d.citta].filter(Boolean).join(' ')].filter(Boolean).join(', '), d.piva ? 'P.IVA ' + d.piva : ''].filter(Boolean).join(' · '),
+  [d.telefono ? 'tel. ' + d.telefono : '', d.email, d.pec ? 'PEC ' + d.pec : ''].filter(Boolean).join(' · ')].filter(Boolean).join('\n'); };
+ProspettoPdf.prototype.elenco = function (voci, { corpo = 9.2 } = {}){
+  for (const v of voci) {
+    const righe = pdfDividi(String(v), this.L - 14, corpo);
+    righe.forEach((r, k) => { this.posto(corpo * 1.45); if (!k) this.pdf.testo(this.M + 2, this.y, '-', { corpo, colore: this.C.SCURO }); this.pdf.testo(this.M + 12, this.y, r, { corpo, colore: this.C.SCURO }); this.y += corpo * 1.42; });
+    this.y += 2;
+  }
+  this.y += 5;
+};
 ProspettoPdf.prototype.paragrafo = function (t, { corpo = 9.2, grassetto = false, spazio = 6 } = {}){
   for (const r of pdfDividi(String(t), this.L, corpo, grassetto)) { this.posto(corpo * 1.45); this.pdf.testo(this.M, this.y, r, { corpo, grassetto, colore: this.C.SCURO }); this.y += corpo * 1.42; }
   this.y += spazio;
@@ -18872,7 +18890,8 @@ function pvPdf(x){
   I.sezione({ titolo: 'Servizi e compensi', tabella: { colonne: ['Servizio', 'Ogni quanto', 'Importo', 'All\'anno'], righe: x.voci.map(v => [v.descrizione + (v.servizio && v.servizio !== v.descrizione ? ' (' + v.servizio + ')' : ''), pvPeriodo(v.periodo), fmtEuro(v.importo), fmtEuro(pvAnnuo(v))]),
     piede: ['Totale all\'anno', '', '', fmtEuro(pvTotale(x))] }, nota: 'Importi senza IVA. I servizi «una volta sola» sono compresi nel totale del primo anno.' });
   const iva = cpImpostazioni().iva || 0, tot = pvTotale(x);
-  I.evidenza('Totale all\'anno' + (iva ? ' (IVA ' + iva + '% compresa: ' + fmtEuro(tot + cpPerc(tot, iva)) + ')' : ''), fmtEuro(tot) + ' + IVA');
+  I.evidenza('Totale all\'anno', fmtEuro(tot) + ' + IVA');
+  if (iva) I.paragrafo('Con l\'IVA al ' + iva + '%: ' + fmtEuro(tot + cpPerc(tot, iva)) + ' all\'anno.', { corpo: 8.6, spazio: 8 });
   const note = [];
   if (x.condizioni) note.push(x.condizioni);
   note.push('Le fatture si pagano entro ' + (cpImpostazioni().giorni || 30) + ' giorni' + (S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '') + '.');
@@ -18887,10 +18906,13 @@ function pvLettera(x){
   const cl = pvNome(x) + (c && c.piva ? ', P.IVA ' + c.piva : c && c.cf ? ', codice fiscale ' + c.cf : '') + (c && indirizzoCompleto(c) ? ', ' + indirizzoCompleto(c) : '');
   I.paragrafo('Tra ' + studio + ' (di seguito «lo studio») e ' + cl + ' (di seguito «il cliente») si conviene quanto segue.');
   I.paragrafo('1. Oggetto dell\'incarico', { grassetto: true, spazio: 2 });
-  I.paragrafo('Il cliente affida allo studio, che accetta, i seguenti servizi: ' + x.voci.map(v => v.descrizione.replace(/\.$/, '')).join('; ') + '.');
+  I.paragrafo('Il cliente affida allo studio, che accetta, i seguenti servizi:', { spazio: 3 });
+  I.elenco(x.voci.map(v => v.descrizione.replace(/\.$/, '')));
   I.paragrafo('2. Compensi', { grassetto: true, spazio: 2 });
-  I.paragrafo('Per i servizi il cliente riconosce allo studio i compensi seguenti, oltre all\'IVA: ' + x.voci.map(v => v.descrizione.replace(/\.$/, '') + ' ' + fmtEuro(v.importo) + ' (' + pvPeriodo(v.periodo).toLowerCase() + ')').join('; ') + ', per un totale di ' + fmtEuro(pvTotale(x)) + ' all\'anno. ' +
-    'Le fatture si pagano entro ' + (sc.giorni || 30) + ' giorni' + (S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '') + '. Le prestazioni non comprese si concordano a parte.' + (x.condizioni ? ' ' + x.condizioni : ''));
+  I.paragrafo('Per i servizi il cliente riconosce allo studio i compensi seguenti, oltre all\'IVA:', { spazio: 3 });
+  I.elenco(x.voci.map(v => v.descrizione.replace(/\.$/, '') + ': ' + fmtEuro(v.importo) + ' (' + pvPeriodo(v.periodo).toLowerCase() + ')'));
+  I.paragrafo('Totale: ' + fmtEuro(pvTotale(x)) + ' all\'anno, più IVA. Le fatture si pagano entro ' + (sc.giorni || 30) + ' giorni' + (S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '') + '. Le prestazioni non comprese si concordano a parte.');
+  if (x.condizioni) I.paragrafo(x.condizioni);
   I.paragrafo('3. Durata e recesso', { grassetto: true, spazio: 2 });
   I.paragrafo('L\'incarico decorre dalla data di firma e vale fino a revoca. Ciascuna parte può recedere con comunicazione scritta e un preavviso di 30 giorni; restano dovuti i compensi per l\'attività già svolta.');
   I.paragrafo('4. Impegni del cliente', { grassetto: true, spazio: 2 });

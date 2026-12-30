@@ -40,6 +40,14 @@ sulla pagina). I PDF si salvano nella cartella dello studio, in «Allegati
 avvisi bonari», e si aprono dall'elenco degli avvisi. Se si toglie un PDF o
 si cancella l'avviso, il file resta comunque nella cartella.
 
+PREVENTIVI: PDF PIÙ ORDINATI
+Nel PDF del preventivo e nella lettera d'incarico niente più scritte fuori
+dalla pagina: in alto i dati dello studio vanno su tre righe (ragione
+sociale; indirizzo e P.IVA; recapiti), il totale all'anno è in evidenza e
+l'importo con l'IVA è scritto sotto. Nella lettera d'incarico i servizi e i
+compensi sono in elenco, uno per riga. Le intestazioni lunghe vanno a capo
+anche negli altri PDF.
+
 GINEVRA 2.0: PRONTA ANCHE PER ALTRI STUDI
 - Studio configurabile: in Impostazioni > Studio ci sono nome, ragione
   sociale, P.IVA, indirizzo, recapiti, colore e logo dello studio, uguali
