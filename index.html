@@ -1887,6 +1887,85 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .and-tab{font-size:12.5px}.and-tab th,.and-tab td{padding:5px 6px}
 .and-due{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
 @media (max-width:1000px){.and-due{grid-template-columns:1fr}}
+/* ---------- 730/ISEE, F24, preventivi ---------- */
+.pr-anno{font-size:16px;min-width:64px;text-align:center;display:inline-block}
+.pr-stati{display:flex;flex-wrap:wrap;gap:8px;padding:10px 22px 12px;border-bottom:1px solid var(--riga);align-items:stretch}
+.pr-stato{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 12px;border:1px solid var(--riga);border-radius:10px;background:var(--carta);cursor:pointer;font:inherit;color:inherit;min-width:110px}
+.pr-stato b{font-size:20px;font-variant-numeric:tabular-nums}
+.pr-stato small{color:var(--testo-3);font-size:12px}
+.pr-stato.on{border-color:var(--blu);box-shadow:0 0 0 1px var(--blu) inset}
+div.pr-stato{cursor:default}
+.pr-soldi{margin-left:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;font-size:13px;color:var(--testo-2)}
+.pr-soldi b{color:var(--testo)}
+.pr-tab tr[data-az]{cursor:pointer}
+.pr-tab td .sotto{display:block;font-size:12px;color:var(--testo-3)}
+.pr-doc{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-size:13px}
+.pr-barra{width:60px;height:6px;border-radius:3px;background:var(--riga);overflow:hidden;display:inline-block}
+.pr-barra i{display:block;height:100%;background:var(--verde)}
+.pr-docs{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;max-height:260px;overflow:auto;padding:4px 0}
+.pr-docv{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;padding:3px 0}
+.pr-docv.ok span{color:var(--testo-3);text-decoration:line-through}
+.pr-docv .dic-x{margin-left:auto;opacity:.5}
+.pr-doc-agg{display:flex;gap:6px;margin-top:6px;align-items:center}
+.pr-doc-agg input{flex:1}
+.pr-nota-cal{margin-top:-6px}
+.cp-verde{color:var(--verde);font-weight:700}
+.doc-imp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.doc-imp textarea{width:100%;font-size:13px}
+.f24-board{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;align-items:start}
+.f24-col{background:var(--carta);border:1px solid var(--riga);border-radius:12px;padding:10px;min-height:120px}
+.f24-col h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:13px}
+.f24-col h3 small{color:var(--testo-3);font-weight:400}
+.f24-carta{background:var(--fondo,#fff);border:1px solid var(--riga);border-radius:10px;padding:9px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.f24-carta:hover{border-color:var(--blu)}
+.f24-carta.rit{border-left:3px solid var(--rosso)}
+.f24-descr{font-size:12.5px;color:var(--testo-2)}
+.f24-piede{display:flex;justify-content:space-between;font-size:13px}
+.f24-orig{font-size:11.5px;color:var(--testo-3)}
+.f24-avanti{align-self:flex-start;margin-top:4px}
+.f24-vuota{padding:6px 2px}
+.f24-cifre .pr-stato{min-width:130px}
+.f24-scad{align-items:flex-start}
+.f24-scad b{font-weight:500;font-size:12.5px}
+@media (max-width:1100px){.f24-board{grid-template-columns:1fr 1fr}}
+.pv-voce{display:grid;grid-template-columns:150px 1fr 110px 150px 28px;gap:6px;margin-bottom:6px;align-items:center}
+.pv-totale{margin-top:6px;text-align:right;font-size:14px}
+@media (max-width:760px){.f24-board{grid-template-columns:1fr}.pv-voce{grid-template-columns:1fr 1fr}.pr-docs{grid-template-columns:1fr}.and-cifre{grid-template-columns:1fr 1fr}}
+/* ---------- studio configurabile, licenza ---------- */
+.marchio-studio-logo{height:16px;max-width:60px;object-fit:contain;vertical-align:-3px;margin-right:5px;border-radius:3px}
+.acc-carta:has(.acc-configura){max-width:640px}
+.acc-due{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc-colori,.acc-profili{border:0;padding:0;margin:10px 0}
+.acc-colori legend,.acc-profili legend{font-size:13px;color:var(--testo-2);margin-bottom:6px;padding:0}
+.acc-colori label{display:inline-block;margin-right:8px;cursor:pointer}
+.acc-colori input{position:absolute;opacity:0;pointer-events:none}
+.acc-colori span{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--riga-forte)}
+.acc-colori input:checked+span{box-shadow:0 0 0 2px var(--inchiostro)}
+.acc-colori input:focus-visible+span{outline:2px solid var(--blu);outline-offset:2px}
+.acc-profili{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.acc-profili legend{grid-column:1/-1}
+.acc-profili input{padding:8px 10px;border:1px solid var(--riga-forte);border-radius:8px;background:#fff}
+.imp-colori{display:flex;gap:8px;margin-top:4px}
+.imp-colore{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--riga-forte);padding:0}
+.imp-colore.on{box-shadow:0 0 0 2px var(--inchiostro)}
+.imp-logo{display:flex;align-items:center;gap:8px;margin-top:4px}
+.imp-logo img{height:34px;max-width:120px;object-fit:contain;border:1px solid var(--riga);border-radius:6px;background:#fff;padding:2px}
+.imp-profili{margin-top:14px}
+.imp-profili h3{font-size:14px;margin:0 0 6px}
+.imp-profili h3 small{color:var(--testo-3);font-weight:400}
+.agg-novita{padding-left:20px;line-height:1.6}
+/* ---------- guida ---------- */
+.guida{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+.guida-indice{position:sticky;top:0;display:flex;flex-direction:column;gap:2px}
+.guida-indice a{color:var(--testo-2);text-decoration:none;padding:5px 8px;border-radius:6px;font-size:13.5px}
+.guida-indice a:hover{background:var(--carta);color:var(--inchiostro)}
+.guida-testo{max-width:760px}
+.guida-testo article{margin-bottom:22px}
+.guida-testo h2{font-size:18px;margin-bottom:6px}
+.guida-testo p{margin:0 0 8px;line-height:1.6}
+.guida-assist{border:1px solid var(--riga);border-radius:12px;padding:14px 16px;background:var(--carta)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:760px){.guida{grid-template-columns:1fr}.guida-indice{position:static;flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1934,7 +2013,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.34.0';
+const VERSIONE_APP = '2.0.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2310,7 +2389,7 @@ function dbVuoto(){
     creato: adessoIso(),
     savedAt: null,
     settings: {
-      studio: 'GINEVRA', temaColori: 2,
+      studio: '', temaColori: 2,
       persone: [
         { id: 'p1', nome: 'Commercialista', colore: PALETTE[0] },
         { id: 'p2', nome: 'Consulente del lavoro', colore: PALETTE[1] },
@@ -2336,6 +2415,9 @@ function dbVuoto(){
     onorari: [],
     parcelle: [],
     fascicoli: [],
+    pratiche: [],
+    f24: [],
+    preventivi: [],
     dichiarazioni: [],
     scadenze: scadenzeStandard(),
     scadenzeFatte: {},
@@ -2355,7 +2437,7 @@ function completa(o){ // aggiunge i campi mancanti a dati salvati con versioni p
   if (!Array.isArray(o.settings.persone)) o.settings.persone = base.settings.persone;
   if (!Array.isArray(o.settings.tipi)) o.settings.tipi = base.settings.tipi;
   o.settings.patrono = Object.assign({ nome: '', giorno: '', mese: '' }, o.settings.patrono || {});
-  for (const k of ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'onorari', 'parcelle', 'fascicoli']) if (!Array.isArray(o[k])) o[k] = [];
+  for (const k of ['clienti', 'eventi', 'richieste', 'avvisi', 'dichiarazioni', 'onorari', 'parcelle', 'fascicoli', 'pratiche', 'f24', 'preventivi']) if (!Array.isArray(o[k])) o[k] = [];
   for (const x of o.fascicoli) { if (!Array.isArray(x.controlli)) x.controlli = []; if (!x.documento || typeof x.documento !== 'object') x.documento = { tipo: '', numero: '', scadenza: '' }; }
   for (const a of o.avvisi) if (!Array.isArray(a.rate)) a.rate = [];
   for (const p of o.parcelle) { if (!Array.isArray(p.voci)) p.voci = []; if (!Array.isArray(p.incassi)) p.incassi = []; }
@@ -2432,6 +2514,7 @@ async function idbScrivi(k, v){
 let erroreSpazio = false;
 function salva(){
   if (!db || !studio.utente) return;
+  if (licenzaBloccata()) { avvisaLicenzaBloccata(); return; }
   numeroSalvataggio++;
   db.savedAt = adessoIso();
   db.rev = (+db.rev || 0) + 1;   // a parità di orario (stesso millesimo) decide il numero di salvataggio
@@ -2480,7 +2563,7 @@ function importaBackup(file){
     const avBackup = (o.avvisi || []).filter(mie), idAv = new Set(avBackup.map(a => a.id));
     o.avvisi = avBackup.concat(db.avvisi.filter(a => !idAv.has(a.id)));
     /* e per onorari pattuiti e parcelle */
-    for (const k of ['onorari', 'parcelle', 'fascicoli']) { const dalB = (o[k] || []).filter(mie), idB = new Set(dalB.map(x => x.id)); o[k] = dalB.concat((db[k] || []).filter(x => !idB.has(x.id))); }
+    for (const k of ['onorari', 'parcelle', 'fascicoli', 'pratiche', 'f24', 'preventivi']) { const dalB = (o[k] || []).filter(mie), idB = new Set(dalB.map(x => x.id)); o[k] = dalB.concat((db[k] || []).filter(x => !idB.has(x.id))); }
     for (const k of ['condivisiVisti', 'sessione', 'utente']) delete o[k];
     db = completa(o);
     salva(); render();
@@ -2968,12 +3051,13 @@ const emailValida = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 /* ---------- utenti ---------- */
 function utentiCompleti(o){
+  if (o && Array.isArray(o.profili)) applicaProfili(o.profili);   // i profili scelti dallo studio (se non ci sono, quelli di sempre)
   const lista = o && Array.isArray(o.utenti) ? o.utenti : [];
   return UTENTI_STUDIO.map(b => Object.assign({ email: '', sale: '', hash: '', iter: ITERAZIONI, saleRec: '', hashRec: '', aggiornato: '' },
     lista.find(x => x && x.id === b.id) || {}, { id: b.id, nome: b.nome, admin: !!b.admin }));
 }
-const testoUtenti = lista => JSON.stringify({ tipo: 'gestionale-studio-utenti', versione: 1, utenti: lista }, null, 1);
-function ricordaUtenti(){ try { localStorage.setItem(CHIAVE_UTENTI, JSON.stringify({ cartella: studio.nomeCartella, utenti: studio.utenti })); } catch (e) {} }
+const testoUtenti = lista => JSON.stringify({ tipo: 'gestionale-studio-utenti', versione: 1, profili: profiliAttuali(), utenti: lista }, null, 1);
+function ricordaUtenti(){ try { localStorage.setItem(CHIAVE_UTENTI, JSON.stringify({ cartella: studio.nomeCartella, profili: profiliAttuali(), utenti: studio.utenti })); } catch (e) {} }
 function utentiInCache(){ try { const o = JSON.parse(localStorage.getItem(CHIAVE_UTENTI) || 'null'); return o ? utentiCompleti(o) : null; } catch (e) { return null; } }
 async function leggiUtenti(){
   const r = await archivio.leggi(FILE_UTENTI);
@@ -2982,6 +3066,7 @@ async function leggiUtenti(){
   try { o = JSON.parse(r.testo); } catch (e) { throw new Error('Il file utenti.json della cartella è rovinato.'); }
   studio.utenti = utentiCompleti(o);
   ricordaUtenti();
+  try { await leggiStudioInfo(); } catch (e) {}
   return studio.utenti;
 }
 /* rilegge il file, cambia un solo profilo e lo riscrive (le scritture sono rare: niente conflitti pratici) */
@@ -3042,12 +3127,13 @@ function tempoVersione(){
   if (t <= cs.ultimoT) t = new Date(Date.parse(cs.ultimoT) + 1).toISOString();
   return (cs.ultimoT = t);
 }
-const listeCondivisibili = () => [['evento', db.eventi], ['richiesta', db.richieste], ['cliente', db.clienti], ['avviso', db.avvisi], ['onorario', db.onorari], ['parcella', db.parcelle], ['fascicolo', db.fascicoli]];
-const TIPI_CONDIVISIBILI = ['evento', 'richiesta', 'cliente', 'avviso', 'onorario', 'parcella', 'fascicolo'];
+const listeCondivisibili = () => [['evento', db.eventi], ['richiesta', db.richieste], ['cliente', db.clienti], ['avviso', db.avvisi], ['onorario', db.onorari], ['parcella', db.parcelle], ['fascicolo', db.fascicoli], ['pratica', db.pratiche || (db.pratiche = [])], ['f24', db.f24 || (db.f24 = [])], ['preventivo', db.preventivi || (db.preventivi = [])]];
+const TIPI_CONDIVISIBILI = ['evento', 'richiesta', 'cliente', 'avviso', 'onorario', 'parcella', 'fascicolo', 'pratica', 'f24', 'preventivo'];
 /* clienti, avvisi bonari, onorari pattuiti e parcelle sono comuni a tutto lo studio: ognuno li vede, li modifica e li può eliminare */
-const TIPI_COMUNI = ['cliente', 'avviso', 'onorario', 'parcella', 'fascicolo'];
-const listaDelTipo = tipo => ({ evento: db.eventi, richiesta: db.richieste, cliente: db.clienti, avviso: db.avvisi, onorario: db.onorari, parcella: db.parcelle, fascicolo: db.fascicoli })[tipo];
-const titoloVoce = x => !x ? '' : Array.isArray(x.controlli) && 'rischio' in x ? 'di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') : x.numero && x.anno && Array.isArray(x.voci) ? 'n. ' + x.numero + '/' + x.anno + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') :
+const TIPI_COMUNI = ['cliente', 'avviso', 'onorario', 'parcella', 'fascicolo', 'pratica', 'f24', 'preventivo'];
+const listaDelTipo = tipo => ({ evento: db.eventi, richiesta: db.richieste, cliente: db.clienti, avviso: db.avvisi, onorario: db.onorari, parcella: db.parcelle, fascicolo: db.fascicoli, pratica: db.pratiche, f24: db.f24, preventivo: db.preventivi })[tipo];
+const titoloVoce = x => !x ? '' : x.campagna && x.servizio ? x.servizio + ' ' + x.campagna + ' di ' + (nomeCliente(x.clienteId) || x.nome || 'cliente non indicato') :
+  x.f24 ? 'F24 di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') + (x.scadenza ? ' del ' + fmtBreve(x.scadenza) : '') : x.preventivo ? 'n. ' + x.numero + '/' + x.anno + ' per ' + (nomeCliente(x.clienteId) || x.nome || 'cliente non indicato') : Array.isArray(x.controlli) && 'rischio' in x ? 'di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') : x.numero && x.anno && Array.isArray(x.voci) ? 'n. ' + x.numero + '/' + x.anno + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') :
   x.periodo != null && x.dal ? (x.servizio || x.descrizione || 'onorario') + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato') : (x.titolo || x.nome || (x.codiceAtto ? 'n. ' + x.codiceAtto + ' di ' + (nomeCliente(x.clienteId) || 'ditta non indicata') : ''));
 /* restano privati solo i clienti e gli avvisi dei dati di esempio (tranne nella prova online, dove servono a far vedere la condivisione) */
 const voceComune = c => !!c && (!c.demo || PROVA);
@@ -3055,7 +3141,7 @@ const clienteComune = voceComune;
 const altriUtenti = proprietario => UTENTI_STUDIO.map(u => u.id).filter(id => id !== proprietario);
 function condividiClienti(){
   const me = studio.utente;
-  for (const c of db.clienti.concat(db.avvisi || [], db.onorari || [], db.parcelle || [], db.fascicoli || [])) {
+  for (const c of db.clienti.concat(db.avvisi || [], db.onorari || [], db.parcelle || [], db.fascicoli || [], db.pratiche || [], db.f24 || [], db.preventivi || [])) {
     if (!voceComune(c)) continue;
     const altri = altriUtenti(c.proprietario || me);
     if (!Array.isArray(c.condivisoCon) || c.condivisoCon.length !== altri.length || altri.some(id => !c.condivisoCon.includes(id))) c.condivisoCon = altri;
@@ -3159,7 +3245,7 @@ function applicaCondivisi(){
 }
 /* un cliente eliminato da un collega: le proprie voci restano, senza cliente collegato */
 function scollegaCliente(id){
-  for (const l of [db.richieste, db.eventi, db.avvisi, db.onorari, db.parcelle, db.fascicoli]) for (const x of l || []) if (x.clienteId === id && !diAltri(x)) x.clienteId = '';
+  for (const l of [db.richieste, db.eventi, db.avvisi, db.onorari, db.parcelle, db.fascicoli, db.pratiche, db.f24, db.preventivi]) for (const x of l || []) if (x.clienteId === id && !diAltri(x)) x.clienteId = '';
 }
 function registraEsterni(o){
   if (!o) return;
@@ -3203,7 +3289,7 @@ function testoCondivisi(){
 function datiPrivati(){
   const me = studio.utente, visti = {};
   for (const [, lista] of listeCondivisibili()) for (const x of lista) if (diAltri(x)) visti[x.id] = x.agg || '';
-  return Object.assign({}, db, { utente: me, sessione: studio.sessione, condivisiVisti: visti, eventi: db.eventi.filter(x => !diAltri(x)), richieste: db.richieste.filter(x => !diAltri(x)), clienti: db.clienti.filter(x => !diAltri(x)), avvisi: db.avvisi.filter(x => !diAltri(x)), onorari: db.onorari.filter(x => !diAltri(x)), parcelle: db.parcelle.filter(x => !diAltri(x)), fascicoli: db.fascicoli.filter(x => !diAltri(x)) });
+  return Object.assign({}, db, { utente: me, sessione: studio.sessione, condivisiVisti: visti, eventi: db.eventi.filter(x => !diAltri(x)), richieste: db.richieste.filter(x => !diAltri(x)), clienti: db.clienti.filter(x => !diAltri(x)), avvisi: db.avvisi.filter(x => !diAltri(x)), onorari: db.onorari.filter(x => !diAltri(x)), parcelle: db.parcelle.filter(x => !diAltri(x)), fascicoli: db.fascicoli.filter(x => !diAltri(x)), pratiche: db.pratiche.filter(x => !diAltri(x)), f24: db.f24.filter(x => !diAltri(x)), preventivi: db.preventivi.filter(x => !diAltri(x)) });
 }
 
 /* ---------- salvataggio nella cartella ---------- */
@@ -3265,7 +3351,7 @@ function leggiCache(id){
 }
 function scriviCache(){
   if (!studio.utente || !db) return true;
-  try { localStorage.setItem(chiaveCache(studio.utente), JSON.stringify(db)); localStorage.setItem(CHIAVE_NOME, db.settings.studio || ''); return true; }
+  try { localStorage.setItem(chiaveCache(studio.utente), JSON.stringify(db)); localStorage.setItem(CHIAVE_NOME, studioNome()); return true; }
   catch (e) { return false; }
 }
 
@@ -3320,11 +3406,13 @@ function avvisaNovita(lista){
     if (x.tipo === 'parcella') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato la fattura ', modificato: ' ha aggiornato la fattura ', eliminato: ' ha eliminato la fattura ', tolto: ' ha tolto la fattura ' })[x.cosa] + x.titolo);
     if (x.tipo === 'onorario') return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto il compenso pattuito ', modificato: ' ha modificato il compenso pattuito ', eliminato: ' ha eliminato il compenso pattuito ', tolto: ' ha tolto il compenso pattuito ' })[x.cosa] + x.titolo);
     if (x.tipo === 'avviso') return toast(nomeUtente(x.da) + ({ nuovo: ' ha registrato l\'avviso bonario ', modificato: ' ha aggiornato l\'avviso bonario ', eliminato: ' ha eliminato l\'avviso bonario ', tolto: ' ha tolto l\'avviso bonario ' })[x.cosa] + x.titolo);
+    const NUOVI = { pratica: ['la pratica', 'pratiche'], f24: ['l\'F24', 'F24'], preventivo: ['il preventivo', 'preventivi'] };
+    if (NUOVI[x.tipo]) return toast(nomeUtente(x.da) + ({ nuovo: ' ha aggiunto ', modificato: ' ha aggiornato ', eliminato: ' ha eliminato ', tolto: ' ha tolto ' })[x.cosa] + NUOVI[x.tipo][0] + ' ' + x.titolo);
     const cosa = x.tipo === 'evento' ? 'l\'impegno' : 'la richiesta';
     return toast(nomeUtente(x.da) + ({ nuovo: ' ha condiviso con te ', modificato: ' ha modificato ', eliminato: ' ha eliminato ', tolto: ' non condivide più con te ' })[x.cosa] + cosa + ' «' + x.titolo + '»');
   }
   const conta = (tipo, uno, tanti) => { const k = n.filter(x => x.tipo === tipo).length; return k ? k + ' ' + (k === 1 ? uno : tanti) : ''; };
-  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'fattura', 'fatture'), conta('onorario', 'compenso pattuito', 'compensi pattuiti'), conta('fascicolo', 'fascicolo antiriciclaggio', 'fascicoli antiriciclaggio'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste')].filter(Boolean);
+  const parti = [conta('cliente', 'cliente', 'clienti'), conta('avviso', 'avviso bonario', 'avvisi bonari'), conta('parcella', 'fattura', 'fatture'), conta('onorario', 'compenso pattuito', 'compensi pattuiti'), conta('fascicolo', 'fascicolo antiriciclaggio', 'fascicoli antiriciclaggio'), conta('evento', 'impegno', 'impegni'), conta('richiesta', 'richiesta', 'richieste'), conta('pratica', 'pratica 730/ISEE', 'pratiche 730/ISEE'), conta('f24', 'F24', 'F24'), conta('preventivo', 'preventivo', 'preventivi')].filter(Boolean);
   toast('Novità da ' + chi + ': ' + elencoNomi(parti) + ' (nuovi, modificati o eliminati).');
 }
 let controlloInCorso = false;
@@ -3351,7 +3439,7 @@ async function controllaStudio(){
   } catch (e) { console.warn('Controllo della cartella non riuscito', e); }
   finally { controlloInCorso = false; }
 }
-function avviaControlli(){ fermaControlli(); studio.timerControllo = setInterval(controllaStudio, CONTROLLO_MS); }
+function avviaControlli(){ fermaControlli(); studio.timerControllo = setInterval(controllaStudio, CONTROLLO_MS); setTimeout(() => { assicuraStudioInfo(); cercaAggiornamento(); }, 4000); }
 function fermaControlli(){ clearInterval(studio.timerControllo); studio.timerControllo = null; }
 
 /* ---------- etichette «condiviso» ---------- */
@@ -3398,7 +3486,7 @@ const tracce = { impronte: new Map(), pronto: false };
 const GIORNI_ELIMINATI = 120;
 const CARTELLA_CONFLITTI = 'Conflitti risolti';
 const BLOCCHI_PROFILO = ['settings', 'scadenzeFatte', 'note', 'pf.corrente', 'paghe.corrente', 'imu.corrente', 'imu.aliquote', 'ravv.corrente'];
-const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'onorari', 'parcelle', 'fascicoli', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu', 'ravv'];
+const RACCOLTE_PROFILO = ['clienti', 'eventi', 'richieste', 'avvisi', 'onorari', 'parcelle', 'fascicoli', 'dichiarazioni', 'scadenze', 'pf', 'paghe', 'imu', 'ravv', 'pratiche', 'f24', 'preventivi'];
 const CALCOLI_SALVATI = ['pf', 'paghe', 'imu', 'ravv'];   // raccolte che sono {corrente, salvate}: si uniscono le salvate
 
 const listaProfilo = (d, nome) => CALCOLI_SALVATI.includes(nome) ? (d[nome] && Array.isArray(d[nome].salvate) ? d[nome].salvate : null) : (Array.isArray(d[nome]) ? d[nome] : null);
@@ -3547,11 +3635,12 @@ async function uniscicConflittiOneDrive(){
 let vistaAccesso = 'login', datiAccesso = {};
 const LOGO_STUDIO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".5" y=".5" width="31" height="31" rx="7" fill="#fff" stroke="#DCCFC4"/><path d="M23.9 9.2A10.4 10.4 0 1 0 26.4 16.6" fill="none" stroke="#7B1E2E" stroke-width="5" stroke-linecap="round"/><path d="M26.4 16.6H17.6" fill="none" stroke="#C25B6B" stroke-width="5" stroke-linecap="round"/></svg>';
 const PROVA_PASSWORD = 'prova1';
-function nomeStudioRicordato(){ try { return localStorage.getItem(CHIAVE_NOME) || 'GINEVRA'; } catch (e) { return 'GINEVRA'; } }
+function nomeStudioRicordato(){ try { return (sinfo.dati && sinfo.dati.nome) || localStorage.getItem(CHIAVE_NOME) || 'Il gestionale dello studio'; } catch (e) { return 'Il gestionale dello studio'; } }
 function ultimaEmail(){ try { return localStorage.getItem(CHIAVE_EMAIL) || ''; } catch (e) { return ''; } }
 
 function mostraAccesso(vista, dati){
   vistaAccesso = vista; datiAccesso = dati || {};
+  try { applicaAspetto(); } catch (e) { /* all'avvio, prima che sia pronto tutto il programma */ }
   $('#app').hidden = true;
   const el = $('#accesso');
   el.hidden = false;
@@ -3603,6 +3692,8 @@ function htmlVistaAccesso(){
       '<div class="acc-bottoni"><button class="btn' + (sospetta ? '' : ' primario') + ' acc-grande" data-acc="prepara-cartella"' + (sospetta ? '' : ' autofocus') + '>Prepara la cartella «' + esc(studio.nomeCartella) + '»</button>' +
       '<button class="btn' + (sospetta ? ' primario acc-grande' : '') + '" data-acc="scegli-cartella"' + (sospetta ? ' autofocus' : '') + '>Scegli un\'altra cartella</button></div>';
   }
+  if (v === 'configura') return htmlConfigura(d);
+  if (v === 'chiave') return htmlVistaChiave(d);
   if (v === 'login') {
     const email = d.email || ultimaEmail(), mancano = profiliSenzaPassword();
     return '<h1>Accedi</h1><p class="acc-testo">Entra con la tua email e la tua password.</p>' +
@@ -3629,7 +3720,7 @@ function htmlVistaAccesso(){
       '<div class="acc-link"><button data-acc="vai-login">Ho già la password</button></div>';
   }
   if (v === 'recupero') return '<h1>Password dimenticata</h1>' +
-    '<p class="acc-testo">Scrivi la tua email e il codice di recupero che hai annotato al primo accesso, poi scegli una nuova password. Se non hai il codice, chiedi a Francesco di reimpostare la tua password dalle Impostazioni.</p>' +
+    '<p class="acc-testo">Scrivi la tua email e il codice di recupero che hai annotato al primo accesso, poi scegli una nuova password. Se non hai il codice, chiedi a ' + esc(nomeAdmin()) + ' di reimpostare la tua password dalle Impostazioni.</p>' +
     '<form class="acc-form" data-form="recupero" novalidate>' +
     campoAcc('Email', 'name="email" type="email" autocomplete="username" spellcheck="false" value="' + esc(ultimaEmail()) + '" autofocus') +
     campoAcc('Codice di recupero', 'name="codice" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" class="acc-codice-in"') +
@@ -3671,7 +3762,7 @@ function attivaAccesso(){
     else if (a === 'vai-cartella') mostraAccesso('cartella');
     else if (a === 'entra-microsoft') { b.disabled = true; b.textContent = 'Apro la pagina di Microsoft…'; entraMicrosoft(false); }
     else if (a === 'esci-microsoft') { esciMicrosoft(); mostraAccesso('microsoft'); }
-    else if (a === 'entra-dopo-codice') { b.disabled = true; entraCome(datiAccesso.id, { migra: !!datiAccesso.porta }); }
+    else if (a === 'entra-dopo-codice') { b.disabled = true; entraCome(datiAccesso.id, { migra: !!datiAccesso.porta, password: datiAccesso.password }); }
     else if (a === 'mostra-pw') {
       const i = b.parentNode.querySelector('input'), vedi = i.type === 'password';
       i.type = vedi ? 'text' : 'password'; b.textContent = vedi ? 'Nascondi' : 'Mostra'; b.setAttribute('aria-label', vedi ? 'Nascondi la password' : 'Mostra la password'); i.focus();
@@ -3698,6 +3789,8 @@ function attivaAccesso(){
     if (f.dataset.form === 'login') accedi(f);
     else if (f.dataset.form === 'primo') primoAccesso(f);
     else if (f.dataset.form === 'recupero') recuperaPassword(f);
+    else if (f.dataset.form === 'configura') configuraStudio(f);
+    else if (f.dataset.form === 'chiave') cifInserisciChiave(f);
   });
   el.addEventListener('change', e => {
     if (e.target.name !== 'chi') return;
@@ -3751,10 +3844,10 @@ function cartellaTrascinata(e){
 async function preparaCartella(){
   try {
     if (!(await permessoCartella(true))) throw new Error('manca il permesso del browser');
-    if (!(await archivio.leggi(FILE_UTENTI))) await archivio.scrivi(FILE_UTENTI, testoUtenti(utentiCompleti({})));
+    if (!(await archivio.leggi(FILE_UTENTI))) return mostraAccesso('configura', {});   // studio nuovo: prima il nome, i dati e i profili
     await leggiUtenti();
     await idbScrivi('cartellaStudio', studio.cartella);
-    await vaiPrimoAccesso({ scelto: 'francesco' });
+    await vaiPrimoAccesso({ scelto: (UTENTI_STUDIO[0] || {}).id });
   } catch (e) { mostraAccesso('prepara', Object.assign({}, datiAccesso, { errore: 'Non riesco a scrivere nella cartella: ' + (e.message || 'errore sconosciuto') + '.' })); }
 }
 async function anteprimaPrecedente(){
@@ -3783,10 +3876,10 @@ async function accedi(f){
   if (fuoriLinea) utenti = utentiInCache();
   if (!utenti) return erroreAccesso(f, permesso ? 'Nella cartella «' + studio.nomeCartella + '» non trovo i dati dello studio: è irraggiungibile o è stata spostata? Puoi sceglierla di nuovo con «Cambia cartella».' : 'Senza il permesso del browser non posso aprire la cartella dello studio.');
   const u = utenti.find(x => x.email && x.email.toLowerCase() === email);
-  if (!u || !(await passwordGiusta(pw, u))) { aggiornaLinkAccesso(); return erroreAccesso(f, 'Email o password non corrette.' + (profiliSenzaPassword().length ? ' Se è la prima volta, usa «Primo accesso».' : '')); }
+  if (!u || !(await passwordGiusta(pw, u))) { aggiornaLinkAccesso(); registraAccesso('fallito', null, email); return erroreAccesso(f, 'Email o password non corrette.' + (profiliSenzaPassword().length ? ' Se è la prima volta, usa «Primo accesso».' : '')); }
   try { localStorage.setItem(CHIAVE_EMAIL, email); } catch (e) {}
   if (ONLINE) ricordaProfilo(f.ricorda && f.ricorda.checked ? u.id : null);
-  await entraCome(u.id, { fuoriLinea });
+  await entraCome(u.id, { fuoriLinea, password: pw });
 }
 async function primoAccesso(f){
   const scelta = $('[name=chi]:checked', f), email = f.email.value.trim().toLowerCase(), pw = f.password.value;
@@ -3807,7 +3900,7 @@ async function primoAccesso(f){
       Object.assign(u, { email, sale: imp.sale, hash: imp.hash, iter: imp.iter, saleRec: rec.sale, hashRec: rec.hash });
     });
     try { localStorage.setItem(CHIAVE_EMAIL, email); } catch (e) {}
-    mostraAccesso('codice', { codice, id: scelta.value, porta: !!(f.porta && f.porta.checked) });
+    mostraAccesso('codice', { codice, id: scelta.value, porta: !!(f.porta && f.porta.checked), password: pw });
   } catch (e) {
     erroreAccesso(f, e.message === 'già attivo' ? 'Questo profilo ha già una password: entra con «Ho già la password».' : 'Non riesco a salvare nella cartella: ' + e.message);
   }
@@ -3826,12 +3919,13 @@ async function recuperaPassword(f){
     if (!u || !(await codiceGiusto(f.codice.value, u))) return erroreAccesso(f, 'Email o codice di recupero non corretti.');
     const imp = await nuovaImpronta(pw), codice = nuovoCodiceRecupero(), rec = await nuovaImpronta(normCodice(codice));
     await aggiornaUtente(u.id, x => Object.assign(x, { sale: imp.sale, hash: imp.hash, iter: imp.iter, saleRec: rec.sale, hashRec: rec.hash }));
-    mostraAccesso('codice', { codice, id: u.id });
+    mostraAccesso('codice', { codice, id: u.id, password: pw });
   } catch (e) { erroreAccesso(f, 'Non riesco a salvare nella cartella: ' + e.message); }
 }
 
 /* ---------- entrata e uscita ---------- */
 async function entraCome(id, opz = {}){
+  if (!(await cifSblocca(id, opz.password))) return;   // dati cifrati: serve la chiave dello studio
   mostraAccesso('attesa', { testo: 'Apro i dati di ' + nomeUtente(id) + '…' });
   Object.assign(studio, { utente: id, sessione: uid(), errore: null, avvisatoAltroPc: false, modDati: 0, ultimaScrittura: null });
   azzeraCondivisione();
@@ -3875,6 +3969,7 @@ async function entraCome(id, opz = {}){
   render();
   salva();
   avviaControlli();
+  registraAccesso('entrata');
   controllaVersione();
   setTimeout(() => copiaDelGiorno(), 2000);
   if (migrati) toast('Ho portato nel tuo profilo i dati della versione precedente: ' + riassuntoDati(db) + '.');
@@ -3910,7 +4005,8 @@ async function esci(){
   cont.aperta = null; cont.elenco = null; cont.errore = '';
   const email = (utenteCorrente() || {}).email || '';
   if (ONLINE) ricordaProfilo(null);
-  studio.utente = null; db = null;
+  try { await registraAccesso('uscita'); } catch (e) {}
+  studio.utente = null; db = null; cif.chiave = null;
   azzeraCondivisione();
   $('#pagina').innerHTML = ''; $('#avvisi').innerHTML = ''; $('#toasts').innerHTML = '';
   $('#cerca').value = ''; $('#cercaRisultati').hidden = true;
@@ -4017,6 +4113,7 @@ function apriCambiaAccesso(){
       if (altro) return err('Questa email è già usata da ' + altro.nome + '.');
       const imp = pw ? await nuovaImpronta(pw) : null;
       await aggiornaUtente(io.id, x => { x.email = email; if (imp) Object.assign(x, { sale: imp.sale, hash: imp.hash, iter: imp.iter }); });
+      if (imp && cif.chiave) { try { await cifLegaAPassword(io.id, pw); } catch (x) { console.warn(x); } }   // la chiave dello studio segue la nuova password
       try { localStorage.setItem(CHIAVE_EMAIL, email); } catch (x) {}
       await chiudiFinestra(true);
       $('#utenteBox').dataset.u = ''; aggiornaStatoSalvataggio(); render();
@@ -4097,6 +4194,8 @@ function confrontaVersioni(a, b){
 }
 async function cartellaProgramma(crea){
   if (PROVA || !studio.cartella) return null;
+  const inUso = await cartellaInUso();   // il programma aperto dalla cartella dello studio: si aggiorna quello
+  if (inUso) return inUso;
   try { return await studio.cartella.getDirectoryHandle(CARTELLA_PROGRAMMA, { create: !!crea }); }
   catch (e) { if (e && (e.name === 'NotFoundError' || e.name === 'TypeMismatchError') && !crea) return null; throw e; }
 }
@@ -4298,7 +4397,9 @@ async function faiCopia(){
     if (!sorgenti.length) throw Object.assign(new Error('Nella cartella dello studio non ho trovato i file dei dati.'), { tipo: 'vuota' });
     const dir = await copie.cartella.getDirectoryHandle('Copia ' + giorno, { create: true });
     let byte = 0;
-    for (const f of sorgenti) {
+    for (const f0 of sorgenti) {
+      let f = f0;   // i file cifrati, se c'è la chiave, nella copia vanno in chiaro: senza chiave i dati non si perdono
+      if (cif.chiave && f0.size < 60e6) { try { const t = await f0.text(); if (eCifrato(t)) f = new File([await cifDecifra(t)], f0.name, { type: 'application/json' }); } catch (e) { f = f0; } }
       const fh = await scriviFileCopia(dir, f.name, f);
       const scritto = await fh.getFile();
       if (scritto.size !== f.size) throw Object.assign(new Error('Il file ' + f.name + ' non è stato copiato per intero.'), { tipo: 'incompleta' });
@@ -5016,6 +5117,10 @@ const ICONE = {
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
   strumenti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="1.8"/><path d="M9 7.5V5.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v1.9"/><path d="M3.5 12.5h17"/><path d="M10.5 11v3h3v-3"/></svg>',
   freccia: '<svg class="freccia" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
+  pratiche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v12.4a.6.6 0 0 1-.6.6H7a.6.6 0 0 1-.6-.6V4.1a.6.6 0 0 1 .6-.6z"/><path d="M14 3.5V7.5h4"/><path d="M9.3 13.6l1.8 1.8 3.6-3.8"/></svg>',
+  f24: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1.6"/><path d="M3.5 9.5h17M7 13h4M7 16h6M15.5 13.5h2"/></svg>',
+  preventivi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h8l3.8 3.8V20a.5.5 0 0 1-.5.5H6.6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M9 11h6M9 14h4"/><path d="M13.5 20.5l1-3 4.5-4.5 2 2-4.5 4.5z"/></svg>',
+  guida: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.6v.2"/></svg>',
   storico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9H8"/><path d="M12 7.5V12l3 2"/></svg>',
   impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
   cerca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
@@ -5186,7 +5291,7 @@ function renderAvvisi(){
     el.innerHTML = '<div class="avviso-alto prova"><span><b>Versione di prova.</b><span class="no-tel"> Tre profili di esempio che condividono gli stessi dati di prova in questo browser: esci e rientra come un collega per vedere le cose condivise. Per lavorare con i clienti veri usa il programma installato sul computer.</span><span class="solo-tel-in"> Dati di esempio, solo in questo browser.</span></span></div>';
     return;
   }
-  let h = htmlAvvisoVersione() + htmlAvvisoCopie();
+  let h = htmlAvvisoLicenza() + htmlAvvisoVersione() + htmlAvvisoAggiornamento() + htmlAvvisoCopie();
   if (studio.errore) {
     h += '<div class="avviso-alto rosso"><span>' + esc(studio.errore.testo) + '</span><span class="spazio"></span><button class="btn piccolo' + (studio.errore.tipo === 'permesso' ? ' primario' : '') + '" data-az="riprova-cartella">' + (studio.errore.tipo === 'permesso' ? (ONLINE ? 'Rientra con Microsoft' : 'Dai il permesso') : 'Riprova ora') + '</button></div>';
   } else if (erroreSpazio) {
@@ -5197,8 +5302,8 @@ function renderAvvisi(){
 
 /* ---------- barra laterale ---------- */
 function renderBarra(){
-  $('#marchioStudio').textContent = db.settings.studio || 'Studio';
-  document.title = NOME_APP + ' · ' + (db.settings.studio || 'Studio');
+  $('#marchioStudio').innerHTML = htmlMarchioStudio();
+  document.title = NOME_APP + ' · ' + studioNome();
   const aperte = richiesteAperte(), ritardo = aperte.filter(inRitardo).length;
   const voci = [
     ['oggi', 'Oggi', ''],
@@ -5209,7 +5314,10 @@ function renderBarra(){
     ['avvisi', 'Avvisi bonari', contaAvvisiMenu()],
     ['scadenze', 'Scadenze', ''],
     ['dichiarazioni', 'Dichiarazioni', contaDichiarazioniMenu()],
+    ['pratiche', '730, ISEE e IMU', contaPraticheMenu()],
+    ['f24', 'F24 del mese', contaF24Menu()],
     ['compensi', 'Compensi', contaCompensiMenu()],
+    ['preventivi', 'Preventivi', ''],
     ...(ANTIRICICLAGGIO_ATTIVO ? [['antiriciclaggio', 'Antiriciclaggio', contaAntiriciclaggioMenu()]] : []),
     ['redditi', 'REDDITI PF', ''],
     ['buste', 'BUSTE PAGA', ''],
@@ -5218,6 +5326,7 @@ function renderBarra(){
     ['ravvedimento', 'RAVVEDIMENTO', ''],
     ['contabilita', 'CONTABILITÀ', ''],
     ['storico', 'Storico e cestino', ''],
+    ['guida', 'Guida e assistenza', ''],
     ['impostazioni', 'Impostazioni', '']
   ];
   const attiva = paginaMenu();
@@ -6862,7 +6971,7 @@ function renderImpostazioni(pag){
     : '<div class="stato-file"><span>I tuoi dati sono nella cartella dello studio <b>«' + esc(studio.nomeCartella) + '»</b>' + (ONLINE ? ' su OneDrive' : '') + ', nel file <b>' + esc(fileDati(studio.utente)) + '</b>' + (studio.ultimaScrittura ? '; ultimo salvataggio alle ' + pad(studio.ultimaScrittura.getHours()) + ':' + pad(studio.ultimaScrittura.getMinutes()) : '') + '.</span></div>';
   pag.innerHTML = '<div class="pag-testa"><h1>Impostazioni</h1></div><div class="pag-corpo"><div class="imp">' +
     htmlSezioneUtenti() +
-    '<section><h2>Studio</h2><p class="sotto">Il nome compare in alto a sinistra e nel titolo della finestra.</p><input type="text" data-imp="studio" value="' + esc(s.studio) + '" style="width:340px" aria-label="Nome dello studio"></section>' +
+    htmlSezioneStudio() + htmlSezioneLicenza() + htmlSezionePrivacy() +
     '<section><h2>Persone dello studio</h2><p class="sotto">Ogni impegno e ogni richiesta si assegna a una persona; il colore la distingue nel calendario.</p>' + righe(s.persone, 'persona') + '<button class="btn piccolo" data-az="agg-voce" data-tipo="persona">Aggiungi persona</button></section>' +
     '<section><h2>Tipi di impegno</h2><p class="sotto">Usati per classificare gli impegni; dal calendario puoi colorare per tipo invece che per persona.</p>' + righe(s.tipi, 'tipo') + '<button class="btn piccolo" data-az="agg-voce" data-tipo="tipo">Aggiungi tipo</button></section>' +
     '<section><h2>Calendario</h2><p class="sotto">Le ore fuori dall\'orario di lavoro restano visibili ma più chiare.</p>' +
@@ -6876,7 +6985,7 @@ function renderImpostazioni(pag){
         Array.from({ length: 16 }, (_, i) => '<option value="' + i + '"' + (+s.promemoriaAvvisi === i ? ' selected' : '') + '>' + (i === 0 ? 'Nessun promemoria' : i === 1 ? '1 giorno prima' : i + ' giorni prima') + '</option>').join('') +
       '</select></label></div></section>' +
     htmlSezioneMessaggi() +
-    htmlSezioneCompensi() + htmlSezioneSolleciti() +
+    htmlSezioneCompensi() + htmlSezioneSolleciti() + htmlSezioneDocumenti() +
     htmlSezioneProgramma() +
     '<section><h2>Cartella dello studio e backup</h2><p class="sotto">' + (ONLINE ? 'Ognuno ha il suo file di dati nella cartella dello studio su OneDrive, più una copia di sicurezza su questo telefono. La copia di sicurezza di tutto lo studio la fa ogni giorno il computer dello studio; da qui puoi scaricare un backup dei soli dati tuoi.' : 'Ognuno ha il suo file di dati nella cartella dello studio, più una copia di sicurezza su questo computer. Per un backup di tutto lo studio c\'è la copia di sicurezza automatica qui sotto (oppure copia l\'intera cartella, per esempio su una chiavetta); da qui puoi scaricare un backup dei soli dati tuoi.') + '</p>' + fileBox +
       (PROVA ? '' : '<div class="azioni-dati"><button class="btn" data-az="esporta">Scarica un backup dei tuoi dati</button><button class="btn" data-az="importa">Ripristina da un backup</button><input type="file" id="inputImporta" accept=".json,application/json" hidden>' + (ONLINE ? '' : '<button class="btn-testo" data-az="cambia-cartella">Cambia cartella dello studio</button>') + '</div>') +
@@ -9038,7 +9147,7 @@ function pfHtmlProspetto(sim, R){
   const g = k => R.f24.filter(x => x.gruppo === k);
   const voce = (l, v, cls) => '<div class="' + (cls || '') + '"><dt>' + esc(l) + '</dt><dd class="num">' + pfEuro(v) + '</dd></div>';
   return '<article class="pf-prospetto" id="pfProspetto">' +
-    '<header class="pp-testa"><div class="pp-studio">' + esc(db.settings.studio || '') + '</div>' +
+    '<header class="pp-testa"><div class="pp-studio">' + esc(studioNome()) + '</div>' +
       '<h2>Quanto ' + (nome ? 'deve pagare ' + esc(nome) : 'deve pagare il contribuente') + '</h2>' +
       '<p>Simulazione della dichiarazione Redditi PF ' + an + ', anno d\'imposta ' + anno + '. Elaborata il ' + fmtGiornoMeseAnno(oggi()) + '.</p></header>' +
     '<div class="pp-totale"><span>Totale da versare nel ' + an + '</span><b class="num">' + pfEuro(T.totale) + '</b></div>' +
@@ -11304,7 +11413,7 @@ function pgDatiCedolino(sim, R){
     righe: [['Ferie', Ra.ferie], ['Permessi ROL', Ra.rol], ['Ex festività', Ra.exfest]].map(([n, x]) => [n, fmtNum(x.res), fmtNum(x.mat), fmtNum(x.god), fmtNum(x.fine)]) } });
   sezioni.push({ titolo: 'Costo azienda del mese', righe: R.costoVoci.map(([l, v]) => [l, v]).concat([['COSTO DEL MESE', R.costo, true], ['Costo medio mensile (costo annuo ÷ 12)', R.anno.costoMese]]) });
   return {
-    studio: db.settings.studio || '', titolo: 'Cedolino simulato di ' + pgMeseAnno(d),
+    studio: studioNome(), titolo: 'Cedolino simulato di ' + pgMeseAnno(d),
     sottotitolo: (nome || 'Dipendente') + (d.ditta ? ', alle dipendenze di ' + d.ditta : '') + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.',
     anag, voci, totC: r2(voci.reduce((s, x) => s + x.comp, 0)), totT: r2(voci.reduce((s, x) => s + x.tratt, 0)), netto: R.netto, sezioni,
     avvisi: R.avvisi.slice(),
@@ -11438,7 +11547,7 @@ function pgDatiCosto(sim, R, CO){
     righe: CO.costo.map(x => [x.n, pgE(x.imp), pgE(x.ora), pgP(x.quota)]), piede: ['Costo totale', pgE(CO.totale), pgE(CO.orario), '100%'] },
     nota: 'Gli importi per ora sono arrotondati al centesimo.' });
   return {
-    studio: db.settings.studio || '', titolo: 'Costo orario del dipendente',
+    studio: studioNome(), titolo: 'Costo orario del dipendente',
     sottotitolo: (nome || 'Dipendente') + (d.ditta ? ', alle dipendenze di ' + d.ditta : '') + '. Anno ' + CO.anno + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.',
     anag, cifre, sezioni, avvisi: CO.avvisi.slice(),
     nota: 'Costo di un\'ora davvero lavorata: tutto quello che l\'azienda spende nell\'anno (retribuzione, mensilità aggiuntive, ferie, festività e permessi, contributi INPS, INAIL, TFR, enti e fondi) diviso le ore lavorate. Non comprende straordinari e voci variabili; le assenze per malattia o altro si aggiungono in «Altre ore pagate e non lavorate». È una stima: il tasso INAIL della ditta può essere diverso da quello medio della tariffa.',
@@ -12744,7 +12853,7 @@ function imuDatiRiepilogo(sim, R){
   if (R.f24.some(x => x.acconto > 0)) sezioni.push(f24('F24 acconto, entro il ' + fmtGiornoMeseAnno(R.dataAcc), 'acconto', 'detAcc', R.acconto));
   if (R.f24.some(x => x.saldo > 0)) sezioni.push(f24('F24 saldo, entro il ' + fmtGiornoMeseAnno(R.dataSaldo), 'saldo', 'detSaldo', R.saldo));
   return {
-    studio: db.settings.studio || '', titolo: 'Calcolo IMU ' + R.anno,
+    studio: studioNome(), titolo: 'Calcolo IMU ' + R.anno,
     sottotitolo: ((sim.contribuente || '').trim() || 'Contribuente') + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.',
     anag: [['Contribuente', (sim.contribuente || '').trim() || '—'], ['Anno', String(R.anno)], ['Immobili', String(sim.immobili.length)],
       ['Acconto entro il ' + imuDataBreve(R.dataAcc), e(R.acconto)], ['Saldo entro il ' + imuDataBreve(R.dataSaldo), e(R.saldo)], ['Unica soluzione entro il ' + imuDataBreve(R.dataAcc), e(R.unica)]],
@@ -15106,7 +15215,7 @@ async function ravvApriSalvato(id){
 function ravvPdf(sim){
   const R = ravvCalcola(sim), I = new ProspettoPdf(v => fmtEuro(v));
   const contr = (sim.contribuente || '').trim() || 'Contribuente', titolo = 'Ravvedimento operoso';
-  I.intestazione(db.settings.studio || '', titolo, contr + '. Versamento del ' + fmtGiornoMeseAnno(sim.data) + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.');
+  I.intestazione(studioNome(), titolo, contr + '. Versamento del ' + fmtGiornoMeseAnno(sim.data) + '. Elaborato il ' + fmtGiornoMeseAnno(oggi()) + '.');
   I.griglia([['Contribuente', contr], ['Data del versamento', ravvData(sim.data)], ['Tributi', String(R.valide.length)], ['Imposte', fmtEuro(R.imposte)], ['Sanzioni ridotte', fmtEuro(R.sanz)], ['Interessi', fmtEuro(R.int)]]);
   I.evidenza('Totale da versare il ' + ravvData(sim.data), fmtEuro(R.tot));
   for (const x of R.valide) {
@@ -15166,6 +15275,10 @@ function render(){
     case 'impostazioni': renderImpostazioni(pag); break;
     case 'rassegna': renderRassegna(pag); break;
     case 'storico': renderStorico(pag); break;
+    case 'guida': renderGuida(pag); break;
+    case 'pratiche': renderPratiche(pag); break;
+    case 'f24': renderF24(pag); break;
+    case 'preventivi': renderPreventivi(pag); break;
     default: ui.pagina = 'oggi'; renderOggi(pag);
   }
   if (rsPrima && $('.rs-corpo', pag)) $('.pag-corpo', pag).scrollTop = rsPrima;
@@ -15428,7 +15541,7 @@ function msgImpostazioni(){
   if (!s.msg.modelli || typeof s.msg.modelli !== 'object') s.msg.modelli = {};
   return s.msg;
 }
-const msgFirma = () => { const m = msgImpostazioni(); return typeof m.firma === 'string' && m.firma.trim() ? m.firma : 'Cordiali saluti\n' + (db.settings.studio || 'Lo studio'); };
+const msgFirma = () => { const m = msgImpostazioni(); return typeof m.firma === 'string' && m.firma.trim() ? m.firma : 'Cordiali saluti\n' + (studioNome() || 'Lo studio'); };
 /* la scheda della posta aperta da GINEVRA: al clic successivo si torna a quella invece di aprirne un'altra.
    Una scheda aperta a mano dall'utente il browser non la fa vedere alle pagine: quella non si può riusare. */
 const MSG_NOME_POSTA = 'ginevra-posta';
@@ -15458,7 +15571,7 @@ const msgData = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0,
 
 /* i dati di partenza di ogni messaggio */
 function msgContesto(tipo, id){
-  const c = { tipo, id, valori: { firma: msgFirma(), studio: db.settings.studio || '', oggi: msgData(oggi()) }, cliente: null };
+  const c = { tipo, id, valori: { firma: msgFirma(), studio: studioNome(), oggi: msgData(oggi()) }, cliente: null };
   if (tipo === 'cliente') c.cliente = cliente(id);
   else if (tipo === 'avviso') {
     const av = avviso(id); if (!av) return null;
@@ -15612,7 +15725,7 @@ function htmlSezioneMessaggi(){
   return '<section id="impMessaggi"><h2>Messaggi ai clienti</h2><p class="sotto">I messaggi pronti si aprono dalla scheda del cliente, dagli avvisi bonari (anche per le rate), dalle richieste e dal ravvedimento. ' +
       'GINEVRA copia il testo e apre la posta dello studio nel browser.</p>' +
     '<div class="riga-imp"><label class="campo">Pagina della posta<input type="url" data-msg-imp="posta" value="' + esc(m.posta || '') + '" placeholder="' + MSG_POSTA_PREDEFINITA + '" style="width:340px"></label></div>' +
-    '<label class="campo msg-firma">Firma in fondo ai messaggi<textarea data-msg-imp="firma" rows="3" placeholder="' + esc('Cordiali saluti\n' + (db.settings.studio || '')) + '">' + esc(m.firma || '') + '</textarea></label>' +
+    '<label class="campo msg-firma">Firma in fondo ai messaggi<textarea data-msg-imp="firma" rows="3" placeholder="' + esc('Cordiali saluti\n' + (studioNome())) + '">' + esc(m.firma || '') + '</textarea></label>' +
     '<div class="azioni-dati"><button class="btn" data-az="msg-modelli">Modifica i testi dei messaggi</button>' + (cambiati ? '<span class="sotto">' + cambiati + (cambiati === 1 ? ' testo cambiato' : ' testi cambiati') + '</span>' : '') + '</div></section>';
 }
 function aggiornaSezioneMessaggi(){ const x = document.getElementById('impMessaggi'); if (x) x.outerHTML = htmlSezioneMessaggi(); }
@@ -16455,7 +16568,7 @@ function cpHtmlSchedaCliente(c){
 function cpPdf(p){
   const nc = cpNC(p), C0 = cpCalcola(p), C = nc ? { imponibile: -C0.imponibile, iva: -C0.iva, totale: -C0.totale, residuo: 0 } : C0, fa = nc ? parcella(p.rif) : null;
   const I = new ProspettoPdf(v => fmtEuro(v)), S = cpImpostazioni(), cl = cliente(p.clienteId), titolo = cpNomeDoc(p);
-  I.intestazione(db.settings.studio || '', titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (fa ? ', a storno della fattura n. ' + cpNumero(fa) + ' del ' + fmtGiornoMeseAnno(fa.data) : '') + (!nc && p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
+  I.intestazione(studioNome(), titolo, (cl ? cl.nome : 'Cliente') + '. Data ' + fmtGiornoMeseAnno(p.data) + (fa ? ', a storno della fattura n. ' + cpNumero(fa) + ' del ' + fmtGiornoMeseAnno(fa.data) : '') + (!nc && p.scadenza ? ', da pagare entro il ' + fmtGiornoMeseAnno(p.scadenza) : '') + '.');
   const g = [['Cliente', cl ? cl.nome : '—']];
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
   if (indirizzoCompleto(cl)) g.push(['Indirizzo', indirizzoCompleto(cl)]);
@@ -16499,7 +16612,7 @@ function cpPdfDaSaldare(clienteId){
   const T = oggi(), L = cpDaSaldare(clienteId, T), cl = cliente(clienteId), S = cpImpostazioni();
   const sc = L.filter(x => x.st.scaduta), nonSc = L.filter(x => !x.st.scaduta), somma = A => A.reduce((t, x) => t + x.st.C.residuo, 0);
   const I = new ProspettoPdf(v => fmtEuro(v));
-  I.intestazione(db.settings.studio || '', 'Fatture da saldare', (cl ? cl.nome : 'Cliente') + '. Situazione al ' + fmtGiornoMeseAnno(T) + ': ' + L.length + (L.length === 1 ? ' fattura' : ' fatture') + ' da saldare' + (sc.length ? ', di cui ' + sc.length + (sc.length === 1 ? ' scaduta' : ' scadute') : '') + '.');
+  I.intestazione(studioNome(), 'Fatture da saldare', (cl ? cl.nome : 'Cliente') + '. Situazione al ' + fmtGiornoMeseAnno(T) + ': ' + L.length + (L.length === 1 ? ' fattura' : ' fatture') + ' da saldare' + (sc.length ? ', di cui ' + sc.length + (sc.length === 1 ? ' scaduta' : ' scadute') : '') + '.');
   const g = [['Cliente', cl ? cl.nome : '—']];
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]); else if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
   if (indirizzoCompleto(cl)) g.push(['Indirizzo', indirizzoCompleto(cl)]);
@@ -16881,7 +16994,7 @@ function arHtmlSchedaCliente(c){
 function arPdf(f){
   const I = new ProspettoPdf(v => fmtEuro(v)), s = arStato(f), cl = cliente(f.clienteId), r = arRischio(f.rischio), doc = f.documento || {}, nome = cl ? cl.nome : 'Cliente';
   const titolo = 'Fascicolo antiriciclaggio';
-  I.intestazione(db.settings.studio || '', titolo, nome + '. Stampato il ' + fmtGiornoMeseAnno(oggi()) + '.');
+  I.intestazione(studioNome(), titolo, nome + '. Stampato il ' + fmtGiornoMeseAnno(oggi()) + '.');
   const g = [['Cliente', nome]];
   if (cl && cl.cf) g.push(['Codice fiscale', cl.cf]);
   if (cl && cl.piva) g.push(['Partita IVA', cl.piva]);
@@ -18101,6 +18214,1396 @@ Object.assign(AZIONI, {
   'cp-cl-vai': b => { ui.cpCliente = b.dataset.id; ui.cpFiltro = 'clienti'; salvaVista(); render(); }
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.compito[data-az="soll-apri"],.compito[data-az="prom-apri"]')) { e.preventDefault(); e.target.click(); } });
+/* ===================== Campagna 730, ISEE e IMU · Documenti da chiedere =====================
+   Una pratica per cliente e per anno: stato (da contattare → appuntamento → mancano documenti → in lavorazione
+   → pronta → consegnata), appuntamento (che va anche nel calendario), elenco dei documenti con la spunta di
+   quelli arrivati, compenso e pagamento. Le pratiche sono comuni a tutto lo studio, come clienti e fatture.
+   I documenti da chiedere hanno un elenco pronto per tipo di pratica (si cambia in Impostazioni); il
+   messaggio al cliente con i documenti che mancano si compone da solo. */
+const PR_SERVIZI = ['730', 'ISEE', 'IMU', 'RED', 'Redditi PF', 'Altro'];
+const PR_STATI = [['contattare', 'Da contattare', 'da_fare'], ['appuntamento', 'Appuntamento fissato', 'in_corso'], ['documenti', 'Mancano documenti', 'ritardo'],
+  ['lavorazione', 'In lavorazione', 'in_corso'], ['pronta', 'Pronta', 'fatta'], ['chiusa', 'Consegnata', 'annullato']];
+const prStato = k => PR_STATI.find(s => s[0] === k) || PR_STATI[0];
+const pratica = id => db.pratiche.find(x => x.id === id);
+const DOC_PREDEFINITI = {
+  '730': ['Documento d\'identità e tessera sanitaria', 'Dichiarazione dell\'anno scorso (730 o Redditi)', 'Certificazione Unica (CU) di lavoro o pensione', 'Altre CU (affitti brevi, lavoro occasionale)',
+    'Spese mediche e farmaci', 'Interessi passivi e contratto del mutuo', 'Spese per ristrutturazioni e risparmio energetico (bonifici e fatture)', 'Spese di istruzione e università',
+    'Contratto d\'affitto (per chi è in affitto)', 'Assicurazioni vita e infortuni', 'Contributi per colf e badanti', 'Spese sportive dei figli', 'Erogazioni liberali', 'F24 di acconti già pagati'],
+  'ISEE': ['Documento d\'identità e codice fiscale di tutti i componenti del nucleo', 'Contratto d\'affitto registrato', 'Saldo e giacenza media al 31/12 di conti, libretti e carte prepagate',
+    'Titoli, fondi e polizze al 31/12', 'Redditi di due anni prima (CU, 730, Redditi)', 'Rendite catastali di immobili e terreni', 'Quota residua del mutuo al 31/12', 'Targhe di auto e moto',
+    'Certificazione di invalidità (se c\'è)', 'Assegni di mantenimento ricevuti o pagati'],
+  'IMU': ['Visure catastali aggiornate', 'Atti di acquisto o di vendita dell\'anno', 'Contratti di comodato o di affitto a canone concordato', 'F24 IMU pagati l\'anno scorso'],
+  'RED': ['Documento d\'identità', 'Redditi dell\'anno (CU, rendite, interessi)', 'Lettera di richiesta INPS'],
+  'Redditi PF': ['Dichiarazione dell\'anno scorso', 'Certificazioni Uniche', 'Fatture ed estratti per il reddito d\'impresa o di lavoro autonomo', 'Spese detraibili e deducibili', 'F24 pagati', 'Contratti degli immobili'],
+  'Contabilità': ['Fatture di acquisto del periodo', 'Fatture di vendita e corrispettivi', 'Estratti conto bancari', 'Contratti di leasing e finanziamenti', 'F24 pagati'],
+  'Paghe': ['Documento d\'identità e codice fiscale del dipendente', 'Permesso di soggiorno (se serve)', 'IBAN per lo stipendio', 'Familiari a carico per le detrazioni', 'Lettera di assunzione firmata'],
+  'Altro': []
+};
+function docImpostazioni(){
+  const s = db.settings;
+  if (!s.documenti || typeof s.documenti !== 'object') s.documenti = {};
+  return s.documenti;
+}
+const docElenco = servizio => { const m = docImpostazioni()[servizio]; return Array.isArray(m) ? m : (DOC_PREDEFINITI[servizio] || []); };
+const prCampagnaPredefinita = () => { const T = oggi(); return +T.slice(5, 7) >= 11 ? +T.slice(0, 4) + 1 : +T.slice(0, 4); };
+const prEtichetta = x => x.servizio === '730' ? '730/' + x.campagna : x.servizio + ' ' + x.campagna;
+const prNome = x => nomeCliente(x.clienteId) || x.nome || 'Cliente non indicato';
+const prMancanti = x => (x.documenti || []).filter(d => !d.ok);
+
+/* ---------- appuntamento nel calendario ---------- */
+function prSincronizzaEvento(x){
+  const ev = x.eventoId ? db.eventi.find(e => e.id === x.eventoId && !diAltri(e)) : null;
+  const a = x.appuntamento;
+  if (!a || !ymdValida(a.data)) { if (ev) db.eventi = db.eventi.filter(e => e.id !== ev.id); x.eventoId = ''; return; }
+  const ora = /^\d{2}:\d{2}$/.test(a.ora || '') ? a.ora : '', fine = ora ? hhmm(Math.min(minuti(ora) + 30, 23 * 60 + 59)) : '';
+  const dati = { titolo: prEtichetta(x) + ' – ' + prNome(x), data: a.data, inizio: ora || '09:00', fine: fine || '09:30', tuttoGiorno: !ora, clienteId: x.clienteId || '',
+    personaId: x.personaId || (db.settings.persone[0] || {}).id || '', tipoId: (db.settings.tipi[0] || {}).id || '', luogo: 'In studio', note: 'Pratica ' + prEtichetta(x) + (prMancanti(x).length ? '. Documenti da portare: ' + prMancanti(x).map(d => d.nome).join(', ') + '.' : '') };
+  if (ev) Object.assign(ev, dati);
+  else { const nuovo = Object.assign({ id: uid(), creato: adessoIso() }, dati); db.eventi.push(nuovo); x.eventoId = nuovo.id; }
+}
+
+/* ---------- la pagina ---------- */
+function renderPratiche(pag){
+  if (!(+ui.prAnno > 2000)) ui.prAnno = prCampagnaPredefinita();
+  const anno = +ui.prAnno, srv = ui.prServizio || '', T = oggi();
+  const tutte = db.pratiche.filter(x => +x.campagna === anno);
+  const L = tutte.filter(x => !srv || (srv === 'Altro' ? !['730', 'ISEE', 'IMU'].includes(x.servizio) : x.servizio === srv));
+  const conta = k => L.filter(x => x.stato === k).length;
+  const filtro = PR_STATI.some(s => s[0] === ui.prStato) ? ui.prStato : '';
+  const q = norm(ui.prCerca || '');
+  const vis = L.filter(x => (!filtro || x.stato === filtro) && (!q || norm(prNome(x) + ' ' + x.servizio + ' ' + (x.note || '')).includes(q)))
+    .sort((a, b) => PR_STATI.findIndex(s => s[0] === a.stato) - PR_STATI.findIndex(s => s[0] === b.stato) || ((a.appuntamento || {}).data || '9999').localeCompare((b.appuntamento || {}).data || '9999') || prNome(a).localeCompare(prNome(b)));
+  const comp = L.reduce((t, x) => t + (x.compenso || 0), 0), pag_ = L.filter(x => x.pagato).reduce((t, x) => t + (x.compenso || 0), 0);
+  const servizi = ['', '730', 'ISEE', 'IMU', 'Altro'];
+  pag.innerHTML = '<div class="pag-testa"><h1>730, ISEE e IMU</h1>' +
+    '<div class="cp-anno-barra" role="group" aria-label="Anno della campagna"><button type="button" class="btn-ico" data-az="pr-anno" data-v="-1" aria-label="Anno prima">‹</button><b class="pr-anno">' + anno + '</b><button type="button" class="btn-ico" data-az="pr-anno" data-v="1" aria-label="Anno dopo">›</button></div>' +
+    '<div class="seg">' + servizi.map(s => '<button data-az="pr-servizio" data-v="' + s + '" class="' + (srv === s ? 'on' : '') + '">' + (s || 'Tutte') + '</button>').join('') + '</div></div>' +
+    '<div class="filtri"><input type="search" id="prCerca" placeholder="Cerca per cliente o note" value="' + esc(ui.prCerca || '') + '" aria-label="Cerca pratiche">' +
+    '<span class="cp-filtri-az"><button class="btn" data-az="pr-dai-clienti" title="Crea le pratiche dell\'anno per i clienti che hanno il servizio nella scheda">Aggiungi dai clienti</button><button class="btn" data-az="doc-chiedi" title="Messaggio con i documenti da portare, per qualsiasi pratica">Documenti da chiedere</button><button class="btn primario" data-az="pr-nuova">Nuova pratica</button></span></div>' +
+    '<div class="pr-stati">' + PR_STATI.map(([k, n, c]) => '<button class="pr-stato' + (filtro === k ? ' on' : '') + '" data-az="pr-filtro" data-v="' + k + '"><b>' + conta(k) + '</b><span class="pill ' + c + '">' + n + '</span></button>').join('') +
+      '<div class="pr-soldi"><span>Compensi ' + fmtEuro(comp) + '</span><span>Pagati ' + fmtEuro(pag_) + '</span><b>Da incassare ' + fmtEuro(comp - pag_) + '</b></div></div>' +
+    '<div id="prCorpo" class="pag-corpo"></div>';
+  const corpo = $('#prCorpo', pag);
+  if (!tutte.length) {
+    corpo.innerHTML = '<div class="vuoto" style="max-width:640px">Qui segui la campagna ' + anno + ' dei 730, degli ISEE e dell\'IMU: una pratica per cliente con lo stato, l\'appuntamento (che va anche nel calendario), i documenti da portare e il compenso.<br><br>' +
+      '«Aggiungi dai clienti» crea le pratiche per i clienti che nella scheda hanno il servizio 730, ISEE o IMU. Le pratiche sono comuni a tutto lo studio.</div>';
+    return;
+  }
+  corpo.innerHTML = vis.length ? '<table class="tab pr-tab"><thead><tr><th>Cliente</th><th>Pratica</th><th>Stato</th><th>Appuntamento</th><th>Documenti</th><th class="dx">Compenso</th><th></th></tr></thead><tbody>' +
+    vis.map(x => {
+      const [, nSt, cSt] = prStato(x.stato), D = x.documenti || [], ok = D.filter(d => d.ok).length, a = x.appuntamento;
+      const pass = a && a.data && a.data < T;
+      return '<tr data-az="pr-apri" data-id="' + esc(x.id) + '" class="' + (x.stato === 'chiusa' ? 'chiuso' : '') + '"><td class="tt">' + esc(prNome(x)) + (x.note ? '<span class="sotto">' + esc(x.note.slice(0, 80)) + '</span>' : '') + '</td>' +
+        '<td>' + esc(prEtichetta(x)) + '</td><td><span class="pill ' + cSt + '">' + nSt + '</span></td>' +
+        '<td class="num">' + (a && a.data ? '<span class="etichetta-data' + (pass && !['pronta', 'chiusa', 'lavorazione'].includes(x.stato) ? ' rosso' : '') + '">' + fmtBreve(a.data) + (a.ora ? ' ' + a.ora : '') + '</span>' : '<span class="sotto">—</span>') + '</td>' +
+        '<td>' + (D.length ? '<span class="pr-doc"><span class="pr-barra"><i style="width:' + Math.round(100 * ok / D.length) + '%"></i></span>' + ok + '/' + D.length + '</span>' : '<span class="sotto">—</span>') + '</td>' +
+        '<td class="num dx">' + (x.compenso ? fmtEuro(x.compenso) + (x.pagato ? ' <span class="cp-verde" title="Pagato il ' + esc(fmtBreve(x.pagato)) + '">✓</span>' : '') : '') + '</td>' +
+        '<td class="cp-az">' + (prMancanti(x).length && cliente(x.clienteId) ? '<button class="btn-ico piccolo av-msg" data-az="pr-msg" data-id="' + esc(x.id) + '" title="Chiedi i documenti che mancano" aria-label="Chiedi i documenti">' + ICONE.messaggio + '</button>' : '') + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="vuoto">Nessuna pratica con questi filtri.</p>';
+}
+
+/* ---------- finestra della pratica ---------- */
+function apriPratica(id, preset){
+  const x = id ? pratica(id) : null;
+  if (id && !x) return;
+  const v = x ? JSON.parse(JSON.stringify(x)) : Object.assign({ campagna: +ui.prAnno || prCampagnaPredefinita(), servizio: ui.prServizio && ui.prServizio !== 'Altro' ? ui.prServizio : '730', clienteId: '', stato: 'contattare', appuntamento: null, documenti: null, compenso: null, pagato: '', note: '', personaId: '' }, preset || {});
+  if (!Array.isArray(v.documenti)) v.documenti = docElenco(v.servizio).map(nome => ({ id: uid(), nome, ok: false }));
+  if (v.compenso == null && v.clienteId) { const o = db.onorari.find(o => o.clienteId === v.clienteId && o.servizio === v.servizio); if (o) v.compenso = o.importo; }
+  let docs = v.documenti.map(d => Object.assign({}, d));
+  const box = apriFinestra('<form class="frm pr-frm" id="frmPr" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (x ? esc(prEtichetta(x) + ' – ' + prNome(x)) : 'Nuova pratica') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
+    '<div class="riga"><label>Pratica<select name="servizio">' + PR_SERVIZI.map(s => '<option' + (s === v.servizio ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></label>' +
+      '<label>Anno<input name="campagna" inputmode="numeric" value="' + esc(v.campagna) + '" style="width:90px"></label>' +
+      '<label>Stato<select name="stato">' + PR_STATI.map(([k, n]) => '<option value="' + k + '"' + (k === v.stato ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>' +
+    '<div class="riga"><label>Appuntamento<input type="date" name="appData" value="' + esc((v.appuntamento || {}).data || '') + '"></label><label>Ora<input type="time" name="appOra" value="' + esc((v.appuntamento || {}).ora || '') + '"></label>' +
+      '<label>Chi la segue<select name="personaId">' + opzioniPersone(v.personaId) + '</select></label></div>' +
+    '<p class="frm-nota pr-nota-cal">L\'appuntamento va anche nel calendario, con i documenti da portare.</p>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Documenti <small id="prDocConta"></small></span><div id="prDocs" class="pr-docs"></div>' +
+      '<div class="pr-doc-agg"><input id="prDocNuovo" placeholder="Aggiungi un documento" aria-label="Aggiungi un documento"><button type="button" class="btn piccolo" data-az="pr-doc-agg">Aggiungi</button><button type="button" class="btn-testo" data-az="pr-doc-tutti">Tutti arrivati</button></div></div>' +
+    '<div class="riga"><label>Compenso (€)<input name="compenso" inputmode="decimal" value="' + esc(v.compenso != null ? fmtImportoCampo(v.compenso) : '') + '" style="width:130px"></label>' +
+      '<label>Pagato il<input type="date" name="pagato" value="' + esc(v.pagato || '') + '"></label></div>' +
+    '<label>Note<textarea name="note" rows="2">' + esc(v.note || '') + '</textarea></label>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede">' + (x ? '<button type="button" class="btn-testo pericolo" data-az="pr-elimina">Elimina</button>' : '') +
+      '<button type="button" class="btn-testo" data-az="pr-msg-f">Scrivi al cliente</button>' + (x && x.compenso && !x.parcellaId ? '<button type="button" class="btn-testo" data-az="pr-fattura">Fattura</button>' : '') +
+      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Salva</button></div></form>', { classe: 'larga' });
+  attivaCombo(box);
+  const f = $('#frmPr', box);
+  const disegnaDocs = () => {
+    $('#prDocs', box).innerHTML = docs.map((d, i) => '<label class="chk pr-docv' + (d.ok ? ' ok' : '') + '"><input type="checkbox" data-doc="' + i + '"' + (d.ok ? ' checked' : '') + '> <span>' + esc(d.nome) + '</span><button type="button" class="dic-x" data-az="pr-doc-via" data-i="' + i + '" aria-label="Togli">×</button></label>').join('') || '<span class="sotto">Nessun documento in elenco.</span>';
+    const ok = docs.filter(d => d.ok).length;
+    $('#prDocConta', box).textContent = docs.length ? ok + ' arrivati su ' + docs.length : '';
+  };
+  disegnaDocs();
+  f.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.doc != null) { docs[+t.dataset.doc].ok = t.checked; disegnaDocs(); box.dataset.modificata = '1'; }
+    if (t.name === 'servizio' && !docs.some(d => d.ok)) { docs = docElenco(t.value).map(nome => ({ id: uid(), nome, ok: false })); disegnaDocs(); }
+  });
+  const leggi = () => {
+    const fd = new FormData(f), err = m => { const e = $('#errore', box); e.textContent = m; e.hidden = false; return null; };
+    const nuovi = [], clienteId = risolviCliente(fd, nuovi);
+    if (!clienteId) return err('Scegli il cliente (o scrivi il nome: se è nuovo si aggiunge all\'anagrafica).');
+    const campagna = +String(fd.get('campagna')).trim();
+    if (!(campagna >= 2000 && campagna <= 2100)) return err('L\'anno non è valido.');
+    const comp = parseEuro(fd.get('compenso'));
+    if (comp != null && isNaN(comp)) return err('Il compenso non è valido: scrivilo come 60,00.');
+    const appData = fd.get('appData') || '', appOra = fd.get('appOra') || '';
+    if (appOra && !appData) return err('Scegli anche il giorno dell\'appuntamento.');
+    const doppia = db.pratiche.find(p => p.id !== (x && x.id) && p.clienteId === clienteId && p.servizio === fd.get('servizio') && +p.campagna === campagna);
+    if (doppia) return err('C\'è già la pratica ' + prEtichetta(doppia) + ' di questo cliente.');
+    let stato = fd.get('stato');
+    if (appData && stato === 'contattare') stato = 'appuntamento';
+    return { clienteId, nuovi, servizio: fd.get('servizio'), campagna, stato, appuntamento: appData ? { data: appData, ora: appOra } : null, personaId: fd.get('personaId') || '',
+      documenti: docs, compenso: comp, pagato: fd.get('pagato') || '', note: String(fd.get('note') || '').trim() };
+  };
+  const salvaPr = () => {
+    const d = leggi(); if (!d) return null;
+    const annulla = istantanea(), { nuovi, ...dati } = d;
+    let p = x;
+    if (p) Object.assign(p, dati, { modificato: adessoIso() });
+    else { p = Object.assign({ id: uid(), creato: adessoIso(), messaggi: [] }, dati); db.pratiche.push(p); }
+    prSincronizzaEvento(p);
+    salva(); chiudiFinestra(true); render();
+    annulla((x ? 'Pratica aggiornata: ' : 'Pratica aggiunta: ') + prEtichetta(p) + ' di ' + prNome(p) + (nuovi.length ? ' (cliente nuovo in anagrafica)' : '') + (p.eventoId ? ', appuntamento in calendario' : ''));
+    return p;
+  };
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]');
+    if (!b || !box.contains(b)) return;
+    const az = b.dataset.az;
+    if (az === 'pr-doc-agg') { e.stopPropagation(); const i = $('#prDocNuovo', box), n = i.value.trim(); if (n) { docs.push({ id: uid(), nome: n, ok: false }); i.value = ''; disegnaDocs(); i.focus(); } }
+    else if (az === 'pr-doc-via') { e.stopPropagation(); e.preventDefault(); docs.splice(+b.dataset.i, 1); disegnaDocs(); }
+    else if (az === 'pr-doc-tutti') { e.stopPropagation(); docs.forEach(d => d.ok = true); disegnaDocs(); }
+    else if (az === 'pr-elimina') {
+      e.stopPropagation();
+      if (!await conferma('Eliminare la pratica?', prEtichetta(x) + ' di ' + prNome(x) + ' verrà eliminata' + (x.eventoId ? ', con il suo appuntamento in calendario' : '') + '. Resta nel cestino per 30 giorni.', 'Elimina', true)) return;
+      const annulla = istantanea();
+      db.pratiche = db.pratiche.filter(p => p.id !== x.id);
+      if (x.eventoId) db.eventi = db.eventi.filter(ev => ev.id !== x.eventoId || diAltri(ev));
+      salva(); chiudiFinestra(true); render(); annulla('Pratica eliminata');
+    } else if (az === 'pr-msg-f') { e.stopPropagation(); const p = salvaPr(); if (p) apriMessaggio('pratica', p.id); }
+    else if (az === 'pr-fattura') {
+      e.stopPropagation(); const p = salvaPr(); if (!p) return;
+      apriParcella(null, { clienteId: p.clienteId, voci: [{ descrizione: 'Pratica ' + prEtichetta(p), servizio: CP_SERVIZI.includes(p.servizio) ? p.servizio : 'Dichiarativi', importo: p.compenso, iva: cpImpostazioni().iva }] });
+    }
+  });
+  $('#prDocNuovo', box).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('[data-az="pr-doc-agg"]', box).click(); } });
+  f.addEventListener('submit', e => { e.preventDefault(); salvaPr(); });
+}
+/* le pratiche dell'anno per i clienti che hanno il servizio nella scheda */
+function prDaiClienti(){
+  const anno = +ui.prAnno || prCampagnaPredefinita(), srv = ['730', 'ISEE', 'IMU'].filter(s => !ui.prServizio || ui.prServizio === s);
+  const nuove = [];
+  for (const c of db.clienti) for (const s of srv) {
+    if (!(c.servizi || []).includes(s)) continue;
+    if (db.pratiche.some(p => p.clienteId === c.id && p.servizio === s && +p.campagna === anno)) continue;
+    nuove.push({ c, s });
+  }
+  if (!nuove.length) return toast('Nessuna pratica da aggiungere: i clienti con ' + srv.join(', ') + ' nella scheda hanno già la loro pratica ' + anno + ' (o nessun cliente ha questi servizi).');
+  const annulla = istantanea();
+  for (const { c, s } of nuove) {
+    const o = db.onorari.find(o => o.clienteId === c.id && o.servizio === s);
+    db.pratiche.push({ id: uid(), creato: adessoIso(), campagna: anno, servizio: s, clienteId: c.id, stato: 'contattare', appuntamento: null, documenti: docElenco(s).map(nome => ({ id: uid(), nome, ok: false })), compenso: o ? o.importo : null, pagato: '', note: '', personaId: '', messaggi: [] });
+  }
+  salva(); render();
+  annulla('Aggiunte ' + nuove.length + (nuove.length === 1 ? ' pratica' : ' pratiche') + ' ' + anno + ' dai clienti');
+}
+
+/* ---------- messaggi ---------- */
+MSG_MODELLI.push(
+  { id: 'documenti-mancanti', nome: 'Documenti da portare', contesti: ['pratica', 'docs'], oggetto: 'Documenti per {pratica}',
+    testo: 'Gentile {cliente},\n\nper {pratica} ci servono i seguenti documenti:\n{elencoDocumenti}\n\nPuò inviarli rispondendo a questo messaggio oppure portarli in studio{appuntamento}.\n\n{firma}' },
+  { id: 'appuntamento-pratica', nome: 'Promemoria dell\'appuntamento', contesti: ['pratica'], oggetto: 'Appuntamento per {pratica}',
+    testo: 'Gentile {cliente},\n\nle ricordiamo l\'appuntamento in studio{appuntamento} per {pratica}.\n\nDocumenti da portare:\n{elencoDocumenti}\n\n{firma}' },
+  { id: 'pratica-pronta', nome: 'Pratica pronta', contesti: ['pratica'], oggetto: '{pratica}: pratica pronta',
+    testo: 'Gentile {cliente},\n\nla informiamo che {pratica} è pronta{compenso}. Può passare in studio a ritirarla.\n\n{firma}' });
+const prTestoPratica = x => x.servizio === '730' ? 'il modello 730/' + x.campagna : x.servizio === 'ISEE' ? 'l\'ISEE ' + x.campagna : x.servizio === 'IMU' ? 'il calcolo dell\'IMU ' + x.campagna : 'la pratica ' + prEtichetta(x);
+MSG_EXTRA.pratica = {
+  dove: 'nella pratica',
+  contesto(c, id){
+    const x = pratica(id); if (!x) return false;
+    const a = x.appuntamento, m = prMancanti(x);
+    c.pr = x; c.cliente = cliente(x.clienteId);
+    if (!c.cliente) c.nomeLibero = x.nome || '';
+    Object.assign(c.valori, { pratica: prTestoPratica(x), elencoDocumenti: (m.length ? m : x.documenti || []).map(d => '- ' + d.nome).join('\n') || '- ',
+      appuntamento: a && a.data ? ' il ' + msgData(a.data) + (a.ora ? ' alle ' + a.ora : '') : '', compenso: x.compenso && !x.pagato ? ' (compenso ' + msgEuro(x.compenso) + ')' : '' });
+    return true;
+  },
+  modello: c => c.pr.stato === 'pronta' ? 'pratica-pronta' : prMancanti(c.pr).length ? 'documenti-mancanti' : 'appuntamento-pratica',
+  annota(c, voce){ (c.pr.messaggi = c.pr.messaggi || []).push(voce); if (voce.modello === 'documenti-mancanti' && c.pr.stato === 'contattare') c.pr.stato = 'documenti'; c.pr.modificato = adessoIso(); }
+};
+/* documenti da chiedere a un cliente qualsiasi (senza pratica): un elenco scelto al momento */
+const docTemp = new Map();
+MSG_EXTRA.docs = {
+  contesto(c, id){
+    const d = docTemp.get(id); if (!d) return false;
+    c.cliente = cliente(d.clienteId);
+    Object.assign(c.valori, { pratica: d.pratica, elencoDocumenti: d.voci.map(v => '- ' + v).join('\n'), appuntamento: '' });
+    return true;
+  },
+  modello: () => 'documenti-mancanti'
+};
+function docFinestra(clienteId){
+  let srv = '730';
+  const box = apriFinestra('<form class="frm" id="frmDoc" novalidate style="max-width:640px"><div class="frm-testa"><h2>Documenti da chiedere</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Cliente' + htmlCliente(clienteId || '') + '</label>' +
+    '<div class="riga"><label>Per<select name="servizio">' + Object.keys(DOC_PREDEFINITI).filter(k => k !== 'Altro').map(s => '<option>' + s + '</option>').join('') + '</select></label><label>Oggetto della richiesta<input name="pratica" value="il modello 730"></label></div>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Scegli i documenti da chiedere</span><div id="docVoci" class="pr-docs"></div><div class="pr-doc-agg"><input id="docNuovo" placeholder="Aggiungi un documento"><button type="button" class="btn piccolo" data-az="doc-agg">Aggiungi</button></div></div>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Scrivi il messaggio</button></div></form>');
+  attivaCombo(box);
+  const f = $('#frmDoc', box);
+  let voci = docElenco(srv).map(n => ({ n, ok: true }));
+  const OGG = { '730': 'il modello 730', 'ISEE': 'l\'ISEE', 'IMU': 'il calcolo dell\'IMU', 'RED': 'il modello RED', 'Redditi PF': 'la dichiarazione dei redditi', 'Contabilità': 'la contabilità', 'Paghe': 'l\'assunzione' };
+  const disegna = () => { $('#docVoci', box).innerHTML = voci.map((v, i) => '<label class="chk pr-docv"><input type="checkbox" data-dv="' + i + '"' + (v.ok ? ' checked' : '') + '> <span>' + esc(v.n) + '</span></label>').join(''); };
+  disegna();
+  f.addEventListener('change', e => {
+    if (e.target.name === 'servizio') { srv = e.target.value; voci = docElenco(srv).map(n => ({ n, ok: true })); f.pratica.value = OGG[srv] || 'la pratica'; disegna(); }
+    if (e.target.dataset.dv != null) voci[+e.target.dataset.dv].ok = e.target.checked;
+  });
+  box.addEventListener('click', e => { if (e.target.closest('[data-az="doc-agg"]')) { e.stopPropagation(); const i = $('#docNuovo', box); if (i.value.trim()) { voci.push({ n: i.value.trim(), ok: true }); i.value = ''; disegna(); } } });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(f), err = m => { const x = $('#errore', box); x.textContent = m; x.hidden = false; };
+    const id = risolviCliente(fd, []);
+    if (!id) return err('Scegli il cliente.');
+    const scelte = voci.filter(v => v.ok).map(v => v.n);
+    if (!scelte.length) return err('Spunta almeno un documento.');
+    const k = uid(); docTemp.set(k, { clienteId: id, pratica: String(fd.get('pratica') || '').trim() || 'la pratica', voci: scelte });
+    salva(); chiudiFinestra(true); apriMessaggio('docs', k);
+  });
+}
+
+/* ---------- Impostazioni: elenchi dei documenti ---------- */
+function htmlSezioneDocumenti(){
+  const D = docImpostazioni();
+  return '<section id="impDocumenti"><h2>Documenti da chiedere</h2><p class="sotto">L\'elenco dei documenti proposto per ogni tipo di pratica, uno per riga. Vale per le pratiche nuove e per «Documenti da chiedere».</p>' +
+    '<div class="doc-imp">' + Object.keys(DOC_PREDEFINITI).filter(k => k !== 'Altro').map(s => '<label class="campo">' + esc(s) + (Array.isArray(D[s]) ? ' <button type="button" class="btn-testo" data-az="doc-imp-ripristina" data-v="' + esc(s) + '">rimetti quello di GINEVRA</button>' : '') +
+      '<textarea data-doc-imp="' + esc(s) + '" rows="5">' + esc(docElenco(s).join('\n')) + '</textarea></label>').join('') + '</div></section>';
+}
+document.addEventListener('change', e => {
+  const s = e.target.dataset && e.target.dataset.docImp;
+  if (!s) return;
+  const L = e.target.value.split('\n').map(x => x.trim()).filter(Boolean);
+  docImpostazioni()[s] = L; salva();
+});
+
+Object.assign(AZIONI, {
+  'pr-anno': b => { ui.prAnno = (+ui.prAnno || prCampagnaPredefinita()) + +b.dataset.v; salvaVista(); render(); },
+  'pr-servizio': b => { ui.prServizio = b.dataset.v; salvaVista(); render(); },
+  'pr-filtro': b => { ui.prStato = ui.prStato === b.dataset.v ? '' : b.dataset.v; render(); },
+  'pr-nuova': () => apriPratica(null),
+  'pr-apri': b => apriPratica(b.dataset.id),
+  'pr-msg': b => apriMessaggio('pratica', b.dataset.id),
+  'pr-dai-clienti': () => prDaiClienti(),
+  'doc-chiedi': b => docFinestra(b && b.dataset.cliente),
+  'doc-imp-ripristina': b => { delete docImpostazioni()[b.dataset.v]; salva(); render(); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'prCerca') { ui.prCerca = e.target.value; const pos = e.target.selectionStart; render(); const c = $('#prCerca'); if (c) { c.focus(); c.setSelectionRange(pos, pos); } } });
+function contaPraticheMenu(){
+  const a = +ui.prAnno || prCampagnaPredefinita(), n = db.pratiche.filter(x => +x.campagna === a && !['pronta', 'chiusa'].includes(x.stato)).length;
+  return n ? '<span class="conta">' + n + '</span>' : '';
+}
+/* ===================== F24 del mese =====================
+   Gli F24 da preparare per ogni cliente, mese per mese: da preparare → preparato → inviato al cliente → pagato.
+   «Proponi gli F24 del mese» li prepara da: rate e pagamenti degli avvisi bonari del mese, simulazioni
+   Redditi PF salvate (saldo e primo acconto a giugno, secondo acconto a novembre), clienti con le paghe
+   (ritenute e contributi del 16). Un F24 di un avviso segnato pagato segna pagata anche la rata.
+   Gli F24 sono comuni a tutto lo studio. Gli F24 inviati e non pagati finiscono tra i promemoria. */
+const F24_STATI = [['preparare', 'Da preparare', 'da_fare'], ['preparato', 'Preparato', 'in_corso'], ['inviato', 'Inviato al cliente', 'in_corso'], ['pagato', 'Pagato', 'fatta']];
+const f24Stato = k => F24_STATI.find(s => s[0] === k) || F24_STATI[0];
+const f24 = id => db.f24.find(x => x.id === id);
+const f24Mese = () => /^\d{4}-\d{2}$/.test(ui.f24Mese || '') ? ui.f24Mese : oggi().slice(0, 7);
+/* il 16 del mese (o il giorno indicato), spostato al lunedì se cade di sabato o di domenica */
+function f24Scadenza(mese, giorno = 16){
+  const [a, m] = mese.split('-').map(Number), ult = new Date(a, m, 0).getDate();
+  let d = new Date(a, m - 1, Math.min(giorno, ult));
+  while (d.getDay() === 0 || d.getDay() === 6) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+  return ymd(d);
+}
+const f24Origine = x => !x.origine ? '' : x.origine.tipo === 'avviso' ? 'Avviso bonario' : x.origine.tipo === 'pf' ? 'Redditi PF' : x.origine.tipo === 'paghe' ? 'Paghe' : '';
+const f24Mesi = (mese, k) => { const [a, m] = mese.split('-').map(Number), d = new Date(a, m - 1 + k, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+
+function renderF24(pag){
+  const mese = f24Mese(), T = oggi();
+  const L = db.f24.filter(x => (x.scadenza || '').slice(0, 7) === mese);
+  const q = norm(ui.f24Cerca || ''), vis = L.filter(x => !q || norm((nomeCliente(x.clienteId) || '') + ' ' + (x.descrizione || '')).includes(q));
+  const tot = k => L.filter(x => x.stato === k).reduce((t, x) => t + (x.importo || 0), 0);
+  const scad = scadenzeNelPeriodo(mese + '-01', f24Mesi(mese, 1) + '-01').filter(s => s.data < f24Mesi(mese, 1) + '-01');
+  const colonna = ([k, n, c]) => {
+    const A = vis.filter(x => x.stato === k).sort((a, b) => (a.scadenza || '').localeCompare(b.scadenza || '') || (nomeCliente(a.clienteId) || '').localeCompare(nomeCliente(b.clienteId) || ''));
+    return '<section class="f24-col"><h3><span class="pill ' + c + '">' + n + '</span><small>' + A.length + (A.length ? ' · ' + fmtEuro(A.reduce((t, x) => t + (x.importo || 0), 0)) : '') + '</small></h3>' +
+      (A.map(x => {
+        const ritardo = k !== 'pagato' && x.scadenza && x.scadenza < T, i = F24_STATI.findIndex(s => s[0] === k);
+        return '<div class="f24-carta' + (ritardo ? ' rit' : '') + '" data-az="f24-apri" data-id="' + esc(x.id) + '" role="button" tabindex="0"><b>' + esc(nomeCliente(x.clienteId) || 'Cliente non indicato') + '</b>' +
+          '<span class="f24-descr">' + esc(x.descrizione || 'F24') + '</span>' +
+          '<span class="f24-piede"><span class="num">' + (x.importo != null ? fmtEuro(x.importo) : 'importo da definire') + '</span><span class="etichetta-data' + (ritardo ? ' rosso' : '') + '">' + (x.scadenza ? fmtBreve(x.scadenza) : '') + '</span></span>' +
+          (f24Origine(x) ? '<span class="f24-orig">' + esc(f24Origine(x)) + '</span>' : '') +
+          (i < F24_STATI.length - 1 ? '<button class="btn piccolo f24-avanti" data-az="f24-avanti" data-id="' + esc(x.id) + '" title="Segna: ' + esc(F24_STATI[i + 1][1]) + '">' + esc(F24_STATI[i + 1][1]) + ' →</button>' : '') + '</div>';
+      }).join('') || '<p class="sotto f24-vuota">Nessuno</p>') + '</section>';
+  };
+  pag.innerHTML = '<div class="pag-testa"><h1>F24 del mese</h1>' +
+    '<div class="cp-anno-barra" role="group" aria-label="Mese"><button type="button" class="btn-ico" data-az="f24-mese" data-v="-1" aria-label="Mese prima">‹</button><b class="pr-anno">' + esc(capit(fmtMeseAnno(mese))) + '</b><button type="button" class="btn-ico" data-az="f24-mese" data-v="1" aria-label="Mese dopo">›</button></div></div>' +
+    '<div class="filtri"><input type="search" id="f24Cerca" placeholder="Cerca per cliente o descrizione" value="' + esc(ui.f24Cerca || '') + '" aria-label="Cerca F24">' +
+    '<span class="cp-filtri-az"><button class="btn" data-az="f24-proponi" title="Prepara gli F24 del mese da avvisi bonari, Redditi PF e paghe">Proponi gli F24 del mese</button><button class="btn primario" data-az="f24-nuovo">Nuovo F24</button></span></div>' +
+    '<div class="pr-stati f24-cifre">' + F24_STATI.map(([k, n, c]) => '<div class="pr-stato"><b>' + L.filter(x => x.stato === k).length + '</b><span class="pill ' + c + '">' + n + '</span><small>' + fmtEuro(tot(k)) + '</small></div>').join('') +
+      (scad.length ? '<div class="pr-soldi f24-scad"><span>Scadenze del mese</span>' + scad.slice(0, 4).map(s => '<b>' + fmtBreve(s.data) + ' ' + esc(s.titolo || '') + '</b>').join('') + '</div>' : '') + '</div>' +
+    '<div class="pag-corpo f24-board">' + (L.length || q ? F24_STATI.map(colonna).join('') : '<div class="vuoto" style="max-width:640px">Nessun F24 per ' + esc(fmtMeseAnno(mese)) + '. «Proponi gli F24 del mese» li prepara dalle rate degli avvisi bonari, dalle simulazioni Redditi PF salvate e dai clienti con le paghe; si possono aggiungere anche a mano con «Nuovo F24».</div>') + '</div>';
+}
+
+/* ---------- proposte del mese ---------- */
+function f24Proposte(mese){
+  const out = [], c = (o) => out.push(o), esiste = (k) => db.f24.some(x => x.origine && x.origine.chiave === k);
+  // avvisi bonari: rate e pagamenti in unica soluzione del mese
+  for (const av of db.avvisi) for (const p of pagamentiAvviso(av)) {
+    if (p.fatta || p.data.slice(0, 7) !== mese) continue;
+    const k = 'av:' + av.id + ':' + (p.rata ? p.rata.id : '');
+    c({ chiave: k, gia: esiste(k), clienteId: av.clienteId, scadenza: p.data, importo: p.importo, descrizione: (p.rata ? 'Rata ' + p.n + ' di ' + p.tot : 'Pagamento') + ' dell\'avviso bonario n. ' + (av.codiceAtto || '—'),
+      origine: { tipo: 'avviso', id: av.id, rataId: p.rata ? p.rata.id : '', chiave: k } });
+  }
+  // Redditi PF salvate: giugno (saldo e 1° acconto) e novembre (2° acconto) dell'anno dopo i redditi
+  const m = +mese.slice(5, 7), a = +mese.slice(0, 4);
+  if (m === 6 || m === 11) for (const s of ((db.pf && db.pf.salvate) || [])) {
+    const v = m === 6 ? s.giugno : s.novembre, anno = +s.anno + 1;
+    if (!(v > 0) || anno !== a) continue;
+    const k = 'pf:' + s.id + ':' + m;
+    c({ chiave: k, gia: esiste(k), clienteId: s.clienteId || (pfClientePerNome(s.contribuente || '') || {}).id || '', scadenza: m === 6 ? f24Scadenza(mese, 30) : f24Scadenza(mese, 30), importo: Math.round(v * 100),
+      descrizione: 'Redditi PF ' + s.anno + ': ' + (m === 6 ? 'saldo e primo acconto' : 'secondo acconto'), origine: { tipo: 'pf', id: s.id, chiave: k }, nomeLibero: s.contribuente });
+  }
+  // paghe: ritenute e contributi dei dipendenti, il 16
+  for (const cl of db.clienti) {
+    if (!(cl.servizi || []).includes('Paghe')) continue;
+    const k = 'pg:' + cl.id + ':' + mese;
+    c({ chiave: k, gia: esiste(k), clienteId: cl.id, scadenza: f24Scadenza(mese), importo: null, descrizione: 'Ritenute e contributi dei dipendenti (' + MESI[(m + 10) % 12] + ')', origine: { tipo: 'paghe', id: cl.id, chiave: k } });
+  }
+  return out.sort((x, y) => x.gia - y.gia || (x.scadenza || '').localeCompare(y.scadenza || '') || (nomeCliente(x.clienteId) || '').localeCompare(nomeCliente(y.clienteId) || ''));
+}
+function f24FinestraProponi(){
+  const mese = f24Mese(), P = f24Proposte(mese);
+  const box = apriFinestra('<div class="frm" style="max-width:900px"><div class="frm-testa"><h2>F24 di ' + esc(fmtMeseAnno(mese)) + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Gli F24 che GINEVRA trova per questo mese: rate e pagamenti degli avvisi bonari, simulazioni Redditi PF salvate, clienti con le paghe (ritenute e contributi, importo da scrivere quando li prepari). Togli la spunta a quelli che non servono.</p>' +
+    (P.length ? '<div class="fx-tab"><table class="tab soll-tab"><thead><tr><th></th><th>Cliente</th><th>F24</th><th>Scadenza</th><th class="dx">Importo</th></tr></thead><tbody>' +
+      P.map((x, i) => '<tr' + (x.gia ? ' class="chiuso"' : '') + '><td>' + (x.gia ? '' : '<input type="checkbox" data-p="' + i + '" checked aria-label="Aggiungi">') + '</td><td>' + esc(nomeCliente(x.clienteId) || x.nomeLibero || '—') + '</td><td>' + esc(x.descrizione) + '<span class="sotto">' + esc(f24Origine(x)) + (x.gia ? ' · già aggiunto' : '') + '</span></td>' +
+        '<td class="num">' + fmtBreve(x.scadenza) + '</td><td class="num dx">' + (x.importo != null ? fmtEuro(x.importo) : '—') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="vuoto">Nessun F24 da proporre per questo mese.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="button" class="btn primario" id="f24Aggiungi"' + (P.some(x => !x.gia) ? '' : ' disabled') + '>Aggiungi</button></div></div>', { classe: 'larga' });
+  const bt = $('#f24Aggiungi', box);
+  const conta = () => { const n = $$('[data-p]:checked', box).length; bt.disabled = !n; bt.textContent = n ? 'Aggiungi ' + n + ' F24' : 'Aggiungi'; };
+  conta();
+  box.addEventListener('change', conta);
+  bt.addEventListener('click', () => {
+    const scelti = $$('[data-p]:checked', box).map(c => P[+c.dataset.p]);
+    if (!scelti.length) return;
+    const annulla = istantanea();
+    for (const x of scelti) db.f24.push({ id: uid(), f24: true, creato: adessoIso(), clienteId: x.clienteId || '', scadenza: x.scadenza, importo: x.importo, descrizione: x.descrizione, stato: 'preparare', origine: x.origine, note: '', messaggi: [] });
+    salva(); chiudiFinestra(true); render();
+    annulla('Aggiunti ' + scelti.length + ' F24 di ' + fmtMeseAnno(mese));
+  });
+}
+
+/* ---------- stato, pagamento e avviso collegato ---------- */
+function f24CambiaStato(x, stato){
+  x.stato = stato; x.modificato = adessoIso();
+  if (stato === 'inviato' && !x.inviatoIl) x.inviatoIl = oggi();
+  if (stato === 'pagato') x.pagatoIl = x.pagatoIl || oggi(); else x.pagatoIl = '';
+  // F24 di un avviso bonario: pagato l'F24, pagata la rata (o l'avviso)
+  if (x.origine && x.origine.tipo === 'avviso') {
+    const av = avviso(x.origine.id);
+    if (av) {
+      if (x.origine.rataId) { const r = (av.rate || []).find(r => r.id === x.origine.rataId); if (r) r.pagata = stato === 'pagato' ? (r.pagata || x.pagatoIl) : null; }
+      else if (stato === 'pagato' && av.stato !== 'pagato') { av.stato = 'pagato'; av.pagatoIl = x.pagatoIl; }
+      else if (stato !== 'pagato' && av.stato === 'pagato') { av.stato = 'aperto'; av.pagatoIl = null; }
+      av.modificato = adessoIso();
+    }
+  }
+}
+function f24Avanti(id){
+  const x = f24(id); if (!x) return;
+  const i = F24_STATI.findIndex(s => s[0] === x.stato);
+  if (i >= F24_STATI.length - 1) return;
+  const annulla = istantanea(), nuovo = F24_STATI[i + 1];
+  f24CambiaStato(x, nuovo[0]);
+  salva(); render();
+  annulla('F24 di ' + (nomeCliente(x.clienteId) || 'cliente') + ': ' + nuovo[1].toLowerCase() + (x.origine && x.origine.tipo === 'avviso' && nuovo[0] === 'pagato' ? ' (segnata pagata anche la rata dell\'avviso)' : ''));
+  if (nuovo[0] === 'preparato' && cliente(x.clienteId)) toast('F24 preparato. Vuoi mandarlo al cliente?', { etichetta: 'Scrivi al cliente', fn: () => apriMessaggio('f24', x.id) }, 8000);
+}
+function apriF24(id, preset){
+  const x = id ? f24(id) : null;
+  if (id && !x) return;
+  const v = x ? x : Object.assign({ clienteId: '', scadenza: f24Scadenza(f24Mese()), importo: null, descrizione: '', stato: 'preparare', note: '' }, preset || {});
+  const box = apriFinestra('<form class="frm" id="frmF24" autocomplete="off" novalidate style="max-width:640px"><div class="frm-testa"><h2>' + (x ? 'F24 di ' + esc(nomeCliente(x.clienteId) || 'cliente') : 'Nuovo F24') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
+    '<label>Che cosa si paga<input name="descrizione" value="' + esc(v.descrizione || '') + '" placeholder="IVA mensile, ritenute dei dipendenti, saldo IMU…"></label>' +
+    '<div class="riga"><label>Scadenza<input type="date" name="scadenza" value="' + esc(v.scadenza || '') + '"></label><label>Importo (€)<input name="importo" inputmode="decimal" value="' + esc(v.importo != null ? fmtImportoCampo(v.importo) : '') + '" style="width:140px"></label>' +
+      '<label>Stato<select name="stato">' + F24_STATI.map(([k, n]) => '<option value="' + k + '"' + (k === v.stato ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>' +
+    (x && x.origine && f24Origine(x) ? '<p class="frm-nota">Viene da: ' + esc(f24Origine(x)) + (x.origine.tipo === 'avviso' ? ' (segnandolo pagato si segna pagata anche la rata)' : '') + '.</p>' : '') +
+    (x && (x.inviatoIl || x.pagatoIl) ? '<p class="frm-nota">' + [x.inviatoIl ? 'Inviato il ' + fmtBreve(x.inviatoIl) : '', x.pagatoIl ? 'pagato il ' + fmtBreve(x.pagatoIl) : ''].filter(Boolean).join(', ') + '.</p>' : '') +
+    '<label>Note<textarea name="note" rows="2">' + esc(v.note || '') + '</textarea></label>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede">' + (x ? '<button type="button" class="btn-testo pericolo" data-az="f24-elimina">Elimina</button><button type="button" class="btn-testo" data-az="f24-msg">Scrivi al cliente</button>' : '') +
+      '<span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Salva</button></div></form>');
+  attivaCombo(box);
+  const f = $('#frmF24', box);
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az="f24-elimina"],[data-az="f24-msg"]');
+    if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.az === 'f24-msg') { chiudiFinestra(true); apriMessaggio('f24', x.id); return; }
+    if (!await conferma('Eliminare l\'F24?', (x.descrizione || 'F24') + ' di ' + (nomeCliente(x.clienteId) || 'cliente') + '. Resta nel cestino per 30 giorni.', 'Elimina', true)) return;
+    const annulla = istantanea(); db.f24 = db.f24.filter(y => y.id !== x.id); salva(); chiudiFinestra(true); render(); annulla('F24 eliminato');
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(f), err = m => { const z = $('#errore', box); z.textContent = m; z.hidden = false; };
+    const clienteId = risolviCliente(fd, []);
+    if (!clienteId) return err('Scegli il cliente.');
+    const sc = fd.get('scadenza');
+    if (!ymdValida(sc)) return err('Scegli la scadenza.');
+    const imp = parseEuro(fd.get('importo'));
+    if (imp != null && isNaN(imp)) return err('L\'importo non è valido: scrivilo come 1.234,56.');
+    const annulla = istantanea();
+    let y = x;
+    if (!y) { y = { id: uid(), f24: true, creato: adessoIso(), origine: null, messaggi: [], stato: 'preparare' }; db.f24.push(y); }
+    Object.assign(y, { clienteId, descrizione: String(fd.get('descrizione') || '').trim(), scadenza: sc, importo: imp, note: String(fd.get('note') || '').trim(), modificato: adessoIso() });
+    if (fd.get('stato') !== y.stato || !x) f24CambiaStato(y, fd.get('stato'));
+    ui.f24Mese = sc.slice(0, 7);
+    salva(); chiudiFinestra(true); render(); annulla(x ? 'F24 aggiornato' : 'F24 aggiunto');
+  });
+}
+
+/* ---------- messaggi e promemoria ---------- */
+MSG_MODELLI.push(
+  { id: 'f24-invio', nome: 'Invio dell\'F24', contesti: ['f24'], oggetto: 'Modello F24 da pagare entro il {scadenza}',
+    testo: 'Gentile {cliente},\n\nle inviamo il modello F24 per {descrizione}, di {importo}, da pagare entro il {scadenza}.\n\nPuò pagarlo con l\'home banking o in banca; se preferisce che lo addebitiamo noi con i servizi telematici, ce lo dica.\n\n{firma}' },
+  { id: 'f24-promemoria', nome: 'Promemoria dell\'F24', contesti: ['f24'], oggetto: 'Promemoria: F24 in scadenza il {scadenza}',
+    testo: 'Gentile {cliente},\n\nle ricordiamo che entro il {scadenza} va pagato il modello F24 per {descrizione}, di {importo}.\n\nSe l\'ha già pagato, ci mandi la quietanza.\n\n{firma}' });
+MSG_EXTRA.f24 = {
+  dove: 'nell\'F24',
+  contesto(c, id){
+    const x = f24(id); if (!x) return false;
+    c.f = x; c.cliente = cliente(x.clienteId);
+    Object.assign(c.valori, { descrizione: (x.descrizione || 'i versamenti').replace(/^[A-ZÀ-Ù](?=[a-zà-ù])/, s => s.toLowerCase()), importo: x.importo != null ? msgEuro(x.importo) : 'importo da definire', scadenza: msgData(x.scadenza) });
+    return true;
+  },
+  modello: c => c.f.stato === 'inviato' ? 'f24-promemoria' : 'f24-invio',
+  annota(c, voce){ (c.f.messaggi = c.f.messaggi || []).push(voce); if (voce.modello === 'f24-invio' && ['preparare', 'preparato'].includes(c.f.stato)) f24CambiaStato(c.f, 'inviato'); c.f.modificato = adessoIso(); }
+};
+PROM_FONTI.push(T => {
+  const S = sollImpostazioni(), fino = addDaysYmd(T, S.promGiorni);
+  return db.f24.filter(x => x.stato === 'inviato' && x.scadenza >= T && x.scadenza <= fino).map(x => ({
+    chiave: 'f24:' + x.id, data: x.scadenza, clienteId: x.clienteId, nome: nomeCliente(x.clienteId) || 'Cliente', cosa: 'F24: ' + (x.descrizione || 'versamenti'), importo: x.importo, tipo: 'f24', id: x.id, modello: 'f24-promemoria', rata: 0, rataId: '',
+    mandato: (x.messaggi || []).filter(m => m.modello === 'f24-promemoria').map(m => m.data.slice(0, 10)).sort().pop() || '' }));
+});
+
+Object.assign(AZIONI, {
+  'f24-mese': b => { ui.f24Mese = f24Mesi(f24Mese(), +b.dataset.v); salvaVista(); render(); },
+  'f24-nuovo': () => apriF24(null),
+  'f24-apri': b => apriF24(b.dataset.id),
+  'f24-avanti': (b, e) => { if (e) e.stopPropagation(); f24Avanti(b.dataset.id); },
+  'f24-proponi': () => f24FinestraProponi()
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter') && e.target.matches && e.target.matches('.f24-carta')) { e.preventDefault(); apriF24(e.target.dataset.id); } });
+document.addEventListener('input', e => { if (e.target.id === 'f24Cerca') { ui.f24Cerca = e.target.value; const pos = e.target.selectionStart; render(); const c = $('#f24Cerca'); if (c) { c.focus(); c.setSelectionRange(pos, pos); } } });
+function contaF24Menu(){
+  const T = oggi(), n = db.f24.filter(x => x.stato !== 'pagato' && x.scadenza && x.scadenza <= addDaysYmd(T, 7)).length, r = db.f24.filter(x => x.stato !== 'pagato' && x.scadenza && x.scadenza < T).length;
+  return r ? '<span class="conta rosso" title="' + r + ' scaduti">' + n + '</span>' : n ? '<span class="conta" title="Da pagare entro una settimana">' + n + '</span>' : '';
+}
+/* ===================== Preventivi e lettere d'incarico =====================
+   Il preventivo elenca i servizi con l'importo e la periodicità (come i compensi pattuiti) e fa il conto annuo.
+   Se ne fanno il PDF e la lettera d'incarico in PDF, e si manda al cliente con il messaggio già scritto.
+   Quando il cliente accetta, con un clic i servizi diventano i compensi pattuiti della sua scheda
+   (e se era un cliente nuovo, si aggiunge all'anagrafica). I preventivi sono comuni a tutto lo studio. */
+const PV_STATI = [['bozza', 'Da inviare', 'da_fare'], ['inviato', 'Inviato', 'in_corso'], ['accettato', 'Accettato', 'fatta'], ['rifiutato', 'Rifiutato', 'annullato']];
+const pvStato = k => PV_STATI.find(s => s[0] === k) || PV_STATI[0];
+const preventivo = id => db.preventivi.find(x => x.id === id);
+const pvNome = x => nomeCliente(x.clienteId) || x.nome || 'Cliente non indicato';
+const pvAnnuo = v => v.periodo > 0 ? Math.round(v.importo * 12 / v.periodo) : v.importo;
+const pvTotale = x => (x.voci || []).reduce((t, v) => t + pvAnnuo(v), 0);
+const pvPeriodo = p => (CP_PERIODI.find(x => x[0] === +p) || [0, 'Una volta sola'])[1];
+const pvScade = x => addDaysYmd(x.data, +x.validita || 30);
+/* dati dello studio per i documenti (si scelgono in Impostazioni > Studio) */
+function studioDati(){
+  const s = db.settings, d = Object.assign({}, s.studioDati && typeof s.studioDati === 'object' ? s.studioDati : {}, (typeof sinfo !== 'undefined' && sinfo.dati && sinfo.dati.dati) || {});
+  for (const k of Object.keys(d)) if (d[k] === '' || d[k] == null) delete d[k];
+  return Object.assign({ ragione: '', piva: '', cf: '', indirizzo: '', citta: '', cap: '', telefono: '', email: '', pec: '', iban: cpImpostazioni().iban || '' }, d, { ragione: d.ragione || studioNome() });
+}
+const studioRiga = () => { const d = studioDati(); return [d.ragione, [d.indirizzo, [d.cap, d.citta].filter(Boolean).join(' ')].filter(Boolean).join(', '), d.piva ? 'P.IVA ' + d.piva : '', d.telefono ? 'tel. ' + d.telefono : '', d.email, d.pec ? 'PEC ' + d.pec : ''].filter(Boolean).join(' · '); };
+ProspettoPdf.prototype.paragrafo = function (t, { corpo = 9.2, grassetto = false, spazio = 6 } = {}){
+  for (const r of pdfDividi(String(t), this.L, corpo, grassetto)) { this.posto(corpo * 1.45); this.pdf.testo(this.M, this.y, r, { corpo, grassetto, colore: this.C.SCURO }); this.y += corpo * 1.42; }
+  this.y += spazio;
+};
+
+function renderPreventivi(pag){
+  const f = PV_STATI.some(s => s[0] === ui.pvStato) ? ui.pvStato : '', T = oggi(), q = norm(ui.pvCerca || '');
+  const L = db.preventivi.filter(x => (!f || x.stato === f) && (!q || norm(pvNome(x) + ' ' + (x.voci || []).map(v => v.descrizione + ' ' + v.servizio).join(' ')).includes(q)))
+    .sort((a, b) => (b.data || '').localeCompare(a.data || '') || b.numero - a.numero);
+  const conta = k => db.preventivi.filter(x => x.stato === k).length;
+  const acc = db.preventivi.filter(x => x.stato === 'accettato'), inv = db.preventivi.filter(x => x.stato === 'inviato');
+  pag.innerHTML = '<div class="pag-testa"><h1>Preventivi</h1><div class="seg">' + [['', 'Tutti']].concat(PV_STATI.map(s => [s[0], s[1]])).map(([k, n]) => '<button data-az="pv-filtro" data-v="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + (k && conta(k) ? ' <span class="seg-n">' + conta(k) + '</span>' : '') + '</button>').join('') + '</div></div>' +
+    '<div class="filtri"><input type="search" id="pvCerca" placeholder="Cerca per cliente o servizio" value="' + esc(ui.pvCerca || '') + '" aria-label="Cerca preventivi"><span class="cp-filtri-az"><button class="btn primario" data-az="pv-nuovo">Nuovo preventivo</button></span></div>' +
+    (db.preventivi.length ? '<div class="pr-stati"><div class="pr-soldi"><span>In attesa di risposta: ' + inv.length + ' (' + fmtEuro(inv.reduce((t, x) => t + pvTotale(x), 0)) + ' l\'anno)</span><b>Accettati: ' + acc.length + ' (' + fmtEuro(acc.reduce((t, x) => t + pvTotale(x), 0)) + ' l\'anno)</b></div></div>' : '') +
+    '<div class="pag-corpo">' + (db.preventivi.length ? (L.length ? '<table class="tab pr-tab"><thead><tr><th>Numero</th><th>Data</th><th>Cliente</th><th>Servizi</th><th class="dx">All\'anno</th><th>Validità</th><th>Stato</th><th></th></tr></thead><tbody>' +
+      L.map(x => {
+        const [, n, c] = pvStato(x.stato), sc = pvScade(x), scaduto = ['bozza', 'inviato'].includes(x.stato) && sc < T;
+        return '<tr data-az="pv-apri" data-id="' + esc(x.id) + '" class="' + (['rifiutato'].includes(x.stato) ? 'chiuso' : '') + '"><td class="num">' + x.numero + '/' + x.anno + '</td><td class="num">' + fmtBreve(x.data) + '</td><td class="tt">' + esc(pvNome(x)) + (x.clienteId ? '' : '<span class="sotto">cliente nuovo</span>') + '</td>' +
+          '<td class="cp-descr">' + esc((x.voci || []).map(v => v.servizio || v.descrizione).filter((s, i, A) => A.indexOf(s) === i).join(', ')) + '</td><td class="num dx">' + fmtEuro(pvTotale(x)) + '</td>' +
+          '<td>' + (['accettato', 'rifiutato'].includes(x.stato) ? (x.accettatoIl ? '<span class="sotto">il ' + fmtBreve(x.accettatoIl) + '</span>' : '') : '<span class="etichetta-data' + (scaduto ? ' rosso' : '') + '">' + (scaduto ? 'scaduto il ' : 'fino al ') + fmtBreve(sc) + '</span>') + '</td>' +
+          '<td><span class="pill ' + c + '">' + n + '</span></td><td class="cp-az">' + (PROVA ? '' : '<button class="btn-ico piccolo" data-az="pv-pdf" data-id="' + esc(x.id) + '" title="PDF del preventivo" aria-label="PDF">' + ICONE.pdf + '</button>') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p class="vuoto">Nessun preventivo con questi filtri.</p>') :
+      '<div class="vuoto" style="max-width:620px">Qui prepari i preventivi per i clienti: i servizi con l\'importo e ogni quanto si fatturano, il totale all\'anno, il PDF e la lettera d\'incarico da far firmare. Quando il cliente accetta, i servizi diventano i compensi pattuiti della sua scheda.</div>') + '</div>';
+}
+
+function apriPreventivo(id, preset){
+  const x = id ? preventivo(id) : null;
+  if (id && !x) return;
+  const anno = +oggi().slice(0, 4);
+  const v = x ? JSON.parse(JSON.stringify(x)) : Object.assign({ clienteId: '', nome: '', email: '', telefono: '', data: oggi(), validita: 30, voci: [], condizioni: '', stato: 'bozza' }, preset || {});
+  let voci = (v.voci || []).map(r => ({ id: r.id || uid(), servizio: r.servizio || '', descrizione: r.descrizione || '', imp: fmtImportoCampo(r.importo), periodo: r.periodo != null ? r.periodo : 3 }));
+  if (!voci.length) voci = [{ id: uid(), servizio: 'Contabilità', descrizione: 'Tenuta della contabilità', imp: '', periodo: 3 }, { id: uid(), servizio: 'Dichiarativi', descrizione: 'Dichiarazioni annuali', imp: '', periodo: 12 }];
+  const chiuso = x && ['accettato', 'rifiutato'].includes(x.stato);
+  const box = apriFinestra('<form class="frm pv-frm" id="frmPv" autocomplete="off" novalidate><div class="frm-testa"><h2>' + (x ? 'Preventivo n. ' + x.numero + '/' + x.anno + ' – ' + esc(pvNome(x)) : 'Nuovo preventivo') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<label>Cliente' + htmlCliente(v.clienteId) + '</label>' +
+    '<p class="frm-nota" id="pvNuovoCl"' + (v.clienteId ? ' hidden' : '') + '>Se è un cliente nuovo scrivi il nome: si aggiunge all\'anagrafica solo quando accetta il preventivo.</p>' +
+    '<div class="riga" id="pvRecapiti"' + (v.clienteId ? ' hidden' : '') + '><label>Email<input name="email" type="email" value="' + esc(v.email || '') + '"></label><label>Telefono<input name="telefono" value="' + esc(v.telefono || '') + '"></label></div>' +
+    '<div class="riga"><label>Data<input type="date" name="data" value="' + esc(v.data) + '"></label><label>Valido per (giorni)<input name="validita" inputmode="numeric" value="' + esc(v.validita || 30) + '" style="width:90px"></label>' +
+      '<label>Stato<select name="stato">' + PV_STATI.map(([k, n]) => '<option value="' + k + '"' + (k === v.stato ? ' selected' : '') + (k === 'accettato' && !(x && x.stato === 'accettato') ? ' disabled' : '') + '>' + n + '</option>').join('') + '</select></label></div>' +
+    '<div class="campo-gruppo"><span class="campo-lbl">Servizi <small>importi senza IVA</small></span><div id="pvVoci"></div><button type="button" class="btn-testo" data-az="pv-voce-agg">+ Aggiungi un servizio</button><div class="pv-totale" id="pvTot"></div></div>' +
+    '<label>Condizioni e note (vanno nel PDF)<textarea name="condizioni" rows="3" placeholder="Per esempio: il compenso comprende fino a 50 registrazioni al mese; le pratiche straordinarie si concordano a parte.">' + esc(v.condizioni || '') + '</textarea></label>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div>' +
+    '<div class="frm-piede">' + (x ? '<button type="button" class="btn-testo pericolo" data-az="pv-elimina">Elimina</button>' : '') +
+      (PROVA ? '' : '<button type="button" class="btn-testo" data-az="pv-pdf-f">PDF preventivo</button><button type="button" class="btn-testo" data-az="pv-lettera-f">Lettera d\'incarico</button>') + '<button type="button" class="btn-testo" data-az="pv-msg-f">Scrivi al cliente</button>' +
+      '<span class="spazio"></span>' + (x && !chiuso ? '<button type="button" class="btn" data-az="pv-accetta">Accettato: crea i compensi</button>' : '') + '<button type="submit" class="btn primario">Salva</button></div></form>', { classe: 'larga' });
+  attivaCombo(box);
+  if (!v.clienteId && v.nome) $('.combo-in', box).value = v.nome;   // cliente nuovo: il nome scritto nel preventivo
+  const f = $('#frmPv', box);
+  const disegna = () => {
+    $('#pvVoci', box).innerHTML = voci.map((r, i) => '<div class="pv-voce" data-i="' + i + '"><select data-k="servizio" aria-label="Servizio"><option value="">Servizio</option>' + CP_SERVIZI.map(s => '<option' + (s === r.servizio ? ' selected' : '') + '>' + s + '</option>').join('') + '</select>' +
+      '<input data-k="descrizione" value="' + esc(r.descrizione) + '" placeholder="Descrizione" aria-label="Descrizione"><input data-k="imp" inputmode="decimal" value="' + esc(r.imp) + '" placeholder="0,00" aria-label="Importo" class="num">' +
+      '<select data-k="periodo" aria-label="Ogni quanto">' + CP_PERIODI.map(([p, n]) => '<option value="' + p + '"' + (+r.periodo === p ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
+      '<button type="button" class="dic-x" data-az="pv-voce-via" data-i="' + i + '" aria-label="Togli">×</button></div>').join('');
+    totale();
+  };
+  const totale = () => {
+    const t = voci.reduce((s, r) => { const c = parseEuro(r.imp); return s + (c && !isNaN(c) ? pvAnnuo({ importo: c, periodo: +r.periodo }) : 0); }, 0);
+    $('#pvTot', box).innerHTML = 'Totale all\'anno: <b>' + fmtEuro(t) + '</b> + IVA';
+  };
+  disegna();
+  box.addEventListener('input', e => { const el = e.target.closest('.pv-voce'); if (el && e.target.dataset.k) { voci[+el.dataset.i][e.target.dataset.k] = e.target.value; totale(); } });
+  box.addEventListener('change', e => { const el = e.target.closest('.pv-voce'); if (el && e.target.dataset.k) { voci[+el.dataset.i][e.target.dataset.k] = e.target.value; totale(); } });
+  box.addEventListener('cambiocliente', () => { const id = f.clienteId.value; $('#pvNuovoCl', box).hidden = !!id; $('#pvRecapiti', box).hidden = !!id; });
+  const leggi = () => {
+    const fd = new FormData(f), err = m => { const e = $('#errore', box); e.textContent = m; e.hidden = false; return null; };
+    const id = fd.get('clienteId') || '', nome = String(fd.get('clienteNome') || '').trim();
+    const c = cliente(id) && cliente(id).nome === nome ? cliente(id) : db.clienti.find(k => norm(k.nome) === norm(nome));
+    if (!nome) return err('Scegli il cliente o scrivi il nome di quello nuovo.');
+    if (!ymdValida(fd.get('data'))) return err('Scegli la data.');
+    const validita = +String(fd.get('validita')).trim();
+    if (!(Number.isInteger(validita) && validita > 0 && validita <= 365)) return err('La validità va da 1 a 365 giorni.');
+    const righe = [];
+    for (const [i, r] of voci.entries()) {
+      if (!r.servizio && !r.descrizione.trim() && !r.imp.trim()) continue;
+      const imp = parseEuro(r.imp);
+      if (imp == null || isNaN(imp) || imp <= 0) return err('Servizio ' + (i + 1) + ': scrivi l\'importo senza IVA, per esempio 250,00.');
+      if (!r.servizio && !r.descrizione.trim()) return err('Servizio ' + (i + 1) + ': scegli il servizio o scrivi la descrizione.');
+      righe.push({ id: r.id, servizio: r.servizio, descrizione: r.descrizione.trim() || r.servizio, importo: imp, periodo: +r.periodo });
+    }
+    if (!righe.length) return err('Aggiungi almeno un servizio con il suo importo.');
+    return { clienteId: c ? c.id : '', nome: c ? '' : nome, email: c ? '' : String(fd.get('email') || '').trim(), telefono: c ? '' : String(fd.get('telefono') || '').trim(),
+      data: fd.get('data'), validita, voci: righe, condizioni: String(fd.get('condizioni') || '').trim(), stato: fd.get('stato') };
+  };
+  const salvaPv = (quieto) => {
+    const d = leggi(); if (!d) return null;
+    const annulla = istantanea();
+    let p = x || (preventivo(box.dataset.pvId || ''));
+    if (p) Object.assign(p, d, { modificato: adessoIso() });
+    else {
+      const a = +d.data.slice(0, 4);
+      p = Object.assign({ id: uid(), preventivo: true, creato: adessoIso(), anno: a, numero: Math.max(0, ...db.preventivi.filter(z => +z.anno === a).map(z => +z.numero || 0)) + 1, messaggi: [] }, d);
+      db.preventivi.push(p); box.dataset.pvId = p.id;
+    }
+    salva();
+    if (!quieto) { chiudiFinestra(true); render(); annulla((x ? 'Preventivo aggiornato: n. ' : 'Preventivo salvato: n. ') + p.numero + '/' + p.anno); }
+    return p;
+  };
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-az]');
+    if (!b || !box.contains(b) || !b.dataset.az.startsWith('pv-')) return;
+    e.stopPropagation(); e.preventDefault();
+    const az = b.dataset.az;
+    if (az === 'pv-voce-agg') { voci.push({ id: uid(), servizio: '', descrizione: '', imp: '', periodo: 3 }); disegna(); $$('.pv-voce select', box).slice(-2)[0].focus(); }
+    else if (az === 'pv-voce-via') { voci.splice(+b.dataset.i, 1); disegna(); }
+    else if (az === 'pv-elimina') {
+      if (!await conferma('Eliminare il preventivo?', 'Il preventivo n. ' + x.numero + '/' + x.anno + ' verrà eliminato. Resta nel cestino per 30 giorni.', 'Elimina', true)) return;
+      const annulla = istantanea(); db.preventivi = db.preventivi.filter(y => y.id !== x.id); salva(); chiudiFinestra(true); render(); annulla('Preventivo eliminato');
+    } else if (az === 'pv-pdf-f' || az === 'pv-lettera-f') { const p = salvaPv(true); if (p) pvSalvaPdf(p.id, az === 'pv-lettera-f'); }
+    else if (az === 'pv-msg-f') { const p = salvaPv(); if (p) apriMessaggio('preventivo', p.id, { dopo: () => render() }); }
+    else if (az === 'pv-accetta') { const p = salvaPv(true); if (p) { chiudiFinestra(true); pvAccetta(p.id); } }
+  });
+  f.addEventListener('submit', e => { e.preventDefault(); salvaPv(); });
+}
+/* accettato: i servizi diventano compensi pattuiti del cliente, dal mese dell'accettazione */
+function pvAccetta(id){
+  const x = preventivo(id); if (!x || x.stato === 'accettato') return;
+  const annulla = istantanea(), T = oggi();
+  let c = cliente(x.clienteId), nuovo = false;
+  if (!c) {
+    c = db.clienti.find(k => norm(k.nome) === norm(x.nome));
+    if (!c) { c = { id: uid(), nome: x.nome, tipo: '', cf: '', piva: '', telefono: x.telefono || '', email: x.email || '', pec: '', indirizzo: '', servizi: [], note: 'Cliente dal preventivo n. ' + x.numero + '/' + x.anno + '.', creato: adessoIso() }; db.clienti.push(c); nuovo = true; }
+    x.clienteId = c.id; x.nome = '';
+  }
+  const dal = T.slice(0, 7), ids = [];
+  for (const v of x.voci) {
+    const o = { id: uid(), clienteId: c.id, creato: adessoIso(), servizio: v.servizio, descrizione: v.descrizione, importo: v.importo, periodo: v.periodo, dal, al: '', preventivoId: x.id };
+    db.onorari.push(o); ids.push(o.id);
+    if (v.servizio && SERVIZI.includes(v.servizio) && !(c.servizi || []).includes(v.servizio)) (c.servizi = c.servizi || []).push(v.servizio);
+  }
+  Object.assign(x, { stato: 'accettato', accettatoIl: T, onorariIds: ids, modificato: adessoIso() });
+  salva(); render();
+  annulla('Preventivo accettato: ' + ids.length + (ids.length === 1 ? ' compenso pattuito' : ' compensi pattuiti') + ' nella scheda di ' + c.nome + (nuovo ? ' (cliente nuovo in anagrafica)' : '') + '.');
+  toast('Compensi pattuiti di ' + c.nome + ' da ' + fmtMeseAnno(dal) + '.', { etichetta: 'Apri la scheda', fn: () => apriCliente(c.id, { compensi: true }) }, 9000);
+}
+
+/* ---------- PDF: preventivo e lettera d'incarico ---------- */
+function pvPdf(x){
+  const S = studioDati(), c = cliente(x.clienteId), I = new ProspettoPdf(v => fmtEuro(v));
+  I.intestazione(studioRiga() || S.ragione, 'Preventivo n. ' + x.numero + '/' + x.anno, 'Per ' + pvNome(x) + '. Del ' + fmtGiornoMeseAnno(x.data) + ', valido fino al ' + fmtGiornoMeseAnno(pvScade(x)) + '.');
+  const g = [['Cliente', pvNome(x)]];
+  if (c && c.piva) g.push(['Partita IVA', c.piva]); else if (c && c.cf) g.push(['Codice fiscale', c.cf]);
+  if (c && indirizzoCompleto(c)) g.push(['Indirizzo', indirizzoCompleto(c)]);
+  g.push(['Data', msgData(x.data)], ['Valido fino al', msgData(pvScade(x))]);
+  I.griglia(g);
+  I.sezione({ titolo: 'Servizi e compensi', tabella: { colonne: ['Servizio', 'Ogni quanto', 'Importo', 'All\'anno'], righe: x.voci.map(v => [v.descrizione + (v.servizio && v.servizio !== v.descrizione ? ' (' + v.servizio + ')' : ''), pvPeriodo(v.periodo), fmtEuro(v.importo), fmtEuro(pvAnnuo(v))]),
+    piede: ['Totale all\'anno', '', '', fmtEuro(pvTotale(x))] }, nota: 'Importi senza IVA. I servizi «una volta sola» sono compresi nel totale del primo anno.' });
+  const iva = cpImpostazioni().iva || 0, tot = pvTotale(x);
+  I.evidenza('Totale all\'anno' + (iva ? ' (IVA ' + iva + '% compresa: ' + fmtEuro(tot + cpPerc(tot, iva)) + ')' : ''), fmtEuro(tot) + ' + IVA');
+  const note = [];
+  if (x.condizioni) note.push(x.condizioni);
+  note.push('Le fatture si pagano entro ' + (cpImpostazioni().giorni || 30) + ' giorni' + (S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '') + '.');
+  note.push('Per accettare il preventivo basta rispondere al messaggio o firmare la lettera d\'incarico.');
+  I.note(note);
+  return { byte: I.chiudi('Preventivo n. ' + x.numero + '/' + x.anno + ' - ' + (S.ragione || '')), nome: 'Preventivo ' + x.numero + '-' + x.anno + ' - ' + pvNome(x).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf' };
+}
+function pvLettera(x){
+  const S = studioDati(), c = cliente(x.clienteId), I = new ProspettoPdf(v => fmtEuro(v)), sc = cpImpostazioni();
+  I.intestazione(studioRiga() || S.ragione, 'Lettera di incarico professionale', 'Preventivo n. ' + x.numero + '/' + x.anno + ' del ' + fmtGiornoMeseAnno(x.data));
+  const studio = S.ragione + (S.piva ? ', P.IVA ' + S.piva : '') + ([S.indirizzo, S.citta].filter(Boolean).length ? ', con sede in ' + [S.indirizzo, [S.cap, S.citta].filter(Boolean).join(' ')].filter(Boolean).join(', ') : '');
+  const cl = pvNome(x) + (c && c.piva ? ', P.IVA ' + c.piva : c && c.cf ? ', codice fiscale ' + c.cf : '') + (c && indirizzoCompleto(c) ? ', ' + indirizzoCompleto(c) : '');
+  I.paragrafo('Tra ' + studio + ' (di seguito «lo studio») e ' + cl + ' (di seguito «il cliente») si conviene quanto segue.');
+  I.paragrafo('1. Oggetto dell\'incarico', { grassetto: true, spazio: 2 });
+  I.paragrafo('Il cliente affida allo studio, che accetta, i seguenti servizi: ' + x.voci.map(v => v.descrizione.replace(/\.$/, '')).join('; ') + '.');
+  I.paragrafo('2. Compensi', { grassetto: true, spazio: 2 });
+  I.paragrafo('Per i servizi il cliente riconosce allo studio i compensi seguenti, oltre all\'IVA: ' + x.voci.map(v => v.descrizione.replace(/\.$/, '') + ' ' + fmtEuro(v.importo) + ' (' + pvPeriodo(v.periodo).toLowerCase() + ')').join('; ') + ', per un totale di ' + fmtEuro(pvTotale(x)) + ' all\'anno. ' +
+    'Le fatture si pagano entro ' + (sc.giorni || 30) + ' giorni' + (S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '') + '. Le prestazioni non comprese si concordano a parte.' + (x.condizioni ? ' ' + x.condizioni : ''));
+  I.paragrafo('3. Durata e recesso', { grassetto: true, spazio: 2 });
+  I.paragrafo('L\'incarico decorre dalla data di firma e vale fino a revoca. Ciascuna parte può recedere con comunicazione scritta e un preavviso di 30 giorni; restano dovuti i compensi per l\'attività già svolta.');
+  I.paragrafo('4. Impegni del cliente', { grassetto: true, spazio: 2 });
+  I.paragrafo('Il cliente si impegna a consegnare in tempo utile i documenti e le informazioni necessarie, completi e veritieri, e a comunicare ogni variazione che possa interessare l\'incarico. Lo studio non risponde delle conseguenze di documenti consegnati in ritardo, incompleti o non veritieri.');
+  I.paragrafo('5. Impegni dello studio', { grassetto: true, spazio: 2 });
+  I.paragrafo('Lo studio svolge l\'incarico con la diligenza professionale, nel rispetto del segreto professionale, ed è coperto da polizza di responsabilità civile professionale.');
+  I.paragrafo('6. Antiriciclaggio e trattamento dei dati', { grassetto: true, spazio: 2 });
+  I.paragrafo('Il cliente fornisce i dati e i documenti richiesti per l\'adeguata verifica prevista dal d.lgs. 231/2007. I dati personali sono trattati dallo studio per eseguire l\'incarico e per gli obblighi di legge, secondo il Regolamento (UE) 2016/679, come descritto nell\'informativa consegnata al cliente.');
+  I.y += 14;
+  I.paragrafo((S.citta ? S.citta.replace(/\s*-\s*[A-Z]{2}$/, '') + ', ' : '') + '____________________');
+  I.y += 18;
+  I.posto(40);
+  I.pdf.testo(I.M, I.y, 'Lo studio', { corpo: 9.2, colore: I.C.GRIGIO }); I.pdf.testo(I.M + I.L / 2 + 20, I.y, 'Il cliente', { corpo: 9.2, colore: I.C.GRIGIO });
+  I.y += 30;
+  I.pdf.linea(I.M, I.y, I.M + I.L / 2 - 30, I.y, { spessore: 0.6, colore: I.C.SCURO }); I.pdf.linea(I.M + I.L / 2 + 20, I.y, I.M + I.L, I.y, { spessore: 0.6, colore: I.C.SCURO });
+  return { byte: I.chiudi('Lettera di incarico - ' + (S.ragione || '')), nome: 'Lettera di incarico - ' + pvNome(x).replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf' };
+}
+async function pvSalvaPdf(id, lettera){
+  const x = preventivo(id); if (!x) return;
+  const { byte, nome } = lettera ? pvLettera(x) : pvPdf(x);
+  return pgEsitoPdf(await salvaPdf(nome, byte));
+}
+
+/* ---------- messaggio ---------- */
+MSG_MODELLI.push({ id: 'preventivo-invio', nome: 'Invio del preventivo', contesti: ['preventivo'], oggetto: 'Preventivo n. {numero} – {studio}',
+  testo: 'Gentile {cliente},\n\ncome d\'accordo le inviamo il preventivo n. {numero} per {servizi}: {totale} all\'anno più IVA.\n\nIn allegato trova il preventivo e la lettera d\'incarico. Per accettare basta rispondere a questo messaggio o rimandarci la lettera firmata. Il preventivo è valido fino al {validita}.\n\nRestiamo a disposizione per qualsiasi chiarimento.\n\n{firma}' });
+MSG_EXTRA.preventivo = {
+  dove: 'nel preventivo',
+  contesto(c, id){
+    const x = preventivo(id); if (!x) return false;
+    c.pv = x; c.cliente = cliente(x.clienteId) || { id: '', nome: x.nome, email: x.email, telefono: x.telefono, pec: '' };
+    Object.assign(c.valori, { numero: x.numero + '/' + x.anno, servizi: x.voci.map(v => (v.descrizione || v.servizio).replace(/^[A-ZÀ-Ù](?=[a-zà-ù])/, s => s.toLowerCase())).join(', '), totale: msgEuro(pvTotale(x)), validita: msgData(pvScade(x)) });
+    return true;
+  },
+  modello: () => 'preventivo-invio',
+  annota(c, voce){ (c.pv.messaggi = c.pv.messaggi || []).push(voce); if (c.pv.stato === 'bozza') c.pv.stato = 'inviato'; c.pv.modificato = adessoIso(); }
+};
+
+Object.assign(AZIONI, {
+  'pv-filtro': b => { ui.pvStato = b.dataset.v; render(); },
+  'pv-nuovo': () => apriPreventivo(null),
+  'pv-apri': b => apriPreventivo(b.dataset.id),
+  'pv-pdf': (b, e) => { if (e) e.stopPropagation(); pvSalvaPdf(b.dataset.id, false); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'pvCerca') { ui.pvCerca = e.target.value; const pos = e.target.selectionStart; render(); const c = $('#pvCerca'); if (c) { c.focus(); c.setSelectionRange(pos, pos); } } });
+/* ===================== Studio configurabile, licenza, aggiornamenti =====================
+   - studio.json, nella cartella dello studio: nome, dati fiscali, logo e colore dello studio, inizio della prova,
+     licenza e (se attiva) la cifratura. Lo scrive l'amministratore; lo leggono tutti, anche il telefono.
+   - I profili (chi usa GINEVRA) sono in utenti.json, si scelgono alla prima installazione e si cambiano in
+     Impostazioni. Uno studio di prima resta con i suoi profili.
+   - Licenza: una chiave firmata (per studio, con il numero di utenti e l'eventuale scadenza). Senza licenza
+     GINEVRA si prova per 30 giorni; dopo, i dati si consultano ma non si modificano finché non si inserisce la licenza.
+   - Aggiornamenti: GINEVRA guarda se online c'è una versione nuova e, con un clic, la mette nella cartella dello
+     studio (tenendo la precedente in «Versione precedente»); gli altri computer la ricevono da soli. */
+const FILE_STUDIO = 'studio.json';
+const PROVA_GIORNI = 30;
+const COLORI_STUDIO = [['#7B1E2E', 'Bordeaux'], ['#1F4E79', 'Blu'], ['#1E6B52', 'Verde'], ['#3A3F47', 'Antracite'], ['#5B2C6F', 'Viola'], ['#11616B', 'Ottanio'], ['#8A4B12', 'Terra']];
+const LICENZA_CHIAVE_PUBBLICA = { kty: 'EC', crv: 'P-256', x: 'WwWArlYXueb2Nj7AUM0Bi62ktt9QL6z8dONhw-dmNr8', y: 'TiBpt0DQvxZkmZeVY0gWoOhq7sLwt9-7nBxoQ4VQwcI' };
+const URL_AGGIORNAMENTI = 'https://studiopassarellisrl-spec.github.io/ginevra/desktop/';
+const CHIAVE_STUDIO_INFO = 'gestionale-studio:studio-info';
+const PROFILI_PREDEFINITI = UTENTI_STUDIO.map(u => Object.assign({}, u));
+const sinfo = { dati: null, letto: false, mod: 0 };
+
+/* ---------- profili ---------- */
+const slugProfilo = (nome, presi) => { let s = norm(nome).replace(/[^a-z0-9]+/g, '').slice(0, 20) || 'utente', k = s, i = 2; while (presi.has(k)) k = s + i++; presi.add(k); return k; };
+function applicaProfili(lista){
+  if (!Array.isArray(lista) || !lista.length) return false;
+  const ok = lista.filter(p => p && /^[a-z0-9]{1,24}$/.test(p.id) && String(p.nome || '').trim()).map(p => ({ id: p.id, nome: String(p.nome).trim().slice(0, 40), admin: !!p.admin }));
+  if (!ok.length) return false;
+  if (!ok.some(p => p.admin)) ok[0].admin = true;
+  UTENTI_STUDIO.splice(0, UTENTI_STUDIO.length, ...ok);
+  return true;
+}
+const profiliAttuali = () => UTENTI_STUDIO.map(u => ({ id: u.id, nome: u.nome, admin: !!u.admin }));
+const nomeAdmin = () => (UTENTI_STUDIO.find(u => u.admin) || UTENTI_STUDIO[0] || {}).nome || 'l\'amministratore';
+
+/* ---------- studio.json ---------- */
+function studioInfoVuoto(){ return { tipo: 'ginevra-studio', versione: 1, nome: '', dati: {}, logo: '', colore: COLORI_STUDIO[0][0], prova: { inizio: oggi() }, licenza: '', cifratura: null, creato: adessoIso() }; }
+async function leggiStudioInfo(){
+  if (PROVA) { sinfo.letto = true; return sinfo.dati; }
+  try {
+    const r = await archivio.leggi(FILE_STUDIO);
+    sinfo.letto = true;
+    sinfo.dati = r ? Object.assign(studioInfoVuoto(), JSON.parse(r.testo)) : null;
+    sinfo.mod = r ? r.mod : 0;
+    try { localStorage.setItem(CHIAVE_STUDIO_INFO, JSON.stringify(sinfo.dati ? { nome: sinfo.dati.nome, colore: sinfo.dati.colore, logo: sinfo.dati.logo, cifratura: sinfo.dati.cifratura, licenza: sinfo.dati.licenza, prova: sinfo.dati.prova, dati: sinfo.dati.dati } : null)); } catch (e) {}
+  } catch (e) { sinfo.letto = false; }
+  applicaAspetto();
+  await aggiornaStatoLicenza();
+  return sinfo.dati;
+}
+function studioInfoInCache(){ try { return JSON.parse(localStorage.getItem(CHIAVE_STUDIO_INFO) || 'null'); } catch (e) { return null; } }
+async function scriviStudioInfo(cambia){
+  let o = null;
+  try { const r = await archivio.leggi(FILE_STUDIO); if (r) o = JSON.parse(r.testo); } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
+  o = Object.assign(studioInfoVuoto(), o || {});
+  cambia(o);
+  o.aggiornato = adessoIso();
+  await archivio.scrivi(FILE_STUDIO, JSON.stringify(o, null, 1));
+  await leggiStudioInfo();
+  return o;
+}
+/* un vecchio studio senza studio.json: si crea con il nome che c'è già, la prova parte da oggi */
+async function assicuraStudioInfo(){
+  if (PROVA || !sinfo.letto || sinfo.dati || !studio.utente) return;
+  try { await scriviStudioInfo(o => { o.nome = (db && db.settings.studio) || nomeStudioRicordato(); }); } catch (e) { console.warn('studio.json non scritto', e); }
+}
+const studioNome = () => (sinfo.dati && sinfo.dati.nome) || (db && db.settings && db.settings.studio) || 'Studio';
+
+/* ---------- aspetto: colore e logo ---------- */
+function mescola(hex, con, p){
+  const a = hex.match(/\w\w/g).map(x => parseInt(x, 16)), b = con.match(/\w\w/g).map(x => parseInt(x, 16));
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * p).toString(16).padStart(2, '0')).join('');
+}
+function applicaAspetto(){
+  const info = sinfo.dati || studioInfoInCache() || {}, c = /^#[0-9a-f]{6}$/i.test(info.colore || '') ? info.colore : COLORI_STUDIO[0][0];
+  const r = document.documentElement.style;
+  if (c.toLowerCase() === COLORI_STUDIO[0][0].toLowerCase()) { r.removeProperty('--blu'); r.removeProperty('--blu-scuro'); r.removeProperty('--blu-chiaro'); }
+  else { r.setProperty('--blu', c); r.setProperty('--blu-scuro', mescola(c, '#000000', 0.25)); r.setProperty('--blu-chiaro', mescola(c, '#ffffff', 0.88)); }
+}
+function htmlMarchioStudio(){
+  const info = sinfo.dati || {}, logo = /^data:image\/(png|jpeg|webp);base64,/.test(info.logo || '') ? info.logo : '';
+  return (logo ? '<img class="marchio-studio-logo" src="' + logo + '" alt="">' : '') + esc(studioNome());
+}
+/* il logo scelto si riduce a 160 px e si salva come PNG (piccolo, dentro studio.json) */
+function riduciLogo(file){
+  return new Promise((ok, no) => {
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) return no(new Error('Scegli un\'immagine PNG o JPG.'));
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 160 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/png'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('Non riesco a leggere l\'immagine.')); };
+    img.src = url;
+  });
+}
+
+/* ---------- prima installazione: la configurazione dello studio ---------- */
+function htmlConfigura(d){
+  const v = d.valori || {}, prof = v.profili || ['', '', ''];
+  const c = v.colore || COLORI_STUDIO[0][0];
+  return '<h1>Il tuo studio</h1><p class="acc-testo">Prima di cominciare: il nome dello studio, i dati per i documenti e chi userà GINEVRA. Si cambiano poi in Impostazioni.</p>' +
+    '<form class="acc-form acc-configura" data-form="configura" novalidate>' +
+    campoAcc('Nome dello studio', 'name="nome" value="' + esc(v.nome || '') + '" placeholder="Studio Rossi" autofocus') +
+    '<div class="acc-due">' + campoAcc('Ragione sociale <small>per preventivi e lettere</small>', 'name="ragione" value="' + esc(v.ragione || '') + '" placeholder="Rossi & Associati S.r.l."') + campoAcc('Partita IVA', 'name="piva" inputmode="numeric" value="' + esc(v.piva || '') + '"') + '</div>' +
+    '<div class="acc-due">' + campoAcc('Indirizzo', 'name="indirizzo" value="' + esc(v.indirizzo || '') + '"') + campoAcc('Città e provincia', 'name="citta" value="' + esc(v.citta || '') + '" placeholder="Frosinone - FR"') + '</div>' +
+    '<div class="acc-due">' + campoAcc('Email', 'name="email" type="email" value="' + esc(v.email || '') + '"') + campoAcc('Telefono', 'name="telefono" value="' + esc(v.telefono || '') + '"') + '</div>' +
+    '<fieldset class="acc-colori"><legend>Colore</legend>' + COLORI_STUDIO.map(([k, n]) => '<label title="' + n + '"><input type="radio" name="colore" value="' + k + '"' + (k === c ? ' checked' : '') + '><span style="background:' + k + '"></span></label>').join('') + '</fieldset>' +
+    '<label class="acc-campo"><span>Logo <small>facoltativo, PNG o JPG</small></span><input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>' +
+    '<fieldset class="acc-profili"><legend>Chi userà GINEVRA <small>il primo è l\'amministratore</small></legend>' +
+      [0, 1, 2, 3, 4, 5].map(i => '<input name="profilo" value="' + esc(prof[i] || '') + '" placeholder="' + (i === 0 ? 'Il tuo nome' : 'Nome del collega (facoltativo)') + '" aria-label="Profilo ' + (i + 1) + '">').join('') + '</fieldset>' +
+    erroreAcc() + '<button class="btn primario acc-grande" type="submit">Prepara la cartella e continua</button></form>' +
+    '<div class="acc-link"><button data-acc="vai-cartella">Usa un\'altra cartella</button></div>';
+}
+async function configuraStudio(f){
+  const fd = new FormData(f), t = k => String(fd.get(k) || '').trim();
+  const nome = t('nome'), piva = t('piva').replace(/\s/g, '');
+  const profili = fd.getAll('profilo').map(x => String(x).trim()).filter(Boolean);
+  if (!nome) return erroreAccesso(f, 'Scrivi il nome dello studio.');
+  if (piva && !/^\d{11}$/.test(piva)) return erroreAccesso(f, 'La partita IVA deve avere 11 cifre.');
+  if (!profili.length) return erroreAccesso(f, 'Scrivi almeno il tuo nome: sarà il profilo dell\'amministratore.');
+  if (new Set(profili.map(norm)).size !== profili.length) return erroreAccesso(f, 'Due profili hanno lo stesso nome.');
+  occupato(f, true);
+  let logo = '';
+  const file = f.logo.files[0];
+  if (file) { try { logo = await riduciLogo(file); } catch (e) { return erroreAccesso(f, e.message); } }
+  try {
+    if (!(await permessoCartella(true))) throw new Error('manca il permesso del browser');
+    const presi = new Set(), lista = profili.map((n, i) => ({ id: slugProfilo(n, presi), nome: n, admin: i === 0 }));
+    applicaProfili(lista);
+    await archivio.scrivi(FILE_UTENTI, testoUtenti(utentiCompleti({})));
+    await scriviStudioInfo(o => Object.assign(o, { nome, colore: fd.get('colore') || COLORI_STUDIO[0][0], logo, prova: { inizio: oggi() },
+      dati: { ragione: t('ragione') || nome, piva, indirizzo: t('indirizzo'), citta: t('citta'), email: t('email'), telefono: t('telefono') } }));
+    try { localStorage.setItem(CHIAVE_NOME, nome); } catch (e) {}
+    await leggiUtenti();
+    await idbScrivi('cartellaStudio', studio.cartella);
+    await vaiPrimoAccesso({ scelto: lista[0].id });
+  } catch (e) { erroreAccesso(f, 'Non riesco a scrivere nella cartella: ' + (e.message || 'errore sconosciuto') + '.'); }
+}
+
+/* ---------- Impostazioni: lo studio ---------- */
+function htmlSezioneStudio(){
+  const info = sinfo.dati || {}, d = Object.assign({}, info.dati || {}), admin = sonoAdmin() || PROVA, dis = admin ? '' : ' disabled';
+  const campo = (k, et, w, ph) => '<label class="campo">' + et + '<input data-studio="' + k + '" value="' + esc(d[k] || (k === 'iban' ? cpImpostazioni().iban : '') || '') + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' style="width:' + (w || 220) + 'px"' + dis + '></label>';
+  return '<section id="impStudio"><h2>Studio</h2><p class="sotto">Nome, dati e aspetto dello studio, uguali per tutti' + (admin ? '' : ': li cambia ' + esc(nomeAdmin())) + '. I dati vanno nei preventivi, nelle lettere d\'incarico e nei documenti della privacy.</p>' +
+    '<div class="riga-imp"><label class="campo">Nome dello studio<input data-studio="nome" value="' + esc(studioNome()) + '" style="width:300px"' + dis + '></label>' + campo('ragione', 'Ragione sociale', 300) + '</div>' +
+    '<div class="riga-imp">' + campo('piva', 'Partita IVA', 150) + campo('cf', 'Codice fiscale', 170) + campo('indirizzo', 'Indirizzo', 240) + campo('cap', 'CAP', 80) + campo('citta', 'Città e provincia', 180, 'Ceccano - FR') + '</div>' +
+    '<div class="riga-imp">' + campo('telefono', 'Telefono', 150) + campo('email', 'Email', 220) + campo('pec', 'PEC', 220) + '</div>' +
+    '<div class="riga-imp"><span class="campo">Colore<span class="imp-colori">' + COLORI_STUDIO.map(([k, n]) => '<button type="button" class="imp-colore' + ((info.colore || COLORI_STUDIO[0][0]) === k ? ' on' : '') + '" data-az="studio-colore" data-v="' + k + '" title="' + n + '" style="background:' + k + '"' + dis + '></button>').join('') + '</span></span>' +
+      '<span class="campo">Logo<span class="imp-logo">' + (info.logo ? '<img src="' + info.logo + '" alt="Logo dello studio">' : '<span class="sotto">nessuno</span>') +
+      (admin ? '<button type="button" class="btn piccolo" data-az="studio-logo">Scegli…</button>' + (info.logo ? '<button type="button" class="btn-testo" data-az="studio-logo-via">Togli</button>' : '') + '<input type="file" id="inputLogo" accept="image/png,image/jpeg,image/webp" hidden>' : '') + '</span></span></div>' +
+    (admin && !PROVA ? htmlProfiliStudio() : '') + '</section>';
+}
+function htmlProfiliStudio(){
+  const L = licenza.dati, max = L && L.u > 0 ? L.u : 0;
+  return '<div class="imp-profili"><h3>Profili <small>' + UTENTI_STUDIO.length + (max ? ' su ' + max + ' della licenza' : '') + '</small></h3>' +
+    UTENTI_STUDIO.map(u => '<div class="riga-imp"><input data-profilo="' + esc(u.id) + '" value="' + esc(u.nome) + '" style="width:220px" aria-label="Nome del profilo">' + (u.admin ? '<small class="ut-admin">amministratore</small>' : '') + '</div>').join('') +
+    (!max || UTENTI_STUDIO.length < max ? '<div class="riga-imp"><input id="profiloNuovo" placeholder="Nome del nuovo profilo" style="width:220px"><button type="button" class="btn piccolo" data-az="profilo-agg">Aggiungi</button></div>' : '<p class="sotto">La licenza è per ' + max + ' utenti: per aggiungerne altri serve una licenza più ampia.</p>') +
+    '<p class="sotto">Un profilo nuovo entra con «Primo accesso». I profili non si eliminano: i loro dati restano nella cartella.</p></div>';
+}
+async function salvaProfili(cambia){
+  try {
+    const lista = profiliAttuali(); cambia(lista);
+    const r = await archivio.leggi(FILE_UTENTI), o = r ? JSON.parse(r.testo) : {};
+    o.profili = lista;   // i profili nuovi al posto di quelli del file
+    await archivio.scrivi(FILE_UTENTI, testoUtenti(utentiCompleti(o)));
+    await leggiUtenti(); render();
+  } catch (e) { toast('Non riesco a salvare i profili: ' + (e.message || e.name)); }
+}
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.studio) {
+    const k = t.dataset.studio, v = t.value.trim();
+    if (k === 'piva' && v && !/^\d{11}$/.test(v.replace(/\s/g, ''))) { toast('La partita IVA deve avere 11 cifre.'); return; }
+    if (k === 'iban') { cpImpostazioni().iban = v.replace(/\s+/g, '').toUpperCase().replace(/(.{4})(?=.)/g, '$1 '); salva(); }
+    if (PROVA) { if (k === 'nome') { db.settings.studio = v || 'Studio'; salva(); render(); } else { db.settings.studioDati = Object.assign(db.settings.studioDati || {}, { [k]: v }); salva(); } return; }
+    try { await scriviStudioInfo(o => { if (k === 'nome') o.nome = v || o.nome; else o.dati = Object.assign({}, o.dati, { [k]: k === 'piva' ? v.replace(/\s/g, '') : v }); }); render(); toast('Dati dello studio salvati'); }
+    catch (x) { toast('Non riesco a salvare nella cartella dello studio: ' + (x.message || x.name)); }
+  } else if (t.dataset && t.dataset.profilo) {
+    const nome = t.value.trim();
+    if (!nome) { render(); return; }
+    salvaProfili(L => { const p = L.find(x => x.id === t.dataset.profilo); if (p) p.nome = nome; });
+  } else if (t.id === 'inputLogo' && t.files[0]) {
+    try { const logo = await riduciLogo(t.files[0]); await scriviStudioInfo(o => { o.logo = logo; }); render(); } catch (x) { toast(x.message || 'Logo non salvato'); }
+  }
+});
+
+/* ---------- licenza ---------- */
+const licenza = { stato: 'sconosciuta', giorni: 0, dati: null, errore: '' };
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function verificaLicenza(testo){
+  const m = String(testo || '').replace(/\s+/g, '').match(/^GNV1-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);
+  if (!m) return { ok: false, errore: 'La chiave non è scritta bene: deve cominciare con GNV1-.' };
+  try {
+    const chiave = await crypto.subtle.importKey('jwk', LICENZA_CHIAVE_PUBBLICA, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const dati = b64u(m[1]), firma = b64u(m[2]);
+    const buona = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, chiave, firma, dati);
+    if (!buona) return { ok: false, errore: 'La chiave non è valida: controlla di averla copiata tutta.' };
+    const o = JSON.parse(new TextDecoder().decode(dati));
+    return { ok: true, dati: o };
+  } catch (e) { return { ok: false, errore: 'La chiave non è valida.' }; }
+}
+async function aggiornaStatoLicenza(){
+  if (PROVA) { Object.assign(licenza, { stato: 'valida', dati: null, giorni: 0, errore: '' }); return licenza; }
+  const info = sinfo.dati || (sinfo.letto ? null : studioInfoInCache());
+  if (!info) { Object.assign(licenza, { stato: sinfo.letto ? 'prova' : 'sconosciuta', giorni: PROVA_GIORNI, dati: null, errore: '' }); return licenza; }
+  licenza.errore = '';
+  if (info.licenza) {
+    const v = await verificaLicenza(info.licenza);
+    if (v.ok) {
+      const L = v.dati, piva = ((info.dati || {}).piva || '').replace(/\s/g, '');
+      if (L.p && piva && L.p !== piva) licenza.errore = 'La licenza è intestata a un altro studio (P.IVA ' + L.p + ').';
+      else if (L.e && L.e < oggi()) licenza.errore = 'La licenza è scaduta il ' + fmtGiornoMeseAnno(L.e) + '.';
+      else { Object.assign(licenza, { stato: 'valida', dati: L, giorni: L.e ? giorniTra(oggi(), L.e) : 0 }); return licenza; }
+    } else licenza.errore = v.errore;
+  }
+  const inizio = (info.prova && ymdValida(info.prova.inizio)) ? info.prova.inizio : oggi(), resto = PROVA_GIORNI - giorniTra(inizio, oggi());
+  Object.assign(licenza, { stato: resto > 0 ? 'prova' : 'scaduta', giorni: Math.max(0, resto), dati: null });
+  return licenza;
+}
+const licenzaBloccata = () => !PROVA && licenza.stato === 'scaduta';
+function htmlAvvisoLicenza(){
+  if (PROVA || ONLINE && licenza.stato !== 'scaduta') return '';
+  if (licenza.stato === 'scaduta') return '<div class="avviso-alto rosso"><span><b>' + (licenza.errore || 'La prova di GINEVRA è finita.') + '</b> Puoi consultare i dati ma le modifiche non si salvano finché non inserisci la licenza.</span><span class="spazio"></span><button class="btn piccolo primario" data-az="licenza-apri">Inserisci la licenza</button></div>';
+  if (licenza.stato === 'prova' && licenza.giorni <= 10) return '<div class="avviso-alto"><span>Prova gratuita di GINEVRA: ' + (licenza.giorni === 1 ? 'manca 1 giorno' : 'mancano ' + licenza.giorni + ' giorni') + '. Poi serve la licenza.</span><span class="spazio"></span><button class="btn piccolo" data-az="licenza-apri">Licenza</button></div>';
+  if (licenza.stato === 'valida' && licenza.dati && licenza.dati.e && licenza.giorni <= 15) return '<div class="avviso-alto"><span>La licenza di GINEVRA scade il ' + fmtGiornoMeseAnno(licenza.dati.e) + ': rinnovala per continuare a modificare i dati.</span><span class="spazio"></span><button class="btn piccolo" data-az="licenza-apri">Licenza</button></div>';
+  return '';
+}
+function htmlSezioneLicenza(){
+  if (PROVA) return '';
+  const L = licenza.dati;
+  const stato = licenza.stato === 'valida' && L ? 'Licenza per <b>' + esc(L.s || studioNome()) + '</b>' + (L.p ? ', P.IVA ' + esc(L.p) : '') + ', ' + (L.u > 0 ? 'fino a ' + L.u + ' utenti' : 'utenti senza limite') + (L.e ? ', valida fino al ' + fmtGiornoMeseAnno(L.e) : ', senza scadenza') + '.'
+    : licenza.stato === 'prova' ? 'Prova gratuita: ' + (licenza.giorni === 1 ? 'manca 1 giorno' : 'mancano ' + licenza.giorni + ' giorni') + '.' : licenza.stato === 'scaduta' ? '<b class="cp-rosso">' + esc(licenza.errore || 'Prova finita') + '</b>: i dati si consultano ma non si modificano.' : 'Stato della licenza non disponibile (cartella non raggiungibile).';
+  return '<section id="impLicenza"><h2>Licenza</h2><p class="sotto">' + stato + '</p>' + (licenza.errore && licenza.stato !== 'scaduta' ? '<p class="sotto cp-rosso">' + esc(licenza.errore) + '</p>' : '') +
+    (sonoAdmin() ? '<div class="riga-imp"><input id="licenzaTesto" placeholder="GNV1-…" style="width:520px" spellcheck="false" aria-label="Chiave di licenza"><button class="btn" data-az="licenza-salva">Inserisci la licenza</button></div>' : '<p class="sotto">La licenza la inserisce ' + esc(nomeAdmin()) + '.</p>') +
+    '<p class="sotto">Per acquistare o rinnovare la licenza: ' + esc(SUPPORTO.email) + ', tel. ' + esc(SUPPORTO.telefono) + '.</p></section>';
+}
+async function salvaLicenza(testo){
+  const v = await verificaLicenza(testo);
+  if (!v.ok) return toast(v.errore);
+  const L = v.dati, piva = ((sinfo.dati && sinfo.dati.dati) || {}).piva;
+  if (L.p && piva && L.p !== piva) return toast('Questa licenza è per la P.IVA ' + L.p + ', lo studio ha ' + piva + '.');
+  if (L.u > 0 && UTENTI_STUDIO.length > L.u) return toast('La licenza è per ' + L.u + ' utenti, lo studio ne ha ' + UTENTI_STUDIO.length + '.');
+  try {
+    await scriviStudioInfo(o => { o.licenza = String(testo).replace(/\s+/g, ''); if (L.p && !(o.dati || {}).piva) o.dati = Object.assign({}, o.dati, { piva: L.p }); });
+    renderAvvisi(); render(); toast('Licenza inserita: grazie!');
+  } catch (e) { toast('Non riesco a salvare la licenza nella cartella dello studio: ' + (e.message || e.name)); }
+}
+
+/* ---------- aggiornamenti automatici ---------- */
+const agg = { info: null, controllato: 0, inCorso: false };
+async function cercaAggiornamento(forza){
+  if (PROVA || ONLINE || !studio.cartella || !studio.utente) return null;
+  if (!forza && location.protocol !== 'file:') return null;   // il programma installato si apre dal file: le prove no
+  if (!forza && Date.now() - agg.controllato < 6 * 3600e3) return agg.info;
+  agg.controllato = Date.now();
+  try {
+    const r = await fetch(URL_AGGIORNAMENTI + 'versione.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    const o = await r.json();
+    const inst = prog.installata && prog.installata.versione || VERSIONE_APP;
+    agg.info = o && o.versione && confrontaVersioni(o.versione, VERSIONE_APP) > 0 && confrontaVersioni(o.versione, inst) > 0 ? o : null;
+  } catch (e) { return null; }
+  renderAvvisi();
+  return agg.info;
+}
+function htmlAvvisoAggiornamento(){
+  if (!agg.info || versioneNuova()) return '';
+  return '<div class="avviso-alto"><span>È disponibile GINEVRA <b>' + esc(agg.info.versione) + '</b>' + (agg.info.titolo ? ': ' + esc(agg.info.titolo) : '') + '.</span><span class="spazio"></span>' +
+    '<button class="btn piccolo" data-az="agg-novita">Novità</button><button class="btn piccolo primario" data-az="agg-installa"' + (agg.inCorso ? ' disabled' : '') + '>' + (agg.inCorso ? 'Aggiorno…' : 'Aggiorna adesso') + '</button></div>';
+}
+/* la cartella da cui è aperto il programma, se è dentro la cartella dello studio */
+async function cartellaInUso(){
+  if (PROVA || ONLINE || !studio.cartella || location.protocol !== 'file:') return null;
+  const parti = percorsoProgramma().split(/[\\/]+/).filter(Boolean), i = parti.map(norm).lastIndexOf(norm(studio.nomeCartella || ''));
+  if (i < 0 || parti[parti.length - 1].toLowerCase() !== FILE_PROGRAMMA) return null;
+  let d = studio.cartella;
+  try { for (const n of parti.slice(i + 1, -1)) d = await d.getDirectoryHandle(n); await d.getFileHandle(FILE_PROGRAMMA); return d; } catch (e) { return null; }
+}
+async function installaAggiornamento(){
+  if (agg.inCorso || !agg.info) return;
+  if (licenzaBloccata()) return toast('Per aggiornare GINEVRA serve la licenza.');
+  agg.inCorso = true; renderAvvisi();
+  try {
+    if (!(await permessoCartella(true))) throw new Error('manca il permesso del browser');
+    const r = await fetch(URL_AGGIORNAMENTI + (agg.info.file || FILE_PROGRAMMA) + '?v=' + encodeURIComponent(agg.info.versione), { cache: 'no-store' });
+    if (!r.ok) throw new Error('download non riuscito (' + r.status + ')');
+    const byte = await r.arrayBuffer(), testo = new TextDecoder().decode(byte);
+    const m = testo.match(/const VERSIONE_APP = '(\d+(?:\.\d+)*)'/);
+    if (!m || m[1] !== agg.info.versione || !testo.includes('function avvioStudio')) throw new Error('il file scaricato non è completo');
+    const d = await cartellaProgramma(true);
+    try {   // la versione di adesso resta in «Versione precedente»
+      const vecchio = await (await d.getFileHandle(FILE_PROGRAMMA)).getFile();
+      const vp = await d.getDirectoryHandle('Versione precedente', { create: true });
+      await scriviIn(vp, 'gestionale-studio-' + VERSIONE_APP + '.html', await vecchio.arrayBuffer());
+    } catch (e) { if (e && e.name !== 'NotFoundError') console.warn('Copia della versione precedente non riuscita', e); }
+    await scriviIn(d, FILE_PROGRAMMA, byte);
+    // gli altri file del programma: il Leggimi sempre, il modello Redditi PF e il manuale quando cambiano
+    for (const [nome, serve] of [['Leggimi.txt', true], ['modello-redditi-pf.js', agg.info.modello], ['Manuale di GINEVRA.pdf', agg.info.manuale]]) {
+      if (!serve) continue;
+      try { const l = await fetch(URL_AGGIORNAMENTI + encodeURIComponent(nome) + '?v=' + encodeURIComponent(agg.info.versione), { cache: 'no-store' }); if (l.ok) await scriviIn(d, nome, await l.arrayBuffer()); } catch (e) {}
+    }
+    await scriviIn(d, FILE_VERSIONE, JSON.stringify({ versione: m[1], data: adessoIso(), da: studio.utente }, null, 1));
+    await leggiVersioneInstallata(true);
+    agg.info = null;
+  } catch (e) { agg.inCorso = false; renderAvvisi(); return toast('Aggiornamento non riuscito: ' + (e.message || e.name) + '. Puoi riprovare più tardi.'); }
+  agg.inCorso = false; renderAvvisi();
+  toast('GINEVRA aggiornata. Riapri il programma per usare la versione nuova; gli altri computer la ricevono da soli.', { etichetta: 'Riapri ora', fn: () => riapriProgramma() }, 20000);
+}
+function aggNovita(){
+  const n = agg.info && Array.isArray(agg.info.novita) ? agg.info.novita : [];
+  apriFinestra('<div class="frm" style="max-width:640px"><div class="frm-testa"><h2>Novità della versione ' + esc(agg.info ? agg.info.versione : '') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    (n.length ? '<ul class="agg-novita">' + n.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p>Miglioramenti e correzioni.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="button" class="btn primario" data-az="agg-installa">Aggiorna adesso</button></div></div>');
+}
+
+Object.assign(AZIONI, {
+  'studio-colore': async b => { if (PROVA) return; try { await scriviStudioInfo(o => { o.colore = b.dataset.v; }); render(); } catch (e) { toast('Colore non salvato: ' + (e.message || e.name)); } },
+  'studio-logo': () => { const i = $('#inputLogo'); if (i) { i.value = ''; i.click(); } },
+  'studio-logo-via': async () => { try { await scriviStudioInfo(o => { o.logo = ''; }); render(); } catch (e) {} },
+  'profilo-agg': () => {
+    const i = $('#profiloNuovo'), n = i && i.value.trim();
+    if (!n) return;
+    if (UTENTI_STUDIO.some(u => norm(u.nome) === norm(n))) return toast('C\'è già un profilo con questo nome.');
+    const L = licenza.dati; if (L && L.u > 0 && UTENTI_STUDIO.length >= L.u) return toast('La licenza è per ' + L.u + ' utenti.');
+    salvaProfili(lista => lista.push({ id: slugProfilo(n, new Set(lista.map(x => x.id))), nome: n, admin: false }));
+  },
+  'licenza-apri': () => { vaiPagina('impostazioni'); setTimeout(() => { const s = $('#impLicenza'); if (s) s.scrollIntoView({ block: 'start' }); const i = $('#licenzaTesto'); if (i) i.focus(); }, 60); },
+  'licenza-salva': () => { const i = $('#licenzaTesto'); if (i && i.value.trim()) salvaLicenza(i.value.trim()); },
+  'agg-installa': () => { if (finestraAperta()) chiudiFinestra(true); installaAggiornamento(); },
+  'agg-novita': () => aggNovita()
+});
+let avvisoBloccoAlle = 0;
+function avvisaLicenzaBloccata(){
+  if (Date.now() - avvisoBloccoAlle < 8000) return;
+  avvisoBloccoAlle = Date.now();
+  toast((licenza.errore || 'La prova di GINEVRA è finita') + ': la modifica non è stata salvata. Inserisci la licenza in Impostazioni.', { etichetta: 'Licenza', fn: () => AZIONI['licenza-apri']() }, 10000);
+}
+/* ===================== Privacy: cifratura, registro degli accessi, documenti GDPR =====================
+   - Cifratura (facoltativa, la attiva l'amministratore): i file dei dati nella cartella dello studio (dati, condivisi,
+     storico, accessi) si scrivono cifrati con AES-256 e una «chiave dello studio» scelta dall'amministratore.
+     Ognuno la scrive una volta sola: poi resta legata alla sua password e al dispositivo. Le copie di sicurezza
+     sul computer restano leggibili (in chiaro), così senza chiave i dati non si perdono.
+   - Registro degli accessi: chi è entrato, quando e da dove, e i tentativi con la password sbagliata.
+   - Documenti: informativa per i clienti, registro dei trattamenti, misure di sicurezza (PDF); esportazione
+     di tutti i dati di un cliente (diritto di accesso e portabilità). */
+const CIF_FILE = /^(dati|condivisi|storico|accessi)-(?!falliti\.json$)[^\/\\]*\.json$/i;   // i tentativi falliti (solo email e orari) restano in chiaro: si scrivono prima di entrare
+const CIF_ITER = 250000;
+const cif = { chiave: null };
+const CHIAVE_CIF_DISPOSITIVO = 'gestionale-studio:chiave-studio:';
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const cifInfo = () => (sinfo.dati && sinfo.dati.cifratura) || ((!sinfo.letto && studioInfoInCache()) || {}).cifratura || null;
+const cifAttiva = () => !PROVA && !!(cifInfo() && cifInfo().attiva);
+const eCifrato = t => typeof t === 'string' && t.startsWith('{"tipo":"ginevra-cifrato"');
+async function cifDeriva(frase, sale, iter = CIF_ITER){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(frase), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: deB64(sale), iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+}
+async function cifCifra(testo, k = cif.chiave){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(testo));
+  return JSON.stringify({ tipo: 'ginevra-cifrato', v: 1, iv: b64(iv), dati: b64(c) });
+}
+async function cifDecifra(testo, k = cif.chiave){
+  const o = JSON.parse(testo);
+  const p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(o.iv) }, k, deB64(o.dati));
+  return new TextDecoder().decode(p);
+}
+async function cifVerifica(k){ try { return (await cifDecifra(JSON.stringify(cifInfo().verifica), k)) === 'ginevra-ok'; } catch (e) { return false; } }
+const chiaveDispositivo = () => CHIAVE_CIF_DISPOSITIVO + (studio.nomeCartella || '') + ':' + ((cifInfo() || {}).sale || '');
+async function cifDaDispositivo(){
+  try { const s = localStorage.getItem(chiaveDispositivo()); if (!s) return null; const k = await crypto.subtle.importKey('raw', deB64(s), 'AES-GCM', true, ['encrypt', 'decrypt']); return (await cifVerifica(k)) ? k : null; } catch (e) { return null; }
+}
+async function cifRicordaDispositivo(k){ try { localStorage.setItem(chiaveDispositivo(), b64(await crypto.subtle.exportKey('raw', k))); } catch (e) {} }
+/* la chiave dello studio legata alla password dell'utente (in utenti.json, cifrata con una chiave che viene dalla password) */
+async function cifLegaAPassword(id, pw, k = cif.chiave){
+  if (!k || !pw) return;
+  const sale = b64(crypto.getRandomValues(new Uint8Array(16))), kw = await cifDeriva(pw, sale);
+  const avvolta = await cifCifra(b64(await crypto.subtle.exportKey('raw', k)), kw);
+  await aggiornaUtente(id, u => { u.saleChiave = sale; u.chiaveCifrata = JSON.parse(avvolta); });
+}
+async function cifDaPassword(id, pw){
+  const u = (studio.utenti || []).find(x => x.id === id);
+  if (!u || !u.chiaveCifrata || !u.saleChiave || !pw) return null;
+  try { const kw = await cifDeriva(pw, u.saleChiave), raw = await cifDecifra(JSON.stringify(u.chiaveCifrata), kw); const k = await crypto.subtle.importKey('raw', deB64(raw), 'AES-GCM', true, ['encrypt', 'decrypt']); return (await cifVerifica(k)) ? k : null; } catch (e) { return null; }
+}
+/* prima di aprire i dati: se la cifratura è attiva serve la chiave (dal dispositivo, dalla password o scritta adesso) */
+async function cifSblocca(id, pw){
+  if (!cifAttiva() || cif.chiave) return true;
+  let k = await cifDaDispositivo();
+  if (!k) { k = await cifDaPassword(id, pw); }
+  if (k) { cif.chiave = k; await cifRicordaDispositivo(k); return true; }
+  mostraAccesso('chiave', { id, password: pw });
+  return false;
+}
+function htmlVistaChiave(d){
+  return '<h1>Chiave dello studio</h1><p class="acc-testo">I dati di questo studio sono cifrati. Scrivi la <b>chiave dello studio</b> (te la dà ' + esc(nomeAdmin()) + '): la chiedo solo questa volta, poi resta legata alla tua password.</p>' +
+    '<form class="acc-form" data-form="chiave" novalidate>' + campoAcc('Chiave dello studio', 'name="chiave" type="password" autocomplete="off" autofocus', occhio) + erroreAcc() +
+    '<button class="btn primario acc-grande" type="submit">Apri i dati</button></form><div class="acc-link"><button data-acc="vai-login">Torna all\'accesso</button></div>';
+}
+async function cifInserisciChiave(f){
+  const frase = f.chiave.value;
+  if (!frase) return erroreAccesso(f, 'Scrivi la chiave dello studio.');
+  occupato(f, true);
+  const info = cifInfo(), k = await cifDeriva(frase, info.sale, info.iter || CIF_ITER);
+  if (!(await cifVerifica(k))) return erroreAccesso(f, 'La chiave non è giusta.');
+  cif.chiave = k; await cifRicordaDispositivo(k);
+  const d = datiAccesso;
+  if (d.password) { try { await cifLegaAPassword(d.id, d.password, k); } catch (e) { console.warn(e); } }
+  entraCome(d.id, {});
+}
+/* archivio: i file dei dati si cifrano scrivendo e si decifrano leggendo */
+const archivioLeggiPlain = archivio.leggi.bind(archivio), archivioScriviPlain = archivio.scrivi.bind(archivio);
+archivio.leggi = async function (nome){
+  const r = await archivioLeggiPlain(nome);
+  if (!r || !eCifrato(r.testo)) return r;
+  if (!cif.chiave) throw Object.assign(new Error('Per leggere i dati serve la chiave dello studio.'), { name: 'ChiaveMancante' });
+  return { testo: await cifDecifra(r.testo), mod: r.mod };
+};
+archivio.scrivi = async function (nome, testo){
+  if (!PROVA && CIF_FILE.test(nome) && cifAttiva()) {
+    if (!cif.chiave) throw Object.assign(new Error('Manca la chiave dello studio: i dati non si possono salvare cifrati.'), { name: 'ChiaveMancante' });
+    return archivioScriviPlain(nome, await cifCifra(testo));
+  }
+  return archivioScriviPlain(nome, testo);
+};
+/* attivare e disattivare (amministratore) */
+function cifFinestraAttiva(){
+  const box = apriFinestra('<form class="frm" id="frmCif" novalidate style="max-width:620px"><div class="frm-testa"><h2>Cifra i dati dello studio</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p>Da adesso i file dei dati nella cartella dello studio si scrivono cifrati (AES-256): chi apre la cartella, per esempio da OneDrive, senza la chiave non li può leggere.</p>' +
+    '<p>Scegli la <b>chiave dello studio</b> (almeno 12 caratteri) e comunicala ai colleghi: la scriveranno una volta sola. <b>Annotala e conservala in un posto sicuro</b>: senza la chiave i dati nella cartella non si possono più leggere. Le copie di sicurezza sul computer restano comunque leggibili.</p>' +
+    '<label>Chiave dello studio<input name="c1" type="password" autocomplete="new-password" autofocus></label><label>Ripeti la chiave<input name="c2" type="password" autocomplete="new-password"></label>' +
+    '<label class="chk"><input type="checkbox" name="ok"> Ho annotato la chiave in un posto sicuro</label>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Annulla</button><button type="submit" class="btn primario">Attiva la cifratura</button></div></form>');
+  const f = $('#frmCif', box), err = m => { const x = $('#errore', box); x.textContent = m; x.hidden = !m; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (f.c1.value.length < 12) return err('La chiave deve avere almeno 12 caratteri.');
+    if (f.c1.value !== f.c2.value) return err('Le due chiavi non sono uguali.');
+    if (!f.ok.checked) return err('Prima annota la chiave in un posto sicuro.');
+    try {
+      const sale = b64(crypto.getRandomValues(new Uint8Array(16))), k = await cifDeriva(f.c1.value, sale);
+      const verifica = JSON.parse(await cifCifra('ginevra-ok', k));
+      await scriviStudioInfo(o => { o.cifratura = { attiva: true, sale, iter: CIF_ITER, verifica, dal: adessoIso(), da: studio.utente }; });
+      cif.chiave = k; await cifRicordaDispositivo(k);
+      await chiudiFinestra(true);
+      // la propria password: chiede la password attuale per legare la chiave al profilo
+      cifChiediPassword();
+      studio.modDati = 0; cs.ultimoTesto = ''; st.ultimoScritto = ''; await scriviStudio(); try { await stScrivi(); } catch (x) {}
+      render(); toast('Cifratura attiva: i tuoi file nella cartella ora sono cifrati. Quelli dei colleghi si cifrano quando entrano e scrivono la chiave.');
+    } catch (x) { err('Non riesco ad attivare la cifratura: ' + (x.message || x.name)); }
+  });
+}
+function cifChiediPassword(){
+  const box = apriFinestra('<form class="frm" id="frmCifPw" novalidate style="max-width:520px"><div class="frm-testa"><h2>Lega la chiave alla tua password</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="sotto">Scrivi la tua password: così sugli altri dispositivi entri senza riscrivere la chiave dello studio.</p><label>La tua password<input name="pw" type="password" autocomplete="current-password" autofocus></label>' +
+    '<div class="frm-avviso rosso" id="errore" hidden></div><div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Più tardi</button><button type="submit" class="btn primario">Lega</button></div></form>', { classe: 'stretta' });
+  const f = $('#frmCifPw', box);
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const io = utenteCorrente();
+    if (!(await passwordGiusta(f.pw.value, io))) { const x = $('#errore', box); x.textContent = 'La password non è corretta.'; x.hidden = false; return; }
+    try { await cifLegaAPassword(io.id, f.pw.value); await chiudiFinestra(true); toast('Chiave legata alla tua password'); } catch (x) { toast('Non riesco a salvare: ' + (x.message || x.name)); }
+  });
+}
+async function cifDisattiva(){
+  if (!await conferma('Togliere la cifratura?', 'I tuoi file nella cartella dello studio si riscrivono in chiaro; quelli dei colleghi quando entrano. La chiave resta valida per leggere i file ancora cifrati.', 'Togli la cifratura', true)) return;
+  try {
+    await scriviStudioInfo(o => { if (o.cifratura) o.cifratura.attiva = false; });
+    studio.modDati = 0; cs.ultimoTesto = ''; st.ultimoScritto = ''; await scriviStudio(); try { await stScrivi(); } catch (x) {}
+    render(); toast('Cifratura tolta: i tuoi file sono di nuovo in chiaro');
+  } catch (e) { toast('Non riesco a salvare nella cartella: ' + (e.message || e.name)); }
+}
+
+/* ---------- registro degli accessi ---------- */
+const fileAccessi = id => 'accessi-' + id + '.json';
+function dispositivo(){
+  const u = navigator.userAgent || '', so = /iPhone|iPad/.test(u) ? 'iPhone o iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'altro';
+  const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : /Firefox\//.test(u) ? 'Firefox' : 'browser';
+  return (ONLINE ? 'telefono, ' : '') + so + ', ' + br;
+}
+async function registraAccesso(esito, id = studio.utente, email){
+  if (PROVA) return;
+  const nome = id ? fileAccessi(id) : 'accessi-falliti.json';
+  try {
+    let o = null;
+    try { const r = await archivio.leggi(nome); if (r) o = JSON.parse(r.testo); } catch (e) { if (e && e.name === 'ChiaveMancante') return; }
+    const voci = (o && Array.isArray(o.voci) ? o.voci : []).concat([{ t: adessoIso(), esito, dispositivo: dispositivo(), email: email || undefined }]).slice(-500);
+    await archivio.scrivi(nome, JSON.stringify({ tipo: 'ginevra-accessi', utente: id || '', voci }, null, 1));
+  } catch (e) { console.warn('Registro degli accessi non scritto', e); }
+}
+async function leggiAccessi(){
+  const out = [];
+  for (const u of UTENTI_STUDIO.map(x => x.id).concat([''])) {
+    try { const r = await archivio.leggi(u ? fileAccessi(u) : 'accessi-falliti.json'); if (r) for (const v of (JSON.parse(r.testo).voci || [])) out.push(Object.assign({ utente: u }, v)); } catch (e) {}
+  }
+  return out.sort((a, b) => b.t.localeCompare(a.t));
+}
+async function finestraAccessi(){
+  const L = (await leggiAccessi()).slice(0, 300), ES = { entrata: ['Entrata', 'fatta'], uscita: ['Uscita', 'annullato'], fallito: ['Password sbagliata', 'ritardo'] };
+  apriFinestra('<div class="frm" style="max-width:860px"><div class="frm-testa"><h2>Registro degli accessi</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Gli ultimi accessi a GINEVRA di tutto lo studio: chi, quando e da quale dispositivo, con i tentativi falliti.</p>' +
+    (L.length ? '<div class="fx-tab"><table class="tab"><thead><tr><th>Quando</th><th>Chi</th><th>Cosa</th><th>Dispositivo</th></tr></thead><tbody>' +
+      L.map(v => '<tr><td class="num">' + esc(fmtBreve(v.t.slice(0, 10)) + ' ' + fmtOraIso(v.t)) + '</td><td>' + esc(v.utente ? nomeUtente(v.utente) || v.utente : (v.email || '—')) + '</td><td><span class="pill ' + (ES[v.esito] || ['', ''])[1] + '">' + esc((ES[v.esito] || [v.esito])[0]) + '</span></td><td>' + esc(v.dispositivo || '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="vuoto">Nessun accesso registrato.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn primario" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
+}
+
+/* ---------- documenti per la privacy (modelli da completare e far controllare) ---------- */
+function pvdIntestazione(I, titolo, sotto){ const S = studioDati(); I.intestazione(studioRiga() || S.ragione || studioNome(), titolo, sotto); return S; }
+function privacyPdf(tipo){
+  const I = new ProspettoPdf(v => String(v)), T = oggi();
+  if (tipo === 'informativa') {
+    const S = pvdIntestazione(I, 'Informativa sul trattamento dei dati personali', 'Per i clienti dello studio, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR)');
+    const par = (t, x) => { I.paragrafo(t, { grassetto: true, spazio: 2 }); I.paragrafo(x); };
+    par('Titolare del trattamento', (S.ragione || studioNome()) + [S.indirizzo && ', ' + S.indirizzo, S.citta && ' ' + S.citta, S.piva && ', P.IVA ' + S.piva].filter(Boolean).join('') + '. Contatti: ' + [S.email, S.pec && 'PEC ' + S.pec, S.telefono && 'tel. ' + S.telefono].filter(Boolean).join(', ') + '.');
+    par('Quali dati trattiamo', 'Dati anagrafici e di contatto, codice fiscale e partita IVA, dati fiscali, contabili, patrimoniali e reddituali, dati dei familiari e dei dipendenti necessari alle pratiche, e solo se indispensabili per la pratica richiesta (per esempio detrazioni sanitarie o invalidità) dati relativi alla salute.');
+    par('Perché li trattiamo e su quale base', 'Per eseguire l\'incarico professionale (art. 6.1.b GDPR); per adempiere agli obblighi di legge fiscali, contabili e antiriciclaggio (art. 6.1.c); per le comunicazioni legate all\'incarico, come promemoria di scadenze e pagamenti. I dati relativi alla salute si trattano solo per le pratiche che li richiedono (art. 9.2 GDPR).');
+    par('Come li trattiamo', 'Con strumenti informatici protetti da password personali, con registro degli accessi e copie di sicurezza' + (cifAttiva() ? ', con i file dei dati cifrati' : '') + ', e su carta in archivi chiusi. Accedono ai dati solo i professionisti e i collaboratori dello studio autorizzati.');
+    par('A chi li comunichiamo', 'All\'Agenzia delle Entrate, all\'INPS, all\'INAIL, alla Camera di Commercio e agli altri enti per gli adempimenti dell\'incarico; a intermediari e fornitori di servizi informatici nominati responsabili del trattamento. I dati non si diffondono e non si trasferiscono fuori dall\'Unione europea, salvo quanto necessario ai servizi indicati.');
+    par('Per quanto tempo li conserviamo', 'Per la durata dell\'incarico e poi per il tempo previsto dalla legge (in genere 10 anni per le scritture contabili e i documenti fiscali, 10 anni per gli obblighi antiriciclaggio).');
+    par('I suoi diritti', 'Può chiedere in ogni momento l\'accesso ai suoi dati, la rettifica, la cancellazione nei limiti di legge, la limitazione, la portabilità e opporsi al trattamento, scrivendo ai contatti indicati sopra. Può anche presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).');
+    I.y += 10; I.paragrafo((S.citta ? S.citta.replace(/\s*-\s*[A-Z]{2}$/, '') + ', ' : '') + msgData(T)); I.y += 10;
+    I.paragrafo('Il cliente, per presa visione: ______________________________');
+    return { byte: I.chiudi('Informativa privacy - ' + (S.ragione || studioNome())), nome: 'Informativa privacy clienti.pdf' };
+  }
+  if (tipo === 'registro') {
+    const S = pvdIntestazione(I, 'Registro delle attività di trattamento', 'Art. 30 del Regolamento (UE) 2016/679. Aggiornato al ' + fmtGiornoMeseAnno(T));
+    I.griglia([['Titolare', S.ragione || studioNome()], ['Partita IVA', S.piva || '—'], ['Contatti', [S.email, S.telefono].filter(Boolean).join(', ') || '—']]);
+    const righe = [
+      ['Gestione dei clienti e degli incarichi', 'Clienti, loro familiari e dipendenti', 'Anagrafica, contatti, dati fiscali e contabili', 'Contratto e obbligo di legge', 'Durata dell\'incarico + 10 anni'],
+      ['Contabilità e dichiarazioni', 'Clienti', 'Dati contabili, reddituali, patrimoniali; dati sanitari solo per detrazioni', 'Contratto, obbligo di legge, art. 9.2', '10 anni'],
+      ['Elaborazione paghe', 'Dipendenti dei clienti', 'Anagrafica, retribuzione, presenze, familiari', 'Contratto e obbligo di legge', '10 anni'],
+      ['Antiriciclaggio', 'Clienti e titolari effettivi', 'Documenti d\'identità, dati dell\'adeguata verifica', 'Obbligo di legge (d.lgs. 231/2007)', '10 anni dalla fine del rapporto'],
+      ['Fatturazione e incassi', 'Clienti', 'Dati di fatturazione e pagamenti', 'Contratto e obbligo di legge', '10 anni'],
+      ['CAF: 730, ISEE, IMU', 'Contribuenti', 'Redditi, patrimonio, nucleo familiare', 'Mandato e obbligo di legge', 'Termini di legge']];
+    I.sezione({ titolo: 'Trattamenti', tabella: { colonne: ['Trattamento', 'Interessati', 'Dati', 'Base giuridica', 'Conservazione'], righe } });
+    I.sezione({ titolo: 'Misure di sicurezza (art. 32)', righe: [
+      ['Accesso con email e password personale (impronta PBKDF2, la password non è salvata)', 'sì'], ['Ognuno vede solo i suoi dati; i dati comuni dello studio sono condivisi fra gli autorizzati', 'sì'],
+      ['Registro degli accessi, con i tentativi falliti', 'sì'], ['Storico delle modifiche con la versione precedente e cestino di 30 giorni', 'sì'],
+      ['Copia di sicurezza automatica giornaliera su un altro supporto', 'sì'], ['Cifratura dei file dei dati (AES-256)', cifAttiva() ? 'attiva' : 'non attiva'],
+      ['I dati restano nella cartella dello studio: nessun server esterno del fornitore del programma', 'sì']] });
+    I.note(['Modello da completare e far controllare: aggiungere i trattamenti specifici dello studio, i responsabili esterni (per esempio software di contabilità, intermediari telematici, cloud) e le persone autorizzate.']);
+    return { byte: I.chiudi('Registro dei trattamenti - ' + (S.ragione || studioNome())), nome: 'Registro dei trattamenti.pdf' };
+  }
+  // misure di sicurezza di GINEVRA (da allegare alla documentazione)
+  const S = pvdIntestazione(I, 'GINEVRA: come protegge i dati', 'Descrizione delle misure tecniche del programma, versione ' + VERSIONE_APP);
+  for (const [t, x] of [
+    ['Dove stanno i dati', 'In una cartella scelta dallo studio (rete dello studio, NAS o cloud come OneDrive). Il programma gira sul computer e non manda i dati a server del fornitore. Sul telefono i dati si leggono dalla stessa cartella su OneDrive con l\'account Microsoft dello studio.'],
+    ['Accesso', 'Ogni persona entra con la sua email e la sua password. La password non viene salvata: si conserva solo un\'impronta PBKDF2-SHA256 con 120.000 iterazioni. Per la password dimenticata c\'è un codice di recupero personale o il reset da parte dell\'amministratore.'],
+    ['Separazione dei dati', 'Ognuno ha il suo file di dati, che scrive solo lui. Clienti, fatture, avvisi, pratiche, F24 e preventivi sono comuni allo studio; impegni e richieste si condividono solo se chi li crea lo sceglie.'],
+    ['Cifratura', cifAttiva() ? 'Attiva: i file dei dati nella cartella sono cifrati con AES-256-GCM; la chiave viene da una chiave dello studio (PBKDF2, 250.000 iterazioni) e non è salvata in chiaro nella cartella.' : 'Disponibile: si attiva in Impostazioni > Privacy. I file dei dati nella cartella si scrivono cifrati con AES-256-GCM.'],
+    ['Tracciabilità', 'Il registro degli accessi annota entrate, uscite e password sbagliate; lo storico annota ogni modifica (chi, quando, cosa) con la versione precedente, ripristinabile. Le voci eliminate restano nel cestino 30 giorni.'],
+    ['Copie di sicurezza', 'Ogni giorno, la prima volta che si apre il programma su un computer, tutti i file dello studio si copiano in una cartella di quel computer; si tengono le ultime 30 copie.'],
+    ['Diritti degli interessati', 'In Impostazioni > Privacy si esportano tutti i dati di un cliente in un file (accesso e portabilità); la scheda del cliente si corregge o si elimina in ogni momento.']]) { I.paragrafo(t, { grassetto: true, spazio: 2 }); I.paragrafo(x); }
+  return { byte: I.chiudi('Misure di sicurezza di GINEVRA - ' + (S.ragione || studioNome())), nome: 'Misure di sicurezza di GINEVRA.pdf' };
+}
+async function salvaPrivacyPdf(tipo){ const { byte, nome } = privacyPdf(tipo); return pgEsitoPdf(await salvaPdf(nome, byte)); }
+/* tutti i dati di un cliente, in un file (diritto di accesso e portabilità) */
+function datiDelCliente(id){
+  const c = cliente(id); if (!c) return null;
+  const di = l => (l || []).filter(x => x.clienteId === id);
+  return { tipo: 'ginevra-dati-cliente', esportato: adessoIso(), studio: studioNome(), cliente: c, richieste: di(db.richieste), impegni: di(db.eventi), avvisiBonari: di(db.avvisi), compensiPattuiti: di(db.onorari),
+    fatture: di(db.parcelle), pratiche: di(db.pratiche), f24: di(db.f24), preventivi: di(db.preventivi), simulazioniRedditi: ((db.pf && db.pf.salvate) || []).filter(x => x.clienteId === id) };
+}
+function esportaCliente(id){
+  const o = datiDelCliente(id); if (!o) return;
+  const blob = new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'Dati di ' + o.cliente.nome.replace(/[\\/:*?"<>|]+/g, ' ').trim() + ' - ' + oggi() + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast('Esportati i dati di ' + o.cliente.nome);
+}
+function htmlSezionePrivacy(){
+  const admin = sonoAdmin() && !PROVA, att = cifAttiva();
+  return '<section id="impPrivacy"><h2>Privacy e sicurezza</h2>' +
+    '<p class="sotto">Cifratura dei dati: <b>' + (PROVA ? 'non disponibile nella prova' : att ? 'attiva' : 'non attiva') + '</b>.' + (att ? ' I file dei dati nella cartella dello studio sono cifrati; le copie di sicurezza sul computer sono in chiaro.' : ' Si attiva una volta per tutto lo studio: i file dei dati nella cartella si scrivono cifrati.') + '</p>' +
+    '<div class="azioni-dati">' + (admin ? (att ? '<button class="btn" data-az="cif-disattiva">Togli la cifratura</button>' : '<button class="btn" data-az="cif-attiva">Cifra i dati dello studio…</button>') : '') +
+      (!PROVA ? '<button class="btn" data-az="accessi">Registro degli accessi</button>' : '') + '</div>' +
+    '<p class="sotto" style="margin-top:12px">Documenti da completare e far controllare: </p><div class="azioni-dati">' +
+      (PROVA ? '<span class="sotto">I PDF si scaricano nel programma installato.</span>' : '<button class="btn" data-az="privacy-pdf" data-v="informativa">Informativa per i clienti</button><button class="btn" data-az="privacy-pdf" data-v="registro">Registro dei trattamenti</button><button class="btn" data-az="privacy-pdf" data-v="misure">Misure di sicurezza di GINEVRA</button>') + '</div>' +
+    '<p class="sotto" style="margin-top:12px">Diritto di accesso e portabilità: tutti i dati di un cliente in un file.</p><div class="riga-imp"><select id="privacyCliente" aria-label="Cliente"><option value="">Scegli il cliente…</option>' +
+      db.clienti.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(c => '<option value="' + esc(c.id) + '">' + esc(c.nome) + '</option>').join('') + '</select><button class="btn" data-az="privacy-esporta">Esporta i dati</button></div></section>';
+}
+Object.assign(AZIONI, {
+  'cif-attiva': () => cifFinestraAttiva(),
+  'cif-disattiva': () => cifDisattiva(),
+  'accessi': () => finestraAccessi(),
+  'privacy-pdf': b => salvaPrivacyPdf(b.dataset.v),
+  'privacy-esporta': () => { const s = $('#privacyCliente'); if (s && s.value) esportaCliente(s.value); else toast('Scegli il cliente.'); }
+});
+/* ===================== Guida e assistenza =====================
+   La guida di GINEVRA dentro il programma (la stessa del manuale in PDF che accompagna il programma),
+   con la ricerca, e il modo per chiedere assistenza: email già scritta con le informazioni tecniche
+   (versione, browser, cartella) e niente dati dei clienti. */
+const SUPPORTO = { email: 'studiopassarelli@libero.it', telefono: '0775 604053', nome: 'Assistenza GINEVRA' };
+const GUIDA = [
+  { id: 'inizio', titolo: 'Per cominciare', testi: [
+    'GINEVRA tiene i dati in una cartella che vedono tutti i computer dello studio: una cartella di rete, un NAS oppure una cartella di OneDrive, Google Drive o Dropbox condivisa. La prima volta si sceglie la cartella (basta trascinarla nella finestra), si scrivono il nome e i dati dello studio e chi userà il programma. Il primo nome è l\'amministratore.',
+    'Ognuno entra con la sua email e la sua password. Al primo accesso GINEVRA mostra un codice di recupero: annotalo, serve se dimentichi la password. L\'amministratore può anche reimpostare la password di un collega da Impostazioni.',
+    'Ognuno vede i suoi impegni e le sue richieste; clienti, fatture, avvisi bonari, pratiche, F24 e preventivi sono comuni a tutto lo studio.'] },
+  { id: 'oggi', titolo: 'Oggi', testi: [
+    'La pagina di partenza: gli impegni di oggi e di domani, le richieste dei clienti da evadere (in ritardo, di oggi, della settimana), gli avvisi bonari da pagare, le scadenze delle prossime settimane e un riquadro per gli appunti del giorno.',
+    'In alto si scrive in linguaggio naturale, per esempio «giovedì alle 10:30 Rossi firma 730», e GINEVRA crea l\'impegno.',
+    '«Da mandare» elenca i clienti da sollecitare e i promemoria delle rate e degli F24 in scadenza.'] },
+  { id: 'calendario', titolo: 'Calendario', testi: [
+    'Viste giorno, settimana, mese ed elenco. Gli impegni si trascinano per spostarli; si colorano per persona o per tipo. Nel calendario compaiono anche le scadenze fiscali, le rate degli avvisi bonari e gli appuntamenti delle pratiche 730 e ISEE.',
+    'Un impegno si può condividere con i colleghi e può avere dei PDF allegati.'] },
+  { id: 'richieste', titolo: 'Richieste dei clienti', testi: [
+    'Ogni cosa che chiede un cliente (un documento, un calcolo, una pratica) diventa una richiesta con un responsabile, una data entro cui evaderla e uno stato. Si vedono a bacheca o in elenco; quelle in ritardo sono in rosso.'] },
+  { id: 'clienti', titolo: 'Clienti', testi: [
+    'L\'anagrafica dello studio, comune a tutti: dati fiscali, recapiti, servizi seguiti e compensi pattuiti. Dalla scheda del cliente si vedono le sue richieste, gli impegni, gli avvisi, le fatture e si scrive al cliente con i messaggi pronti (email o WhatsApp).'] },
+  { id: 'avvisi', titolo: 'Avvisi bonari', testi: [
+    'Si registra l\'avviso con il suo PDF, l\'importo e la scadenza. Se è rateizzato, si sceglie il numero di rate e «Calcola le scadenze» le prepara: vanno nel calendario, con un promemoria qualche giorno prima. Le rate pagate si spuntano.'] },
+  { id: 'compensi', titolo: 'Compensi e incassi', testi: [
+    'Le fatture dello studio con gli incassi. Si registrano a mano, si importano dalle fatture elettroniche (Importa XML: file XML, P7M o ZIP) e gli incassi si leggono dall\'estratto conto della banca (CSV o Excel): GINEVRA propone quale fattura paga ogni bonifico.',
+    'Le schede: da incassare, scadute, incassate, riepilogo, andamento (fatturato mese per mese, tempo medio di incasso, clienti in ritardo, previsione) e per cliente. Le note di credito hanno la stessa numerazione delle fatture.',
+    '«Solleciti» prepara la mail per i clienti con fatture scadute, con il PDF del riepilogo; «Riepiloghi da saldare» fa i PDF per tutti.'] },
+  { id: 'pratiche', titolo: '730, ISEE e IMU', testi: [
+    'Una pratica per cliente e per anno, con lo stato (da contattare, appuntamento fissato, mancano documenti, in lavorazione, pronta, consegnata), l\'appuntamento che va nel calendario, l\'elenco dei documenti con la spunta di quelli arrivati e il compenso.',
+    '«Aggiungi dai clienti» crea le pratiche per i clienti che nella scheda hanno il servizio 730, ISEE o IMU. Il messaggio con i documenti che mancano si compone da solo. Gli elenchi dei documenti si cambiano in Impostazioni.'] },
+  { id: 'f24', titolo: 'F24 del mese', testi: [
+    'Il tabellone degli F24 del mese: da preparare, preparati, inviati al cliente, pagati. «Proponi gli F24 del mese» li prepara dalle rate degli avvisi bonari, dalle simulazioni Redditi PF salvate (giugno e novembre) e dai clienti con le paghe.',
+    'Un F24 di un avviso bonario segnato pagato segna pagata anche la rata. Gli F24 inviati e non ancora pagati finiscono fra i promemoria da mandare.'] },
+  { id: 'preventivi', titolo: 'Preventivi e lettere d\'incarico', testi: [
+    'Il preventivo elenca i servizi con l\'importo e ogni quanto si fatturano, e fa il conto all\'anno. Se ne fanno il PDF e la lettera d\'incarico da far firmare. Quando il cliente accetta, «Accettato: crea i compensi» mette i servizi fra i compensi pattuiti della sua scheda (e un cliente nuovo entra in anagrafica).'] },
+  { id: 'strumenti', titolo: 'Strumenti', testi: [
+    'Redditi PF (simulazione della dichiarazione con i quadri, stampata sul modello), buste paga (simulazioni dei cedolini e costo orario), calcolo IMU con le aliquote dei comuni, ravvedimento operoso e contabilità in partita doppia.'] },
+  { id: 'storico', titolo: 'Storico, cestino e conflitti', testi: [
+    'Ogni modifica resta annotata per 90 giorni con la versione di prima: «Vedi» mette a confronto prima e adesso, «Ripristina» la rimette. Le voci eliminate restano nel cestino 30 giorni.',
+    'Se due persone modificano la stessa voce nello stesso momento resta la modifica più recente; l\'altra va fra i conflitti e si può ripristinare.'] },
+  { id: 'sicurezza', titolo: 'Copie di sicurezza, privacy e licenza', testi: [
+    'Ogni giorno, la prima volta che si apre GINEVRA su un computer, tutti i file dello studio si copiano in una cartella di quel computer (per esempio «COPIA GINEVRA» sul desktop). Si sceglie in Impostazioni.',
+    'In Impostazioni > Privacy: la cifratura dei dati nella cartella (AES-256, con la chiave dello studio), il registro degli accessi, i documenti per la privacy (informativa per i clienti, registro dei trattamenti, misure di sicurezza) e l\'esportazione dei dati di un cliente.',
+    'GINEVRA si prova gratis per 30 giorni; poi serve la licenza, che si inserisce in Impostazioni > Licenza. Gli aggiornamenti arrivano da soli: compare un avviso, «Aggiorna adesso» e poi «Riapri».'] },
+  { id: 'telefono', titolo: 'Sul telefono', testi: [
+    'La versione per il telefono legge e scrive la stessa cartella dello studio su OneDrive: si apre dal browser del telefono, si entra con l\'account Microsoft dello studio e poi con la propria email e password. Si può aggiungere alla schermata Home come un\'app.'] }
+];
+function renderGuida(pag){
+  const q = norm(ui.guidaCerca || '');
+  const L = GUIDA.filter(s => !q || norm(s.titolo + ' ' + s.testi.join(' ')).includes(q));
+  const manuale = PROVA ? '' : ONLINE ? URL_AGGIORNAMENTI + 'Manuale di GINEVRA.pdf' : 'Manuale di GINEVRA.pdf';
+  pag.innerHTML = '<div class="pag-testa"><h1>Guida e assistenza</h1></div>' +
+    '<div class="filtri"><input type="search" id="guidaCerca" placeholder="Cerca nella guida" value="' + esc(ui.guidaCerca || '') + '" aria-label="Cerca nella guida">' +
+    '<span class="cp-filtri-az">' + (manuale ? '<a class="btn" href="' + esc(manuale) + '" target="_blank" rel="noopener">Manuale in PDF</a>' : '') + '<button class="btn primario" data-az="assistenza">Scrivi all\'assistenza</button></span></div>' +
+    '<div class="pag-corpo guida"><nav class="guida-indice">' + GUIDA.map(s => '<a href="#g-' + s.id + '" data-az="guida-vai" data-v="' + s.id + '">' + esc(s.titolo) + '</a>').join('') + '</nav>' +
+    '<div class="guida-testo">' + (L.length ? L.map(s => '<article id="g-' + s.id + '"><h2>' + esc(s.titolo) + '</h2>' + s.testi.map(t => '<p>' + esc(t) + '</p>').join('') + '</article>').join('') : '<p class="vuoto">Niente nella guida per «' + esc(ui.guidaCerca) + '».</p>') +
+    '<article class="guida-assist"><h2>Assistenza</h2><p>Per dubbi, problemi o richieste: <b>' + esc(SUPPORTO.email) + '</b>, tel. <b>' + esc(SUPPORTO.telefono) + '</b>. ' +
+      '«Scrivi all\'assistenza» prepara la mail con le informazioni tecniche utili (versione, browser, stato della cartella): non ci sono dati dei clienti.</p>' +
+      '<div class="azioni-dati"><button class="btn" data-az="assistenza">Scrivi all\'assistenza</button><button class="btn" data-az="assistenza-copia">Copia le informazioni tecniche</button></div></article></div></div>';
+}
+function infoTecniche(){
+  return ['GINEVRA ' + VERSIONE_APP + (PROVA ? ' (prova online)' : ONLINE ? ' (telefono)' : ''), 'Studio: ' + studioNome(), 'Profilo: ' + (nomeUtente(studio.utente) || '—') + (sonoAdmin() ? ' (amministratore)' : ''),
+    'Browser: ' + navigator.userAgent, 'Cartella: ' + (studio.nomeCartella || '—') + (studio.errore ? ' — ' + studio.errore.testo : ''), 'Aperto da: ' + (typeof percorsoProgramma === 'function' ? percorsoProgramma() : location.href),
+    'Licenza: ' + licenza.stato + (licenza.errore ? ' (' + licenza.errore + ')' : ''), 'Cifratura: ' + (cifAttiva() ? 'attiva' : 'no'), 'Data: ' + new Date().toLocaleString('it-IT')].join('\n');
+}
+function scriviAssistenza(){
+  const corpo = 'Buongiorno,\n\n(scrivete qui il problema o la domanda)\n\n\n-- Informazioni tecniche --\n' + infoTecniche();
+  const url = 'mailto:' + SUPPORTO.email + '?subject=' + encodeURIComponent('Assistenza GINEVRA ' + VERSIONE_APP + ' - ' + studioNome()) + '&body=' + encodeURIComponent(corpo);
+  msgCopia(corpo).then(() => toast('Ho copiato il testo della mail: se non si apre il programma di posta, incollalo in una mail a ' + SUPPORTO.email + '.', null, 9000));
+  const a = document.createElement('a'); a.href = url; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+}
+Object.assign(AZIONI, {
+  'assistenza': () => scriviAssistenza(),
+  'assistenza-copia': async () => toast(await msgCopia(infoTecniche()) ? 'Informazioni tecniche copiate' : 'Non riesco a copiare'),
+  'guida-vai': b => { const el = $('#g-' + b.dataset.v); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'guidaCerca') { ui.guidaCerca = e.target.value; const pos = e.target.selectionStart; render(); const c = $('#guidaCerca'); if (c) { c.focus(); c.setSelectionRange(pos, pos); } } });
 </script>
 </body>
 </html>

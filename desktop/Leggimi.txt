@@ -1,0 +1,596 @@
+﻿GINEVRA, IL GESTIONALE DELLO STUDIO - come si installa e si aggiorna
+
+1. Metti questa cartella («Programma gestionale») dentro la cartella dello
+   studio su OneDrive («Gestionale studio»), accanto ai file dei dati.
+   Se la cartella c'è già, copia dentro tutti i file di questo zip
+   e sostituisci quelli vecchi.
+
+2. Su ogni computer, una volta sola: doppio clic su «Crea icona sul desktop».
+   Sul desktop e nel menu Start compare l'icona «GINEVRA» (la G rossa) e
+   sparisce quella vecchia «Gestionale Studio»: da lì GINEVRA si apre in una
+   finestra sua, come un programma.
+   (Se Windows chiede conferma perché il file viene da internet, premi «Esegui».)
+   Se avevi fissato la vecchia icona sulla barra delle applicazioni,
+   toglila e fissa quella nuova.
+
+3. La prima volta su un computer: trascina la cartella «Gestionale studio»
+   nel riquadro di GINEVRA e fai il primo accesso.
+
+AGGIORNAMENTI
+Quando arriva una versione nuova: in GINEVRA vai in Impostazioni,
+sezione «Programma», premi «Aggiorna il programma» e scegli il file
+gestionale-studio.html nuovo. Arriva da solo anche sugli altri computer:
+GINEVRA avvisa di riaprirlo.
+
+COPIA DI SICUREZZA AUTOMATICA
+In GINEVRA vai in Impostazioni, sezione «Copia di sicurezza automatica», e
+trascina nel riquadro la cartella delle copie (per esempio «COPIA GINEVRA» sul
+desktop). Da lì in poi, ogni giorno, la prima volta che GINEVRA si apre su quel
+computer, copia i dati di tutto lo studio in quella cartella.
+
+RASSEGNA STAMPA
+Ogni mattina Claude raccoglie le novità fiscali e del lavoro e le salva nella
+cartella dello studio, nel file «rassegna-stampa.json». GINEVRA le mostra a
+tutti nella sezione «Rassegna stampa» e in un riquadro della pagina «Oggi».
+Il file non va toccato: viene riscritto da solo ogni mattina.
+
+PDF DEGLI AVVISI BONARI
+Negli avvisi bonari si può allegare il PDF dell'avviso (anche trascinandolo
+sulla pagina). I PDF si salvano nella cartella dello studio, in «Allegati
+avvisi bonari», e si aprono dall'elenco degli avvisi. Se si toglie un PDF o
+si cancella l'avviso, il file resta comunque nella cartella.
+
+GINEVRA 2.0: PRONTA ANCHE PER ALTRI STUDI
+- Studio configurabile: in Impostazioni > Studio ci sono nome, ragione
+  sociale, P.IVA, indirizzo, recapiti, colore e logo dello studio, uguali
+  per tutti (li cambia l'amministratore; stanno nel file «studio.json» della
+  cartella). Vanno nei preventivi, nelle lettere d'incarico e nei documenti
+  della privacy. Sotto si aggiungono o rinominano i profili.
+  Uno studio nuovo, alla prima installazione, scrive nome, dati, colore,
+  logo e chi userà GINEVRA (il primo è l'amministratore).
+- Licenza: GINEVRA si prova gratis per 30 giorni; poi serve la licenza
+  (Impostazioni > Licenza). Senza licenza i dati si consultano ma non si
+  modificano. Lo studio Passarelli ha già la sua licenza, senza scadenza e
+  senza limite di utenti.
+- Aggiornamenti automatici: quando c'è una versione nuova compare un avviso
+  in alto; «Aggiorna adesso» la mette nella cartella del programma (la
+  versione di prima resta in «Versione precedente») e gli altri computer la
+  ricevono da soli. Basta poi premere «Riapri».
+- Installazione per Windows: «Installa GINEVRA.exe» mette il programma
+  nella cartella dello studio e crea l'icona sul desktop, senza permessi di
+  amministratore. Windows può avvisare che il programma viene da internet:
+  «Ulteriori informazioni» e poi «Esegui comunque».
+- Privacy (Impostazioni > Privacy e sicurezza):
+  - cifratura dei dati nella cartella dello studio (AES-256) con la «chiave
+    dello studio» che sceglie l'amministratore: ognuno la scrive una volta
+    sola, poi resta legata alla sua password. Annotala: senza la chiave i
+    file nella cartella non si leggono. Le copie di sicurezza sul computer
+    restano leggibili;
+  - registro degli accessi (entrate, uscite, password sbagliate);
+  - documenti in PDF: informativa per i clienti, registro dei trattamenti,
+    misure di sicurezza di GINEVRA (modelli da completare e far controllare);
+  - esportazione di tutti i dati di un cliente in un file.
+- Guida e assistenza: nuova voce del menu con la guida di tutte le sezioni,
+  la ricerca, il manuale in PDF («Manuale di GINEVRA.pdf», nella cartella del
+  programma) e «Scrivi all'assistenza», che prepara la mail con le
+  informazioni tecniche (niente dati dei clienti).
+
+730, ISEE E IMU
+Nuova voce del menu. Una pratica per cliente e per anno: stato (da
+contattare, appuntamento fissato, mancano documenti, in lavorazione, pronta,
+consegnata), appuntamento (va anche nel calendario, con i documenti da
+portare), elenco dei documenti da spuntare quando arrivano, compenso e
+pagamento. «Aggiungi dai clienti» crea le pratiche dell'anno per i clienti
+che nella scheda hanno 730, ISEE o IMU. La busta accanto alla pratica scrive
+al cliente con i documenti che mancano. «Documenti da chiedere» fa lo
+stesso per qualsiasi cliente, scegliendo l'elenco (730, ISEE, IMU, Redditi,
+contabilità, assunzione). Gli elenchi si cambiano in Impostazioni.
+Le pratiche sono comuni a tutto lo studio.
+
+F24 DEL MESE
+Nuova voce del menu: il tabellone degli F24 del mese in quattro colonne
+(da preparare, preparati, inviati al cliente, pagati); il pulsante sotto
+ogni F24 lo porta alla colonna dopo. «Proponi gli F24 del mese» li prepara
+dalle rate e dai pagamenti degli avvisi bonari del mese, dalle simulazioni
+Redditi PF salvate (a giugno saldo e primo acconto, a novembre il secondo)
+e dai clienti con le paghe (ritenute e contributi, il 16). Un F24 di un
+avviso segnato pagato segna pagata anche la rata. Il messaggio di invio
+porta l'F24 fra gli inviati; quelli inviati e non pagati in scadenza vanno
+fra i promemoria da mandare (anche su WhatsApp).
+
+PREVENTIVI E LETTERE D'INCARICO
+Nuova voce del menu. Il preventivo elenca i servizi con importo e
+periodicità e fa il totale all'anno; se ne fanno il PDF e la lettera
+d'incarico in PDF da far firmare, e si manda con il messaggio già scritto.
+Se il cliente accetta, «Accettato: crea i compensi» mette i servizi fra i
+compensi pattuiti della sua scheda, dal mese in corso (un cliente nuovo
+entra in anagrafica con email e telefono del preventivo).
+
+STORICO E CESTINO
+Nel menu c'è «Storico e cestino». GINEVRA annota ogni modifica: chi l'ha
+fatta, quando, che cosa è cambiato (clienti, fatture, impegni, richieste,
+avvisi, dichiarazioni, scadenze, simulazioni) e tiene la versione di prima.
+- «Modifiche»: gli ultimi 90 giorni, divisi per giorno. «Vedi» mette a
+  confronto la versione di prima con quella di adesso; «Ripristina» la
+  rimette com'era.
+- «Cestino»: le voci eliminate negli ultimi 30 giorni, da te o dai colleghi
+  (dei colleghi solo le voci comuni: clienti, fatture, avvisi…). «Ripristina»
+  le rimette; un cliente ripristinato si ricollega alle sue richieste, ai
+  suoi impegni e ai suoi avvisi.
+- «Conflitti»: se la stessa voce viene modificata nello stesso momento da
+  due persone, o dallo stesso profilo su due dispositivi, resta la modifica
+  più recente e compare un avviso. L'altra versione è qui e si può
+  ripristinare. Le modifiche fatte una dopo l'altra non sono conflitti.
+Lo storico di ognuno è nel file «storico-<nome>.json» nella cartella dello
+studio.
+
+COMPENSI: SOLLECITI, PROMEMORIA E ANDAMENTO
+- Solleciti: in «Oggi», nella colonna di destra, «Da mandare» dice quanti
+  clienti hanno fatture scadute da sollecitare; lo stesso in Compensi con il
+  pulsante «Solleciti». «Prepara il sollecito» salva il PDF delle fatture da
+  saldare e apre la mail già scritta con l'elenco delle fatture e il totale:
+  la controlli, alleghi il PDF e la mandi. Il sollecito resta annotato nelle
+  fatture e il cliente non viene riproposto per un po'; «Rimanda» lo toglie
+  per lo stesso tempo. I giorni si scelgono in Impostazioni > Solleciti e
+  promemoria (sollecito dopo 15 giorni dalla scadenza, di nuovo dopo 15).
+- Promemoria: le rate degli avvisi bonari in scadenza nei prossimi 7 giorni.
+  «WhatsApp» apre la chat del cliente con il messaggio già scritto; «Email»
+  apre il messaggio per la posta. Quelli mandati restano annotati.
+- Andamento: nuova scheda di Compensi con il fatturato mese per mese
+  confrontato con l'anno prima, l'incassato, il tempo medio di incasso,
+  quante fatture sono pagate entro la scadenza, i clienti in ritardo e la
+  previsione degli incassi dei prossimi mesi (tenendo conto di quanto ogni
+  cliente di solito ritarda).
+
+COMPENSI: INCASSI DALL'ESTRATTO CONTO
+In Compensi, «Incassi da estratto conto»: si sceglie il file dei movimenti
+scaricato dalla banca (CSV o Excel). GINEVRA prende gli accrediti e per
+ognuno propone la fattura (o le fatture) che paga: dal numero scritto nella
+causale («fatt. 12/2026», «FT 21 e 22»), dal nome o dalla P.IVA di chi paga
+e dall'importo, anche quando un bonifico salda più fatture. Accanto c'è
+quanto è sicura la proposta: «Sicuro», «Da controllare», «Incerto» (gli
+incerti non sono spuntati). La fattura si può cambiare dall'elenco.
+«Registra» segna gli incassi con la data del movimento; i movimenti già
+registrati, se si ricarica lo stesso file, non si registrano di nuovo.
+«Annulla» nel messaggio in basso toglie tutto.
+
+COMPENSI: IMPORTARE LE FATTURE ELETTRONICHE
+In Compensi, nella riga sotto il titolo, c'è «Importa XML». Si scelgono o si
+trascinano i file delle fatture elettroniche emesse dallo studio: XML, XML
+firmati (.p7m) o un archivio ZIP (anche con più fatture dentro), come li
+scarica il programma di fatturazione o il Cassetto fiscale.
+GINEVRA legge numero, data, scadenza, cliente, righe e IVA (e il bollo) e
+mostra l'elenco prima di importare: si può togliere la spunta alle fatture
+da non prendere. Il cliente si riconosce dalla partita IVA, dal codice
+fiscale o dal nome; se non c'è, si crea con P.IVA, codice fiscale e
+indirizzo. Le note di credito (TD04) si collegano alla fattura che stornano.
+Restano fuori, con il motivo scritto accanto:
+- le fatture già registrate (stesso numero, cliente e totale);
+- quelle con un numero già usato da un'altra fattura;
+- le fatture ricevute dai fornitori (la P.IVA di chi emette non è quella
+  dello studio, che GINEVRA riconosce e ricorda al primo import);
+- i file che non sono fatture elettroniche leggibili.
+Se il totale del file non torna con quello calcolato, o c'è una ritenuta,
+compare un avviso accanto alla fattura. Dopo l'import, «Annulla» nel
+messaggio in basso toglie tutto quello che è stato appena importato.
+
+AVVISI BONARI: DOPO «CALCOLA LE SCADENZE» INVIO SALVA
+Nella finestra dell'avviso, dopo aver premuto «Calcola le scadenze», il
+cursore passa da solo su «Salva modifiche»: basta premere Invio per salvare
+l'avviso con le rate (prima Invio rifaceva il calcolo).
+
+TOLTA LA SEZIONE ANTIRICICLAGGIO
+La voce «Antiriciclaggio» non c'è più nel menu, e i fascicoli non compaiono
+più nella ricerca, nella scheda del cliente e negli avvisi delle modifiche
+dei colleghi. I fascicoli già inseriti non sono stati cancellati: restano
+nei dati dello studio, nel caso servissero di nuovo.
+
+COMPENSI: LA SCHEDA «PER CLIENTE»
+In Compensi, dopo «Riepilogo», c'è la scheda «Per cliente» (le altre restano
+come prima). Mostra tutti quelli che devono pagare, di qualsiasi anno:
+lì non ci sono la scelta dell'anno né i totali in alto.
+A sinistra l'elenco di chi deve pagare, dal debito più alto, con quante
+fatture sono aperte e quanto è scaduto; in fondo, chiusi in una riga, i
+clienti in regola. A destra la scheda del cliente scelto: fatturato,
+incassato, da saldare e scaduto, una barra con le tre parti, i pulsanti
+«PDF fatture da saldare», «Scheda del cliente» e «Nuova fattura» (con il
+cliente già scelto) e tutte le sue fatture, con ✓ per segnarle incassate.
+Il pulsante «Prepara le fatture» non c'è più; «Nuova fattura» ora è nella
+riga sotto il titolo, accanto a «Nota di credito» e «Riepiloghi da saldare».
+Nella scelta dell'anno, «Tutti gli anni» ora si chiama «Tutti».
+
+COMPENSI: NOTE DI CREDITO NELLA NUMERAZIONE DELLE FATTURE
+Fatture e note di credito hanno ora un'unica numerazione per anno: una nuova
+nota di credito prende il numero successivo all'ultimo documento, fattura o
+nota di credito che sia (se l'ultima fattura è la 165, la nota di credito è
+la NC 166/2026 e la fattura dopo la 167). Se scrivi a mano un numero già
+usato, il programma ti dice da quale documento è preso.
+Le note di credito fatte prima con la numerazione a parte (NC 1, NC 2…)
+sono state messe, una volta sola e in ordine di data, nei numeri lasciati
+liberi tra le fatture: per esempio la NC 1/2026 del 28/02 è diventata la
+NC 25/2026. Un messaggio elenca i cambi fatti. Le fatture non cambiano.
+
+PDF ALLEGATI AGLI IMPEGNI E ALLE RICHIESTE
+Nella finestra di un impegno del calendario e in quella di una richiesta da
+evadere c'è il riquadro «PDF allegati»: con «Allega il PDF», oppure
+trascinando il file nella finestra, alleghi uno o più PDF (una convocazione,
+la mail del cliente, un documento ricevuto…). Il PDF si salva quando salvi
+l'impegno o la richiesta, nella cartella «Allegati impegni e richieste» dello
+studio: OneDrive lo porta sugli altri computer, quindi se condividi
+l'impegno o la richiesta con un collega lo apre anche lui.
+Negli elenchi un'icona PDF segnala gli impegni e le richieste con allegati;
+nella pagina Oggi e nella pagina Richieste basta un clic sull'icona per
+aprire il PDF. Togliere un PDF non cancella il file dalla cartella. La copia
+di sicurezza del giorno copia anche questa cartella.
+
+COMPENSI: L'ANNO IN ALTO E I RIEPILOGHI DA SALDARE
+In Compensi, accanto al titolo, c'è l'anno: con le frecce ‹ › o con la
+tendina passi dal 2026 al 2025 (o agli anni prima). Tutte le schede (Da
+incassare, Scadute, Incassate, Tutte, Riepilogo) e i totali in alto
+mostrano solo le fatture dell'anno scelto; «Tutti gli anni» le mostra
+tutte. Con l'anno 2025 scelto, «Nuova fattura» propone una data del 2025
+e il numero successivo del 2025.
+«Nota di credito» ora è nella riga sotto, accanto a «Riepiloghi da
+saldare» e «Prepara le fatture».
+
+«Riepiloghi da saldare» elenca i clienti che hanno fatture ancora da
+incassare (di qualsiasi anno), con quante sono, lo scaduto e il totale.
+Per ogni cliente il pulsante PDF salva il riepilogo da allegare alla
+mail: le fatture scadute (con i giorni di ritardo), quelle non ancora
+scadute, quanto è già stato pagato e il totale da saldare. Lo stesso
+pulsante, «PDF fatture da saldare», c'è anche nella scheda del cliente.
+
+COMPENSI: L'IVA VOCE PER VOCE
+Nelle voci della fattura c'è la colonna IVA: ogni voce ha la sua aliquota
+(22%, 10%, 5%, 4% o No IVA). Il campo «IVA di tutte le voci» sotto la tabella
+le cambia tutte insieme. Quando le aliquote sono diverse, i totali mostrano
+l'IVA per ogni aliquota (per esempio «IVA 22% su 500,00» e «Senza IVA:
+100,00»), anche nel PDF. Le fatture registrate prima hanno la stessa aliquota
+su tutte le voci.
+
+COMPENSI: LE TRE VOCI DI SEMPRE NELLA FATTURA NUOVA
+Con «Nuova fattura» le voci partono già scritte: CONTABILITA' (servizio
+Contabilità), BUSTE PAGA (Paghe) e INVIO MODELLI EMENS (Paghe), senza importo.
+Scrivi gli importi di quelle che servono e togli le altre con ×; una di queste
+voci lasciata senza importo non si registra.
+
+REDDITI PF: IL QUADRO LM FUNZIONA DA SOLO
+Il quadro LM funziona da solo: c'è già il rigo per scrivere ricavi e
+coefficiente, e sotto si scelgono i contributi del forfettario (gestione
+separata per i professionisti, artigiani o commercianti per le imprese, con la
+riduzione del 35%). Il quadro calcola reddito, contributi, imposta
+sostitutiva, saldo e acconti senza passare dal quadro RR, che mostra comunque
+gli stessi contributi. Le schede in alto si chiamano solo con la sigla del
+quadro (RB, RC, RD…).
+
+REDDITI PF: I QUADRI IN ALTO
+In alto ci sono le schede dei quadri, nell'ordine del modello: DATI
+(contribuente, codice fiscale, familiari, addizionali, altri versamenti),
+RB, RC, RD, RE, RF, RG, RH, RL, RM, RN, RP, RR, RS, LC e LM; alla fine
+RIEPILOGO, CALCOLO, SCADENZE F24 e Parametri. Un pallino sulla scheda indica
+che il quadro è compilato.
+- RB: un rigo per immobile (rendita non rivalutata, utilizzo, giorni,
+  possesso, canone e tassazione ordinaria o cedolare). Il programma rivaluta
+  la rendita del 5%, confronta rendita e canone, applica il 30% in meno per il
+  concordato e il 50% per gli immobili non locati nello stesso comune
+  dell'abitazione principale.
+- LC: la cedolare secca si calcola dagli immobili del quadro RB; nel quadro LC
+  si scrivono ritenute, crediti e acconti già versati.
+- RD: attività agricole connesse (agriturismo, enoturismo, oleoturismo… con la
+  percentuale dei ricavi).
+- RE: compensi e spese del professionista, con i limiti di legge calcolati da
+  soli (alberghi e ristoranti al 75% e fino al 2% dei compensi, rappresentanza
+  fino all'1%, formazione fino a 10.000 euro).
+- RF e RG: reddito d'impresa in contabilità ordinaria e semplificata, con le
+  perdite degli anni prima (fino all'80%, per intero quelle dei primi tre
+  anni). Nel quadro RS si indica la quota ai collaboratori dell'impresa
+  familiare.
+- RH: le quote di società di persone e associazioni professionali.
+- RL: redditi di capitale, redditi diversi, attività occasionali e altri
+  redditi di lavoro autonomo.
+- RM: redditi a imposta sostitutiva (redditi di capitale esteri, lezioni
+  private, noleggio di imbarcazioni) e l'acconto del 20% sulla tassazione
+  separata, con i codici tributo per l'F24.
+- LM: regime forfettario, un rigo per attività (codice ATECO, coefficiente,
+  ricavi). Il quadro LM ora fa parte della dichiarazione: l'imposta
+  sostitutiva, il saldo (1792) e gli acconti (1790, 1791) vanno nelle Scadenze
+  F24. Il vecchio confronto con il regime ordinario non c'è più.
+Ogni quadro mostra in basso il suo risultato. Le simulazioni salvate con le
+versioni di prima si aprono con i dati spostati nei quadri nuovi.
+
+REDDITI PF: I CONTRIBUTI COLLEGATI AL QUADRO RR
+Nel quadro RR si sceglie la gestione e si segnano i quadri da cui prendere il
+reddito: RG, RF, RH (soci iscritti) e LM (attività d'impresa) per artigiani e
+commercianti; RE, RH (associazioni) e LM (attività professionali) per la
+gestione separata. I quadri compilati sono segnati da soli; si possono
+togliere.
+Per un forfettario iscritto alla gestione separata, per esempio: nel quadro LM
+scrivi il rigo con «Lavoro autonomo», nel quadro RR scegli «Gestione
+separata». Il contributo si calcola sul reddito lordo del forfettario, si
+deduce nel quadro LM (LM35) e saldo e acconti (40% + 40%, causale PXX) vanno
+nelle Scadenze F24 insieme all'imposta sostitutiva.
+Nei quadri RE, RF, RG, RH e LM una riga in basso dice se il reddito è
+collegato al quadro RR e quanto vale il contributo, con il pulsante per aprire
+il quadro RR.
+
+REDDITI PF: LA SIMULAZIONE SUL MODELLO UFFICIALE
+Il pulsante «Stampa sul modello» in alto scrive la simulazione sulle pagine
+del modello Redditi PF 2026 dell'Agenzia delle Entrate (fascicoli 1, 2 e 3):
+frontespizio con cognome, nome e codice fiscale, RN, RV, RX e le pagine dei
+quadri compilati, con gli importi in euro senza decimali. Si vedono sullo
+schermo e si stampano su fogli A4 (o si salvano in PDF dalla finestra di
+stampa).
+Le pagine del modello stanno nel file «modello-redditi-pf.js», che deve stare
+nella cartella del programma accanto a «gestionale-studio.html». È una
+simulazione: la dichiarazione vera si trasmette con il software dell'Agenzia.
+
+COMPENSI: LE NOTE DI CREDITO
+In alto nella pagina Compensi c'è il pulsante «Nota di credito»; dentro una
+fattura c'è «Nota di credito» in basso, che la prepara già collegata e con le
+stesse voci (si possono cambiare per uno storno parziale). Le note di credito
+hanno una numerazione loro (NC 1/2026, NC 2/2026…).
+La nota di credito riduce il «da incassare» della fattura stornata; se la
+storna tutta, la fattura risulta «Stornata con nota di credito». Nei totali in
+alto e nel Riepilogo vale in meno (imponibile, IVA e totale negativi). Ha
+anche il suo PDF.
+
+MENU: LA VOCE «STRUMENTI»
+REDDITI PF, BUSTE PAGA, CALCOLO IMU, ALIQUOTE IMU, RAVVEDIMENTO e CONTABILITÀ
+ora stanno tutte dentro una sola voce del menu, «Strumenti» (dopo
+Antiriciclaggio). Un clic su «Strumenti» la apre e mostra le sei voci, un
+altro clic la richiude. Mentre si lavora in uno strumento resta aperta, con la
+voce evidenziata; passando a un'altra sezione del menu si richiude da sola.
+Sul telefono funziona allo stesso modo, nel menu «Altro».
+
+COMPENSI: I TOTALI IN ALTO DIVISI IN IMPONIBILE E IVA
+In alto nella pagina Compensi, sotto la ricerca, ci sono i totali delle fatture
+che si stanno guardando: Imponibile, IVA, Totale (imponibile più IVA),
+Incassato e Da incassare, con lo scaduto in rosso se c'è. I totali seguono la
+scheda scelta (Da incassare, Scadute, Incassate, Tutte, Riepilogo), l'anno e
+la ricerca: cercando un cliente si vedono i totali delle sue fatture. Le
+fatture annullate non si contano.
+
+CALENDARIO DELLE FATTURE: IL PERIODO PRIMA DELLA PRIMA FATTURA
+Per ogni cliente, tutto quello che viene prima del periodo della sua prima
+fattura registrata in GINEVRA conta come già fatturato (il pregresso non si
+registra): nel calendario è verde a righe, con la scritta «prima di ...» nella
+legenda. Per esempio, se la prima fattura di un cliente è del 3° trimestre
+2025, da giugno 2025 indietro è tutto verde. «Prepara le fatture» non
+ripropone quei periodi. Se poi si registra una fattura per un periodo più
+vecchio, l'inizio si sposta lì; le fatture annullate non contano.
+
+CALENDARIO DELLE FATTURE, COMPENSI PATTUITI E CITTÀ DEL CLIENTE
+Nella fattura c'è il calendario del cliente (due anni, con le frecce per
+cambiarli): un clic sul trimestre (o sul singolo mese) lo segna in verde
+pieno come periodo di questa fattura. In verde chiaro, con il numero, i mesi
+già fatturati con le altre fatture: così si vede subito se il trimestre prima
+è stato fatturato. Se si segna un mese già fatturato, GINEVRA lo dice in
+rosso. Il periodo compare nell'elenco delle fatture, nel PDF e nei messaggi
+(«relativa al 4° trimestre 2026»). Lo stesso calendario c'è nella scheda del
+cliente: clic su un mese verde per aprire la fattura.
+I compensi pattuiti ora si scrivono nella scheda del cliente (Clienti,
+Modifica scheda, «Compensi pattuiti»: servizio, descrizione, importo senza
+IVA, ogni quanto, dal mese, al mese). In Compensi resta «Prepara le fatture»:
+mostra i periodi da fatturare fino al mese scelto, dopo l'ultima fattura di
+ogni compenso (al massimo un anno indietro), con spuntato il più recente; le fatture
+create hanno già il periodo segnato nel calendario. I periodi segnati nel
+calendario con una fattura scritta a mano non si ripropongono.
+Anagrafica del cliente: dopo l'indirizzo ci sono «Città e provincia» (per
+esempio FROSINONE - FR: scrivendo il nome del comune GINEVRA lo completa) e
+il CAP. Compaiono nella scheda, nel PDF della fattura e nel libro giornale.
+
+RAVVEDIMENTO: DATA DEL PAGAMENTO E LIBERO MAIL
+La data del pagamento (il giorno in cui si regolarizza) ora è in alto, sopra
+le schede, con i pulsanti «Oggi» e «Domani»: sanzione e interessi si
+calcolano su quel giorno. Se il calcolo è rimasto con una data già passata
+(per esempio aperto il giorno dopo), GINEVRA lo dice in rosso con il pulsante
+«Calcola per oggi». A destra, «Pagando in un altro giorno» mostra il totale
+per i prossimi 8 giorni e quanto aumenta da un giorno all'altro: clic su un
+giorno per calcolare con quella data.
+Messaggi ai clienti: se Libero Mail è già aperta in una scheda aperta da
+GINEVRA, «Copia e vai a Libero Mail» torna a quella scheda invece di
+aprirne un'altra. Una scheda di Libero aperta a mano, o aperta prima di
+chiudere e riaprire GINEVRA, il browser non la fa vedere: la prima volta se
+ne apre una e da lì in poi si usa sempre quella.
+
+DATE SCRITTE DA TASTIERA
+Nel RAVVEDIMENTO (scadenza originaria) e nel libro giornale della
+CONTABILITÀ (Dal / Al) ora l'anno si scrive per intero: prima la pagina si
+aggiornava alla prima cifra e il cursore usciva dal campo.
+
+ANTIRICICLAGGIO
+Nel menu, sotto Compensi, c'è Antiriciclaggio: il fascicolo di ogni cliente
+(d.lgs. 231/2007), comune a tutto lo studio. Nel fascicolo: prestazione
+(continuativa o una tantum), inizio dell'incarico, data dell'adeguata
+verifica, dichiarazione del cliente, rischio effettivo, documento d'identità
+con la scadenza, titolare effettivo, PEP, scopo e natura della prestazione,
+controlli fatti, fine dell'incarico e note.
+Il rischio effettivo si sceglie da 1 a 4, come nei moduli del CNDCEC; GINEVRA
+ne ricava le misure e il controllo costante (Regole tecniche CNDCEC):
+1 non significativo e 2 poco significativo: misure semplificate, controllo
+almeno ogni 36 mesi; 3 abbastanza significativo: ordinarie, ogni 24 mesi;
+4 molto significativo: rafforzate, ogni 6-12 mesi. Per una persona
+politicamente esposta (PEP) la verifica è sempre rafforzata.
+Il prossimo controllo si calcola dall'ultima verifica o dall'ultimo
+controllo registrato («Registra un controllo oggi»). Con la data di fine
+incarico il fascicolo si chiude e GINEVRA indica fino a quando conservarlo
+(10 anni dalla fine della prestazione).
+In alto: Da controllare (controlli scaduti o entro 30 giorni, dati
+mancanti), Documenti (scaduti o in scadenza), Senza fascicolo (clienti in
+anagrafica senza fascicolo), Tutti e Incarichi chiusi. Il numero rosso nel
+menu indica i fascicoli con un controllo o un documento scaduto.
+«Scrivi al cliente» prepara il messaggio per chiedere documento,
+dichiarazione o conferma dei dati, secondo quello che manca. «Salva in PDF»
+stampa il fascicolo. Nella scheda del cliente c'è la sezione Antiriciclaggio.
+
+COMPENSI E INCASSI
+Nel menu, sotto Dichiarazioni, c'è Compensi: le fatture dello studio, quanto
+è stato incassato e chi deve ancora pagare. Fatture e compensi pattuiti sono
+comuni a tutto lo studio: Francesco, Damiano e Loretta vedono e aggiornano
+gli stessi. Lo studio è una società: le fatture sono imponibile più IVA,
+senza contributo cassa né ritenuta d'acconto.
+GINEVRA non manda la fattura elettronica: qui si registrano le fatture
+emesse con il programma di fatturazione, per tenere il conto degli incassi.
+Compensi pattuiti: si scrivono nella scheda del cliente (vedi sopra).
+«Prepara le fatture» crea in un colpo solo le fatture da fare, una per
+cliente, con la descrizione del periodo (per esempio «Tenuta della
+contabilità – 4° trimestre 2026»). Quelle già fatte non si ripetono.
+Fattura: numero progressivo per anno (proposto da GINEVRA), data, scadenza,
+voci (anche uno sconto con il meno davanti) e IVA. Gli incassi si registrano
+anche in più volte; «Incassata tutta oggi» registra quello che manca.
+Nell'elenco il segno di spunta segna incassata una fattura con un clic.
+Invio nei campi non salva: si salva solo con il pulsante. Se si preme
+«Annulla» nel messaggio dopo il salvataggio, la finestra si riapre com'era.
+In alto: Da incassare, Scadute, Incassate, Tutte e Riepilogo (per cliente,
+per servizio, mese per mese, con la scelta dell'anno).
+Dalla fattura: «Scrivi al cliente» (invio della fattura o sollecito di
+pagamento) e «Salva in PDF» (copia di cortesia).
+In Impostazioni, «Compensi e fatture»: IVA e giorni per pagare proposti, e
+l'IBAN dello studio per messaggi e PDF.
+Nella scheda del cliente c'è la sezione Compensi.
+
+MESSAGGI PRONTI PER I CLIENTI
+GINEVRA prepara il testo dei messaggi ai clienti con i dati già scritti.
+Si apre da: scheda del cliente («Scrivi un messaggio»); elenco degli avvisi
+bonari (icona a forma di aeroplanino accanto al prossimo pagamento) e scheda
+dell'avviso; richiesta con un cliente collegato; pagina RAVVEDIMENTO.
+Messaggi: avviso bonario arrivato, rata in scadenza (si sceglie la rata),
+piano delle rate ancora da pagare, richiesta di documenti, pratica
+completata, ravvedimento (totale e dettaglio dei tributi), messaggio libero.
+Il destinatario è l'email o la PEC della scheda del cliente, oppure un
+altro indirizzo. Oggetto e testo si possono cambiare prima di inviare.
+«Copia e apri Libero Mail» copia il testo e apre la posta in una nuova
+finestra: lì si preme «Scrivi», si incolla il testo con Ctrl+V e si
+incollano indirizzo e oggetto con i pulsanti «Copia indirizzo» e «Copia
+oggetto». Se il cliente ha il telefono c'è anche WhatsApp.
+Per avvisi e richieste GINEVRA annota quando si è scritto al cliente
+(nell'elenco degli avvisi compare «scritto al cliente il ...»).
+In Impostazioni, «Messaggi ai clienti»: pagina della posta (di solito
+https://mail.libero.it/), firma in fondo ai messaggi e «Modifica i testi
+dei messaggi», con le parole tra graffe che GINEVRA riempie, per esempio
+{cliente} o {scadenzaRata}. «Torna al testo originale» annulla le modifiche.
+Nella scheda del cliente compaiono anche i calcoli di ravvedimento salvati
+a suo nome.
+
+RAVVEDIMENTO OPEROSO
+Nel menu, dentro Strumenti, c'è RAVVEDIMENTO. Per ogni tributo non versato
+(IRPEF, IRES, IVA, ritenute, cedolare secca, IRAP, addizionali, IMU) scrivi
+importo e scadenza: GINEVRA calcola giorni di ritardo, sanzione ridotta e
+interessi legali anno per anno fino alla data in cui si paga.
+Violazioni dal 1° settembre 2024: sanzione 25% (12,5% entro 90 giorni, ridotta
+ancora per giorno entro 15), riduzioni 1/10 entro 30 giorni, 1/9 entro 90,
+1/8 entro la dichiarazione dell'anno (o un anno), 1/7 oltre. Prima: 30% e
+anche 1/7 e 1/6. Le scadenze di sabato o festive slittano al giorno lavorativo.
+Nella scheda «Riepilogo e F24» ci sono le righe dell'F24 con i codici di
+sanzione e interessi; il calcolo si salva e si stampa in PDF.
+
+SALVATO PER SBAGLIO? «ANNULLA» E SI CONTINUA
+Se si preme Invio per sbaglio mentre si registra o si modifica un avviso
+bonario, l'avviso si salva e la finestra si chiude. Premendo «Annulla» nel
+messaggio in basso il salvataggio si toglie (anche le rate dal calendario) e
+la registrazione si riapre con tutto quello che era già stato scritto: ditta,
+codice, importo, date, rate e PDF. Si finisce e si registra quando si è pronti.
+
+PRIMA PAGINA («OGGI»)
+Sul computer la pagina «Oggi» mostra tutti i titoli della rassegna stampa del
+giorno (prima quelli importanti) e tutte le richieste ancora da evadere,
+divise in: in ritardo, da evadere oggi, entro sette giorni, più avanti e senza
+una data. Ogni colonna scorre per conto suo.
+
+DICHIARAZIONI DA EXCEL
+Nella pagina DICHIARAZIONI, accanto alla ricerca, c'è «Importa da Excel»:
+scegli il file con l'elenco (.xlsx, .xls o .csv). GINEVRA cerca le colonne
+CONTRIBUENTE (persone fisiche), SOCIETA' DI PERSONE e SOCIETA' DI CAPITALI e
+accanto a ogni nome mette l'importo della colonna «SALDO E 1° ACC» nella casella
+«Da pagare». Se per un gruppo il file non ha la colonna dell'importo, entrano
+solo i nomi. L'anno si legge dal titolo del file (es. «DICHIARAZIONI DEI
+REDDITI 2026») e si può cambiare. Si può anche riportare lo STATO del file:
+«OK» spunta Fatta, «BILANCIO PRONTO» spunta Bilancio.
+Prima di importare vedi l'elenco con quello che succede a ogni nome. Chi è
+già nell'elenco dell'anno non si duplica: se l'importo è diverso si aggiorna,
+se nel file è vuoto resta quello che c'era. Lo stesso file si può ricaricare.
+
+AVVISI BONARI RATEIZZATI
+In alto nella pagina degli avvisi bonari c'è «Rateizzati»: mostra solo gli
+avvisi rateizzati che si stanno ancora pagando, con quanto resta da versare e
+la prossima rata. Quando tutte le rate sono pagate l'avviso passa in «Chiusi».
+Nella scheda di ogni avviso, sotto «PDF dell'avviso», c'è «PDF rateizzazione»:
+lì si allega (o si trascina) il riepilogo del piano di rateazione scaricato dal
+sito dell'Agenzia delle Entrate. Nell'elenco l'icona con la R lo apre.
+
+SCADENZE DA EXCEL
+Nel CALENDARIO, sotto «Nuovo impegno», il pulsante «Scadenze da Excel»: scegli
+il file del mese (.xlsx, .xls o .csv) e ogni riga diventa un impegno di tutto
+il giorno:
+- colonna K  -> «Che cosa c'è in agenda»
+- colonna N  -> il giorno (se c'è solo il numero del giorno, scegli il mese)
+- colonne B, F e G -> le note: DENOMINAZIONE – COGNOME NOME
+Prima di aggiungere vedi l'elenco e puoi togliere le righe che non vuoi. Le
+righe già in agenda (stesso giorno, stesso testo e stesse note) non si
+duplicano, quindi lo stesso file si può ricaricare. Se la denominazione è
+uguale a quella di un cliente dell'anagrafica, l'impegno viene collegato al
+cliente. Subito dopo puoi annullare tutto con «Annulla».
+
+ALIQUOTE IMU
+Nel menu, dentro Strumenti, c'è ALIQUOTE IMU (è la scheda «Aliquote dei
+comuni» del CALCOLO IMU). Due modi per avere le aliquote di un comune:
+- «Inserisci le aliquote di un comune»: scrivi il nome del comune, scegli
+  l'anno, premi «Parti da quelle di base di legge» e correggi le percentuali
+  copiandole dal prospetto del comune. Si salvano da sole.
+- «Carica un file di aliquote»: scegli un file .json di aliquote (per esempio
+  aliquote-imu.json preparato da Claude). Le aliquote del file valgono per
+  tutti nello studio e si aggiungono a quelle già caricate.
+I comuni segnati MEF hanno le aliquote prese dai prospetti ufficiali del
+Ministero (file «aliquote-imu.json» nella cartella dello studio, uguale per
+tutti). Il calcolo le usa da solo; se ne serve una diversa, «Modificale» ne fa
+una copia che vale solo per chi la modifica.
+
+CONTABILITÀ
+Nel menu, dentro Strumenti, c'è CONTABILITÀ: scegli il cliente e l'anno e si
+apre la prima nota in partita doppia. Ogni scrittura ha righe in dare e in
+avere (devono quadrare); per fatture di acquisto e di vendita, pagamenti e
+incassi la causale prepara le righe con l'IVA già calcolata. Ogni conto sta in
+una voce del bilancio (artt. 2424 e 2425 del codice civile): i conti nuovi si
+creano mentre scrivi, GINEVRA propone la voce e tu la confermi. Ci sono poi
+mastrini, bilancio di verifica, stato patrimoniale e conto economico, che si
+aggiornano da soli.
+Aperta una contabilità si parte dalla pagina INIZIO, da cui si va a:
+- Prima nota, piano dei conti, mastrini, bilancio di verifica, stato
+  patrimoniale e conto economico.
+- CESPITI: il registro dei beni ammortizzabili. Per ogni bene: conto, data
+  di acquisto, costo, aliquota (la metà il primo anno, se scelto) e fondo al
+  1° gennaio per i beni degli anni passati. «Registra gli ammortamenti» fa la
+  scrittura al 31/12. Se un bene si vende, GINEVRA prepara la scrittura con
+  fondo, prezzo, IVA e plus o minusvalenza (quell'anno non si ammortizza).
+- LIBRO GIORNALE: pagine A4 numerate anno/pagina, con riporto e «a
+  riportare». La stampa di prova non cambia niente; la stampa definitiva
+  blocca le scritture fino all'ultimo giorno stampato e la volta dopo si
+  riparte dal giorno e dalla pagina successivi. Si può annullare l'ultima
+  stampa definitiva.
+- CHIUSURA E RIAPERTURA: la chiusura al 31/12 porta costi e ricavi al conto
+  economico, il risultato nel patrimonio netto e chiude i conti patrimoniali
+  (le altre schede mostrano sempre il bilancio prima della chiusura). La
+  riapertura crea l'anno dopo con i saldi al 1° gennaio e i cespiti con il
+  fondo aggiornato. Se cambi le scritture dopo la chiusura, GINEVRA avvisa di
+  rifarla: si rifà con un pulsante, senza doppioni.
+  Dopo la chiusura GINEVRA chiede se riaprire subito nell'anno dopo. Se apri
+  l'anno nuovo e i saldi non ci sono ancora, nella pagina Inizio c'è il
+  pulsante «Riapri qui i conti» dell'anno prima.
+Le scritture che prepara GINEVRA (ammortamenti, vendite di cespiti, chiusura
+e riapertura) in prima nota si vedono ma si cambiano solo dalla loro scheda.
+La contabilità è comune a tutto lo studio: è nella cartella «Contabilità»
+dello studio, un file per cliente e anno, e finisce anche nella copia di
+sicurezza di ogni giorno.
+
+GINEVRA SUL TELEFONO
+C'è anche una versione per il telefono (iPhone o Android), che si apre da
+internet e legge e scrive gli stessi dati della cartella dello studio su
+OneDrive. Si entra prima con l'account Microsoft che vede la cartella, poi con
+la propria email e password di GINEVRA. Sul telefono non si fanno la copia di
+sicurezza automatica né gli aggiornamenti: la pagina è sempre l'ultima versione.
+Se lo stesso profilo viene modificato nello stesso momento dal computer e dal
+telefono, GINEVRA unisce le modifiche voce per voce e non perde niente.
+
+Se l'icona non si crea, GINEVRA si apre anche con «Avvia GINEVRA».
+I vecchi file «Avvia Gestionale» e «gestionale.ico», se ci sono ancora
+nella cartella, si possono cancellare.

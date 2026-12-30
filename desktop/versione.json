@@ -1,0 +1,16 @@
+{
+ "versione": "2.0.0",
+ "titolo": "pronta anche per altri studi",
+ "data": "2026-12-30",
+ "file": "gestionale-studio.html",
+ "modello": false,
+ "manuale": true,
+ "novita": [
+  "730, ISEE e IMU: pratiche con stato, appuntamento in calendario, documenti da portare e compenso",
+  "F24 del mese: da preparare, preparati, inviati, pagati, proposti da avvisi bonari, Redditi PF e paghe",
+  "Preventivi e lettere d'incarico in PDF; accettato il preventivo, i servizi diventano compensi pattuiti",
+  "Studio configurabile (nome, dati, colore, logo, profili), licenza, aggiornamenti automatici",
+  "Privacy: cifratura dei dati, registro degli accessi, documenti GDPR, esportazione dei dati di un cliente",
+  "Guida e assistenza, con il manuale in PDF"
+ ]
+}
