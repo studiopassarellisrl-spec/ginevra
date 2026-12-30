@@ -1789,6 +1789,73 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .pdf-scheda{margin-left:6px;vertical-align:middle;flex:none}
 .scheda .t .pdf-scheda{float:right;margin:-2px -4px 0 6px}
 .linea-voce .pdf-scheda{align-self:center;margin-left:auto}
+/* ---------- Compensi: vista «Per cliente» ---------- */
+.cp-ambra{color:var(--ambra)}
+.cp-percliente{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;padding-top:4px}
+.cp-cl-elenco{flex:1 1 280px;max-width:350px;background:#fff;border:1px solid var(--riga);border-radius:12px;overflow:hidden}
+.cp-cl-elenco h2{font-size:15px;margin:0;padding:14px 14px 10px;border-bottom:1px solid var(--riga-mezza)}
+.cp-cl-elenco h2 span{color:var(--testo-3);font-weight:500}
+.cp-cl-voce{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--riga-mezza);background:none;padding:11px 14px;min-height:52px}
+.cp-cl-voce:hover{background:#FBF6EE}
+.cp-cl-voce b{display:block;font-weight:600;font-size:13.5px}
+.cp-cl-voce small{display:block;font-size:12px;color:var(--testo-3)}
+.cp-cl-voce .num{font-size:15.5px;font-weight:600;white-space:nowrap}
+.cp-cl-voce.on{background:var(--blu-chiaro);box-shadow:inset 3px 0 0 var(--blu)}
+.cp-cl-voce.on b,.cp-cl-voce.on .num{color:var(--blu)}
+.cp-cl-regola{padding:12px 14px;font-size:12.5px;color:var(--testo-2);background:#F7F1E7;line-height:1.7}
+.cp-cl-regola span{color:var(--testo-3)}
+.cp-cl-regola .link{border:0;background:none;padding:0;color:var(--testo-2);text-decoration:underline;text-decoration-color:var(--riga-forte);font-size:12.5px}
+.cp-cl-regola .link.on{color:var(--blu);font-weight:600}
+.cp-cl-scheda{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.cp-cl-carta{background:#fff;border:1px solid var(--riga);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.cp-cl-titolo{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.cp-cl-titolo>div:first-child{flex:1 1 240px}
+.cp-cl-titolo h2{margin:0;font-size:20px}
+.cp-cl-titolo .sotto{font-size:13px;color:var(--testo-3);margin-top:3px}
+.cp-cl-az{display:flex;flex-wrap:wrap;gap:8px}
+.cp-cl-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cp-cl-box{border-radius:10px;padding:10px 12px;background:#F7F1E7;display:flex;flex-direction:column;gap:2px}
+.cp-cl-box span{font-size:12px;color:var(--testo-2)}
+.cp-cl-box b{font-size:20px;font-weight:600}
+.cp-cl-box.verde{background:var(--verde-chiaro)}.cp-cl-box.verde span,.cp-cl-box.verde b{color:#17624F}
+.cp-cl-box.bordeaux{background:var(--blu-chiaro)}.cp-cl-box.bordeaux span,.cp-cl-box.bordeaux b{color:var(--blu)}
+.cp-cl-box.rosso{background:var(--rosso-chiaro)}.cp-cl-box.rosso span{color:#9A2A20}.cp-cl-box.rosso b{color:#B02F24}
+.cp-barra{height:10px;border-radius:99px;background:var(--fondo);display:flex;overflow:hidden}
+.cp-barra i{display:block;height:100%}
+.cp-barra .verde,.cp-legenda .verde{background:var(--verde)}
+.cp-barra .rosso,.cp-legenda .rosso{background:#B02F24}
+.cp-barra .rosa,.cp-legenda .rosa{background:#C9A0A6}
+.cp-barra .ambra,.cp-legenda .ambra{background:#D9A54E}
+.cp-legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--testo-2);margin-top:-6px}
+.cp-legenda i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.cp-cl-tab{background:#fff;border:1px solid var(--riga);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.cp-cl-tab tfoot td{font-weight:600;background:#F7F1E7}
+@media (max-width:700px){.cp-cl-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-cl-elenco{max-width:none}}
+/* ---------- Compensi: vista «Bacheca» ---------- */
+.cp-bacheca{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.cp-bc-barra{height:12px;margin-top:2px}
+.cp-legenda+.cp-bc-colonne{margin-top:4px}
+.cp-bc-colonne{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.cp-bc-col{flex:1 1 280px;min-width:0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--fondo)}
+.cp-bc-col.rosso{background:#F8E6E2}.cp-bc-col.verde{background:#EAF3EE}
+.cp-bc-testa{display:flex;align-items:center;gap:8px;padding:2px 4px 2px}
+.cp-bc-testa i{width:10px;height:10px;border-radius:50%;flex:none}
+.cp-bc-col.rosso .cp-bc-testa i{background:#B02F24}.cp-bc-col.ambra .cp-bc-testa i{background:#C98A2E}.cp-bc-col.verde .cp-bc-testa i{background:var(--verde)}
+.cp-bc-testa h2{margin:0;font-size:14.5px}
+.cp-bc-testa span{font-size:13px;color:var(--testo-3)}
+.cp-bc-testa b{margin-left:auto;font-size:16px}
+.cp-bc-col.rosso .cp-bc-testa b{color:#B02F24}.cp-bc-col.ambra .cp-bc-testa b{color:var(--ambra)}
+.cp-bc-carta{background:#fff;border:1px solid var(--riga);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:5px;cursor:pointer;box-shadow:0 1px 2px rgba(52,30,24,.06)}
+.cp-bc-carta:hover{border-color:var(--riga-forte)}
+.cp-bc-riga{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cp-bc-riga b{font-size:13.5px}
+.cp-bc-riga .num{font-size:16.5px;font-weight:600;white-space:nowrap}
+.cp-bc-carta .sotto{font-size:12px;color:var(--testo-3)}
+.cp-bc-az{display:flex;gap:6px;margin-top:3px}
+.cp-bc-az .btn{flex:1;justify-content:center}
+.cp-bc-incassa{background:var(--verde-chiaro)!important;color:#17624F!important;border-color:#CFE6DD!important;font-weight:600}
+.cp-bc-vuoto{font-size:12.5px;color:var(--testo-3);padding:6px 4px}
+.pill.in_scadenza{background:var(--ambra-chiaro);color:var(--ambra);font-weight:600}
 </style>
 </head>
 <body>
@@ -1836,7 +1903,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.31.1';
+const VERSIONE_APP = '1.32.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -15567,7 +15634,7 @@ const CP_SERVIZI = SERVIZI.concat(['Altro']);
 const CP_VOCI_SOLITE = [['CONTABILITA\'', 'Contabilità'], ['BUSTE PAGA', 'Paghe'], ['INVIO MODELLI EMENS', 'Paghe']];
 /* una voce di quelle di sempre, lasciata così com'era e senza importo */
 const cpVoceSolitaVuota = r => !r.imp && CP_VOCI_SOLITE.some(([d, s]) => d === r.descrizione.trim() && s === r.servizio);
-const CP_FILTRI = [['aperte', 'Da incassare'], ['scadute', 'Scadute'], ['incassate', 'Incassate'], ['tutte', 'Tutte'], ['riepilogo', 'Riepilogo']];
+const CP_FILTRI = [['aperte', 'Da incassare'], ['scadute', 'Scadute'], ['incassate', 'Incassate'], ['tutte', 'Tutte'], ['riepilogo', 'Riepilogo'], ['clienti', 'Per cliente'], ['bacheca', 'Bacheca']];
 
 const parcella = id => db.parcelle.find(p => p.id === id);
 const onorario = id => db.onorari.find(o => o.id === id);
@@ -15806,6 +15873,13 @@ function renderCpCorpo(){
     el.innerHTML = cpHtmlRiepilogo(A); return;
   }
   const q = norm((ui.cpCerca || '').trim());
+  if (ui.cpFiltro === 'clienti' || ui.cpFiltro === 'bacheca') {
+    const trova = x => !q || norm([cpNumero(x.p), nomeCliente(x.p.clienteId), x.p.note].concat((x.p.voci || []).map(v => v.descrizione)).join(' ')).includes(q);
+    const A = tutte.filter(x => nellAnno(x) && !x.p.annullata && trova(x));
+    if (som) som.innerHTML = cpHtmlSomme(A, nF(A.length) + (anno || ' in tutto') + (q ? ', con la ricerca' : ''));
+    el.innerHTML = ui.cpFiltro === 'clienti' ? cpHtmlPerCliente(A, T) : cpHtmlBacheca(A, T);
+    return;
+  }
   let lista = tutte.filter(x => nellAnno(x) && (ui.cpFiltro === 'aperte' ? !x.st.chiuso : ui.cpFiltro === 'scadute' ? x.st.scaduta : ui.cpFiltro === 'incassate' ? x.st.chiave === 'fatta' : true));
   if (q) lista = lista.filter(x => norm([cpNumero(x.p), nomeCliente(x.p.clienteId), x.p.note].concat((x.p.voci || []).map(v => v.descrizione)).join(' ')).includes(q));
   if (som) {
@@ -15869,6 +15943,102 @@ function cpHtmlRiepilogo(L){
     tab(anno === 'tutti' ? 'Anno per anno' : 'Mese per mese', [anno === 'tutti' ? 'Anno' : 'Mese', 'Fatturato', 'Incassi entrati'], tR, ['Totale', fmtEuro(tot('totale')), fmtEuro(iTot)]) + '</div>' +
     '<p class="frm-nota">Fatturato: totale delle fatture (IVA compresa) con data nel periodo, meno le note di credito. «Incassi entrati»: soldi arrivati nel periodo, anche per fatture degli anni prima. ' +
     'Le fatture annullate non si contano.</p></div>';
+}
+
+/* ---------- vista «Per cliente»: a sinistra chi deve pagare, a destra la scheda del cliente scelto ---------- */
+function cpTestoGiorni(p, st, T){
+  if (st.chiuso || !p.scadenza) return '';
+  const n = giorniTra(T, p.scadenza);
+  return n < 0 ? 'scaduta da ' + (-n) + (n === -1 ? ' giorno' : ' giorni') : n === 0 ? 'scade oggi' : n === 1 ? 'scade domani' : n <= 30 ? 'scade tra ' + n + ' giorni' : 'scade il ' + fmtBreve(p.scadenza);
+}
+function cpHtmlPerCliente(A, T){
+  if (!A.length) return '<div class="pag-corpo"><div class="vuoto">Nessuna fattura' + (ui.cpCerca ? ' corrisponde alla ricerca.' : ' in questo anno.') + '</div></div>';
+  const perCl = new Map();
+  for (const x of A) {
+    const k = x.p.clienteId || '';
+    const r = perCl.get(k) || { id: k, L: [], totale: 0, incassato: 0, residuo: 0, scaduto: 0, aperte: 0, prossima: '' };
+    r.L.push(x);
+    if (!cpNC(x.p)) { r.totale += x.st.C.totale; r.incassato += x.st.C.incassato; }
+    else r.totale += x.st.C.totale;   // la nota di credito ha il totale negativo
+    if (!x.st.chiuso) { r.residuo += x.st.C.residuo; r.aperte++; if (x.st.scaduta) r.scaduto += x.st.C.residuo; else if (x.p.scadenza && (!r.prossima || x.p.scadenza < r.prossima)) r.prossima = x.p.scadenza; }
+    perCl.set(k, r);
+  }
+  const debitori = [...perCl.values()].filter(r => r.residuo > 0).sort((a, b) => b.residuo - a.residuo || nomeCliente(a.id).localeCompare(nomeCliente(b.id), 'it'));
+  const inRegola = [...perCl.values()].filter(r => r.residuo <= 0).sort((a, b) => nomeCliente(a.id).localeCompare(nomeCliente(b.id), 'it'));
+  if (!perCl.has(ui.cpCliente)) ui.cpCliente = (debitori[0] || inRegola[0]).id;
+  const sel = perCl.get(ui.cpCliente);
+  const nome = id => esc(nomeCliente(id) || 'Cliente non indicato');
+  const sotto = r => {
+    const nf = r.aperte + (r.aperte === 1 ? ' fattura' : ' fatture');
+    if (r.scaduto >= r.residuo - 0.001) return '<span class="cp-rosso">' + nf + ' · tutto scaduto</span>';
+    if (r.scaduto) return '<span class="cp-rosso">' + nf + ' · ' + fmtEuro(r.scaduto) + ' scaduti</span>';
+    const n = r.prossima ? giorniTra(T, r.prossima) : null;
+    return '<span' + (n !== null && n <= 7 ? ' class="cp-ambra"' : '') + '>' + nf + ' · ' + (n === null ? 'senza scadenza' : n === 0 ? 'scade oggi' : n <= 30 ? 'scade tra ' + n + (n === 1 ? ' giorno' : ' giorni') : 'scade il ' + fmtBreve(r.prossima)) + '</span>';
+  };
+  const voce = r => '<button type="button" class="cp-cl-voce' + (r.id === ui.cpCliente ? ' on' : '') + '" data-az="cp-cl-sel" data-id="' + esc(r.id) + '"' + (r.id === ui.cpCliente ? ' aria-current="true"' : '') + '><span><b>' + nome(r.id) + '</b><small>' + sotto(r) + '</small></span><span class="num">' + fmtEuro(r.residuo) + '</span></button>';
+  const sinistra = '<section class="cp-cl-elenco" aria-label="Clienti che devono pagare"><h2>Chi deve pagare <span>· ' + debitori.length + (debitori.length === 1 ? ' cliente' : ' clienti') + '</span></h2>' +
+    (debitori.length ? debitori.map(voce).join('') : '<div class="vuoto" style="padding:14px">Nessuno: tutto incassato.</div>') +
+    (inRegola.length ? '<div class="cp-cl-regola"><span>In regola:</span> ' + inRegola.map(r => '<button type="button" class="link' + (r.id === ui.cpCliente ? ' on' : '') + '" data-az="cp-cl-sel" data-id="' + esc(r.id) + '">' + nome(r.id) + '</button>').join(', ') + '</div>' : '') + '</section>';
+  // la scheda del cliente scelto
+  const c = cliente(sel.id), pc = v => sel.totale > 0 ? Math.max(0, Math.min(100, v / sel.totale * 100)) : 0;
+  const nonScad = sel.residuo - sel.scaduto;
+  const L = sel.L.slice().sort((a, b) => (b.p.data || '').localeCompare(a.p.data || '') || b.p.numero - a.p.numero);
+  const righe = L.map(({ p, st }) => '<tr class="' + (st.chiuso ? 'chiuso' : '') + (cpNC(p) ? ' cp-nc' : '') + '" data-apri="parcella" data-id="' + esc(p.id) + '"><td class="num">' + esc(cpNumero(p)) + '</td><td class="num">' + (p.data ? fmtBreve(p.data) : '') + '</td>' +
+    '<td class="cp-descr">' + esc(cpDescrizione(p)) + '</td><td class="num dx">' + fmtEuro(st.C.totale) + '</td><td class="num dx">' + (st.chiuso ? '' : fmtEuro(st.C.residuo)) + '</td>' +
+    '<td><span class="pill ' + st.chiave + '">' + esc(st.chiuso ? st.etichetta : capit(cpTestoGiorni(p, st, T) || st.etichetta)) + '</span></td>' +
+    '<td class="cp-az">' + (st.chiuso ? '' : '<button class="btn-ico piccolo" data-az="cp-incassa" data-id="' + esc(p.id) + '" title="Segna incassata oggi: ' + esc(fmtEuro(st.C.residuo)) + '" aria-label="Segna incassata">✓</button>' +
+      '<button class="btn-ico piccolo av-msg" data-az="msg-parcella" data-id="' + esc(p.id) + '" title="Scrivi al cliente" aria-label="Scrivi al cliente">' + ICONE.messaggio + '</button>') + '</td></tr>').join('');
+  const box = (et, v, cls) => '<div class="cp-cl-box ' + cls + '"><span>' + et + '</span><b class="num">' + fmtEuro(v) + '</b></div>';
+  const anno = ui.cpAnno === 'tutti' ? '' : ' ' + ui.cpAnno;
+  const destra = '<section class="cp-cl-scheda" aria-label="Scheda del cliente"><div class="cp-cl-carta">' +
+    '<div class="cp-cl-titolo"><div><h2>' + nome(sel.id) + '</h2><div class="sotto">' + (c && c.piva ? 'P.IVA ' + esc(c.piva) + ' · ' : c && c.cf ? 'C.F. ' + esc(c.cf) + ' · ' : '') + sel.L.length + (sel.L.length === 1 ? ' documento' : ' documenti') + (anno ? ' nel' + anno : '') + '</div></div>' +
+    '<div class="cp-cl-az">' + (sel.id && c ? (PROVA ? '' : '<button class="btn" data-az="cp-pdf-saldare" data-cliente="' + esc(sel.id) + '" title="PDF con le fatture scadute e da saldare (di tutti gli anni), da allegare alla mail">PDF fatture da saldare</button>') +
+      '<button class="btn" data-az="cp-vai-cliente" data-id="' + esc(sel.id) + '">Scheda del cliente</button><button class="btn primario" data-az="cp-nuova" data-cliente="' + esc(sel.id) + '">Nuova fattura</button>' : '') + '</div></div>' +
+    '<div class="cp-cl-boxes">' + box('Fatturato' + anno, sel.totale, '') + box('Incassato', sel.incassato, 'verde') + box('Da saldare', sel.residuo, 'bordeaux') + box('di cui scaduto', sel.scaduto, 'rosso') + '</div>' +
+    (sel.totale > 0 ? '<div class="cp-barra" aria-hidden="true"><i class="verde" style="width:' + pc(sel.incassato).toFixed(1) + '%"></i><i class="rosso" style="width:' + pc(sel.scaduto).toFixed(1) + '%"></i><i class="rosa" style="width:' + pc(nonScad).toFixed(1) + '%"></i></div>' +
+      '<div class="cp-legenda"><span><i class="verde"></i>incassato</span><span><i class="rosso"></i>scaduto</span><span><i class="rosa"></i>da saldare, non scaduto</span></div>' : '') +
+    '</div><table class="tab tab-cp cp-cl-tab"><thead><tr><th>Fattura</th><th>Data</th><th>Descrizione</th><th class="dx">Totale</th><th class="dx">Da saldare</th><th>Situazione</th><th></th></tr></thead><tbody>' + righe + '</tbody>' +
+    '<tfoot><tr><td>Totale</td><td></td><td></td><td class="num dx">' + fmtEuro(sel.totale) + '</td><td class="num dx">' + (sel.residuo ? fmtEuro(sel.residuo) : '') + '</td><td></td><td></td></tr></tfoot></table></section>';
+  return '<div class="pag-corpo cp-percliente">' + sinistra + destra + '</div>';
+}
+
+/* ---------- vista «Bacheca»: scadute, in scadenza, ultimi incassi ---------- */
+const CP_BACHECA_INCASSI = 15;
+function cpHtmlBacheca(A, T){
+  if (!A.length) return '<div class="pag-corpo"><div class="vuoto">Nessuna fattura' + (ui.cpCerca ? ' corrisponde alla ricerca.' : ' in questo anno.') + '</div></div>';
+  const aperte = A.filter(x => !x.st.chiuso);
+  const scadute = aperte.filter(x => x.st.scaduta).sort((a, b) => (a.p.scadenza || '').localeCompare(b.p.scadenza || '') || a.p.numero - b.p.numero);
+  const prossime = aperte.filter(x => !x.st.scaduta).sort((a, b) => (a.p.scadenza || '9999').localeCompare(b.p.scadenza || '9999') || a.p.numero - b.p.numero);
+  const inc = [];
+  for (const x of A) for (const i of x.p.incassi || []) if (i.importo) inc.push({ x, i });
+  inc.sort((a, b) => (b.i.data || '').localeCompare(a.i.data || '') || b.x.p.numero - a.x.p.numero);
+  const somma = L => L.reduce((t, x) => t + x.st.C.residuo, 0);
+  const fatt = A.reduce((t, x) => t + x.st.C.totale, 0), incT = A.reduce((t, x) => t + x.st.C.incassato, 0), scT = somma(scadute), prT = somma(prossime);
+  const pc = v => fatt > 0 ? Math.max(0, Math.min(100, v / fatt * 100)).toFixed(1) : 0;
+  const carta = (p, st, imp, chip, cls, conAz, extra) => '<article class="cp-bc-carta" data-apri="parcella" data-id="' + esc(p.id) + '">' +
+    '<div class="cp-bc-riga"><b>' + esc(nomeCliente(p.clienteId) || 'Cliente non indicato') + '</b><span class="num">' + fmtEuro(imp) + '</span></div>' +
+    '<div class="sotto">' + esc(cpNumero(p)) + (cpDescrizione(p) ? ' · ' + esc(cpDescrizione(p)) : '') + (extra || '') + '</div>' +
+    '<div><span class="pill ' + cls + '">' + esc(chip) + '</span></div>' +
+    (conAz ? '<div class="cp-bc-az"><button class="btn piccolo cp-bc-incassa" data-az="cp-incassa" data-id="' + esc(p.id) + '" title="Segna incassata oggi: ' + esc(fmtEuro(st.C.residuo)) + '">Incassa</button>' +
+      '<button class="btn piccolo" data-az="msg-parcella" data-id="' + esc(p.id) + '">Scrivi al cliente</button></div>' : '') + '</article>';
+  const parz = (p, st) => st.C.incassato > 0 ? ' · pagati ' + esc(fmtEuro(st.C.incassato)) + ' su ' + esc(fmtEuro(st.C.totale)) : '';
+  const colonna = (tit, cls, n, tot, carte, vuoto) => '<section class="cp-bc-col ' + cls + '" aria-label="' + tit + '"><div class="cp-bc-testa"><i></i><h2>' + tit + '</h2>' + (n !== '' ? '<span class="num">' + n + '</span>' : '') + '<b class="num">' + tot + '</b></div>' +
+    (carte.length ? carte.join('') : '<div class="cp-bc-vuoto">' + vuoto + '</div>') + '</section>';
+  const c1 = scadute.map(({ p, st }) => carta(p, st, st.C.residuo, cpTestoGiorni(p, st, T), 'ritardo', true, parz(p, st)));
+  const c2 = prossime.map(({ p, st }) => { const n = p.scadenza ? giorniTra(T, p.scadenza) : null; return carta(p, st, st.C.residuo, p.scadenza ? cpTestoGiorni(p, st, T) : 'senza scadenza', n !== null && n <= 7 ? 'in_scadenza' : 'da_fare', true, parz(p, st)); });
+  const c3 = inc.slice(0, CP_BACHECA_INCASSI).map(({ x, i }) => {
+    const acconto = (i.importo || 0) < x.st.C.totale - 0.001;
+    return carta(x.p, x.st, i.importo, (acconto ? 'acconto il ' : 'incassata il ') + fmtBreve(i.data) + (i.modo ? ', ' + i.modo.toLowerCase() : ''), 'fatta', false, '');
+  });
+  const resto = inc.length - c3.length;
+  return '<div class="pag-corpo cp-bacheca">' +
+    '<div class="cp-barra cp-bc-barra" role="img" aria-label="Incassato ' + pc(incT) + '%, non ancora scaduto ' + pc(prT) + '%, scaduto ' + pc(scT) + '%"><i class="verde" style="width:' + pc(incT) + '%"></i><i class="ambra" style="width:' + pc(prT) + '%"></i><i class="rosso" style="width:' + pc(scT) + '%"></i></div>' +
+    '<div class="cp-legenda"><span><i class="verde"></i>incassato ' + fmtEuro(incT) + '</span><span><i class="ambra"></i>non ancora scaduto ' + fmtEuro(prT) + '</span><span><i class="rosso"></i>scaduto ' + fmtEuro(scT) + '</span></div>' +
+    '<div class="cp-bc-colonne">' +
+    colonna('Scadute', 'rosso', scadute.length, fmtEuro(scT), c1, 'Nessuna fattura scaduta.') +
+    colonna('In scadenza', 'ambra', prossime.length, fmtEuro(prT), c2, 'Nessuna fattura da incassare.') +
+    colonna('Ultimi incassi', 'verde', '', '', c3.concat(resto > 0 ? ['<div class="cp-bc-vuoto">e altri ' + resto + ' incassi: li trovi in «Incassate».</div>'] : []), 'Nessun incasso registrato.') +
+    '</div></div>';
 }
 
 /* ---------- segnare incassata con un clic ---------- */
@@ -16398,6 +16568,7 @@ Object.assign(AZIONI, {
   'cp-incassa': b => cpIncassaTutto(b.dataset.id),
   'msg-parcella': b => apriMessaggio('parcella', b.dataset.id),
   'cp-vai-cliente': b => { ui.clSel = b.dataset.id; vaiPagina('clienti'); },
+  'cp-cl-sel': b => { ui.cpCliente = b.dataset.id; renderCpCorpo(); const s = $('.cp-cl-scheda'); if (s && innerWidth < 900) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
   'cp-del-cliente': b => { ui.cpFiltro = 'tutte'; ui.cpAnno = 'tutti'; ui.cpCerca = b.dataset.nome; vaiPagina('compensi'); }
 });
 document.addEventListener('input', e => {
