@@ -1844,6 +1844,49 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
 .fx-tab td .sotto{display:block;font-size:12px;color:var(--testo-3)}
 .fx-frm .frm-piede{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:14px}
 .fx-frm .frm-piede .sotto{margin-right:auto;color:var(--testo-2)}
+.ec-tab select{max-width:330px;width:100%}
+.ec-tab .ec-descr{max-width:360px;font-size:13px}
+.ec-tab td .sotto .pill{margin-right:4px}
+/* ---------- Storico e cestino ---------- */
+#stCorpo{flex:1;min-height:0;overflow:auto;padding-bottom:30px}
+.st-nota{margin:4px 0 12px;max-width:900px}
+.st-giorno{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--testo-3);margin:18px 0 6px;font-weight:600}
+.st-riga{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--riga);border-radius:10px;background:var(--carta);margin-bottom:6px}
+.st-ora{font-variant-numeric:tabular-nums;color:var(--testo-3);font-size:13px;width:40px}
+.st-riga .pill{min-width:92px;text-align:center}
+.st-testo{flex:1;min-width:0}
+.st-testo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-testo .sotto{display:block;font-size:12.5px;color:var(--testo-3)}
+.st-az{display:flex;gap:6px}
+.st-confronto th{text-align:left;font-weight:600;white-space:nowrap}
+.st-confronto tr.st-diff td{background:var(--ambra-chiaro,#fff4d6);font-weight:600}
+#stChi,#stTipo{max-width:200px}
+/* ---------- Solleciti, promemoria, andamento ---------- */
+.soll-tab td .sotto{display:block;font-size:12.5px;color:var(--testo-3)}
+.soll-tab .soll-sep td{background:var(--carta);color:var(--testo-3);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.compito[data-az="soll-apri"],.compito[data-az="prom-apri"]{cursor:pointer}
+.and{padding-top:4px}
+.and-cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.and-box{border:1px solid var(--riga);border-radius:12px;padding:12px 14px;background:var(--carta)}
+.and-box span{display:block;font-size:12.5px;color:var(--testo-3)}
+.and-box b{display:block;font-size:22px;margin:3px 0;font-variant-numeric:tabular-nums}
+.and-box small{display:block;font-size:12px;color:var(--testo-3)}
+.and-box.verde b{color:var(--verde)}.and-box.rosso b{color:var(--rosso)}
+.and-sez{border:1px solid var(--riga);border-radius:12px;padding:14px 16px;margin-bottom:16px;background:var(--fondo,#fff)}
+.and-sez h2{font-size:16px;margin:0 0 6px}
+.and-grafico{display:flex;gap:6px;align-items:flex-end;height:180px;margin:10px 0 12px;padding-bottom:20px;border-bottom:1px solid var(--riga)}
+.and-mese{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;position:relative}
+.and-barre{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.and-b{width:28%;max-width:16px;border-radius:3px 3px 0 0;min-height:1px}
+.and-b.prec,.and-legenda i.prec{background:#d9c9c4}
+.and-b.ora,.and-legenda i.ora{background:var(--blu)}
+.and-b.inc,.and-legenda i.inc{background:var(--verde)}
+.and-et{position:absolute;bottom:-20px;font-size:12px;color:var(--testo-3)}
+.and-legenda{display:flex;gap:16px;font-size:12.5px;color:var(--testo-2)}
+.and-legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.and-tab{font-size:12.5px}.and-tab th,.and-tab td{padding:5px 6px}
+.and-due{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+@media (max-width:1000px){.and-due{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1891,7 +1934,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.33.0';
+const VERSIONE_APP = '1.34.0';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -2394,6 +2437,7 @@ function salva(){
   db.rev = (+db.rev || 0) + 1;   // a parità di orario (stesso millesimo) decide il numero di salvataggio
   rilevaModifiche();
   tracciaVersioni();
+  try { stRileva(); } catch (e) { console.warn('Storico', e); }
   const prima = erroreSpazio;
   erroreSpazio = !scriviCache();
   programmaScrittura();
@@ -2455,7 +2499,7 @@ function istantanea(){
     const dopo = numeroSalvataggio;
     toast(msg, { etichetta: 'Annulla', fn: () => {
       if (numeroSalvataggio !== dopo) { toast('Non si può più annullare: nel frattempo sono state fatte altre modifiche.'); return; }
-      db = completa(JSON.parse(prima)); salva(); render();
+      db = completa(JSON.parse(prima)); stSegnaAnnullo(); salva(); render();
       if (typeof riprendi !== 'function') { toast('Modifica annullata'); return; }
       // se nel frattempo è aperta un'altra finestra non la si copre: si riprende con un clic
       if (finestraAperta()) toast('Salvataggio annullato', { etichetta: 'Riprendi', fn: riprendi });
@@ -2984,7 +3028,9 @@ const riassuntoDati = o => [[o.clienti.length, 'cliente', 'clienti'], [o.eventi.
 const condivisa = x => !!(x && Array.isArray(x.condivisoCon) && x.condivisoCon.length);
 const diAltri = x => !!(x && x.proprietario && studio.utente && x.proprietario !== studio.utente);
 const puoEliminare = x => !diAltri(x);
-const META_VERSIONE = ['agg', 'aggDa'];
+const META_VERSIONE = ['agg', 'aggDa', 'aggBase'];
+/* due versioni della stessa voce sono in conflitto se nessuna delle due è partita dall'altra (modificate nello stesso momento) */
+const inConflitto = (a, b) => !!(a && b && a.aggBase != null && b.aggBase != null && a.aggBase < (b.agg || '') && b.aggBase < (a.agg || '') && improntaVoce(a) !== improntaVoce(b));
 function canonico(v){
   if (Array.isArray(v)) return '[' + v.map(canonico).join(',') + ']';
   if (v && typeof v === 'object') return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canonico(v[k])).join(',') + '}';
@@ -3032,6 +3078,7 @@ function rilevaModifiche(){
     presenti.add(x.id);
     if (nota && nota.h === improntaVoce(x)) continue;
     if (!x.proprietario) x.proprietario = me;
+    x.aggBase = x.agg || '';   // da quale versione è partita la modifica (per riconoscere i conflitti)
     x.agg = t(); x.aggDa = me;
     if (!cond) {   // non più condivisa: torna privata di chi l'ha creata
       if (x.proprietario === me) cs.ritirati.set(x.id, { tipo, id: x.id, proprietario: me, condivisoCon: [], agg: x.agg, aggDa: me, ritirato: true });
@@ -3070,7 +3117,13 @@ function applicaCondivisi(){
     proponi({ tipo, id: x.id, agg: x.agg || '', aggDa: x.aggDa || '', proprietario: x.proprietario || '', condivisoCon: x.condivisoCon || [], voce: x }, true);
   for (const l of cs.lapidi.values()) proponi(Object.assign({}, l), true);
   for (const r of cs.ritirati.values()) proponi(Object.assign({}, r), true);
-  for (const u of UTENTI_STUDIO) for (const c of candidatiDa(cs.fonti[u.id])) proponi(c, false);
+  const altrui = [];
+  for (const u of UTENTI_STUDIO) for (const c of candidatiDa(cs.fonti[u.id])) { proponi(c, false); if (c.voce && c.aggDa && c.aggDa !== me) altrui.push(Object.assign({}, c)); }
+  // conflitti: un collega ha cambiato una voce che stavo cambiando anch'io, e vince la mia (più recente): la sua si mette da parte
+  for (const c of altrui) {
+    const w = migliori.get(c.id);
+    if (w && w.locale && w.voce && w.aggDa === me && inConflitto(w.voce, c.voce)) stConflitto(ST_TIPO_RACCOLTA[c.tipo] || c.tipo, c.voce, c.aggDa, w.voce, me);
+  }
   for (const w of migliori.values()) {
     const lista = listaDelTipo(w.tipo);
     const i = lista.findIndex(x => x.id === w.id), attuale = i >= 0 ? lista[i] : null;
@@ -3095,6 +3148,8 @@ function applicaCondivisi(){
     let voce = w.voce;
     if (!w.locale) {
       voce = JSON.parse(JSON.stringify(w.voce));
+      // stavo cambiando anch'io questa voce e vince quella del collega (più recente): la mia si mette da parte
+      if (attuale && attuale.aggDa === me && inConflitto(attuale, voce)) stConflitto(ST_TIPO_RACCOLTA[w.tipo] || w.tipo, attuale, me, voce, w.aggDa);
       if (attuale) lista[i] = voce; else lista.push(voce);
       novita.push({ cosa: attuale ? 'modificato' : 'nuovo', tipo: w.tipo, titolo: titoloVoce(voce), da: w.aggDa });
     }
@@ -3370,6 +3425,7 @@ function tracciaVersioni(){
   if (!db || !studio.utente) return;
   if (!db.versioni || typeof db.versioni !== 'object') db.versioni = {};
   if (!db.eliminati || typeof db.eliminati !== 'object') db.eliminati = {};
+  if (!db.basi || typeof db.basi !== 'object') db.basi = {};
   const presenti = new Set();
   let ora = null;
   const t = () => ora || (ora = tempoVersione());
@@ -3380,7 +3436,7 @@ function tracciaVersioni(){
     tracce.impronte.set(k, h);
     if (!tracce.pronto) return;
     delete db.eliminati[k];
-    if (!conAgg) db.versioni[k] = t();   // le voci condivise hanno già il loro «agg»
+    if (!conAgg) { db.basi[k] = db.versioni[k] || ''; db.versioni[k] = t(); }   // basi: da quale versione è partita la modifica   // le voci condivise hanno già il loro «agg»
   };
   for (const nome of RACCOLTE_PROFILO) {
     const lista = listaProfilo(db, nome);
@@ -3389,13 +3445,13 @@ function tracciaVersioni(){
   for (const p of BLOCCHI_PROFILO) segna('@' + p, leggiBlocco(db, p), false);
   for (const k of [...tracce.impronte.keys()]) if (!presenti.has(k)) {
     tracce.impronte.delete(k);
-    if (tracce.pronto && k[0] !== '@') { db.eliminati[k] = t(); delete db.versioni[k]; }
+    if (tracce.pronto && k[0] !== '@') { db.eliminati[k] = t(); delete db.versioni[k]; delete db.basi[k]; }
   }
   const limite = new Date(Date.now() - GIORNI_ELIMINATI * 864e5).toISOString();
   for (const [k, v] of Object.entries(db.eliminati)) if (!v || v < limite) delete db.eliminati[k];
 }
 /* dopo aver caricato o unito i dati: impronte nuove, senza segnare nulla come modificato */
-function iniziaTracce(){ tracce.impronte = new Map(); tracce.pronto = false; tracciaVersioni(); tracce.pronto = true; }
+function iniziaTracce(){ tracce.impronte = new Map(); tracce.pronto = false; tracciaVersioni(); tracce.pronto = true; try { stAzzera(); } catch (e) { console.warn('Storico', e); } }
 
 /* unisce in db i dati del proprio profilo scritti da un'altra sessione.
    qui: db ha preso qualcosa dall'altra versione; la: l'altra versione non ha qualcosa che c'è in db */
@@ -3415,9 +3471,12 @@ function fondiProfilo(o){
       if (!x || !x.id || diAltri(x)) { out.push(x); continue; }
       const k = nome + '/' + x.id, y = B.get(x.id);
       if (y) {
+        // cambiata qui e sull'altro dispositivo, ognuno senza aver visto l'altra modifica
+        const bA = x.agg ? x.aggBase : (db.basi || {})[k], bB = y.agg ? y.aggBase : ((o && o.basi) || {})[k];
+        const conflitto = bA != null && bB != null && bA < ver(y, vB, k) && bB < ver(x, vA, k) && improntaVoce(x) !== improntaVoce(y);
         if (uguali(x, y)) out.push(x);
-        else if (ver(y, vB, k) > ver(x, vA, k)) { out.push(copiaProfonda(y)); esito.qui++; }
-        else { out.push(x); esito.la++; }
+        else if (ver(y, vB, k) > ver(x, vA, k)) { out.push(copiaProfonda(y)); esito.qui++; if (!x.agg && ((o && o.basi) || {})[k] != null) (db.basi || (db.basi = {}))[k] = o.basi[k]; if (conflitto) stConflitto(nome, x, studio.utente, y); }
+        else { out.push(x); esito.la++; if (conflitto) stConflitto(nome, y, studio.utente, x); }
       } else if (eB[k] && eB[k] >= ver(x, vA, k)) esito.qui++;    // eliminata sull'altro dispositivo
       else { out.push(x); esito.la++; }
     }
@@ -3444,6 +3503,7 @@ function fondiProfilo(o){
   for (const k of Object.keys(v)) if (k[0] !== '@' && !vive.has(k)) delete v[k];
   for (const k of Object.keys(e)) if (vive.has(k)) delete e[k];
   db.versioni = v; db.eliminati = e;
+  if (db.basi) for (const k of Object.keys(db.basi)) if (!vive.has(k)) delete db.basi[k];
   if ((o.savedAt || '') > (db.savedAt || '')) { db.savedAt = o.savedAt; db.rev = Math.max(+db.rev || 0, +o.rev || 0); }
   db = completa(db);
   iniziaTracce();
@@ -3834,7 +3894,7 @@ function offriMigrazione(p){
     if (!b) return;
     if (b.dataset.r === 'si') {
       const q = (await datiVersionePrecedente(true)) || p;
-      db = completa(q); segnaMigrati(studio.utente);
+      db = completa(q); segnaMigrati(studio.utente); stAzzera();
       await chiudiFinestra(true); salva(); render();
       toast('Dati portati nel tuo profilo: ' + riassuntoDati(db) + '.');
     } else { await chiudiFinestra(true); benvenuto(); }
@@ -4901,6 +4961,7 @@ function caricaEsempio(){
   const Ri = imuCalcola(ei);
   si.salvate.push({ id: uid(), nome: 'Rossi Mario, IMU ' + anno, contribuente: 'Rossi Mario', clienteId: C.rossi, anno, sim: { anno, contribuente: ei.contribuente, immobili: ei.immobili, note: '' },
     annuo: Ri.annuo, acconto: Ri.acconto, saldo: Ri.saldo, creato: ora, modificato: ora, demo: true });
+  stAzzera();   // i dati di esempio non vanno nello storico delle modifiche
 }
 function haDatiEsempio(){ return db.clienti.some(x => x.demo) || !!(db.imu && (db.imu.salvate.some(x => x.demo) || (db.imu.corrente && db.imu.corrente.demo))) || (db.dichiarazioni || []).some(x => x.demo) || db.eventi.some(x => x.demo) || db.richieste.some(x => x.demo) || db.avvisi.some(x => x.demo) || (db.parcelle || []).some(x => x.demo) || (db.onorari || []).some(x => x.demo) || (db.fascicoli || []).some(x => x.demo) || !!(db.pf && (db.pf.salvate.some(x => x.demo) || (db.pf.corrente && db.pf.corrente.demo))) || !!(db.paghe && (db.paghe.salvate.some(x => x.demo) || (db.paghe.corrente && db.paghe.corrente.demo))); }
 function rimuoviEsempio(){
@@ -4955,6 +5016,7 @@ const ICONE = {
   redditi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 7h7"/><path d="M8.6 11h.01M12 11h.01M15.4 11h.01M8.6 14.5h.01M12 14.5h.01M8.6 18h.01M12 18h.01" stroke-width="2.4"/><path d="M15.4 14.5V18"/></svg>',
   strumenti: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="1.8"/><path d="M9 7.5V5.6c0-.6.5-1.1 1.1-1.1h3.8c.6 0 1.1.5 1.1 1.1v1.9"/><path d="M3.5 12.5h17"/><path d="M10.5 11v3h3v-3"/></svg>',
   freccia: '<svg class="freccia" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
+  storico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9H8"/><path d="M12 7.5V12l3 2"/></svg>',
   impostazioni: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>',
   cerca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
   allegato: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 9.5l-5.6 5.6a3.6 3.6 0 01-5.1-5.1l6.2-6.2a2.4 2.4 0 013.4 3.4l-6.1 6.1a1.2 1.2 0 01-1.7-1.7l5.5-5.5"/></svg>',
@@ -5155,6 +5217,7 @@ function renderBarra(){
     ['aliquote', 'ALIQUOTE IMU', ''],
     ['ravvedimento', 'RAVVEDIMENTO', ''],
     ['contabilita', 'CONTABILITÀ', ''],
+    ['storico', 'Storico e cestino', ''],
     ['impostazioni', 'Impostazioni', '']
   ];
   const attiva = paginaMenu();
@@ -6615,7 +6678,7 @@ function renderOggi(pag){
         (nessunaRq ? '<div class="vuoto">Nessuna richiesta aperta. Quando un cliente chiede qualcosa, annotalo qui con «Nuova richiesta».</div>' : '') +
         gruppo('In ritardo', ritardo, 'rosso') + gruppo('Da evadere oggi', diOggi) + gruppo('Entro sette giorni', prossime) + gruppo('Più avanti', oltre) + gruppo('Senza una data', senza) +
       '</section>' +
-      '<section class="oggi-col"><h2>Avvisi bonari <small>da pagare entro 30 giorni</small></h2>' +
+      '<section class="oggi-col">' + htmlOggiInvii() + '<h2' + (htmlOggiInvii() ? ' style="margin-top:24px"' : '') + '>Avvisi bonari <small>da pagare entro 30 giorni</small></h2>' +
         (avOggi.length ? '<div class="compiti">' + avOggi.map(htmlCompitoAvviso).join('') + '</div>' : '<div class="vuoto">Nessun avviso bonario da pagare nei prossimi 30 giorni.</div>') +
         '<button class="btn-testo" data-az="nuovo-avviso" style="margin-top:4px">Registra un avviso</button>' +
         '<h2 style="margin-top:24px">Scadenze <small>prossime tre settimane</small></h2>' +
@@ -6813,7 +6876,7 @@ function renderImpostazioni(pag){
         Array.from({ length: 16 }, (_, i) => '<option value="' + i + '"' + (+s.promemoriaAvvisi === i ? ' selected' : '') + '>' + (i === 0 ? 'Nessun promemoria' : i === 1 ? '1 giorno prima' : i + ' giorni prima') + '</option>').join('') +
       '</select></label></div></section>' +
     htmlSezioneMessaggi() +
-    htmlSezioneCompensi() +
+    htmlSezioneCompensi() + htmlSezioneSolleciti() +
     htmlSezioneProgramma() +
     '<section><h2>Cartella dello studio e backup</h2><p class="sotto">' + (ONLINE ? 'Ognuno ha il suo file di dati nella cartella dello studio su OneDrive, più una copia di sicurezza su questo telefono. La copia di sicurezza di tutto lo studio la fa ogni giorno il computer dello studio; da qui puoi scaricare un backup dei soli dati tuoi.' : 'Ognuno ha il suo file di dati nella cartella dello studio, più una copia di sicurezza su questo computer. Per un backup di tutto lo studio c\'è la copia di sicurezza automatica qui sotto (oppure copia l\'intera cartella, per esempio su una chiavetta); da qui puoi scaricare un backup dei soli dati tuoi.') + '</p>' + fileBox +
       (PROVA ? '' : '<div class="azioni-dati"><button class="btn" data-az="esporta">Scarica un backup dei tuoi dati</button><button class="btn" data-az="importa">Ripristina da un backup</button><input type="file" id="inputImporta" accept=".json,application/json" hidden>' + (ONLINE ? '' : '<button class="btn-testo" data-az="cambia-cartella">Cambia cartella dello studio</button>') + '</div>') +
@@ -15102,6 +15165,7 @@ function render(){
     case 'dichiarazioni': renderDichiarazioni(pag); break;
     case 'impostazioni': renderImpostazioni(pag); break;
     case 'rassegna': renderRassegna(pag); break;
+    case 'storico': renderStorico(pag); break;
     default: ui.pagina = 'oggi'; renderOggi(pag);
   }
   if (rsPrima && $('.rs-corpo', pag)) $('.pag-corpo', pag).scrollTop = rsPrima;
@@ -15355,6 +15419,8 @@ const MSG_MODELLI = [
   { id: 'ravvedimento', nome: 'Ravvedimento: importo da versare', contesti: ['ravvedimento'], oggetto: 'Ravvedimento operoso: {totale} da versare entro il {dataVersamento}',
     testo: 'Gentile {cliente},\n\nper regolarizzare con il ravvedimento operoso i versamenti non fatti occorre versare entro il {dataVersamento} un totale di {totale}:\n\n{dettaglio}\n\nIl calcolo vale solo per un pagamento in quella data: se paga in un giorno diverso lo rifacciamo. Se vuole, prepariamo noi il modello F24.\n\n{firma}' }
 ];
+/* altri tipi di messaggio (solleciti per cliente, F24, pratiche, preventivi): contesto, modello proposto e annotazione */
+const MSG_EXTRA = {};
 const msgModello = id => MSG_MODELLI.find(m => m.id === id);
 function msgImpostazioni(){
   const s = db.settings;
@@ -15422,6 +15488,8 @@ function msgContesto(tipo, id){
       pagamento: S.iban ? ' con bonifico sull\'IBAN ' + S.iban : '', iban: S.iban,
       voci: (p.voci || []).map(v => '- ' + v.descrizione + ': ' + msgEuro(v.importo) + (cpAliqVoce(p, v) !== (+p.iva || 0) ? (cpAliqVoce(p, v) ? ' (IVA ' + cpAliqVoce(p, v) + '%)' : ' (senza IVA)') : '')).join('\n') + '\nIVA' + (cpRiepilogoIva(p).filter(x => x.imponibile).length > 1 ? '' : +p.iva ? ' ' + p.iva + '%' : '') + ': ' + msgEuro(C.iva) +
         '\nTotale: ' + msgEuro(C.totale) });
+  } else if (MSG_EXTRA[tipo]) {
+    if (!MSG_EXTRA[tipo].contesto(c, id)) return null;
   } else if (tipo === 'ravvedimento') {
     const sim = ravvCorrente(), R = ravvCalcola(sim);
     c.cliente = pfClientePerNome((sim.contribuente || '').trim());
@@ -15439,6 +15507,7 @@ function msgModelloPredefinito(c){
   if (c.tipo === 'richiesta') return c.rq && c.rq.stato === 'fatta' ? 'pratica-completata' : 'documenti';
   if (c.tipo === 'ravvedimento') return 'ravvedimento';
   if (c.tipo === 'fascicolo') return 'antiriciclaggio';
+  if (MSG_EXTRA[c.tipo]) return MSG_EXTRA[c.tipo].modello(c);
   if (c.tipo === 'parcella') { const st = cpStato(c.pc); return st.scaduta || (!st.chiuso && st.C.incassato > 0) ? 'sollecito' : 'parcella-invio'; }
   return 'libero';
 }
@@ -15467,7 +15536,7 @@ function apriMessaggio(tipo, id, opz = {}){
   let modello = opz.modello && modelli.some(m => m.id === opz.modello) ? opz.modello : msgModelloPredefinito(c);
   const indirizzi = [cl && cl.email ? ['email', 'Email: ' + cl.email, cl.email] : null, cl && cl.pec ? ['pec', 'PEC: ' + cl.pec, cl.pec] : null].filter(Boolean);
   const wa = cl ? msgNumeroWhatsApp(cl.telefono) : '';
-  const puoAnnotare = tipo === 'avviso' || tipo === 'richiesta' || tipo === 'parcella' || tipo === 'fascicolo';
+  const puoAnnotare = tipo === 'avviso' || tipo === 'richiesta' || tipo === 'parcella' || tipo === 'fascicolo' || !!(MSG_EXTRA[tipo] && MSG_EXTRA[tipo].annota);
   const box = apriFinestra('<form class="frm msg-frm" id="frmMsg" novalidate>' +
     '<div class="frm-testa"><h2>' + (cl || c.nomeLibero ? 'Messaggio a ' + esc(c.valori.cliente) : 'Messaggio al cliente') + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
     '<div class="riga"><label>Messaggio<select name="modello">' + modelli.map(m => '<option value="' + m.id + '"' + (m.id === modello ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></label>' +
@@ -15477,7 +15546,7 @@ function apriMessaggio(tipo, id, opz = {}){
     (!indirizzi.length ? '<div class="frm-avviso">' + (cl ? 'Nella scheda di ' + esc(cl.nome) + ' non ci sono email né PEC: scrivi l\'indirizzo qui sopra' + (cl ? ' oppure <button type="button" class="btn-testo" data-az="msg-scheda">completa la scheda</button>' : '') + '.' : (tipo === 'avviso' ? 'L\'avviso non è collegato a un cliente in anagrafica' : tipo === 'parcella' ? 'La fattura non è collegata a un cliente in anagrafica' : 'Il contribuente non è tra i clienti in anagrafica') + ': scrivi l\'indirizzo qui sopra.') + '</div>' : '') +
     '<label>Oggetto<input name="oggetto"></label>' +
     '<label>Testo<textarea name="testo" rows="13" spellcheck="true"></textarea></label>' +
-    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'fattura' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta') + ' che ho scritto al cliente</label>' : '') +
+    (puoAnnotare ? '<label class="chk"><input type="checkbox" name="annota" checked> Annota ' + (MSG_EXTRA[tipo] ? MSG_EXTRA[tipo].dove : 'nella ' + (tipo === 'avviso' ? 'scheda dell\'avviso' : tipo === 'parcella' ? 'fattura' : tipo === 'fascicolo' ? 'scheda antiriciclaggio' : 'richiesta')) + ' che ho scritto al cliente</label>' : '') +
     '<p class="frm-nota msg-come">Il pulsante copia il testo e porta alla posta (se l\'hai già aperta da qui, torna a quella scheda): lì premi <b>Scrivi</b> e incolla con <b>Ctrl+V</b>. Indirizzo e oggetto si copiano con i loro pulsanti.</p>' +
     '<div class="frm-piede msg-piede"><button type="button" class="btn" data-az="msg-copia" data-v="a">Copia indirizzo</button><button type="button" class="btn" data-az="msg-copia" data-v="oggetto">Copia oggetto</button><button type="button" class="btn" data-az="msg-copia" data-v="testo">Copia testo</button>' +
       '<span class="msg-invia">' + (wa ? '<button type="button" class="btn" data-az="msg-wa" title="Apre WhatsApp con il testo già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '') +
@@ -15496,13 +15565,17 @@ function apriMessaggio(tipo, id, opz = {}){
   const annota = () => {
     if (!puoAnnotare || !f.annota || !f.annota.checked || f.dataset.annotato) return;
     f.dataset.annotato = '1';
-    const voce = { data: adessoIso(), oggetto: f.oggetto.value.trim(), a: f.a.value.trim() };
+    const voce = { data: adessoIso(), oggetto: f.oggetto.value.trim(), a: f.a.value.trim(), modello: f.modello.value };
     if (studio.utente) voce.da = studio.utente;
+    if (opz.canale) voce.canale = opz.canale;
+    if (opz.rataId) voce.rata = opz.rataId;
+    if (MSG_EXTRA[tipo] && MSG_EXTRA[tipo].annota) { MSG_EXTRA[tipo].annota(c, voce); salva(); if (opz.dopo) opz.dopo(); return; }
     if (tipo === 'avviso' && c.av) { (c.av.messaggi = c.av.messaggi || []).push(voce); }
     else if (tipo === 'parcella' && c.pc) { (c.pc.messaggi = c.pc.messaggi || []).push(voce); }
     else if (tipo === 'fascicolo' && c.fx) { (c.fx.messaggi = c.fx.messaggi || []).push(voce); }
     else if (tipo === 'richiesta' && c.rq) { (c.rq.storico = c.rq.storico || []).push(Object.assign({ data: voce.data, testo: 'Messaggio al cliente: «' + voce.oggetto + '»' + (voce.a ? ' a ' + voce.a : '') }, studio.utente ? { da: studio.utente } : {})); }
     salva();
+    if (opz.dopo) opz.dopo();
   };
   f.addEventListener('change', e => {
     if (e.target.name === 'modello' || e.target.name === 'rata') riempi();
@@ -15520,7 +15593,7 @@ function apriMessaggio(tipo, id, opz = {}){
     } else if (b.dataset.az === 'msg-wa') {
       e.preventDefault(); e.stopPropagation();
       window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(f.testo.value), '_blank', 'noopener');
-      annota(); usato();
+      opz.canale = 'WhatsApp'; annota(); usato();
     } else if (b.dataset.az === 'msg-scheda') { e.preventDefault(); e.stopPropagation(); apriCliente(cl.id); }
   });
   f.addEventListener('submit', async e => {
@@ -15831,8 +15904,8 @@ function renderCompensi(pag){
     '<div class="seg">' + CP_FILTRI.map(([k, n]) => '<button data-az="cp-filtro" data-v="' + k + '" class="' + (ui.cpFiltro === k ? 'on' : '') + '">' + n + (conta[k] ? ' <span class="seg-n">' + conta[k] + '</span>' : '') + '</button>').join('') + '</div>' +
     '</div>' +
     '<div class="filtri"><input type="search" id="cpCerca" placeholder="Cerca per cliente, numero o descrizione" value="' + esc(ui.cpCerca || '') + '" aria-label="Cerca fatture">' +
-      '<span class="cp-filtri-az"><button class="btn" data-az="cp-importa-xml" title="Importa le fatture elettroniche emesse (XML, P7M o ZIP)">Importa XML</button><button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button>' + (PROVA ? '' : '<button class="btn" data-az="cp-da-saldare" title="PDF per cliente con le fatture scadute e da saldare, da allegare alla mail">Riepiloghi da saldare</button>') + '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></span></div>' +
-    '<div class="cp-somme" id="cpSomme" aria-live="polite"' + (perCl ? ' hidden' : '') + '></div>' +
+      '<span class="cp-filtri-az"><button class="btn" data-az="cp-estratto" title="Registra gli incassi dal file dei movimenti della banca (CSV o Excel)">Incassi da estratto conto</button><button class="btn" data-az="cp-importa-xml" title="Importa le fatture elettroniche emesse (XML, P7M o ZIP)">Importa XML</button><button class="btn" data-az="cp-nuova-nc" title="Registra una nota di credito che storna una fattura">Nota di credito</button>' + '<button class="btn" data-az="soll-apri" title="Clienti con fatture scadute da sollecitare, con la mail già scritta">Solleciti</button>' + (PROVA ? '' : '<button class="btn" data-az="cp-da-saldare" title="PDF per cliente con le fatture scadute e da saldare, da allegare alla mail">Riepiloghi da saldare</button>') + '<button class="btn primario" data-az="cp-nuova">Nuova fattura</button></span></div>' +
+    '<div class="cp-somme" id="cpSomme" aria-live="polite"' + (perCl || ui.cpFiltro === 'andamento' ? ' hidden' : '') + '></div>' +
     '<div id="cpCorpo" style="flex:1;min-height:0;overflow:auto"></div>';
   renderCpCorpo();
 }
@@ -15860,6 +15933,7 @@ function renderCpCorpo(){
       'GINEVRA non manda la fattura elettronica: registra qui le fatture che emettete.</div></div>';
     return;
   }
+  if (ui.cpFiltro === 'andamento') { el.innerHTML = cpHtmlAndamento(); return; }
   if (ui.cpFiltro === 'riepilogo') {
     const A = tutte.filter(nellAnno);
     if (som) som.innerHTML = cpHtmlSomme(A, nF(A.filter(x => !x.p.annullata).length) + (anno || ' in tutto'));
@@ -17249,6 +17323,784 @@ function cpFinestraImportaXml(){
   });
 }
 Object.assign(AZIONI, { 'cp-importa-xml': () => cpFinestraImportaXml() });
+/* ===================== Compensi: incassi dall'estratto conto =====================
+   Si sceglie il file dei movimenti scaricato dalla banca (CSV o Excel). GINEVRA prende gli accrediti,
+   per ognuno propone quale fattura (o quali fatture) paga — dal numero scritto nella causale, dal nome
+   o dalla partita IVA di chi paga, dall'importo — e con un clic registra gli incassi.
+   I movimenti già registrati si riconoscono e non si registrano due volte. */
+
+/* ---------- lettura dei movimenti ---------- */
+const ecNorm = s => norm(String(s == null ? '' : s));
+function ecImporto(v){
+  if (typeof v === 'number') return Number.isFinite(v) ? Math.round(v * 100) : NaN;
+  let s = String(v == null ? '' : v).replace(/[€\s\u00a0]|EUR/gi, '');
+  if (!s || /^[-–—]$/.test(s)) return null;
+  let neg = false;
+  if (/^[-–]/.test(s) || /^\(.*\)$/.test(s)) { neg = true; s = s.replace(/^[-–(]|\)$/g, ''); }
+  if (/^\+/.test(s)) s = s.slice(1);
+  if (/-$/.test(s)) { neg = true; s = s.slice(0, -1); }
+  if (s.includes(',') && s.includes('.') && s.lastIndexOf('.') > s.lastIndexOf(',')) s = s.replace(/,/g, '');   // 1,234.56
+  else if (!s.includes(',') && /^\d+\.\d{1,2}$/.test(s)) s = s.replace('.', ',');                               // 1234.56
+  const c = parseEuro(s);
+  return c == null || isNaN(c) ? c : neg ? -c : c;
+}
+const ecData = v => { const g = xlGiorno(v); return g && g.data ? g.data : null; };
+/* trova la riga dei titoli e le colonne: data, descrizione, importo (o entrate / uscite) */
+function ecColonne(righe){
+  const cerca = (cel, re) => re.test(ecNorm(cel));
+  for (let r = 0; r < Math.min(righe.length, 60); r++) {
+    const R = righe[r].map(x => xlTesto(x)), c = {};
+    R.forEach((x, i) => {
+      const t = ecNorm(x);
+      if (!t) return;
+      if (c.data == null && /^data( (contabile|operazione|registrazione|op\.?|movimento|cont\.?))?$|^data$|^date$|^data contabile/.test(t)) c.data = i;
+      else if (c.valuta == null && /valuta/.test(t) && /data|valuta/.test(t)) c.valuta = i;
+      if (c.entrate == null && /^(avere|entrate|accrediti|accredito|importo avere|avere euro|entrate euro|importo accrediti|credit)\b/.test(t)) c.entrate = i;
+      if (c.uscite == null && /^(dare|uscite|addebiti|addebito|importo dare|dare euro|uscite euro|debit)\b/.test(t)) c.uscite = i;
+      if (c.importo == null && /^(importo|importo euro|importo \(eur\)|importo eur|amount|movimento)$/.test(t)) c.importo = i;
+      if (/descrizion|causale|dettagl|operazione$|ordinante|beneficiario|motivazione|riferiment|note/.test(t) && !/^data/.test(t) && !/codice causale|^abi$/.test(t)) (c.descr = c.descr || []).push(i);
+    });
+    if (c.data == null && c.valuta != null) c.data = c.valuta;
+    if (c.data != null && (c.entrate != null || c.importo != null)) return Object.assign(c, { testa: r });
+  }
+  // senza titoli: la prima colonna con le date, la colonna di numeri più a destra, il testo più lungo
+  const campione = righe.slice(0, 40), nc = Math.max(0, ...campione.map(r => r.length)), conta = f => [...Array(nc).keys()].map(i => campione.filter(r => f(r[i])).length);
+  const d = conta(v => !!ecData(v)), n = conta(v => { const x = ecImporto(v); return x != null && !isNaN(x) && !ecData(v); }), t = conta(v => xlTesto(v).length > 12 && isNaN(ecImporto(v)));
+  const iD = d.indexOf(Math.max(...d)), iN = n.lastIndexOf(Math.max(...n)), iT = t.indexOf(Math.max(...t));
+  if (d[iD] >= 1 && n[iN] >= 1) return { data: iD, importo: iN, descr: iT >= 0 && t[iT] ? [iT] : [], testa: -1 };
+  return null;
+}
+function ecMovimenti(fogli){
+  let migliore = null;
+  for (const f of fogli) {
+    const c = ecColonne(f.righe);
+    if (!c) continue;
+    const L = [];
+    for (let r = c.testa + 1; r < f.righe.length; r++) {
+      const R = f.righe[r], data = ecData(R[c.data]);
+      if (!data) continue;
+      let imp = null;
+      if (c.entrate != null) {
+        const e = ecImporto(R[c.entrate]), u = c.uscite != null ? ecImporto(R[c.uscite]) : null;
+        if (e && !isNaN(e) && e !== 0) imp = Math.abs(e);
+        else if (u && !isNaN(u)) imp = -Math.abs(u);
+        else if (c.importo != null) imp = ecImporto(R[c.importo]);
+      } else imp = ecImporto(R[c.importo]);
+      if (imp == null || isNaN(imp) || !imp) continue;
+      const descr = (c.descr || []).map(i => xlTesto(R[i])).filter(Boolean).filter((x, i, A) => A.indexOf(x) === i).join(' · ');
+      L.push({ data, importo: imp, descr, riga: r + 1 });
+    }
+    if (!migliore || L.length > migliore.L.length) migliore = { L, foglio: f.nome };
+  }
+  return migliore || { L: [], foglio: '' };
+}
+/* chiave del movimento: lo stesso movimento non si registra due volte */
+const ecChiave = m => m.data + '|' + m.importo + '|' + ecNorm(m.descr).replace(/[^a-z0-9]/g, '').slice(0, 60);
+
+/* ---------- abbinamento alle fatture ---------- */
+function ecAperte(T){
+  return db.parcelle.filter(p => !cpNC(p) && !p.annullata).map(p => ({ p, st: cpStato(p, T) })).filter(x => !x.st.chiuso && x.st.C.residuo > 0)
+    .sort((a, b) => (a.p.data || '').localeCompare(b.p.data || '') || a.p.anno - b.p.anno || a.p.numero - b.p.numero);
+}
+/* il cliente nominato nella causale: P.IVA o codice fiscale, oppure le parole del nome */
+function ecCliente(descr, ids){
+  const t = ' ' + ecNorm(descr).replace(/[^a-z0-9]+/g, ' ') + ' ', cifre = String(descr || '').toUpperCase().replace(/[^0-9A-Z]/g, ' ');
+  const vuote = new Set(['srl', 'srls', 'spa', 'sas', 'snc', 'societa', 'soc', 'coop', 'di', 'e', 'de', 'del', 'della', 'dei', 'la', 'il', 'lo', 'studio', 'ditta', 'impresa', 'semplificata', 'responsabilita', 'limitata', 'cooperativa', 'ss', 'sc', 'sarl', 'sa']);
+  let meglio = null;
+  for (const id of ids) {
+    const c = cliente(id); if (!c) continue;
+    const pv = fxSoloCifre(c.piva), cf = fxSoloCifre(c.cf);
+    if ((pv && pv.length >= 11 && cifre.includes(pv)) || (cf && cf.length >= 11 && cifre.includes(cf))) return { id, forza: 3 };
+    const parole = ecNorm(c.nome).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w.length >= 3 && !vuote.has(w));
+    if (!parole.length) continue;
+    const trovate = parole.filter(w => t.includes(' ' + w + ' ')).length;
+    const forza = trovate === parole.length ? 2 : trovate >= 2 || (trovate === 1 && parole.length === 1) ? 2 : trovate === 1 && parole[0].length >= 5 && t.includes(' ' + parole[0] + ' ') ? 1 : 0;
+    if (forza && (!meglio || forza > meglio.forza || (forza === meglio.forza && trovate > meglio.trovate))) meglio = { id, forza, trovate };
+  }
+  return meglio;
+}
+/* i numeri di fattura scritti nella causale («fatt. 12», «FT 12/2026», «fatture n. 12 e 15», «nr 12-2026») */
+function ecNumeri(descr){
+  const t = ecNorm(descr), out = new Set();
+  const re = /\b(?:fatt\w*|ft|fat|fattura|fatture|fe|doc|nr|n|num)\.?\s*(?:n\.?|nr\.?|num\.?)?\s*((?:\d{1,6}(?:\s*[\/-]\s*(?:20)?\d{2})?(?:\s*(?:,|e|-|\+|&|\/)\s*)?)+)/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const gruppo = m[1].replace(/(\d+)\s*[\/-]\s*((?:20)\d{2}|\d{2})(?!\d)/g, (x, n, a) => n + '@' + (a.length === 2 ? '20' + a : a));
+    for (const x of gruppo.split(/[^0-9@]+/)) {
+      if (!x) continue;
+      const [n, a] = x.split('@');
+      if (+n > 0 && +n < 100000 && !(n.length === 4 && +n >= 2000 && +n <= 2100)) out.add(n + (a ? '/' + a : ''));
+    }
+  }
+  return [...out];
+}
+/* combinazioni di fatture dello stesso cliente che sommano esattamente l'importo (le più vecchie prima) */
+function ecSomma(A, imp){
+  const L = A.slice(0, 14), n = L.length;
+  let acc = 0;   // prima le più vecchie in fila
+  for (let i = 0; i < n; i++) { acc += L[i].st.C.residuo; if (acc === imp) return L.slice(0, i + 1); if (acc > imp) break; }
+  let best = null;
+  for (let mask = 1; mask < (1 << n); mask++) {
+    let s = 0, k = 0;
+    for (let i = 0; i < n; i++) if (mask & (1 << i)) { s += L[i].st.C.residuo; k++; }
+    if (s === imp && (!best || k < best.k)) best = { mask, k };
+  }
+  return best ? L.filter((x, i) => best.mask & (1 << i)) : null;
+}
+/* la proposta per un accredito: { ids:[...], fiducia:'alta'|'media'|'bassa', perche, clienteId } oppure null */
+function ecProponi(m, aperte){
+  const imp = m.importo, nums = ecNumeri(m.descr);
+  const clId = (ecCliente(m.descr, [...new Set(aperte.map(x => x.p.clienteId))]) || {}).id;
+  const conNumero = nums.map(s => { const [n, a] = s.split('/'); return aperte.filter(x => +x.p.numero === +n && (!a || +x.p.anno === +a) && (!clId || x.p.clienteId === clId)); })
+    .filter(A => A.length === 1).map(A => A[0]).filter((x, i, A) => A.indexOf(x) === i);
+  const tot = A => A.reduce((t, x) => t + x.st.C.residuo, 0);
+  if (conNumero.length) {
+    const t = tot(conNumero);
+    return { ids: conNumero.map(x => x.p.id), clienteId: conNumero[0].p.clienteId, fiducia: t === imp ? 'alta' : 'media',
+      perche: (conNumero.length === 1 ? 'numero della fattura' : 'numeri delle fatture') + ' nella causale' + (t === imp ? ' e importo uguale' : t > imp ? ', pagamento parziale' : ', importo più alto del dovuto') };
+  }
+  if (clId) {
+    const A = aperte.filter(x => x.p.clienteId === clId);
+    const una = A.filter(x => x.st.C.residuo === imp);
+    if (una.length) return { ids: [una[0].p.id], clienteId: clId, fiducia: 'alta', perche: 'cliente nella causale e importo uguale' + (una.length > 1 ? ' (la più vecchia di ' + una.length + ' con lo stesso importo)' : '') };
+    const S = ecSomma(A, imp);
+    if (S) return { ids: S.map(x => x.p.id), clienteId: clId, fiducia: 'alta', perche: 'cliente nella causale, importo uguale alla somma di ' + S.length + ' fatture' };
+    if (A.length) {   // non torna: si propone di saldare dalle più vecchie
+      const ids = []; let resto = imp;
+      for (const x of A) { if (resto <= 0) break; ids.push(x.p.id); resto -= x.st.C.residuo; }
+      return { ids, clienteId: clId, fiducia: 'media', perche: 'cliente nella causale, l\'importo non corrisponde: si saldano le fatture più vecchie' };
+    }
+  }
+  const uguali = aperte.filter(x => x.st.C.residuo === imp);
+  if (uguali.length === 1) return { ids: [uguali[0].p.id], clienteId: uguali[0].p.clienteId, fiducia: 'bassa', perche: 'solo l\'importo è uguale: controlla il cliente' };
+  return null;
+}
+/* divide l'accredito fra le fatture scelte, dalla più vecchia; quello che avanza va sull'ultima */
+function ecRipartisci(ids, imp, T){
+  const A = ids.map(id => parcella(id)).filter(Boolean).sort((a, b) => (a.data || '').localeCompare(b.data || '') || a.numero - b.numero);
+  let resto = imp; const out = [];
+  A.forEach((p, i) => {
+    const r = cpStato(p, T).C.residuo, q = i === A.length - 1 ? resto : Math.min(r, resto);
+    if (q > 0) { out.push({ p, importo: q }); resto -= q; }
+  });
+  return out;
+}
+
+/* ---------- la finestra ---------- */
+function cpFinestraEstratto(){
+  let movs = [], nomeFile = '';
+  const T = oggi();
+  const box = apriFinestra('<div class="frm fx-frm" style="max-width:1180px"><div class="frm-testa"><h2>Incassi dall\'estratto conto</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Scegli il file dei movimenti scaricato dalla banca (CSV o Excel). GINEVRA prende gli <b>accrediti</b> e per ognuno propone la fattura che paga, dal numero scritto nella causale, dal nome o dalla P.IVA di chi paga e dall\'importo. ' +
+    'Controlla le proposte, cambia quelle sbagliate e premi «Registra»: gli incassi si segnano con la data del movimento. I movimenti già registrati non si registrano di nuovo.</p>' +
+    '<div class="fx-zona" id="ecZona"><button type="button" class="btn primario" data-az="ec-scegli">Scegli il file</button><span>oppure trascinalo qui</span>' +
+    '<input type="file" id="ecFile" accept=".csv,.txt,.xlsx,.xls,.xlsm" hidden></div>' +
+    '<div id="ecEsito" aria-live="polite"></div>' +
+    '<div class="frm-piede"><span id="ecConta" class="sotto"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button><button type="button" class="btn primario" id="ecRegistra" disabled>Registra</button></div></div>');
+  const fileIn = $('#ecFile', box), esito = $('#ecEsito', box), bt = $('#ecRegistra', box);
+  async function carica(file){
+    nomeFile = file.name;
+    esito.innerHTML = '<div class="sotto">Leggo ' + esc(file.name) + '…</div>';
+    try {
+      const fogli = await xlLeggiFile(file), M = ecMovimenti(fogli);
+      const fatti = new Set(db.parcelle.flatMap(p => (p.incassi || []).map(x => x.mov).filter(Boolean)));
+      const aperte = ecAperte(T);
+      movs = M.L.filter(m => m.importo > 0).map(m => {
+        m.chiave = ecChiave(m);
+        if (fatti.has(m.chiave)) { m.esito = 'gia'; return m; }
+        m.proposta = ecProponi(m, aperte);
+        m.scelta = m.proposta ? m.proposta.ids.join(',') : '';
+        m.spunta = !!m.proposta && m.proposta.fiducia !== 'bassa';
+        m.esito = 'da';
+        return m;
+      });
+      movs.uscite = M.L.filter(m => m.importo < 0).length;
+      if (!M.L.length) esito.innerHTML = '<p class="errore">Nel file non trovo movimenti: servono almeno una colonna con la data e una con l\'importo (o con gli accrediti).</p>';
+      else disegna();
+    } catch (e) { esito.innerHTML = '<p class="errore">Non riesco a leggere il file: ' + esc(e.message || e) + '</p>'; }
+  }
+  function opzioni(m){
+    const aperte = ecAperte(T), pr = m.proposta, cl = pr ? pr.clienteId : null;
+    const et = x => 'n. ' + cpNumero(x.p) + ' · ' + (nomeCliente(x.p.clienteId) || '—') + ' · ' + fmtEuro(x.st.C.residuo);
+    let h = '<option value="">— non registrare —</option>';
+    if (pr && pr.ids.length > 1) h += '<option value="' + pr.ids.join(',') + '">' + esc(pr.ids.map(id => 'n. ' + cpNumero(parcella(id))).join(' + ') + ' · ' + (nomeCliente(cl) || '')) + '</option>';
+    const prima = aperte.filter(x => x.p.clienteId === cl), dopo = aperte.filter(x => x.p.clienteId !== cl).sort((a, b) => (nomeCliente(a.p.clienteId) || '').localeCompare(nomeCliente(b.p.clienteId) || '') || a.p.anno - b.p.anno || a.p.numero - b.p.numero);
+    if (prima.length) h += '<optgroup label="' + esc(nomeCliente(cl) || 'Cliente') + '">' + prima.map(x => '<option value="' + x.p.id + '">' + esc(et(x)) + '</option>').join('') + '</optgroup>';
+    h += '<optgroup label="Tutte le fatture da incassare">' + dopo.map(x => '<option value="' + x.p.id + '">' + esc(et(x)) + '</option>').join('') + '</optgroup>';
+    return h;
+  }
+  function disegna(){
+    const da = movs.filter(m => m.esito === 'da'), gia = movs.filter(m => m.esito === 'gia');
+    const conta = { alta: 0, media: 0, bassa: 0, niente: 0 };
+    da.forEach(m => conta[m.proposta ? m.proposta.fiducia : 'niente']++);
+    const righe = movs.map((m, i) => {
+      if (m.esito === 'gia') return '<tr class="chiuso"><td></td><td class="num">' + fmtBreve(m.data) + ' ' + m.data.slice(0, 4) + '</td><td class="tt">' + esc(m.descr.slice(0, 160)) + '</td><td class="num dx">' + fmtEuro(m.importo) + '</td><td><span class="pill fatta">Già registrato</span></td></tr>';
+      const pr = m.proposta, fid = pr ? { alta: ['Sicuro', 'fatta'], media: ['Da controllare', 'in_corso'], bassa: ['Incerto', 'ritardo'] }[pr.fiducia] : null;
+      return '<tr><td><input type="checkbox" data-ec="' + i + '"' + (m.spunta && m.scelta ? ' checked' : '') + (m.scelta ? '' : ' disabled') + ' aria-label="Registra questo incasso"></td>' +
+        '<td class="num">' + fmtBreve(m.data) + ' ' + m.data.slice(0, 4) + '</td><td class="tt ec-descr">' + esc(m.descr.slice(0, 160) || '—') + '</td><td class="num dx"><b>' + fmtEuro(m.importo) + '</b></td>' +
+        '<td><select data-ec-sel="' + i + '" aria-label="Fattura pagata da questo movimento">' + opzioni(m).replace('value="' + m.scelta + '"', 'value="' + m.scelta + '" selected') + '</select>' +
+        (fid && m.scelta === pr.ids.join(',') ? '<span class="sotto"><span class="pill ' + fid[1] + '">' + fid[0] + '</span> ' + esc(pr.perche) + '</span>' : !m.scelta ? '<span class="sotto">Nessuna fattura trovata: scegline una o lascia stare</span>' : '') + '</td></tr>';
+    }).join('');
+    const sel = da.filter(m => m.spunta && m.scelta), somma = sel.reduce((t, m) => t + m.importo, 0);
+    esito.innerHTML = '<div class="fx-riassunto"><b>' + da.length + '</b> accrediti da guardare' + (conta.alta ? ' · <b>' + conta.alta + '</b> sicuri' : '') + (conta.media ? ' · <b>' + conta.media + '</b> da controllare' : '') + (conta.bassa ? ' · <b>' + conta.bassa + '</b> incerti' : '') + (conta.niente ? ' · <b>' + conta.niente + '</b> senza fattura' : '') +
+      (gia.length ? ' · <b>' + gia.length + '</b> già registrati' : '') + '<span class="sotto">' + esc(nomeFile) + (movs.uscite ? ' · ' + movs.uscite + ' addebiti non considerati' : '') + '</span></div>' +
+      (movs.length ? '<div class="fx-tab"><table class="tab tab-cp ec-tab"><thead><tr><th></th><th>Data</th><th>Descrizione del movimento</th><th class="dx">Accredito</th><th>Fattura pagata</th></tr></thead><tbody>' + righe + '</tbody></table></div>' : '<p class="vuoto">Nel file non ci sono accrediti.</p>');
+    $('#ecConta', box).textContent = sel.length ? sel.length + (sel.length === 1 ? ' incasso' : ' incassi') + ' da registrare, ' + fmtEuro(somma) : '';
+    bt.disabled = !sel.length;
+    bt.textContent = sel.length ? 'Registra ' + sel.length + (sel.length === 1 ? ' incasso' : ' incassi') : 'Registra';
+  }
+  box.addEventListener('click', e => { if (e.target.closest('[data-az="ec-scegli"]')) fileIn.click(); });
+  box.addEventListener('change', e => {
+    const t = e.target;
+    if (t === fileIn) { if (fileIn.files[0]) carica(fileIn.files[0]); fileIn.value = ''; }
+    else if (t.dataset.ec != null) { movs[+t.dataset.ec].spunta = t.checked; disegna(); }
+    else if (t.dataset.ecSel != null) { const m = movs[+t.dataset.ecSel]; m.scelta = t.value; m.spunta = !!t.value; disegna(); }
+  });
+  box.addEventListener('dragover', e => { e.preventDefault(); $('#ecZona', box).classList.add('su'); });
+  box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) $('#ecZona', box).classList.remove('su'); });
+  box.addEventListener('drop', e => { e.preventDefault(); $('#ecZona', box).classList.remove('su'); if (e.dataTransfer.files[0]) carica(e.dataTransfer.files[0]); });
+  bt.addEventListener('click', () => {
+    const sel = movs.filter(m => m.esito === 'da' && m.spunta && m.scelta);
+    if (!sel.length) return;
+    const annulla = istantanea(); let n = 0, tot = 0;
+    for (const m of sel) {
+      for (const q of ecRipartisci(m.scelta.split(','), m.importo, T)) {
+        (q.p.incassi = q.p.incassi || []).push({ id: uid(), data: m.data, importo: q.importo, modo: 'Bonifico', note: ('Estratto conto: ' + m.descr).slice(0, 200), mov: m.chiave });
+        q.p.modificato = adessoIso();
+      }
+      n++; tot += m.importo;
+    }
+    salva(); chiudiFinestra(true); render();
+    annulla('Registrati ' + n + (n === 1 ? ' incasso' : ' incassi') + ' dall\'estratto conto: ' + fmtEuro(tot));
+  });
+}
+Object.assign(AZIONI, { 'cp-estratto': () => cpFinestraEstratto() });
+/* ===================== Storico delle modifiche, cestino e conflitti =====================
+   A ogni salvataggio GINEVRA confronta le voci (clienti, fatture, impegni, richieste, avvisi…) con
+   com'erano prima e annota chi ha fatto cosa e quando, tenendo la versione precedente: così ogni
+   modifica si può riportare indietro e ogni voce eliminata resta nel cestino per 30 giorni.
+   Se la stessa voce viene modificata da due persone (o su due dispositivi) nello stesso momento,
+   resta la modifica più recente e l'altra si mette da parte fra i conflitti, da dove si può ripristinare.
+   Lo storico di ciascuno sta nel file «storico-<nome>.json» nella cartella dello studio (lo scrive solo lui). */
+const ST_GIORNI = 90, ST_CESTINO_GIORNI = 30, ST_MAX = PROVA ? 400 : 4000, ST_UNISCI_MS = 10 * 60e3;
+const fileStorico = id => 'storico-' + id + '.json';
+const ST_RACCOLTE = { clienti: 'Cliente', eventi: 'Impegno', richieste: 'Richiesta', avvisi: 'Avviso bonario', onorari: 'Compenso pattuito', parcelle: 'Fattura', fascicoli: 'Fascicolo',
+  dichiarazioni: 'Dichiarazione', scadenze: 'Scadenza', pf: 'Simulazione Redditi PF', paghe: 'Simulazione busta paga', imu: 'Calcolo IMU', ravv: 'Ravvedimento', pratiche: 'Pratica 730/ISEE', f24: 'F24', preventivi: 'Preventivo' };
+const ST_TIPO_RACCOLTA = { evento: 'eventi', richiesta: 'richieste', cliente: 'clienti', avviso: 'avvisi', onorario: 'onorari', parcella: 'parcelle', fascicolo: 'fascicoli', pratica: 'pratiche', f24: 'f24', preventivo: 'preventivi' };
+const ST_COMUNI = ['clienti', 'avvisi', 'onorari', 'parcelle', 'fascicoli', 'pratiche', 'f24', 'preventivi'];
+const ST_CAMPI = { nome: 'nome', cf: 'codice fiscale', piva: 'partita IVA', telefono: 'telefono', email: 'email', pec: 'PEC', indirizzo: 'indirizzo', citta: 'città', cap: 'CAP', note: 'note', servizi: 'servizi',
+  data: 'data', scadenza: 'scadenza', voci: 'righe', incassi: 'incassi', numero: 'numero', anno: 'anno', iva: 'IVA', clienteId: 'cliente', titolo: 'titolo', ora: 'ora', fine: 'fine', inizio: 'inizio',
+  fatta: 'stato', stato: 'stato', importo: 'importo', rate: 'rate', tipo: 'tipo', annullata: 'annullata', descrizione: 'descrizione', aggiornamenti: 'aggiornamenti', ricorrenza: 'ripetizione',
+  allegati: 'PDF allegati', priorita: 'priorità', assegnata: 'assegnata a', documenti: 'documenti', compenso: 'compenso', appuntamento: 'appuntamento', mese: 'mese' };
+const ST_META = ['agg', 'aggDa', 'aggBase', 'condivisoCon', 'modificato', 'proprietario'];
+const st = { utente: '', prec: new Map(), voci: [], caricato: false, caricando: null, timer: null, annullo: false, motivo: '', altri: {}, ultimoScritto: '' };
+
+const stRaccolte = () => Object.keys(ST_RACCOLTE).filter(n => listaProfilo(db, n));
+function stTitolo(r, x){
+  if (!x) return '';
+  if (r === 'parcelle' && x.numero) return cpNomeDoc(x) + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato');
+  if (r === 'pratiche') return (x.servizio || 'Pratica') + ' di ' + (nomeCliente(x.clienteId) || x.nome || 'cliente non indicato');
+  if (r === 'f24') return 'F24 ' + (x.mese ? fmtMeseAnno(x.mese) : '') + ' di ' + (nomeCliente(x.clienteId) || 'cliente non indicato');
+  if (r === 'preventivi') return 'Preventivo ' + (x.numero ? 'n. ' + x.numero + '/' + x.anno + ' ' : '') + 'per ' + (nomeCliente(x.clienteId) || x.nome || 'cliente non indicato');
+  return titoloVoce(x) || x.nome || x.titolo || x.descrizione || '(senza nome)';
+}
+const fmtMeseAnno = m => { const [a, mm] = String(m).split('-'); return (MESI[+mm - 1] || '') + ' ' + a; };
+const stSenzaMeta = x => { const c = {}; for (const k of Object.keys(x || {})) if (!ST_META.includes(k)) c[k] = x[k]; return canonico(c); };
+function stCampi(a, b){
+  const k = new Set(Object.keys(a || {}).concat(Object.keys(b || {})).filter(k => !ST_META.includes(k) && k !== 'id'));
+  return [...k].filter(n => canonico(a ? a[n] : undefined) !== canonico(b ? b[n] : undefined)).map(n => ST_CAMPI[n] || n).filter((x, i, A) => A.indexOf(x) === i);
+}
+
+/* fotografia delle voci: dopo il caricamento e dopo ogni unione (niente da annotare) */
+function stAzzera(){
+  if (!db || !studio.utente) return;
+  if (st.utente !== studio.utente) { st.utente = studio.utente; st.voci = []; st.caricato = false; st.caricando = null; st.altri = {}; stCarica(); }
+  st.prec = new Map();
+  for (const r of stRaccolte()) for (const x of listaProfilo(db, r)) if (x && x.id) st.prec.set(r + '/' + x.id, JSON.stringify(x));
+}
+function stSegnaAnnullo(){ st.annullo = true; }
+/* a ogni salvataggio: cosa è cambiato dall'ultima volta */
+function stRileva(){
+  if (!db || !studio.utente || st.utente !== studio.utente) return;
+  const me = studio.utente, ora = adessoIso(), lotto = uid(), annullo = st.annullo, motivo = st.motivo;
+  st.annullo = false; st.motivo = '';
+  const nuova = new Map();
+  let cambiato = false;
+  for (const r of stRaccolte()) for (const x of listaProfilo(db, r)) {
+    if (!x || !x.id) continue;
+    const k = r + '/' + x.id, s = JSON.stringify(x), p = st.prec.get(k);
+    nuova.set(k, s);
+    if (p === s) continue;
+    if (x.agg && x.aggDa && x.aggDa !== me) continue;                       // arrivata da un collega: è nel suo storico
+    if (p === undefined) { stAggiungi({ c: motivo === 'ripristino' ? 'ripristino' : annullo ? 'annullo' : 'nuovo', r, v: x.id, ti: stTitolo(r, x), t: ora, l: lotto }); cambiato = true; continue; }
+    const prima = JSON.parse(p);
+    if (stSenzaMeta(prima) === stSenzaMeta(x)) continue;
+    const campi = stCampi(prima, x);
+    // più modifiche di fila alla stessa voce (per esempio scrivendo) diventano una sola: resta la versione di partenza
+    let u = null;
+    for (let j = st.voci.length - 1; j >= 0; j--) if (st.voci[j].v === x.id && st.voci[j].r === r) { u = st.voci[j]; break; }
+    if (u && u.c === 'modifica' && u.chi === me && Date.parse(ora) - Date.parse(u.t) < ST_UNISCI_MS && !motivo && !annullo) {
+      u.t = ora; u.ca = [...new Set(u.ca.concat(campi))]; u.ti = stTitolo(r, x); cambiato = true; continue;
+    }
+    stAggiungi({ c: motivo === 'ripristino' ? 'ripristino' : annullo ? 'annullo' : 'modifica', r, v: x.id, ti: stTitolo(r, x), ca: campi, p: prima, t: ora, l: lotto });
+    cambiato = true;
+  }
+  for (const [k, p] of st.prec) if (!nuova.has(k)) {
+    const [r, id] = [k.slice(0, k.indexOf('/')), k.slice(k.indexOf('/') + 1)];
+    const lap = cs.lapidi.get(id);
+    if (lap && lap.aggDa && lap.aggDa !== me) continue;                    // eliminata da un collega
+    const prima = JSON.parse(p);
+    if (prima.proprietario && prima.proprietario !== me && !ST_COMUNI.includes(r) && !(lap && lap.aggDa === me)) continue;   // impegno di un collega non più condiviso
+    if (annullo) {   // annullata la creazione: si toglie dallo storico invece di finire nel cestino
+      const i = st.voci.findIndex(e => e.v === id && e.r === r && e.c === 'nuovo' && e.chi === me);
+      if (i >= 0 && !st.voci.slice(i + 1).some(e => e.v === id)) { st.voci.splice(i, 1); cambiato = true; continue; }
+    }
+    stAggiungi({ c: 'eliminato', r, v: id, ti: stTitolo(r, prima), p: prima, t: ora, l: lotto });
+    cambiato = true;
+  }
+  st.prec = nuova;
+  if (cambiato) stProgramma();
+}
+function stAggiungi(e){
+  e.i = e.i || uid(); e.chi = e.chi || studio.utente;
+  st.voci.push(e);
+  if (st.voci.length > ST_MAX + 200) stPota();
+}
+function stPota(){
+  const limite = new Date(Date.now() - ST_GIORNI * 864e5).toISOString();
+  st.voci = st.voci.filter(e => e.t >= limite);
+  if (st.voci.length > ST_MAX) st.voci = st.voci.slice(st.voci.length - ST_MAX);
+}
+/* conflitto: la versione che ha perso si mette da parte (di: chi l'aveva fatta; dispositivo: un altro computer o il telefono) */
+function stConflitto(r, voce, di, vincente, vince){
+  if (!voce || !voce.id) return;
+  if (st.voci.some(e => e.c === 'conflitto' && e.v === voce.id && canonico(e.p) === canonico(voce))) return;
+  stAggiungi({ c: 'conflitto', r, v: voce.id, ti: stTitolo(r, voce), p: JSON.parse(JSON.stringify(voce)), t: adessoIso(), di, vince: vince || '', ca: stCampi(voce, vincente) });
+  stProgramma();
+  const me = studio.utente, altro = vince && vince !== me ? vince : di !== me ? di : '';
+  const chi = altro ? 'anche da ' + (nomeUtente(altro) || altro) : 'anche da un altro computer o dal telefono';
+  toast('Attenzione: «' + stTitolo(r, voce) + '» è stata modificata ' + chi + ' nello stesso momento. È rimasta la modifica più recente' + (vince && vince !== me ? ' (di ' + (nomeUtente(vince) || vince) + ')' : '') + '; l\'altra è nello Storico, fra i conflitti, da dove puoi ripristinarla.',
+    { etichetta: 'Apri lo storico', fn: () => { ui.stScheda = 'conflitti'; vaiPagina('storico'); } }, 20000);
+}
+
+/* ---------- file ---------- */
+async function stCarica(){
+  if (st.caricando) return st.caricando;
+  const me = studio.utente;
+  st.caricando = (async () => {
+    let L = [];
+    try { const f = await archivio.leggi(fileStorico(me)); if (f) { const o = JSON.parse(f.testo); if (o && Array.isArray(o.voci)) L = o.voci; } } catch (e) { /* file mancante o illeggibile: si riparte */ }
+    if (st.utente !== me) return;
+    const qui = new Set(st.voci.map(e => e.i));
+    st.voci = L.filter(e => e && e.i && !qui.has(e.i)).concat(st.voci).sort((a, b) => (a.t || '').localeCompare(b.t || ''));
+    stPota();
+    st.caricato = true;
+  })();
+  return st.caricando;
+}
+function stProgramma(){ clearTimeout(st.timer); st.timer = setTimeout(stScrivi, PROVA ? 300 : 4000); }
+async function stScrivi(){
+  clearTimeout(st.timer); st.timer = null;
+  const me = studio.utente;
+  if (!me || st.utente !== me) return;
+  if (!st.caricato) { try { await stCarica(); } catch (e) {} }
+  stPota();
+  const testo = JSON.stringify({ utente: me, salvato: adessoIso(), voci: st.voci });
+  if (testo === st.ultimoScritto) return;
+  try { if (await permessoCartella(false)) { await archivio.scrivi(fileStorico(me), testo); st.ultimoScritto = testo; } }
+  catch (e) { console.warn('Storico non salvato', e); stProgramma(); }
+}
+async function stCaricaAltri(){
+  for (const u of UTENTI_STUDIO) {
+    if (u.id === studio.utente) continue;
+    try {
+      const m = await archivio.mod(fileStorico(u.id));
+      if (!m) { st.altri[u.id] = { mod: 0, voci: [] }; continue; }
+      if (st.altri[u.id] && st.altri[u.id].mod === m) continue;
+      const o = JSON.parse((await archivio.leggi(fileStorico(u.id))).testo);
+      st.altri[u.id] = { mod: m, voci: (o && Array.isArray(o.voci) ? o.voci : []).filter(e => ST_COMUNI.includes(e.r)) };   // dei colleghi si vedono solo le voci comuni
+    } catch (e) { st.altri[u.id] = st.altri[u.id] || { mod: 0, voci: [] }; }
+  }
+}
+
+/* ---------- ripristino ---------- */
+function stTrova(i){
+  return st.voci.find(e => e.i === i) || Object.values(st.altri).flatMap(a => a.voci).find(e => e.i === i);
+}
+function stRipristina(i){
+  const e = stTrova(i);
+  if (!e || !e.p) return;
+  const lista = listaProfilo(db, e.r);
+  if (!lista) return toast('Questa voce non si può ripristinare.');
+  const idx = lista.findIndex(x => x.id === e.v);
+  if (e.c === 'eliminato' && idx >= 0) return toast('«' + e.ti + '» c\'è già: non è più nel cestino.');
+  const annulla = istantanea(), voce = JSON.parse(JSON.stringify(e.p));
+  delete voce.agg; delete voce.aggDa;
+  if (ST_COMUNI.includes(e.r)) voce.proprietario = voce.proprietario || studio.utente;
+  if (idx >= 0) lista[idx] = voce; else lista.push(voce);
+  // un cliente eliminato: si ricollegano richieste, impegni e avvisi che erano suoi
+  let ric = 0;
+  if (e.r === 'clienti' && e.c === 'eliminato') {
+    const tutte = st.voci.concat(Object.values(st.altri).flatMap(a => a.voci));
+    for (const m of tutte.filter(m => m.l === e.l && m.c === 'modifica' && m.p && m.p.clienteId === e.v)) {
+      const x = (listaProfilo(db, m.r) || []).find(y => y.id === m.v);
+      if (x && !x.clienteId) { x.clienteId = e.v; ric++; }
+    }
+  }
+  st.motivo = 'ripristino';
+  salva(); render();
+  annulla('Ripristinata: ' + e.ti + (ric ? ' (con ' + ric + (ric === 1 ? ' voce ricollegata' : ' voci ricollegate') + ')' : ''));
+}
+/* apre la voce (se c'è ancora) */
+function stApri(e){
+  const tipo = Object.entries(ST_TIPO_RACCOLTA).find(([, r]) => r === e.r);
+  const x = (listaProfilo(db, e.r) || []).find(y => y.id === e.v);
+  if (!x) return toast('Questa voce non c\'è più.');
+  if (e.r === 'parcelle') return apriParcella(x.id);
+  if (e.r === 'clienti') return apriCliente(x.id);
+  if (tipo && ['evento', 'richiesta', 'avviso'].includes(tipo[0])) return apriVoce(tipo[0], x.id);
+  if (e.r === 'scadenze') return apriScadenza(x.id);
+  if (e.r === 'pratiche' && typeof apriPratica === 'function') return apriPratica(x.id);
+  if (e.r === 'f24' && typeof apriF24 === 'function') return apriF24(x.id);
+  if (e.r === 'preventivi' && typeof apriPreventivo === 'function') return apriPreventivo(x.id);
+  toast('Questa voce si apre dalla sua pagina.');
+}
+/* il dettaglio di una versione: i campi com'erano e come sono ora */
+function stDettaglio(i){
+  const e = stTrova(i);
+  if (!e) return;
+  const ora = (listaProfilo(db, e.r) || []).find(y => y.id === e.v);
+  const mostra = v => v == null || v === '' ? '—' : Array.isArray(v) ? (v.length ? v.length + (v.length === 1 ? ' elemento' : ' elementi') + (v.every(z => typeof z !== 'object') ? ': ' + v.join(', ') : '') : '—') :
+    typeof v === 'object' ? 'compilato' : typeof v === 'boolean' ? (v ? 'sì' : 'no') : String(v);
+  const val = (x, k) => k === 'clienteId' ? (nomeCliente(x && x[k]) || '—') : mostra(x ? x[k] : undefined);
+  const chiavi = [...new Set(Object.keys(e.p || {}).concat(Object.keys(ora || {})))].filter(k => !ST_META.includes(k) && k !== 'id' && k !== 'creato' && !k.startsWith('_'));
+  const cambia = k => canonico(e.p ? e.p[k] : undefined) !== canonico(ora ? ora[k] : undefined);
+  chiavi.sort((a, b) => cambia(b) - cambia(a));
+  const righe = chiavi.map(k => '<tr' + (cambia(k) ? ' class="st-diff"' : '') + '><th>' + esc(ST_CAMPI[k] || k) + '</th><td>' + esc(val(e.p, k)) + '</td><td>' + (ora ? esc(val(ora, k)) : '<i>eliminata</i>') + '</td></tr>').join('');
+  apriFinestra('<div class="frm" style="max-width:820px"><div class="frm-testa"><h2>' + esc(e.ti) + '</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">' + esc(stFrase(e)) + '. In evidenza i campi diversi da adesso.</p>' +
+    '<div class="fx-tab"><table class="tab st-confronto"><thead><tr><th>Campo</th><th>' + (e.c === 'conflitto' ? 'Versione messa da parte' : 'Versione di prima') + '</th><th>Adesso</th></tr></thead><tbody>' + righe + '</tbody></table></div>' +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn" data-az="chiudi">Chiudi</button>' +
+    (e.p ? '<button type="button" class="btn primario" data-az="st-ripristina" data-i="' + esc(e.i) + '">' + (ora ? 'Ripristina questa versione' : 'Ripristina') + '</button>' : '') + '</div></div>', { classe: 'larga' });
+}
+const ST_AZIONE = { nuovo: ['Nuovo', 'fatta'], modifica: ['Modificato', 'in_corso'], eliminato: ['Eliminato', 'ritardo'], ripristino: ['Ripristinato', 'da_fare'], annullo: ['Annullato', 'annullato'], conflitto: ['Conflitto', 'ritardo'] };
+function stFrase(e){
+  const chi = nomeUtente(e.chi) || e.chi, quando = fmtBreve(e.t.slice(0, 10)) + ' alle ' + fmtOraIso(e.t);
+  const cosa = { nuovo: 'creata', modifica: 'modificata', eliminato: 'eliminata', ripristino: 'ripristinata', annullo: 'riportata com\'era con «Annulla»', conflitto: 'messa da parte per un conflitto' }[e.c] || e.c;
+  if (e.c === 'conflitto') return (ST_RACCOLTE[e.r] || 'Voce') + ' messa da parte il ' + quando + ': era la versione ' + (e.di === e.chi ? (e.vince ? 'tua (ha vinto quella di ' + (nomeUtente(e.vince) || e.vince) + ')' : 'di un altro computer o del telefono') : 'di ' + (nomeUtente(e.di) || e.di));
+  return (ST_RACCOLTE[e.r] || 'Voce') + ' ' + cosa + ' da ' + chi + ', ' + quando;
+}
+
+/* ---------- la pagina ---------- */
+function renderStorico(pag){
+  if (!['modifiche', 'cestino', 'conflitti'].includes(ui.stScheda)) ui.stScheda = 'modifiche';
+  const tutte = () => st.voci.concat(Object.values(st.altri).flatMap(a => a.voci)).filter((e, i, A) => A.findIndex(x => x.i === e.i) === i);
+  const L = tutte(), limiteC = new Date(Date.now() - ST_CESTINO_GIORNI * 864e5).toISOString();
+  const presenti = r => new Set((listaProfilo(db, r) || []).map(x => x.id));
+  const cache = {}, c = r => cache[r] || (cache[r] = presenti(r));
+  const cestino = L.filter(e => e.c === 'eliminato' && e.t >= limiteC && !c(e.r).has(e.v)).sort((a, b) => b.t.localeCompare(a.t)).filter((e, i, A) => A.findIndex(x => x.v === e.v) === i);
+  const conflitti = L.filter(e => e.c === 'conflitto').sort((a, b) => b.t.localeCompare(a.t));
+  const schede = [['modifiche', 'Modifiche', 0], ['cestino', 'Cestino', cestino.length], ['conflitti', 'Conflitti', conflitti.length]];
+  pag.innerHTML = '<div class="pag-testa"><h1>Storico e cestino</h1><div class="seg">' + schede.map(([k, n, x]) => '<button data-az="st-scheda" data-v="' + k + '" class="' + (ui.stScheda === k ? 'on' : '') + '">' + n + (x ? ' <span class="seg-n">' + x + '</span>' : '') + '</button>').join('') + '</div></div>' +
+    '<div class="filtri"><input type="search" id="stCerca" placeholder="Cerca per nome, cliente o tipo" value="' + esc(ui.stCerca || '') + '" aria-label="Cerca nello storico">' +
+    '<select id="stChi" aria-label="Chi"><option value="">Tutti</option>' + UTENTI_STUDIO.map(u => '<option value="' + u.id + '"' + (ui.stChi === u.id ? ' selected' : '') + '>' + esc(u.nome) + '</option>').join('') + '</select>' +
+    '<select id="stTipo" aria-label="Che cosa"><option value="">Tutte le voci</option>' + Object.entries(ST_RACCOLTE).filter(([r]) => L.some(e => e.r === r)).map(([r, n]) => '<option value="' + r + '"' + (ui.stTipo === r ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></div>' +
+    '<div id="stCorpo" class="pag-corpo"></div>';
+  const corpo = $('#stCorpo', pag), q = norm(ui.stCerca || '');
+  const filtra = A => A.filter(e => (!ui.stChi || e.chi === ui.stChi) && (!ui.stTipo || e.r === ui.stTipo) && (!q || norm(e.ti + ' ' + (ST_RACCOLTE[e.r] || '') + ' ' + (e.ca || []).join(' ')).includes(q)));
+  const riga = (e, bottoni) => {
+    const [et, cls] = ST_AZIONE[e.c] || [e.c, ''];
+    return '<div class="st-riga"><span class="st-ora">' + fmtOraIso(e.t) + '</span><span class="pill ' + cls + '">' + et + '</span>' +
+      '<div class="st-testo"><b>' + esc(e.ti) + '</b><span class="sotto">' + esc(ST_RACCOLTE[e.r] || '') + ' · ' + esc(nomeUtente(e.chi) || e.chi) + (e.ca && e.ca.length ? ' · ' + esc(e.ca.slice(0, 6).join(', ')) + (e.ca.length > 6 ? '…' : '') : '') + '</span></div>' +
+      '<span class="st-az">' + bottoni + '</span></div>';
+  };
+  const perGiorno = (A, bot) => {
+    let h = '', g = '';
+    for (const e of A) { const d = e.t.slice(0, 10); if (d !== g) { g = d; h += '<h3 class="st-giorno">' + esc(fmtGiornoMeseAnno(d)) + '</h3>'; } h += riga(e, bot(e)); }
+    return h;
+  };
+  if (ui.stScheda === 'cestino') {
+    const A = filtra(cestino);
+    corpo.innerHTML = '<p class="sotto st-nota">Le voci eliminate negli ultimi ' + ST_CESTINO_GIORNI + ' giorni, da te o dai colleghi (dei colleghi solo clienti, fatture, avvisi e le altre voci comuni). «Ripristina» le rimette com\'erano.</p>' +
+      (A.length ? perGiorno(A, e => '<button class="btn piccolo" data-az="st-vedi" data-i="' + esc(e.i) + '">Vedi</button><button class="btn piccolo primario" data-az="st-ripristina" data-i="' + esc(e.i) + '">Ripristina</button>') : '<p class="vuoto">Il cestino è vuoto.</p>');
+  } else if (ui.stScheda === 'conflitti') {
+    const A = filtra(conflitti);
+    corpo.innerHTML = '<p class="sotto st-nota">Quando la stessa voce viene modificata nello stesso momento da due persone, o dallo stesso profilo su due dispositivi, resta la modifica più recente. L\'altra è qui: guardala con «Vedi» e, se era quella giusta, ripristinala.</p>' +
+      (A.length ? perGiorno(A, e => '<button class="btn piccolo" data-az="st-vedi" data-i="' + esc(e.i) + '">Vedi</button><button class="btn piccolo" data-az="st-ripristina" data-i="' + esc(e.i) + '">Ripristina questa</button>') : '<p class="vuoto">Nessun conflitto.</p>');
+  } else {
+    const A = filtra(L.filter(e => e.c !== 'conflitto')).sort((a, b) => b.t.localeCompare(a.t)).slice(0, 400);
+    corpo.innerHTML = '<p class="sotto st-nota">Chi ha fatto cosa e quando, negli ultimi ' + ST_GIORNI + ' giorni. Per ogni modifica GINEVRA tiene la versione di prima: «Vedi» mostra i campi cambiati, «Ripristina» la rimette.</p>' +
+      (A.length ? perGiorno(A, e => (e.p ? '<button class="btn piccolo" data-az="st-vedi" data-i="' + esc(e.i) + '">Vedi</button>' : '') + (e.c !== 'eliminato' ? '<button class="btn piccolo" data-az="st-apri" data-i="' + esc(e.i) + '">Apri</button>' : '<button class="btn piccolo" data-az="st-ripristina" data-i="' + esc(e.i) + '">Ripristina</button>')) : '<p class="vuoto">Ancora nessuna modifica registrata.</p>');
+  }
+  // i colleghi: si leggono i loro file e si ridisegna se c'è qualcosa di nuovo
+  if (!st.lettiAltri || Date.now() - st.lettiAltri > 15000) {
+    st.lettiAltri = Date.now();
+    const prima = JSON.stringify(Object.values(st.altri).map(a => a.mod));
+    Promise.all([st.caricato ? null : stCarica(), stCaricaAltri()]).then(() => { if (ui.pagina === 'storico' && (JSON.stringify(Object.values(st.altri).map(a => a.mod)) !== prima || !st.renderDopoCarico)) { st.renderDopoCarico = true; if (momentoBuono()) render(); } }).catch(() => {});
+  }
+}
+Object.assign(AZIONI, {
+  'st-scheda': b => { ui.stScheda = b.dataset.v; render(); },
+  'st-ripristina': b => { if (finestraAperta()) chiudiFinestra(true); stRipristina(b.dataset.i); },
+  'st-vedi': b => stDettaglio(b.dataset.i),
+  'st-apri': b => { const e = stTrova(b.dataset.i); if (e) stApri(e); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'stCerca') { ui.stCerca = e.target.value; const p = $('#pagina'); const pos = e.target.selectionStart; render(); const c = $('#stCerca'); if (c) { c.focus(); c.setSelectionRange(pos, pos); } } });
+document.addEventListener('change', e => { if (e.target.id === 'stChi') { ui.stChi = e.target.value; render(); } else if (e.target.id === 'stTipo') { ui.stTipo = e.target.value; render(); } });
+/* ===================== Incassare prima: solleciti, promemoria WhatsApp, andamento dello studio =====================
+   - Solleciti: i clienti con fatture scadute da più di N giorni (Impostazioni > Compensi) e non sollecitati di recente.
+     GINEVRA salva il PDF delle fatture da saldare e prepara la mail; chi la manda la controlla e la invia.
+   - Promemoria: rate degli avvisi bonari e F24 in scadenza nei prossimi giorni, con il messaggio pronto per
+     WhatsApp o per email; quelli mandati restano annotati.
+   - Andamento: fatturato mese per mese contro l'anno prima, incassato, tempo medio di incasso,
+     clienti in ritardo e previsione degli incassi dei prossimi mesi. */
+
+/* ---------- impostazioni ---------- */
+function sollImpostazioni(){
+  const S = cpImpostazioni();
+  if (!(Number.isInteger(S.sollGiorni) && S.sollGiorni >= 0 && S.sollGiorni <= 365)) S.sollGiorni = 15;
+  if (!(Number.isInteger(S.sollOgni) && S.sollOgni >= 1 && S.sollOgni <= 365)) S.sollOgni = 15;
+  if (!(Number.isInteger(S.promGiorni) && S.promGiorni >= 1 && S.promGiorni <= 60)) S.promGiorni = 7;
+  if (!S.sollRimandati || typeof S.sollRimandati !== 'object') S.sollRimandati = {};
+  return S;
+}
+function htmlSezioneSolleciti(){
+  const S = sollImpostazioni();
+  const campo = (k, et, v) => '<label class="campo">' + et + '<input data-soll-imp="' + k + '" inputmode="numeric" value="' + v + '" style="width:90px"></label>';
+  return '<section id="impSolleciti"><h2>Solleciti e promemoria</h2><p class="sotto">In «Oggi» e in Compensi GINEVRA propone di sollecitare i clienti con fatture scadute e di mandare i promemoria delle rate e degli F24.</p>' +
+    '<div class="riga-imp">' + campo('sollGiorni', 'Sollecito dopo (giorni dalla scadenza)', S.sollGiorni) + campo('sollOgni', 'Di nuovo dopo (giorni)', S.sollOgni) + campo('promGiorni', 'Promemoria rate e F24 (giorni prima)', S.promGiorni) + '</div></section>';
+}
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.sollImp;
+  if (!k) return;
+  const S = sollImpostazioni(), n = +String(e.target.value).trim(), max = k === 'promGiorni' ? 60 : 365, min = k === 'sollGiorni' ? 0 : 1;
+  if (!(Number.isInteger(n) && n >= min && n <= max)) { toast('Scrivi un numero di giorni da ' + min + ' a ' + max + '.'); e.target.value = S[k]; return; }
+  S[k] = n; salva();
+});
+
+/* ---------- messaggi: sollecito di tutte le fatture da saldare di un cliente ---------- */
+MSG_MODELLI.push({ id: 'sollecito-cliente', nome: 'Sollecito delle fatture da saldare', contesti: ['saldare'], oggetto: 'Promemoria: fatture da saldare',
+  testo: 'Gentile {cliente},\n\ndai nostri controlli risultano ancora da saldare le seguenti fatture:\n\n{elencoFatture}\n\nTotale da saldare: {totale}{diCuiScaduto}.\n\nLe chiediamo cortesemente di provvedere al pagamento{pagamento}. In allegato il riepilogo in PDF. Se ha già pagato, non tenga conto di questo messaggio.\n\n{firma}' });
+MSG_EXTRA.saldare = {
+  dove: 'nelle fatture',
+  contesto(c, id){
+    const cl = cliente(id); if (!cl) return false;
+    const L = cpDaSaldare(id), S = cpImpostazioni(), sc = L.filter(x => x.st.scaduta);
+    c.cliente = cl; c.saldare = L;
+    Object.assign(c.valori, {
+      elencoFatture: L.map(x => '- n. ' + cpNumero(x.p) + ' del ' + msgData(x.p.data) + (x.p.scadenza ? (x.st.scaduta ? ', scaduta il ' : ', scade il ') + msgData(x.p.scadenza) : '') + ': ' + msgEuro(x.st.C.residuo)).join('\n'),
+      totale: msgEuro(L.reduce((t, x) => t + x.st.C.residuo, 0)), scaduto: msgEuro(sc.reduce((t, x) => t + x.st.C.residuo, 0)),
+      diCuiScaduto: sc.length && sc.length < L.length ? ', di cui scaduto ' + msgEuro(sc.reduce((t, x) => t + x.st.C.residuo, 0)) : '',
+      pagamento: S.iban ? ' con bonifico sull\'IBAN ' + S.iban + ', indicando i numeri delle fatture' : '' });
+    return true;
+  },
+  modello: () => 'sollecito-cliente',
+  annota(c, voce){ for (const x of c.saldare || []) { (x.p.messaggi = x.p.messaggi || []).push(Object.assign({}, voce, { sollecito: true })); x.p.modificato = adessoIso(); } }
+};
+/* testo pronto senza aprire la finestra (per il WhatsApp dei promemoria) */
+function msgTestoPronto(tipo, id, modello, rataIdx){
+  const c = msgContesto(tipo, id); if (!c) return null;
+  const v = Object.assign({}, c.valori), p = c.rate && c.rate[rataIdx || 0];
+  if (p) Object.assign(v, { rata: p.n + ' di ' + p.tot, scadenzaRata: msgData(p.data), importoRata: p.importo != null ? msgEuro(p.importo) : 'importo da definire' });
+  const t = msgTestiModello(modello || msgModelloPredefinito(c));
+  return { c, oggetto: msgRiempi(t.oggetto, v), testo: msgRiempi(t.testo, v), wa: c.cliente ? msgNumeroWhatsApp(c.cliente.telefono) : '' };
+}
+
+/* ---------- solleciti da fare ---------- */
+const sollUltimo = p => (p.messaggi || []).filter(m => m.sollecito || m.modello === 'sollecito' || m.modello === 'sollecito-cliente').map(m => m.data.slice(0, 10)).sort().pop() || '';
+function sollDaFare(T = oggi()){
+  const S = sollImpostazioni(), per = new Map();
+  for (const p of db.parcelle) {
+    if (cpNC(p) || p.annullata || !p.clienteId) continue;
+    const st = cpStato(p, T);
+    if (!st.scaduta || giorniTra(p.scadenza, T) < S.sollGiorni) continue;
+    const x = per.get(p.clienteId) || { id: p.clienteId, fatture: [], scaduto: 0, ultimo: '', giorni: 0 };
+    x.fatture.push(p); x.scaduto += st.C.residuo; x.giorni = Math.max(x.giorni, giorniTra(p.scadenza, T));
+    const u = sollUltimo(p); if (u > x.ultimo) x.ultimo = u;
+    per.set(p.clienteId, x);
+  }
+  return [...per.values()].map(x => Object.assign(x, { nome: nomeCliente(x.id) || 'Cliente', rimandato: S.sollRimandati[x.id] && S.sollRimandati[x.id] > T ? S.sollRimandati[x.id] : '' }))
+    .map(x => Object.assign(x, { dovuto: !x.rimandato && (!x.ultimo || giorniTra(x.ultimo, T) >= S.sollOgni) }))
+    .sort((a, b) => b.dovuto - a.dovuto || b.scaduto - a.scaduto || a.nome.localeCompare(b.nome));
+}
+function sollFinestra(){
+  const T = oggi(), S = sollImpostazioni(), L = sollDaFare(T), da = L.filter(x => x.dovuto), altri = L.filter(x => !x.dovuto);
+  const riga = x => {
+    const cl = cliente(x.id), email = cl && (cl.email || cl.pec);
+    return '<tr' + (x.dovuto ? '' : ' class="chiuso"') + '><td><b>' + esc(x.nome) + '</b><span class="sotto">' + x.fatture.length + (x.fatture.length === 1 ? ' fattura scaduta' : ' fatture scadute') + ', la più vecchia da ' + x.giorni + ' giorni' + (email ? '' : ' · <span class="cp-ambra">senza email</span>') + '</span></td>' +
+      '<td class="num dx cp-rosso">' + fmtEuro(x.scaduto) + '</td><td>' + (x.ultimo ? 'Sollecitato il ' + fmtBreve(x.ultimo) : 'Mai sollecitato') + (x.rimandato ? '<span class="sotto">Rimandato al ' + fmtBreve(x.rimandato) + '</span>' : '') + '</td>' +
+      '<td class="dx st-az">' + (x.dovuto ? '<button class="btn piccolo" data-az="soll-rimanda" data-cliente="' + esc(x.id) + '" title="Non proporlo per ' + S.sollOgni + ' giorni">Rimanda</button>' : '') +
+      '<button class="btn piccolo' + (x.dovuto ? ' primario' : '') + '" data-az="soll-prepara" data-cliente="' + esc(x.id) + '">Prepara il sollecito</button></td></tr>';
+  };
+  apriFinestra('<div class="frm" style="max-width:980px"><div class="frm-testa"><h2>Solleciti da mandare</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Clienti con fatture scadute da almeno ' + S.sollGiorni + ' giorni e non sollecitati negli ultimi ' + S.sollOgni + ' (si cambia in Impostazioni). ' +
+    '«Prepara il sollecito» ' + (PROVA ? '' : 'salva il PDF delle fatture da saldare e ') + 'apre la mail già scritta: controllala, ' + (PROVA ? '' : 'allega il PDF ') + 'e mandala. Il sollecito resta annotato nelle fatture.</p>' +
+    (L.length ? '<div class="fx-tab"><table class="tab soll-tab"><thead><tr><th>Cliente</th><th class="dx">Scaduto</th><th>Ultimo sollecito</th><th></th></tr></thead><tbody>' + da.map(riga).join('') +
+      (altri.length ? '<tr class="soll-sep"><td colspan="4">Già sollecitati di recente o rimandati</td></tr>' + altri.map(riga).join('') : '') + '</tbody></table></div>' : '<p class="vuoto">Nessun cliente da sollecitare.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn primario" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
+}
+async function sollPrepara(id){
+  if (!cpDaSaldare(id).length) return toast('Questo cliente non ha più fatture da saldare.');
+  chiudiFinestra(true);
+  if (!PROVA) { try { await cpSalvaPdfDaSaldare(id); } catch (e) { console.warn(e); } }
+  apriMessaggio('saldare', id, { dopo: () => { if (ui.pagina === 'oggi' || ui.pagina === 'compensi') render(); } });
+}
+
+/* ---------- promemoria di rate e F24 ---------- */
+const PROM_FONTI = [];   // altre fonti di promemoria (F24): () => [{ chiave, data, cliente, cosa, importo, tipo, id, modello, rata, mandato }]
+PROM_FONTI.push(T => {
+  const S = sollImpostazioni(), fino = addDaysYmd(T, S.promGiorni), out = [];
+  for (const p of tuttiPagamentiAperti()) {
+    if (p.data < T || p.data > fino) continue;
+    const msg = (p.av.messaggi || []).filter(m => p.rata ? m.rata === p.rata.id : m.modello === 'avviso-ricevuto' || m.promemoria);
+    const c = msgContesto('avviso', p.av.id), idx = c && c.rate ? c.rate.findIndex(r => r.rata && p.rata && r.rata.id === p.rata.id) : -1;
+    out.push({ chiave: 'av:' + p.av.id + ':' + (p.rata ? p.rata.id : ''), data: p.data, clienteId: p.av.clienteId, nome: dittaAvviso(p.av), cosa: (p.rata ? 'Rata ' + p.n + ' di ' + p.tot : 'Pagamento') + ' dell\'avviso n. ' + (p.av.codiceAtto || '—'),
+      importo: p.importo, tipo: 'avviso', id: p.av.id, modello: p.rata ? 'rata-scadenza' : 'avviso-ricevuto', rata: Math.max(0, idx), rataId: p.rata ? p.rata.id : '', mandato: msg.map(m => m.data.slice(0, 10)).sort().pop() || '' });
+  }
+  return out;
+});
+function promDaFare(T = oggi()){ return PROM_FONTI.flatMap(f => f(T)).sort((a, b) => a.data.localeCompare(b.data) || a.nome.localeCompare(b.nome)); }
+function promFinestra(){
+  const T = oggi(), S = sollImpostazioni(), L = promDaFare(T);
+  const riga = (x, i) => {
+    const cl = cliente(x.clienteId), wa = cl ? msgNumeroWhatsApp(cl.telefono) : '', n = giorniTra(T, x.data);
+    return '<tr' + (x.mandato ? ' class="chiuso"' : '') + '><td class="num">' + fmtBreve(x.data) + '<span class="sotto">' + (n === 0 ? 'oggi' : n === 1 ? 'domani' : 'tra ' + n + ' giorni') + '</span></td>' +
+      '<td><b>' + esc(x.nome) + '</b><span class="sotto">' + esc(x.cosa) + '</span></td><td class="num dx">' + (x.importo != null ? fmtEuro(x.importo) : '—') + '</td>' +
+      '<td>' + (x.mandato ? 'Mandato il ' + fmtBreve(x.mandato) : '') + '</td>' +
+      '<td class="dx st-az">' + (wa ? '<button class="btn piccolo' + (x.mandato ? '' : ' primario') + '" data-az="prom-wa" data-i="' + i + '" title="Apre WhatsApp con il messaggio già scritto per ' + esc(cl.telefono) + '">WhatsApp</button>' : '<span class="sotto">senza cellulare</span>') +
+      '<button class="btn piccolo" data-az="prom-msg" data-i="' + i + '">Email</button></td></tr>';
+  };
+  const box = apriFinestra('<div class="frm" style="max-width:1000px"><div class="frm-testa"><h2>Promemoria da mandare</h2><button type="button" class="btn-ico chiudi" data-az="chiudi" aria-label="Chiudi">×</button></div>' +
+    '<p class="frm-nota">Rate degli avvisi bonari' + (PROM_FONTI.length > 1 ? ' e F24' : '') + ' in scadenza nei prossimi ' + S.promGiorni + ' giorni. «WhatsApp» apre la chat del cliente con il messaggio già scritto: controllalo e premi invio. Quelli mandati restano annotati.</p>' +
+    (L.length ? '<div class="fx-tab"><table class="tab soll-tab"><thead><tr><th>Scade</th><th>Cliente</th><th class="dx">Importo</th><th></th><th></th></tr></thead><tbody>' + L.map(riga).join('') + '</tbody></table></div>' : '<p class="vuoto">Niente in scadenza nei prossimi ' + S.promGiorni + ' giorni.</p>') +
+    '<div class="frm-piede"><span class="spazio"></span><button type="button" class="btn primario" data-az="chiudi">Chiudi</button></div></div>', { classe: 'larga' });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-az="prom-wa"],[data-az="prom-msg"]');
+    if (!b) return;
+    e.stopPropagation();
+    const x = L[+b.dataset.i];
+    if (b.dataset.az === 'prom-msg') { chiudiFinestra(true); apriMessaggio(x.tipo, x.id, { modello: x.modello, rata: x.rata, rataId: x.rataId, dopo: () => render() }); return; }
+    const t = msgTestoPronto(x.tipo, x.id, x.modello, x.rata);
+    if (!t || !t.wa) return toast('Il cliente non ha un numero di cellulare nella scheda.');
+    window.open('https://wa.me/' + t.wa + '?text=' + encodeURIComponent(t.testo), '_blank', 'noopener');
+    promAnnota(x, t);
+    chiudiFinestra(true); render(); promFinestra();
+  });
+}
+function promAnnota(x, t){
+  const voce = { data: adessoIso(), oggetto: t.oggetto, a: 'WhatsApp', canale: 'WhatsApp', modello: x.modello, promemoria: true };
+  if (studio.utente) voce.da = studio.utente;
+  if (x.rataId) voce.rata = x.rataId;
+  if (MSG_EXTRA[x.tipo] && MSG_EXTRA[x.tipo].annota) MSG_EXTRA[x.tipo].annota(t.c, voce);
+  else if (x.tipo === 'avviso' && t.c.av) (t.c.av.messaggi = t.c.av.messaggi || []).push(voce);
+  salva();
+}
+
+/* ---------- in «Oggi» ---------- */
+function htmlOggiInvii(){
+  const T = oggi(), s = sollDaFare(T).filter(x => x.dovuto), pr = promDaFare(T).filter(x => !x.mandato);
+  if (!s.length && !pr.length) return '';
+  const tot = s.reduce((t, x) => t + x.scaduto, 0);
+  return '<h2>Da mandare <small>solleciti e promemoria</small></h2><div class="compiti">' +
+    (s.length ? '<div class="compito" data-az="soll-apri" role="button" tabindex="0"><div class="compito-testo"><b>' + s.length + (s.length === 1 ? ' cliente da sollecitare' : ' clienti da sollecitare') + '</b><span>' + esc(fmtEuro(tot)) + ' di fatture scadute' + (s.length <= 3 ? ': ' + esc(s.map(x => x.nome).join(', ')) : '') + '</span></div><span class="etichetta-data rosso">Solleciti</span></div>' : '') +
+    (pr.length ? '<div class="compito" data-az="prom-apri" role="button" tabindex="0"><div class="compito-testo"><b>' + pr.length + (pr.length === 1 ? ' promemoria da mandare' : ' promemoria da mandare') + '</b><span>' + esc(pr.slice(0, 3).map(x => x.nome).join(', ') + (pr.length > 3 ? '…' : '')) + '</span></div><span class="etichetta-data">WhatsApp</span></div>' : '') +
+    '</div>';
+}
+
+/* ---------- Compensi: la scheda «Andamento» ---------- */
+CP_FILTRI.splice(CP_FILTRI.findIndex(f => f[0] === 'riepilogo') + 1, 0, ['andamento', 'Andamento']);
+/* per ogni fattura incassata: giorni dalla data della fattura all'ultimo incasso, e ritardo sulla scadenza */
+function andIncassate(){
+  const out = [];
+  for (const p of db.parcelle) {
+    if (cpNC(p) || p.annullata || !p.data) continue;
+    const C = cpCalcola(p);
+    if (C.residuo > 0 || !(p.incassi || []).length) continue;
+    const u = p.incassi.map(x => x.data).filter(Boolean).sort().pop();
+    if (!u) continue;
+    out.push({ p, giorni: Math.max(0, giorniTra(p.data, u)), ritardo: p.scadenza ? Math.max(0, giorniTra(p.scadenza, u)) : 0, il: u });
+  }
+  return out;
+}
+const andMedia = A => A.length ? Math.round(A.reduce((t, x) => t + x, 0) / A.length) : null;
+const andMediana = A => { if (!A.length) return null; const s = A.slice().sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+function andDati(anno, T = oggi()){
+  const mesi = [...Array(12)].map(() => ({ f: 0, fp: 0, inc: 0 }));
+  for (const p of db.parcelle) {
+    if (p.annullata || !p.data) continue;
+    const a = +p.data.slice(0, 4), m = +p.data.slice(5, 7) - 1, imp = cpCalcola(p).imponibile;
+    if (a === anno) mesi[m].f += imp; else if (a === anno - 1) mesi[m].fp += imp;
+    for (const x of p.incassi || []) if (x.data && +x.data.slice(0, 4) === anno) mesi[+x.data.slice(5, 7) - 1].inc += x.importo || 0;
+  }
+  const inc = andIncassate(), incAnno = inc.filter(x => +x.il.slice(0, 4) === anno);
+  const ritCl = new Map();
+  for (const x of inc) { const r = ritCl.get(x.p.clienteId) || []; r.push(x.ritardo); ritCl.set(x.p.clienteId, r); }
+  // chi è in ritardo adesso (tutti gli anni)
+  const cl = new Map();
+  for (const p of db.parcelle) {
+    if (cpNC(p) || p.annullata || !p.clienteId) continue;
+    const st = cpStato(p, T);
+    if (!st.scaduta) continue;
+    const x = cl.get(p.clienteId) || { id: p.clienteId, scaduto: 0, n: 0, max: 0 };
+    x.scaduto += st.C.residuo; x.n++; x.max = Math.max(x.max, giorniTra(p.scadenza, T));
+    cl.set(p.clienteId, x);
+  }
+  const ritardo = [...cl.values()].map(x => Object.assign(x, { nome: nomeCliente(x.id) || 'Cliente', medio: andMedia(ritCl.get(x.id) || []) })).sort((a, b) => b.scaduto - a.scaduto).slice(0, 12);
+  // previsione: le fatture da incassare, alla scadenza più il ritardo medio del cliente
+  const prev = { scaduto: 0, mesi: [0, 0, 0], oltre: 0, senza: 0 };
+  const m0 = T.slice(0, 7), mese = k => { const d = new Date(+m0.slice(0, 4), +m0.slice(5, 7) - 1 + k, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+  const M = [mese(0), mese(1), mese(2)];
+  for (const p of db.parcelle) {
+    if (cpNC(p) || p.annullata) continue;
+    const st = cpStato(p, T);
+    if (st.chiuso || st.C.residuo <= 0) continue;
+    if (!p.scadenza) { prev.senza += st.C.residuo; continue; }
+    const r = andMedia(ritCl.get(p.clienteId) || []) || 0, atteso = addDaysYmd(p.scadenza, r);
+    if (st.scaduta && atteso < T) { prev.scaduto += st.C.residuo; continue; }
+    const k = M.indexOf((atteso < T ? T : atteso).slice(0, 7));
+    if (k >= 0) prev.mesi[k] += st.C.residuo; else prev.oltre += st.C.residuo;
+  }
+  return { mesi, inc: incAnno, giorniMedi: andMedia(incAnno.map(x => x.giorni)), giorniMediana: andMediana(incAnno.map(x => x.giorni)),
+    puntuali: incAnno.length ? Math.round(100 * incAnno.filter(x => x.ritardo === 0).length / incAnno.length) : null, ritardoMedio: andMedia(incAnno.filter(x => x.ritardo > 0).map(x => x.ritardo)), ritardo, prev, M };
+}
+function cpHtmlAndamento(){
+  const T = oggi(), anno = ui.cpAnno === 'tutti' ? cpAnnoOggi() : +ui.cpAnno, D = andDati(anno, T);
+  const tF = D.mesi.reduce((t, x) => t + x.f, 0), tP = D.mesi.reduce((t, x) => t + x.fp, 0), tI = D.mesi.reduce((t, x) => t + x.inc, 0);
+  // fino a questo mese, per confrontare l'anno in corso con lo stesso periodo dell'anno prima
+  const finoA = anno === cpAnnoOggi() ? +T.slice(5, 7) : 12, tP2 = D.mesi.slice(0, finoA).reduce((t, x) => t + x.fp, 0), tF2 = D.mesi.slice(0, finoA).reduce((t, x) => t + x.f, 0);
+  const varia = tP2 ? Math.round(100 * (tF2 - tP2) / Math.abs(tP2)) : null;
+  const max = Math.max(1, ...D.mesi.map(x => Math.max(x.f, x.fp, x.inc)));
+  const h = v => Math.max(0, Math.round(100 * v / max));
+  const barre = D.mesi.map((x, i) => '<div class="and-mese" title="' + esc(capit(MESI[i]) + ': fatturato ' + fmtEuro(x.f) + ', anno prima ' + fmtEuro(x.fp) + ', incassato ' + fmtEuro(x.inc)) + '">' +
+    '<div class="and-barre"><span class="and-b prec" style="height:' + h(x.fp) + '%"></span><span class="and-b ora" style="height:' + h(x.f) + '%"></span><span class="and-b inc" style="height:' + h(x.inc) + '%"></span></div><span class="and-et">' + MESI_BREVI[i] + '</span></div>').join('');
+  const box = (et, v, sotto, cls) => '<div class="and-box' + (cls ? ' ' + cls : '') + '"><span>' + et + '</span><b>' + v + '</b>' + (sotto ? '<small>' + sotto + '</small>' : '') + '</div>';
+  const gg = n => n == null ? '—' : n + (n === 1 ? ' giorno' : ' giorni');
+  return '<div class="pag-corpo and">' +
+    '<div class="and-cifre">' + box('Fatturato ' + anno, fmtEuro(tF), 'imponibile, al netto delle note di credito') +
+      box(anno === cpAnnoOggi() ? 'Rispetto allo stesso periodo del ' + (anno - 1) : 'Rispetto al ' + (anno - 1), varia == null ? '—' : (varia > 0 ? '+' : '') + varia + '%', tP2 ? fmtEuro(tP2) + (anno === cpAnnoOggi() && finoA < 12 ? ' da gennaio a ' + MESI[finoA - 1] : '') + ' nel ' + (anno - 1) : 'nessuna fattura registrata nel ' + (anno - 1), varia == null ? '' : varia >= 0 ? 'verde' : 'rosso') +
+      box('Incassato nel ' + anno, fmtEuro(tI), 'IVA compresa') +
+      box('Tempo medio di incasso', gg(D.giorniMedi), D.inc.length ? 'dalla data della fattura, su ' + D.inc.length + ' fatture saldate nel ' + anno + (D.giorniMediana != null ? ' (metà entro ' + gg(D.giorniMediana) + ')' : '') : 'nessuna fattura saldata nel ' + anno) +
+      box('Pagate entro la scadenza', D.puntuali == null ? '—' : D.puntuali + '%', D.ritardoMedio ? 'le altre con ' + gg(D.ritardoMedio) + ' di ritardo in media' : '') + '</div>' +
+    '<section class="and-sez"><h2>Fatturato mese per mese</h2><div class="and-legenda"><span><i class="prec"></i>' + (anno - 1) + '</span><span><i class="ora"></i>' + anno + '</span><span><i class="inc"></i>Incassato ' + anno + '</span></div>' +
+      '<div class="and-grafico">' + barre + '</div>' +
+      '<table class="tab and-tab"><thead><tr><th></th>' + MESI_BREVI.map(m => '<th class="dx">' + m + '</th>').join('') + '<th class="dx">Totale</th></tr></thead><tbody>' +
+      [[String(anno - 1), 'fp', tP], [String(anno), 'f', tF], ['Incassato', 'inc', tI]].map(([n, k, t]) => '<tr><th>' + n + '</th>' + D.mesi.map(x => '<td class="num dx">' + (x[k] ? fmtImportoCampo(Math.round(x[k] / 100) * 100).replace(/,00$/, '') : '') + '</td>').join('') + '<td class="num dx"><b>' + fmtImportoCampo(Math.round(t / 100) * 100).replace(/,00$/, '') + '</b></td></tr>').join('') +
+      '</tbody></table><p class="sotto">Importi in euro senza centesimi. Il fatturato è l\'imponibile delle fatture per data della fattura; l\'incassato sono i pagamenti ricevuti per data dell\'incasso.</p></section>' +
+    '<div class="and-due"><section class="and-sez"><h2>Previsione degli incassi</h2><p class="sotto">Fatture da incassare per mese di scadenza, spostata in avanti del ritardo medio con cui paga ogni cliente.</p>' +
+      '<table class="tab"><tbody>' + [['Già in ritardo', D.prev.scaduto, 'cp-rosso']].concat(D.M.map((m, i) => [capit(fmtMeseAnno(m)), D.prev.mesi[i], ''])).concat([['Più avanti', D.prev.oltre, ''], ['Senza scadenza', D.prev.senza, '']])
+        .filter(([, v], i) => v || i < 4).map(([n, v, c]) => '<tr><th>' + esc(n) + '</th><td class="num dx ' + c + '">' + fmtEuro(v) + '</td></tr>').join('') + '</tbody></table></section>' +
+      '<section class="and-sez"><h2>Clienti in ritardo</h2>' + (D.ritardo.length ? '<table class="tab"><thead><tr><th>Cliente</th><th class="dx">Scaduto</th><th class="dx">Fatture</th><th class="dx">Da</th><th class="dx">Ritardo medio</th></tr></thead><tbody>' +
+        D.ritardo.map(x => '<tr data-az="cp-cl-vai" data-id="' + esc(x.id) + '" style="cursor:pointer"><td>' + esc(x.nome) + '</td><td class="num dx cp-rosso">' + fmtEuro(x.scaduto) + '</td><td class="num dx">' + x.n + '</td><td class="num dx">' + gg(x.max) + '</td><td class="num dx">' + gg(x.medio) + '</td></tr>').join('') + '</tbody></table>' +
+        '<button class="btn piccolo" data-az="soll-apri" style="margin-top:8px">Solleciti da mandare</button>' : '<p class="vuoto">Nessun cliente in ritardo.</p>') + '</section></div></div>';
+}
+Object.assign(AZIONI, {
+  'soll-apri': () => sollFinestra(),
+  'prom-apri': () => promFinestra(),
+  'soll-prepara': b => sollPrepara(b.dataset.cliente),
+  'soll-rimanda': b => { const S = sollImpostazioni(); S.sollRimandati[b.dataset.cliente] = addDaysYmd(oggi(), S.sollOgni); salva(); chiudiFinestra(true); sollFinestra(); },
+  'cp-cl-vai': b => { ui.cpCliente = b.dataset.id; ui.cpFiltro = 'clienti'; salvaVista(); render(); }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.compito[data-az="soll-apri"],.compito[data-az="prom-apri"]')) { e.preventDefault(); e.target.click(); } });
 </script>
 </body>
 </html>
