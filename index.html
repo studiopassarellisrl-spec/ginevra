@@ -1881,7 +1881,7 @@ button.cp-cal-m:hover{border-color:var(--inchiostro)}
    in un file .json scelto dall'utente.
    ===================================================================== */
 
-const VERSIONE_APP = '1.32.2';
+const VERSIONE_APP = '1.32.3';
 const NOME_APP = 'GINEVRA';
 /* versione di prova online: niente file, niente stampa, dati di esempio già caricati */
 const PROVA = window.MODALITA_PROVA === true;
@@ -7207,6 +7207,8 @@ function apriAvviso(id, preset, opz = {}){
       rate = dateRateAvviso(sc, n, base).map((d, i) => ({ id: uid(), data: d, imp: importi.length ? fmtImportoCampo(importi[i]) : '', pagata: null }));
       disegnaRate(); segnaModificata();
       $('#errore', box).hidden = true;
+      // calcolate le rate, il passo dopo è salvare: Invio salva
+      const salva_ = $('[type="submit"]', box); if (salva_) salva_.focus({ preventScroll: true });
     } else if (az === 'agg-rata') {
       rate = leggiRate();
       rate.push({ id: uid(), data: '', imp: '', pagata: null });
